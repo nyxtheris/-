@@ -1249,7 +1249,8 @@ $('sifreBtn').onclick=sifreSina;
 $('sifre').addEventListener('keydown',e=>{if(e.key==='Enter')sifreSina()});
 $('adminCik').onclick=()=>{kayit.para=kayit.adminOnce;kayit.adminOnce=0;kayit.admin=false;sakla();anaGuncelle();profilCiz();paraYaz()};
 const duyurular=[{t:'11 Aralık 2026',b:'Yeni sürüm yayında: balık yemleri, 8 karakter ve skin ekranı, daha geniş bahçe, yeni sorular ve bu posta kutusu. Günlük hediye artık 50 altın.'},
-{id:'bakimBitti',t:'13 Aralık 2026',h:'Bakım Modu bitti, Deniz koltuğuna geri döndü! 🪑',b:'Bakım molası sona erdi. Deniz koltuğuna geri oturdu, ışıklar yandı. Beklediğin için sana küçük bir teşekkür bıraktı.',odul:120}];
+{id:'bakimBitti',t:'13 Aralık 2026',h:'Bakım Modu bitti, Deniz koltuğuna geri döndü! 🪑',b:'Bakım molası sona erdi. Deniz koltuğuna geri oturdu, ışıklar yandı. Beklediğin için sana küçük bir teşekkür bıraktı.',odul:120},
+{id:'hediye3000',t:'13 Aralık 2026',h:'Deniz\'den büyük sürpriz! 🎁',b:'Deniz kasayı açtı ve sana bir kese dolusu altın bıraktı. Harca, biriktir, bahçeni büyüt.',odul:3000}];
 function postaCiz(){
   $('postaListe').replaceChildren(...duyurular.slice().reverse().map(d=>{const a=document.createElement('article');a.className='mektup';const t=document.createElement('small');t.textContent=d.t;const p=document.createElement('p');p.textContent=d.b;a.append(t);
     if(d.h){const s=document.createElement('strong');s.textContent=d.h;a.append(s)}
