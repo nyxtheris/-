@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<html lang="tr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Deniz & Melis</title>
 <meta name="claude:search" content="Deniz ve Melis için arkadaşlık oyun sitesi. Karakter kimlikleri, hangimiz testi, durum tahmin oyunu, doğruluk cesaret kartları ve sevgi ölçer var. Gece temalı, çizgi film kafalı, renkli.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -247,6 +247,14 @@ html.kumarHarap #sans h2{color:#8a7a86;letter-spacing:.06em}
 .hGoz.g2{animation-duration:11s;animation-delay:-3s}
 .hGoz.g3{animation-duration:9s;animation-delay:-6s}
 @keyframes hGoz{0%,70%{opacity:0}74%,90%{opacity:1}92%,100%{opacity:0}}
+.mektup strong{font:800 1.1rem var(--head);color:var(--ink)}
+.odulAl{align-self:flex-start;background:var(--gold);color:#3a2a00;border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 4px 0 #b8941f}
+.odulAl:disabled{background:#4a4670;color:var(--soft);box-shadow:none}
+.posta.yeni{animation:mektupSalla 2.4s ease-in-out infinite}
+.posta i{box-shadow:0 0 0 0 #ff5a7a}
+.posta.yeni i{animation:nokta 1.4s ease-out infinite}
+@keyframes mektupSalla{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}86%{transform:rotate(-8deg)}92%{transform:rotate(4deg)}}
+@keyframes nokta{0%{box-shadow:0 0 0 0 #ff5a7acc}100%{box-shadow:0 0 0 12px #ff5a7a00}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -508,7 +516,7 @@ $('menuKafa').innerHTML=kafa('Deniz','sakin')+kafa('Melis');
 
 /* kayıt: yalnızca bu cihazdaki tarayıcıda */
 const ANAHTAR='dm-kayit';
-let kayit={ad:'',avatar:'golge',para:0,balik:{},enIyi:{},stok:{},odul:0,tarla:[],sahip:[],esya:{},giyim:{},hasat:{},admin:false,adminOnce:0,okunan:0};
+let kayit={ad:'',avatar:'golge',para:0,balik:{},enIyi:{},stok:{},odul:0,tarla:[],sahip:[],esya:{},giyim:{},hasat:{},admin:false,adminOnce:0,okunan:0,alinan:{}};
 try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&typeof k==='object')kayit={...kayit,...k}}catch(e){}
 if(!Array.isArray(kayit.tarla))kayit.tarla=[];
 while(kayit.tarla.length<8)kayit.tarla.push({acik:kayit.tarla.length===0,id:null,t:0});
@@ -1240,14 +1248,31 @@ async function sifreSina(){
 $('sifreBtn').onclick=sifreSina;
 $('sifre').addEventListener('keydown',e=>{if(e.key==='Enter')sifreSina()});
 $('adminCik').onclick=()=>{kayit.para=kayit.adminOnce;kayit.adminOnce=0;kayit.admin=false;sakla();anaGuncelle();profilCiz();paraYaz()};
-const duyurular=[{t:'11 Aralık 2026',b:'Yeni sürüm yayında: balık yemleri, 8 karakter ve skin ekranı, daha geniş bahçe, yeni sorular ve bu posta kutusu. Günlük hediye artık 50 altın.'}];
+const duyurular=[{t:'11 Aralık 2026',b:'Yeni sürüm yayında: balık yemleri, 8 karakter ve skin ekranı, daha geniş bahçe, yeni sorular ve bu posta kutusu. Günlük hediye artık 50 altın.'},
+{id:'bakimBitti',t:'13 Aralık 2026',h:'Bakım Modu bitti, Deniz koltuğuna geri döndü! 🪑',b:'Bakım molası sona erdi. Deniz koltuğuna geri oturdu, ışıklar yandı. Beklediğin için sana küçük bir teşekkür bıraktı.',odul:120}];
 function postaCiz(){
-  $('postaListe').replaceChildren(...duyurular.slice().reverse().map(d=>{const a=document.createElement('article');a.className='mektup';const t=document.createElement('small');t.textContent=d.t;const p=document.createElement('p');p.textContent=d.b;a.append(t,p);return a}));
+  $('postaListe').replaceChildren(...duyurular.slice().reverse().map(d=>{const a=document.createElement('article');a.className='mektup';const t=document.createElement('small');t.textContent=d.t;const p=document.createElement('p');p.textContent=d.b;a.append(t);
+    if(d.h){const s=document.createElement('strong');s.textContent=d.h;a.append(s)}
+    a.append(p);
+    if(d.odul){
+      const al=document.createElement('button');al.type='button';al.className='odulAl';
+      const alindi=!!(kayit.alinan&&kayit.alinan[d.id]);
+      al.textContent=alindi?'✔ '+d.odul+' altın alındı':'🎁 '+d.odul+' altını al';al.disabled=alindi;
+      al.onclick=()=>{
+        kayit.alinan=kayit.alinan||{};if(kayit.alinan[d.id])return;
+        kayit.alinan[d.id]=1;
+        if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+d.odul;else kayit.para+=d.odul;
+        sakla();paraYaz();anaGuncelle();postaCiz();
+      };
+      a.append(al);
+    }
+    return a}));
   kayit.okunan=duyurular.length;sakla();anaGuncelle();
 }
 function anaGuncelle(){
   $('adminCik').hidden=!kayit.admin;
   $('postaNokta').hidden=(kayit.okunan||0)>=duyurular.length;
+  $('postaBtn').classList.toggle('yeni',!$('postaNokta').hidden);
   odulGuncelle();
 }
 
