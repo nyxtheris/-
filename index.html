@@ -16,6 +16,21 @@ body{background:var(--sky) linear-gradient(var(--sky),var(--sky2)) fixed;color:v
 .girisKutu input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .girisMesaj{min-height:1.4em;font-weight:700}
 .girisIki{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.arkRozet{display:inline-block;min-width:18px;padding:0 5px;border-radius:99px;background:var(--rose);color:var(--dark);font:800 .75rem/18px var(--body);font-style:normal;margin-left:4px}
+.arkBaslik{font:800 1.05rem var(--head);text-align:left;margin:4px 0 -4px}
+.arkListe{display:flex;flex-direction:column;gap:8px}
+.arkSatir{display:flex;align-items:center;gap:8px;background:#ffffff0f;border-radius:12px;padding:8px 12px;text-align:left}
+.arkSatir b{flex:1;min-width:0;overflow-wrap:anywhere}
+.arkSatir b small{color:var(--soft);font-weight:700;margin-left:4px}
+.arkSatir button{padding:7px 12px;font-size:.9rem}
+.arkAra{display:flex;gap:8px}
+.arkAra input{flex:1;min-width:0;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:2px solid #4a4290;background:var(--sky);color:var(--ink);font:700 1rem var(--body)}
+.arkNo{font:800 1rem var(--head);color:var(--gold)}
+.arkFoto{width:54px;height:54px;padding:0;border-radius:50%;background:#ffffff14;flex:none;overflow:hidden;display:grid;place-items:center;font-size:1.5rem}
+.arkFoto .kafa,.arkFoto svg{width:50px;height:50px;animation:none}
+.arkSatir .arkAd{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.arkSatir .arkAd small{margin:0}
+.arkLv{color:var(--gold)!important}
 #yildizlar{position:fixed;inset:0;pointer-events:none;z-index:0}
 #yildizlar i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);animation:isil 3s ease-in-out infinite}
 @keyframes isil{50%{opacity:.2}}
@@ -86,7 +101,7 @@ input{font:700 1.1rem var(--body);padding:12px;border-radius:12px;border:2px sol
 #fotolar button[aria-pressed="true"]{outline:3px solid var(--gold)}
 #fotolar .kafa{width:100%;height:auto;animation:none}
 
-#koleksiyon li{border:2px solid;border-radius:12px;padding:8px 4px;font-size:.75rem;display:flex;flex-direction:column;gap:4px;min-width:0}
+#koleksiyon li,#arkKoleksiyon li{border:2px solid;border-radius:12px;padding:8px 4px;font-size:.75rem;display:flex;flex-direction:column;gap:4px;min-width:0}
 .gol{display:flex;align-items:center;background:#2b2a68;border-radius:18px;overflow:hidden;padding-left:8px;gap:4px}
 #balikYuz{width:96px;flex:none} #balikYuz .kafa{width:96px;height:96px;animation:none}
 #goller{flex:1;min-width:0;display:block}
@@ -139,7 +154,7 @@ input{font:700 1.1rem var(--body);padding:12px;border-radius:12px;border:2px sol
 #yemSec button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--sky);padding:8px 4px;min-width:0;font-size:.82rem}
 #yemSec button[aria-pressed="true"]{outline:3px solid var(--gold)}
 #yemSec small{color:var(--soft)}
-#koleksiyon,#canta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#koleksiyon,#canta,#arkKoleksiyon{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #canta li{border:2px solid var(--lila);border-radius:12px;padding:8px 4px;font-size:.75rem;display:flex;flex-direction:column;gap:4px;min-width:0}
 body.alarm{background:#2a0006}
 body.alarm::before{content:"";position:fixed;inset:0;background:radial-gradient(circle,#ff1744aa,transparent 70%);animation:alarm 1.2s ease-in-out infinite alternate;pointer-events:none;z-index:0}
@@ -336,7 +351,7 @@ html:not(.arkadas) #sans>.iki{display:none}
 </div>
 <main>
 <div class="ekran" id="ana">
-  <div class="ust"><button type="button" class="profil" data-git="profil"><span id="profilFoto"></span><span><b id="profilAd"></b><small id="profilPara"></small></span></button><div class="kisalar"><button type="button" class="kisa" data-git="bahce">🌱 Bahçem</button><button type="button" class="kisa" data-git="market">🧙 Market</button></div></div>
+  <div class="ust"><button type="button" class="profil" data-git="profil"><span id="profilFoto"></span><span><b id="profilAd"></b><small id="profilPara"></small></span></button><div class="kisalar"><button type="button" class="kisa" data-git="bahce">🌱 Bahçem</button><button type="button" class="kisa" data-git="market">🧙 Market</button><button type="button" class="kisa" data-git="arkadaslar">👥 Arkadaşlar<i class="arkRozet" id="arkRozet" hidden></i></button></div></div>
   
   <div class="seviye" id="anaSeviye"></div>
   <div class="kafalar ya" id="anaKafa"></div>
@@ -620,6 +635,38 @@ html:not(.arkadas) #sans>.iki{display:none}
   <div id="postaListe"></div>
 </div>
 
+<div class="ekran" id="arkadaslar" hidden>
+  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <h2>👥 Arkadaşlar</h2>
+  <p class="soft" id="arkMesaj" aria-live="polite"></p>
+  <div id="arkIcerik" class="panel">
+    <h3>ID ile ara</h3>
+    <p class="soft">Senin ID'n: <span class="arkNo" id="arkNo">—</span></p>
+    <div class="arkAra"><input id="arkAraNo" type="number" inputmode="numeric" min="1" placeholder="Arkadaşının ID'si"><button type="button" class="main" id="arkAraBtn">Ara</button></div>
+    <div class="arkListe" id="arkSonuc"></div>
+    <div class="arkBaslik" id="arkGelenB" hidden>Gelen istekler</div>
+    <div class="arkListe" id="arkGelen"></div>
+    <div class="arkBaslik">Arkadaşlarım</div>
+    <div class="arkListe" id="arkDost"></div>
+    <div class="arkBaslik" id="arkGidenB" hidden>Gönderdiğim istekler</div>
+    <div class="arkListe" id="arkGiden"></div>
+  </div>
+</div>
+
+<div class="ekran" id="arkProfil" hidden>
+  <button type="button" class="geri" data-git="arkadaslar">← Arkadaşlar</button>
+  <h2 id="arkPAd"></h2>
+  <p class="soft" id="arkPIsim"></p>
+  <div class="panel">
+    <div class="seviye" id="arkPSeviye"></div>
+    <div id="arkPGovde" class="skinSahne"></div>
+    <p class="soft" id="arkPGiyim"></p>
+    <p id="arkPIstat"></p>
+    <h3>Balık koleksiyonu</h3>
+    <ul id="arkKoleksiyon"></ul>
+  </div>
+</div>
+
 <div class="ekran" id="guvenlik" hidden>
   <h2 class="uyari">⚠ GÜVENLİK ALANI ⚠</h2>
   <p class="uyari2">YETKİSİZ GİRİŞ YASAKTIR</p>
@@ -870,7 +917,7 @@ function govde(kim,hal='normal',selam=true,giyim){
 }
 
 /* gezinme */
-const ekranlar=['ana','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik'];
+const ekranlar=['ana','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil'];
 let kumarIzin=false;
 function goster(ad){
   falTemizle();
@@ -894,6 +941,8 @@ function goster(ad){
   if(ad==='sans')sansAc();
   else if(tur==='sec'){kayit.para+=bahis;sakla();sansDurum('bahis');sahneSifirla()}
   if(ad==='posta')postaCiz();
+  if(ad==='arkadaslar')arkAc();
+  if(ad==='arkProfil')arkProfCiz();
   anaGuncelle();
   if(ad==='market'){$('marketNot').textContent='Hoş geldin gezgin. Tezgâha göz at.';marketCiz()}
   if(ad==='bahce'){$('bahceNot').textContent='';bahceCiz();tik=setInterval(bahceCiz,1000)}
@@ -1729,7 +1778,7 @@ function ormanCiz(){
 const MAXLV=8;
 const XP_GEREK=[50,100,200,300,500,700,900];
 const xpGerek=l=>XP_GEREK[l-1];
-function seviyeBilgi(){let l=1,k=kayit.xp||0;while(l<MAXLV&&k>=xpGerek(l)){k-=xpGerek(l);l++}return{l,k,g:l<MAXLV?xpGerek(l):0}}
+function seviyeBilgi(x){let l=1,k=(x===undefined?kayit.xp:Number(x))||0;while(l<MAXLV&&k>=xpGerek(l)){k-=xpGerek(l);l++}return{l,k,g:l<MAXLV?xpGerek(l):0}}
 const kilitler={skin:2,giyim:3,palyaco:3,dolap:4,ev1:4,fal:4,ev2:6,ev3:8};
 const kilitAd={skin:'🧑 Karakter satın alma',giyim:'👕 Kıyafet marketi',palyaco:'🎪 Palyaçonun masası',dolap:'🎡 Dönme dolap',ev1:'🐿️ Sincap Kulübesi',fal:'🔮 Falcı',ev2:'🦊 Tilki Evi',ev3:'🐻 Ayı Köşkü'};
 const URUN_LV=[1,2,4,5,7,8],YEM_LV={y1:1,y2:3,y3:6},PLOT_LV=[1,1,3,5,6,7,8,8];
@@ -2434,6 +2483,95 @@ if(BAKIM){
   $('palyaco').insertBefore(harapSvg,$('sahne'));
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('korku').hidden)kapat()});
 }
+
+/* ---- arkadaşlar ---- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let arkListe=[],arkProf={},arkProfKim=null;
+async function bulutCagri(yol,o){if(!oturum||!await tazele())throw new Error('Giriş gerekli');return sb(yol,{auth:1,...o})}
+function arkMesaj(t,ok){const e=$('arkMesaj');e.textContent=t;e.style.color=ok?'var(--mint)':''}
+function arkHata(e){
+  const m=e&&e.message||'';
+  if(e instanceof TypeError)return 'Sunucuya ulaşılamadı. İnternetini kontrol et.';
+  if(/function|schema cache|does not exist|permission denied|relation/i.test(m))return 'Arkadaş tabloları kurulmamış. SQL kodu çalıştırılmalı. ('+m+')';
+  return 'Olmadı: '+m;
+}
+async function arkYukle(){
+  const r=await bulutCagri('/rest/v1/rpc/arkadas_listesi',{m:'POST',b:{}});
+  arkListe=Array.isArray(r)?r:[];
+  arkProf={};
+  try{const p=await bulutCagri('/rest/v1/rpc/arkadas_profilleri',{m:'POST',b:{}});(Array.isArray(p)?p:[]).forEach(x=>{if(x&&x.k_id&&x.veri&&typeof x.veri==='object')arkProf[x.k_id]=x.veri})}catch(e){}
+  const n=arkListe.filter(a=>a.s_durum==='bekliyor'&&a.gelen).length;
+  $('arkRozet').textContent=n;$('arkRozet').hidden=!n;
+}
+function arkFoto(v){return v&&avatarlar.includes(v.avatar)?kafa(v.avatar):v?golgeSvg(false):'👤'}
+function arkProfCiz(){
+  const a=arkListe.find(x=>x.k_id===arkProfKim),v=arkProf[arkProfKim];
+  if(!a||!v){git('arkadaslar');return}
+  const av=avatarlar.includes(v.avatar)?v.avatar:null,gy=(av&&v.giyim&&v.giyim[av])||{};
+  const s=seviyeBilgi(v.xp),yuzde=s.g?Math.round(s.k/s.g*100):100;
+  $('arkPAd').textContent=a.k_ad+' #'+a.k_no;
+  $('arkPIsim').textContent=v.ad?'İsim: '+v.ad:'';
+  $('arkPSeviye').innerHTML=`<b>Seviye ${s.l}</b><span class="xpBar"><i style="width:${yuzde}%"></i></span><small>${s.g?`${s.k} / ${s.g} XP`:'MAKS'}</small>`;
+  $('arkPGovde').innerHTML=av?'<div class="balon">Selam! 👋</div>'+govde(av,'normal',true,gy):golgeSvg(true);
+  const ad=Object.values(gy).map(id=>esyalar.find(x=>x.id===id)).filter(Boolean).map(x=>x.em+' '+x.ad);
+  $('arkPGiyim').textContent=ad.length?'Giydikleri: '+ad.join(' · '):'Üzerinde özel bir kıyafet yok.';
+  const balik=(v.balik&&typeof v.balik==='object')?v.balik:{},hasat=(v.hasat&&typeof v.hasat==='object')?v.hasat:{};
+  const bT=Object.values(balik).reduce((x,y)=>x+(Number(y)||0),0),hT=Object.values(hasat).reduce((x,y)=>x+(Number(y)||0),0);
+  $('arkPIstat').textContent=`Tutulan balık: ${bT} · Hasat: ${hT}`;
+  $('arkKoleksiyon').innerHTML=nadirlik.flatMap(n=>n.balik.map(b=>{const c=Number(balik[b])||0;return `<li style="border-color:${n.renk}"><b>${c?b:'???'}</b><span>${n.ad}${c?' ×'+c:''}</span></li>`})).join('');
+}
+function arkSatir(a,dugmeler){return `<div class="arkSatir"><b>${esc(a.k_ad)}<small>#${esc(a.k_no)}</small></b>${dugmeler}</div>`}
+function arkCiz(){
+  const gelen=arkListe.filter(a=>a.s_durum==='bekliyor'&&a.gelen),giden=arkListe.filter(a=>a.s_durum==='bekliyor'&&!a.gelen),dost=arkListe.filter(a=>a.s_durum==='kabul');
+  $('arkGelenB').hidden=!gelen.length;$('arkGidenB').hidden=!giden.length;
+  $('arkGelen').innerHTML=gelen.map(a=>arkSatir(a,`<button type="button" class="main" data-act="kabul" data-sid="${esc(a.s_id)}">Kabul</button><button type="button" data-act="sil" data-sid="${esc(a.s_id)}">Reddet</button>`)).join('');
+  $('arkGiden').innerHTML=giden.map(a=>arkSatir(a,`<button type="button" data-act="sil" data-sid="${esc(a.s_id)}">İptal</button>`)).join('');
+  $('arkDost').innerHTML=dost.length?dost.map(a=>{
+    const v=arkProf[a.k_id],lv=v?seviyeBilgi(v.xp).l:0;
+    return `<div class="arkSatir"><button type="button" class="arkFoto" data-act="profil" data-kid="${esc(a.k_id)}" aria-label="${esc(a.k_ad)} profilini aç">${arkFoto(v)}</button><div class="arkAd" data-act="profil" data-kid="${esc(a.k_id)}"><b>${esc(a.k_ad)}<small>#${esc(a.k_no)}</small></b>${lv?`<small class="arkLv">⭐ Seviye ${lv}</small>`:''}</div><button type="button" data-act="sil" data-sid="${esc(a.s_id)}">Çıkar</button></div>`}).join(''):'<p class="soft">Henüz arkadaşın yok. ID ile ara ve ekle.</p>';
+}
+async function arkAc(){
+  $('arkNo').textContent=oturum&&oturum.no?'#'+oturum.no:'—';
+  $('arkSonuc').innerHTML='';
+  if(!oturum){$('arkIcerik').hidden=true;arkMesaj('Arkadaş eklemek için hesabınla giriş yapmalısın.');return}
+  $('arkIcerik').hidden=false;arkMesaj('');
+  try{await arkYukle();arkCiz()}catch(e){arkMesaj(arkHata(e))}
+}
+async function arkAra(){
+  const n=parseInt($('arkAraNo').value,10);
+  $('arkSonuc').innerHTML='';
+  if(!(n>0)){arkMesaj('Geçerli bir ID numarası yaz.');return}
+  if(oturum&&n===oturum.no){arkMesaj('Bu senin kendi ID\'n 🙂');return}
+  arkMesaj('Aranıyor…',1);
+  try{
+    await arkYukle();
+    const r=await bulutCagri('/rest/v1/rpc/kisi_ara',{m:'POST',b:{p_no:n}});
+    if(!r||!r[0]){arkMesaj('Bu ID\'de kimse yok.');return}
+    const k=r[0],var_=arkListe.find(a=>a.k_id===k.k_id);
+    let d;
+    if(!var_)d=`<button type="button" class="main" data-act="ekle" data-kid="${esc(k.k_id)}">Arkadaş ekle</button>`;
+    else if(var_.s_durum==='kabul')d='<span class="soft">Zaten arkadaşsınız ✅</span>';
+    else if(var_.gelen)d=`<button type="button" class="main" data-act="kabul" data-sid="${esc(var_.s_id)}">İsteği kabul et</button>`;
+    else d='<span class="soft">İstek gönderildi ⏳</span>';
+    arkMesaj('');$('arkSonuc').innerHTML=arkSatir({k_ad:k.k_ad,k_no:k.k_no},d);
+  }catch(e){arkMesaj(arkHata(e))}
+}
+async function arkEylem(b){
+  const act=b.dataset.act;
+  if(act==='profil'){arkProfKim=b.dataset.kid;git('arkProfil');return}
+  b.disabled=true;
+  try{
+    if(act==='ekle')await bulutCagri('/rest/v1/arkadaslar',{m:'POST',h:{Prefer:'return=minimal'},b:{kimden:oturum.id,kime:b.dataset.kid}});
+    else if(act==='kabul')await bulutCagri('/rest/v1/arkadaslar?id=eq.'+encodeURIComponent(b.dataset.sid),{m:'PATCH',h:{Prefer:'return=minimal'},b:{durum:'kabul'}});
+    else if(act==='sil')await bulutCagri('/rest/v1/arkadaslar?id=eq.'+encodeURIComponent(b.dataset.sid),{m:'DELETE',h:{Prefer:'return=minimal'}});
+    await arkYukle();arkCiz();$('arkSonuc').innerHTML='';
+    arkMesaj(act==='ekle'?'İstek gönderildi ✅':act==='kabul'?'Artık arkadaşsınız 🎉':'Tamam.',1);
+  }catch(e){b.disabled=false;arkMesaj(arkHata(e))}
+}
+$('arkAraBtn').onclick=arkAra;
+$('arkAraNo').addEventListener('keydown',e=>{if(e.key==='Enter')arkAra()});
+$('arkadaslar').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)arkEylem(b)});
+setTimeout(()=>{if(oturum)arkYukle().catch(()=>{})},1500);
 
 modUygula();
 seviyeOdulVer();
