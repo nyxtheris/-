@@ -1,18 +1,21 @@
 <!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Deniz &amp; Melis</title>
-<meta name="description" content="Deniz ve Melis için arkadaşlık oyun sitesi. Karakter kimlikleri, hangimiz testi, durum tahmin oyunu, doğruluk cesaret kartları ve sevgi ölçer var. Gece temalı, çizgi film kafalı, renkli.">
+<html lang="tr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Deniz & Melis</title>
+<meta name="claude:search" content="Deniz ve Melis için arkadaşlık oyun sitesi. Karakter kimlikleri, hangimiz testi, durum tahmin oyunu, doğruluk cesaret kartları ve sevgi ölçer var. Gece temalı, çizgi film kafalı, renkli.">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Düzen: hash ile geçilen ekranlar; ana menüde satır satır büyüyen 2'li kutular. Bilerek tek (gece) tema. */
 :root{--sky:#14133a;--sky2:#35235e;--card:#262456;--ink:#fff6f3;--soft:#cdc3e6;--dark:#221d45;
 --rose:#ff9ab4;--gold:#ffe09a;--sea:#9ee6df;--lila:#cdb4ff;--peach:#ffc4a3;--mint:#bdecb0;
 --head:"Baloo 2",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif;color-scheme:dark}
 body{background:var(--sky) linear-gradient(var(--sky),var(--sky2)) fixed;color:var(--ink);font-family:var(--body);text-align:center;min-height:100vh}
+.giris{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:var(--sky) linear-gradient(var(--sky),var(--sky2));padding:16px;overflow:auto}
+.girisKutu{width:100%;max-width:380px;background:var(--card);border-radius:24px;padding:24px 18px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.girisKutu input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:2px solid #4a4290;background:var(--sky);color:var(--ink);font:700 1rem var(--body)}
+.girisKutu input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.girisMesaj{min-height:1.4em;font-weight:700}
+.girisIki{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #yildizlar{position:fixed;inset:0;pointer-events:none;z-index:0}
 #yildizlar i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);animation:isil 3s ease-in-out infinite}
 @keyframes isil{50%{opacity:.2}}
@@ -318,9 +321,19 @@ html:not(.arkadas) #sans>.iki{display:none}
 @keyframes xpParla{0%{filter:none}25%{filter:brightness(1.9) drop-shadow(0 0 8px #ffd24a)}100%{filter:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
+</head><body>
 <div id="yildizlar" aria-hidden="true"></div>
+<div class="giris" id="giris" hidden>
+  <form class="girisKutu" id="girisForm" autocomplete="on">
+    <h2>🎪 Oyun Odası</h2>
+    <p class="soft">Kullanıcı adın ve şifrenle gir. İlk kez mi geldin? Kullanıcı adı ve şifre yazıp <b>Kayıt ol</b>'a bas.</p>
+    <input id="girisAd" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="16" placeholder="Kullanıcı adı">
+    <input id="girisSifre" type="password" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)">
+    <p class="girisMesaj" id="girisMesaj" aria-live="polite"></p>
+    <div class="girisIki"><button type="submit" class="main" id="girisBtn">Giriş yap</button><button type="button" id="kayitBtn">Kayıt ol</button></div>
+    <button type="button" id="cevrimBtn" hidden>Çevrimdışı devam et (kayıt bulutta tutulmaz)</button>
+  </form>
+</div>
 <main>
 <div class="ekran" id="ana">
   <div class="ust"><button type="button" class="profil" data-git="profil"><span id="profilFoto"></span><span><b id="profilAd"></b><small id="profilPara"></small></span></button><div class="kisalar"><button type="button" class="kisa" data-git="bahce">🌱 Bahçem</button><button type="button" class="kisa" data-git="market">🧙 Market</button></div></div>
@@ -439,6 +452,11 @@ html:not(.arkadas) #sans>.iki{display:none}
 <div class="ekran" id="profil" hidden>
   <button type="button" class="geri" data-git="ana">← Ana menü</button>
   <h2>Profil ayarları</h2>
+  <div class="panel">
+    <h3>👤 Hesap</h3>
+    <p class="soft" id="hesapBilgi"></p>
+    <button type="button" id="cikisBtn">Çıkış yap</button>
+  </div>
   <div class="panel">
     <div class="seviye" id="profilSeviye"></div>
     <h3>XP nasıl kazanılır?</h3>
@@ -672,7 +690,96 @@ if(!kayit.giyim||typeof kayit.giyim!=='object')kayit.giyim={};
 if(!kayit.hasat||typeof kayit.hasat!=='object')kayit.hasat={};
 if(kayit.avatar!=='golge'&&!kayit.sahip.includes(kayit.avatar))kayit.avatar='golge';
 if(!kayit.stok||typeof kayit.stok!=='object')kayit.stok={};
-function sakla(){try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit));return true}catch(e){return false}}
+function sakla(){bulutPlan();try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit));return true}catch(e){return false}}
+/* ---- bulut hesabı (Supabase) ---- */
+const SB='https://npvlodjnaotiuumjwbxf.supabase.co',SBK='sb_publishable_eMitm6iVcMpp4UXqqCQtgQ_o80dOSJq',OTUR='dm-oturum',SENK='dm-sync';
+let oturum=null;try{oturum=JSON.parse(localStorage.getItem(OTUR))}catch(e){}
+if(!oturum||!oturum.at)oturum=null;
+let bulutT=0,bulutBekle=false,bulutOk=false;
+const eposta=u=>u+'@oyun-odasi.app';
+async function sb(yol,o={}){
+  const hd={apikey:SBK,'Content-Type':'application/json',...(o.h||{})};
+  if(o.auth&&oturum)hd.Authorization='Bearer '+oturum.at;
+  const r=await fetch(SB+yol,{method:o.m||'GET',headers:hd,body:o.b?JSON.stringify(o.b):undefined,keepalive:!!o.ka});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw Object.assign(new Error((j&&(j.msg||j.error_description||j.message||j.error))||'hata'),{kod:r.status});
+  return j;
+}
+function oturumKaydet(j,u){oturum={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,u:u||(oturum&&oturum.u)||''};try{localStorage.setItem(OTUR,JSON.stringify(oturum))}catch(e){}}
+async function tazele(){
+  if(!oturum)return false;
+  if(oturum.exp-60000>Date.now())return true;
+  try{const j=await sb('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:oturum.rt}});oturumKaydet(j);return true}
+  catch(e){if(e.kod&&e.kod>=400&&e.kod<500){oturum=null;bulutOk=false;try{localStorage.removeItem(OTUR)}catch(x){}}return false}
+}
+function senkYaz(t){try{localStorage.setItem(SENK,t)}catch(e){}}
+async function bulutYaz(ka){
+  bulutBekle=false;
+  if(!oturum||!bulutOk)return;
+  if(!await tazele())return;
+  const t=new Date().toISOString();
+  try{await sb('/rest/v1/kayitlar?id=eq.'+oturum.id,{m:'PATCH',auth:1,ka,h:{Prefer:'return=minimal'},b:{kayit,guncelleme:t}});senkYaz(t)}catch(e){}
+}
+function bulutPlan(){if(!oturum||!bulutOk)return;bulutBekle=true;clearTimeout(bulutT);bulutT=setTimeout(()=>bulutYaz(),2500)}
+function bulutHemen(){if(bulutBekle){clearTimeout(bulutT);bulutYaz(true)}}
+addEventListener('pagehide',bulutHemen);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)bulutHemen()});
+function girisMesaj(t,ok){const e=$('girisMesaj');e.textContent=t;e.style.color=ok?'var(--mint)':'var(--rose)'}
+function girisKilit(k){$('girisBtn').disabled=k;$('kayitBtn').disabled=k}
+function girisAc(){$('giris').hidden=false;girisMesaj('');girisKilit(false)}
+function girisKapat(){$('giris').hidden=true}
+async function girisYap(kayitOl){
+  const u=$('girisAd').value.trim().toLowerCase(),s=$('girisSifre').value;
+  if(!/^[a-z0-9_]{3,16}$/.test(u)){girisMesaj('Kullanıcı adı 3-16 karakter olmalı: İngilizce harf, rakam veya _ kullan.');return}
+  if(s.length<6){girisMesaj('Şifre en az 6 karakter olmalı.');return}
+  girisKilit(true);girisMesaj('Bekle…',1);
+  try{
+    let j;
+    if(kayitOl){
+      j=await sb('/auth/v1/signup',{m:'POST',b:{email:eposta(u),password:s}});
+      if(!j.access_token){girisMesaj('Hesap açıldı ama e-posta doğrulaması açık. Site sahibi Supabase\'de "Confirm email" ayarını kapatmalı.');girisKilit(false);return}
+    }else j=await sb('/auth/v1/token?grant_type=password',{m:'POST',b:{email:eposta(u),password:s}});
+    oturumKaydet(j,u);bulutOk=true;
+    let r=null;
+    if(!kayitOl)r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit,guncelleme',{auth:1});
+    if(r&&r[0]&&r[0].kayit&&Object.keys(r[0].kayit).length){
+      localStorage.setItem(ANAHTAR,JSON.stringify(r[0].kayit));senkYaz(r[0].guncelleme);location.reload();return;
+    }
+    const t=new Date().toISOString();
+    await sb('/rest/v1/kayitlar',{m:'POST',auth:1,h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{id:oturum.id,kullanici:u,kayit,guncelleme:t}});
+    senkYaz(t);girisKapat();
+  }catch(e){
+    const m=e.message||'';
+    if(e instanceof TypeError){girisMesaj('Sunucuya ulaşılamadı. İnternetini kontrol et.');$('cevrimBtn').hidden=false}
+    else if(/already registered|already been registered/i.test(m))girisMesaj('Bu kullanıcı adı alınmış, başka bir tane dene.');
+    else if(/invalid login/i.test(m))girisMesaj('Kullanıcı adı veya şifre yanlış.');
+    else if(e.kod===429)girisMesaj('Çok fazla deneme yaptın, biraz bekleyip tekrar dene.');
+    else girisMesaj('Olmadı: '+m);
+    oturum=null;try{localStorage.removeItem(OTUR)}catch(x){}bulutOk=false;
+  }
+  girisKilit(false);
+}
+async function cikisYap(){
+  clearTimeout(bulutT);await bulutYaz();
+  try{localStorage.removeItem(ANAHTAR);localStorage.removeItem(OTUR);localStorage.removeItem(SENK)}catch(e){}
+  oturum=null;bulutOk=false;try{location.hash=''}catch(e){}location.reload();
+}
+$('girisForm').onsubmit=e=>{e.preventDefault();girisYap(false)};
+$('kayitBtn').onclick=()=>girisYap(true);
+$('cevrimBtn').onclick=girisKapat;
+$('cikisBtn').onclick=()=>{oturum?cikisYap():girisAc()};
+(async function bulutBasla(){
+  if(!oturum){girisAc();return}
+  bulutOk=true;
+  if(!await tazele()){if(!oturum){girisAc()}return}
+  try{
+    const r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit,guncelleme',{auth:1});
+    if(r&&r[0]&&r[0].kayit&&Object.keys(r[0].kayit).length){
+      const bulut=Date.parse(r[0].guncelleme)||0,yerel=Date.parse(localStorage.getItem(SENK))||0;
+      if(bulut>yerel+1000){localStorage.setItem(ANAHTAR,JSON.stringify(r[0].kayit));senkYaz(r[0].guncelleme);location.reload();return}
+    }else bulutPlan();
+  }catch(e){}
+})();
 const avatarlar=['Deniz','Melis','Ada','Can','Mira','Kaan','Zeynep','Bora'];
 const SKIN_FIYAT=500;
 let secSkin=null;
@@ -685,6 +792,8 @@ function profilCiz(){
 }
 function profilEkrani(){
   seviyeCiz();
+  $('hesapBilgi').textContent=oturum?'Giriş yapıldı: '+oturum.u+' · Kayıtların bulutta saklanıyor ☁️':'Misafir: kayıtlar sadece bu cihazda duruyor.';
+  $('cikisBtn').textContent=oturum?'Çıkış yap':'Giriş ekranına dön';
   $('adKutu').value=kayit.ad;
   $('profilGovde').innerHTML=kayit.avatar==='golge'?'<p class="soft">Henüz karakterin yok. Aşağıdan bir fotoğrafa dokun.</p>'+golgeSvg(true):'<div class="balon">Selam! 👋</div>'+govde(kayit.avatar);
   $('fotolar').replaceChildren(...avatarlar.map(a=>{
