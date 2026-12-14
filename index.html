@@ -705,13 +705,14 @@ async function sb(yol,o={}){
   if(!r.ok)throw Object.assign(new Error((j&&(j.msg||j.error_description||j.message||j.error))||'hata'),{kod:r.status});
   return j;
 }
-function oturumKaydet(j,u){oturum={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,u:u||(oturum&&oturum.u)||''};try{localStorage.setItem(OTUR,JSON.stringify(oturum))}catch(e){}}
+function oturumKaydet(j,u){oturum={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,no:u?0:((oturum&&oturum.no)||0),u:u||(oturum&&oturum.u)||''};try{localStorage.setItem(OTUR,JSON.stringify(oturum))}catch(e){}}
 async function tazele(){
   if(!oturum)return false;
   if(oturum.exp-60000>Date.now())return true;
   try{const j=await sb('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:oturum.rt}});oturumKaydet(j);return true}
   catch(e){if(e.kod&&e.kod>=400&&e.kod<500){oturum=null;bulutOk=false;try{localStorage.removeItem(OTUR)}catch(x){}}return false}
 }
+function noYaz(n){if(n&&oturum){oturum.no=n;try{localStorage.setItem(OTUR,JSON.stringify(oturum))}catch(e){}}}
 function senkYaz(t){try{localStorage.setItem(SENK,t)}catch(e){}}
 async function bulutYaz(ka){
   bulutBekle=false;
@@ -741,12 +742,14 @@ async function girisYap(kayitOl){
     }else j=await sb('/auth/v1/token?grant_type=password',{m:'POST',b:{email:eposta(u),password:s}});
     oturumKaydet(j,u);bulutOk=true;
     let r=null;
-    if(!kayitOl)r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit,guncelleme',{auth:1});
+    if(!kayitOl)r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit,guncelleme,no',{auth:1});
+    if(r&&r[0])noYaz(r[0].no);
     if(r&&r[0]&&r[0].kayit&&Object.keys(r[0].kayit).length){
       localStorage.setItem(ANAHTAR,JSON.stringify(r[0].kayit));senkYaz(r[0].guncelleme);location.reload();return;
     }
     const t=new Date().toISOString();
-    await sb('/rest/v1/kayitlar',{m:'POST',auth:1,h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{id:oturum.id,kullanici:u,kayit,guncelleme:t}});
+    const ins=await sb('/rest/v1/kayitlar?select=no',{m:'POST',auth:1,h:{Prefer:'resolution=merge-duplicates,return=representation'},b:{id:oturum.id,kullanici:u,kayit,guncelleme:t}});
+    if(ins&&ins[0])noYaz(ins[0].no);
     senkYaz(t);girisKapat();
   }catch(e){
     const m=e.message||'';
@@ -773,7 +776,8 @@ $('cikisBtn').onclick=()=>{oturum?cikisYap():girisAc()};
   bulutOk=true;
   if(!await tazele()){if(!oturum){girisAc()}return}
   try{
-    const r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit,guncelleme',{auth:1});
+    const r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit,guncelleme,no',{auth:1});
+    if(r&&r[0])noYaz(r[0].no);
     if(r&&r[0]&&r[0].kayit&&Object.keys(r[0].kayit).length){
       const bulut=Date.parse(r[0].guncelleme)||0,yerel=Date.parse(localStorage.getItem(SENK))||0;
       if(bulut>yerel+1000){localStorage.setItem(ANAHTAR,JSON.stringify(r[0].kayit));senkYaz(r[0].guncelleme);location.reload();return}
@@ -792,7 +796,7 @@ function profilCiz(){
 }
 function profilEkrani(){
   seviyeCiz();
-  $('hesapBilgi').textContent=oturum?'Giriş yapıldı: '+oturum.u+' · Kayıtların bulutta saklanıyor ☁️':'Misafir: kayıtlar sadece bu cihazda duruyor.';
+  $('hesapBilgi').textContent=oturum?'Giriş yapıldı: '+oturum.u+(oturum.no?' · ID: '+oturum.no:'')+' · Kayıtların bulutta saklanıyor ☁️':'Misafir: kayıtlar sadece bu cihazda duruyor.';
   $('cikisBtn').textContent=oturum?'Çıkış yap':'Giriş ekranına dön';
   $('adKutu').value=kayit.ad;
   $('profilGovde').innerHTML=kayit.avatar==='golge'?'<p class="soft">Henüz karakterin yok. Aşağıdan bir fotoğrafa dokun.</p>'+golgeSvg(true):'<div class="balon">Selam! 👋</div>'+govde(kayit.avatar);
