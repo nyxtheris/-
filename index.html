@@ -48,6 +48,33 @@ body{background:var(--sky) linear-gradient(var(--sky),var(--sky2)) fixed;color:v
 .petYan svg,.petEv svg{width:100%;height:auto;display:block}
 .hayvanKart.kilitli{opacity:.55}
 .hayvanKart .main{width:100%;margin-top:4px}
+.arkSatir.dost{flex-wrap:wrap}
+.arkEylem{display:flex;gap:8px;width:100%}
+.arkEylem button{flex:1;min-width:0;padding:8px 6px;font-size:.9rem}
+.sohbetListe{display:flex;flex-direction:column;gap:6px;height:44vh;min-height:220px;overflow-y:auto;padding:10px;background:#00000030;border-radius:16px}
+.msj{max-width:82%;padding:8px 12px;border-radius:14px;overflow-wrap:anywhere;text-align:left;line-height:1.35}
+.msj small{display:block;opacity:.65;font-size:.7rem;margin-top:2px;text-align:right}
+.msj.ben{align-self:flex-end;background:var(--gold);color:var(--dark)}
+.msj.o{align-self:flex-start;background:#ffffff1f}
+.msj.altin{align-self:center;background:#2d6a4f;color:#fff;font-weight:800}
+.sohbetYaz{display:flex;gap:8px}
+.sohbetYaz input,.ayarGiris{flex:1;min-width:0;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:2px solid #4a4290;background:var(--sky);color:var(--ink);font:700 1rem var(--body)}
+.sohbetEylem{display:flex;gap:8px}
+.sohbetEylem button{flex:1;min-width:0}
+.chipler{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chipler button{padding:8px 14px}
+.chipler button[aria-pressed="true"]{background:var(--gold);color:var(--dark)}
+#duKutu{display:flex;flex-direction:column;gap:12px;text-align:center}
+.duIki{display:flex;gap:8px}
+.duIki button{flex:1}
+.duSayi{font:800 4.5rem var(--head);color:var(--gold)}
+.duSoru{font:800 2.6rem var(--head)}
+.duFlas{min-height:1.4em;color:var(--mint);font-weight:800}
+#duCevap{width:100%;box-sizing:border-box;text-align:center;font:800 1.8rem var(--head);padding:12px;border-radius:14px;border:2px solid #4a4290;background:var(--sky);color:var(--ink)}
+#duCevap.yanlis{border-color:var(--rose);animation:duSars .3s}
+@keyframes duSars{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.duSonuc{font:800 2rem var(--head)}
+@media (prefers-reduced-motion:reduce){#duCevap.yanlis{animation:none}}
 #yildizlar{position:fixed;inset:0;pointer-events:none;z-index:0}
 #yildizlar i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);animation:isil 3s ease-in-out infinite}
 @keyframes isil{50%{opacity:.2}}
@@ -671,11 +698,59 @@ html:not(.arkadas) #sans>.iki{display:none}
     <div class="arkListe" id="arkSonuc"></div>
     <div class="arkBaslik" id="arkGelenB" hidden>Gelen istekler</div>
     <div class="arkListe" id="arkGelen"></div>
+    <div class="arkBaslik" id="arkDuelB" hidden>⚔️ Düellolar</div>
+    <div class="arkListe" id="arkDuel"></div>
     <div class="arkBaslik">Arkadaşlarım</div>
     <div class="arkListe" id="arkDost"></div>
     <div class="arkBaslik" id="arkGidenB" hidden>Gönderdiğim istekler</div>
     <div class="arkListe" id="arkGiden"></div>
   </div>
+</div>
+
+<div class="ekran" id="sohbet" hidden>
+  <button type="button" class="geri" data-git="arkadaslar">← Arkadaşlar</button>
+  <h2 id="sohbetAd">💬 Sohbet</h2>
+  <div class="sohbetListe" id="sohbetListe" aria-live="polite"></div>
+  <form class="sohbetYaz" id="sohbetForm"><input id="sohbetYaz" maxlength="300" autocomplete="off" placeholder="Mesaj yaz…"><button type="submit" class="main">Gönder</button></form>
+  <div class="sohbetEylem"><button type="button" id="altinAcBtn">💰 Altın gönder</button><button type="button" id="sohbetDuelloBtn">⚔️ Düello</button></div>
+  <div class="panel" id="altinPanel" hidden>
+    <h3>Altın gönder</h3>
+    <div class="chipler" id="altinChip"><button type="button" data-v="50">50</button><button type="button" data-v="100">100</button><button type="button" data-v="500">500</button><button type="button" data-v="1000">1000</button></div>
+    <div class="sohbetYaz"><input id="altinMiktar" class="ayarGiris" type="number" inputmode="numeric" min="1" placeholder="Miktar"><button type="button" class="main" id="altinGonderBtn">Gönder</button></div>
+  </div>
+  <p class="soft" id="sohbetNot" aria-live="polite"></p>
+</div>
+
+<div class="ekran" id="duelloSec" hidden>
+  <button type="button" class="geri" id="dsGeri">← Geri</button>
+  <h2>⚔️ Düello</h2>
+  <p class="soft" id="dsRakip"></p>
+  <div class="panel">
+    <h3>Oyun seç</h3>
+    <div class="hayvanRaf">
+      <button type="button" class="hayvanKart genis" aria-pressed="true"><span style="font-size:2rem">🧮</span><b>Matematik yarışı</b><small>4 işlem sorusu · ilk doğru yazan puanı alır</small></button>
+      <button type="button" class="hayvanKart kilitli" disabled><span style="font-size:1.6rem">🎣</span><b>Balık düellosu</b><small>Yakında</small></button>
+      <button type="button" class="hayvanKart kilitli" disabled><span style="font-size:1.6rem">✂️</span><b>Taş-kâğıt-makas</b><small>Yakında</small></button>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Bahis</h3>
+    <div class="chipler" id="dsBahisChip"><button type="button" data-v="0">0</button><button type="button" data-v="50">50</button><button type="button" data-v="200">200</button><button type="button" data-v="500">500</button><button type="button" data-v="1000">1000</button></div>
+    <input id="dsBahis" class="ayarGiris" type="number" inputmode="numeric" min="0" placeholder="Kendi bahsin (🪙)">
+    <h3>Kaç puanda bitsin?</h3>
+    <div class="chipler" id="dsHedefChip"><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="15">15</button></div>
+    <input id="dsHedef" class="ayarGiris" type="number" inputmode="numeric" min="1" max="20" placeholder="1-20 arası">
+    <p class="soft" id="dsOzet"></p>
+    <button type="button" class="main" id="dsBtn">⚔️ Meydan oku</button>
+    <p class="soft" id="dsNot" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="ekran" id="duello" hidden>
+  <button type="button" class="geri" data-git="arkadaslar">← Arkadaşlar</button>
+  <h2>⚔️ Düello</h2>
+  <div class="panel" id="duKutu"></div>
+  <p class="soft" id="duHata" aria-live="polite"></p>
 </div>
 
 <div class="ekran" id="arkProfil" hidden>
@@ -967,10 +1042,10 @@ function govde(kim,hal='normal',selam=true,giyim){
 }
 
 /* gezinme */
-const ekranlar=['ana','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil'];
+const ekranlar=['ana','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','sohbet','duelloSec','duello'];
 let kumarIzin=false;
 function goster(ad){
-  falTemizle();
+  falTemizle();canliDur();
   if(!kayit.arkadas&&['kimlik','test','durum','kart'].includes(ad))ad='ana';
   if(BAKIM&&!(ad==='sans'&&kumarIzin))ad='ana';
   if(ad!=='sans')kumarIzin=false;
@@ -993,6 +1068,9 @@ function goster(ad){
   if(ad==='posta')postaCiz();
   if(ad==='arkadaslar')arkAc();
   if(ad==='arkProfil')arkProfCiz();
+  if(ad==='sohbet')sohbetAc();
+  if(ad==='duelloSec')dsAc();
+  if(ad==='duello')duAc();
   anaGuncelle();
   if(ad==='market'){$('marketNot').textContent='Hoş geldin gezgin. Tezgâha göz at.';marketCiz()}
   if(ad==='bahce'){$('bahceNot').textContent='';bahceCiz();tik=setInterval(bahceCiz,1000)}
@@ -1452,7 +1530,7 @@ $('cek').onclick=()=>{
 
 /* market, bahçe, günlük hediye */
 const urunler=[{id:'cilek',ad:'Çilek',em:'🍓',tohum:5,sure:120,sat:10},{id:'havuc',ad:'Havuç',em:'🥕',tohum:10,sure:180,sat:20},{id:'domates',ad:'Domates',em:'🍅',tohum:15,sure:300,sat:30},{id:'misir',ad:'Mısır',em:'🌽',tohum:25,sure:480,sat:50},{id:'kestane',ad:'Kestane',em:'🌰',tohum:40,sure:900,sat:80},{id:'uzum',ad:'Üzüm',em:'🍇',tohum:60,sure:1200,sat:120}];
-const yemler=[{id:'y1',ad:'Sıradan yem',em:'🪱',fiyat:12,oran:[55,27,12,4.5,1.5]},{id:'y2',ad:'Destansı yem',em:'🦐',fiyat:25,oran:[25,30,27,13,5]},{id:'y3',ad:'Efsanevi yem',em:'✨',fiyat:80,oran:[8,20,32,25,15]}];
+const yemler=[{id:'y1',ad:'Sıradan yem',em:'🪱',fiyat:15,oran:[70,30,0,0,0]},{id:'y2',ad:'Destansı yem',em:'🦐',fiyat:50,oran:[20,20,60,0,0]},{id:'y3',ad:'Efsanevi yem',em:'✨',fiyat:130,oran:[0,0,35,40,25]}];
 let secYem='y1';
 const arsaFiyat=[0,125,300,600,1250,2500,5000,10000];
 const DAY=86400000;
@@ -2418,11 +2496,11 @@ $('yeniTur').onclick=sansAc;
 
 /* balık tutma */
 const nadirlik=[
- {ad:'Sıradan',oran:55,renk:'#cfd6e6',deger:5,vurus:2,alan:22,hiz:.6,balik:['Çamur Sazanı','Minik Kefal','Uykucu Hamsi']},
- {ad:'Ender',oran:27,renk:'#9ee6df',deger:15,vurus:3,alan:19,hiz:.75,balik:['Gümüş Alabalık','Çizgili Levrek','Mercan Yanak']},
- {ad:'Destansı',oran:12,renk:'#cdb4ff',deger:40,vurus:4,alan:16,hiz:.9,balik:['Mor Turna','Fırtına Yayını','Kristal Sudak']},
- {ad:'Gizemli',oran:4.5,renk:'#ff9ab4',deger:100,vurus:5,alan:13,hiz:1.05,balik:['Hayalet Balığı','Ay Işığı Yılanı','Fısıldayan Fener']},
- {ad:'Efsanevi',oran:1.5,renk:'#ffe09a',deger:300,vurus:6,alan:11,hiz:1.2,balik:['Altın Kestane Balığı','Göl Ejderi','Yıldız Koi']}];
+ {ad:'Sıradan',oran:55,renk:'#cfd6e6',deger:10,vurus:2,alan:22,hiz:.6,balik:['Çamur Sazanı','Minik Kefal','Uykucu Hamsi']},
+ {ad:'Ender',oran:27,renk:'#9ee6df',deger:25,vurus:3,alan:19,hiz:.75,balik:['Gümüş Alabalık','Çizgili Levrek','Mercan Yanak']},
+ {ad:'Destansı',oran:12,renk:'#cdb4ff',deger:80,vurus:4,alan:16,hiz:.9,balik:['Mor Turna','Fırtına Yayını','Kristal Sudak']},
+ {ad:'Gizemli',oran:4.5,renk:'#ff9ab4',deger:150,vurus:5,alan:13,hiz:1.05,balik:['Hayalet Balığı','Ay Işığı Yılanı','Fısıldayan Fener']},
+ {ad:'Efsanevi',oran:1.5,renk:'#ffe09a',deger:200,vurus:6,alan:11,hiz:1.2,balik:['Altın Kestane Balığı','Göl Ejderi','Yıldız Koi']}];
 const balikSvg=r=>`<svg viewBox="0 0 80 48" width="90" aria-hidden="true"><path d="M58 24L78 8v32z" fill="${r}"/><ellipse cx="36" cy="24" rx="30" ry="18" fill="${r}"/><circle cx="20" cy="19" r="4" fill="#221d45"/><path d="M38 12q10 12 0 24" stroke="#221d45" stroke-width="2" fill="none" opacity=".4"/></svg>`;
 let av=null,bekleme=null,kare=null;
 const yuz=h=>$('balikYuz').innerHTML=kafa(kayit.avatar==='golge'?'Deniz':kayit.avatar,h);
@@ -2656,8 +2734,7 @@ async function arkYukle(){
   arkListe=Array.isArray(r)?r:[];
   arkProf={};
   try{const p=await bulutCagri('/rest/v1/rpc/arkadas_profilleri',{m:'POST',b:{}});(Array.isArray(p)?p:[]).forEach(x=>{if(x&&x.k_id&&x.veri&&typeof x.veri==='object')arkProf[x.k_id]=x.veri})}catch(e){}
-  const n=arkListe.filter(a=>a.s_durum==='bekliyor'&&a.gelen).length;
-  $('arkRozet').textContent=n;$('arkRozet').hidden=!n;
+  await arkSunucuYukle();arkRozetCiz();
 }
 function arkFoto(v){return v&&avatarlar.includes(v.avatar)?kafa(v.avatar):v?golgeSvg(false):'👤'}
 function arkProfCiz(){
@@ -2678,13 +2755,15 @@ function arkProfCiz(){
 }
 function arkSatir(a,dugmeler){return `<div class="arkSatir"><b>${esc(a.k_ad)}<small>#${esc(a.k_no)}</small></b>${dugmeler}</div>`}
 function arkCiz(){
+  arkDuelCiz();
   const gelen=arkListe.filter(a=>a.s_durum==='bekliyor'&&a.gelen),giden=arkListe.filter(a=>a.s_durum==='bekliyor'&&!a.gelen),dost=arkListe.filter(a=>a.s_durum==='kabul');
   $('arkGelenB').hidden=!gelen.length;$('arkGidenB').hidden=!giden.length;
   $('arkGelen').innerHTML=gelen.map(a=>arkSatir(a,`<button type="button" class="main" data-act="kabul" data-sid="${esc(a.s_id)}">Kabul</button><button type="button" data-act="sil" data-sid="${esc(a.s_id)}">Reddet</button>`)).join('');
   $('arkGiden').innerHTML=giden.map(a=>arkSatir(a,`<button type="button" data-act="sil" data-sid="${esc(a.s_id)}">İptal</button>`)).join('');
   $('arkDost').innerHTML=dost.length?dost.map(a=>{
     const v=arkProf[a.k_id],lv=v?seviyeBilgi(v.xp).l:0;
-    return `<div class="arkSatir"><button type="button" class="arkFoto" data-act="profil" data-kid="${esc(a.k_id)}" aria-label="${esc(a.k_ad)} profilini aç">${arkFoto(v)}</button><div class="arkAd" data-act="profil" data-kid="${esc(a.k_id)}"><b>${esc(a.k_ad)}<small>#${esc(a.k_no)}</small></b>${lv?`<small class="arkLv">⭐ Seviye ${lv}</small>`:''}</div><button type="button" data-act="sil" data-sid="${esc(a.s_id)}">Çıkar</button></div>`}).join(''):'<p class="soft">Henüz arkadaşın yok. ID ile ara ve ekle.</p>';
+    const okn=arkOkun[a.k_id]||0;
+    return `<div class="arkSatir dost"><button type="button" class="arkFoto" data-act="profil" data-kid="${esc(a.k_id)}" aria-label="${esc(a.k_ad)} profilini aç">${arkFoto(v)}</button><div class="arkAd" data-act="profil" data-kid="${esc(a.k_id)}"><b>${esc(a.k_ad)}<small>#${esc(a.k_no)}</small></b>${lv?`<small class="arkLv">⭐ Seviye ${lv}</small>`:''}</div><div class="arkEylem"><button type="button" data-act="sohbet" data-kid="${esc(a.k_id)}">💬 Mesaj${okn?`<i class="arkRozet">${okn}</i>`:''}</button><button type="button" data-act="duelloSec" data-kid="${esc(a.k_id)}">⚔️ Düello</button><button type="button" data-act="sil" data-sid="${esc(a.s_id)}">Çıkar</button></div></div>`}).join(''):'<p class="soft">Henüz arkadaşın yok. ID ile ara ve ekle.</p>';
 }
 async function arkAc(){
   $('arkNo').textContent=oturum&&oturum.no?'#'+oturum.no:'—';
@@ -2715,6 +2794,15 @@ async function arkAra(){
 async function arkEylem(b){
   const act=b.dataset.act;
   if(act==='profil'){arkProfKim=b.dataset.kid;git('arkProfil');return}
+  if(act==='sohbet'){sohbetKim=b.dataset.kid;git('sohbet');return}
+  if(act==='duelloSec'){duKim=b.dataset.kid;dsDon='arkadaslar';git('duelloSec');return}
+  if(act==='duGir'){duId=Number(b.dataset.did);git('duello');return}
+  if(act==='duKabul'||act==='duRed'){
+    const d=arkDuelListe.find(x=>String(x.d_id)===b.dataset.did);if(!d)return;b.disabled=true;
+    if(act==='duKabul'){const hata=await duKabulEt(d);if(hata){arkMesaj(hata);b.disabled=false;return}duId=d.d_id;git('duello')}
+    else{const hata=await duRedEt(d);if(hata)arkMesaj(hata);try{await arkYukle();arkCiz()}catch(e){}}
+    return;
+  }
   b.disabled=true;
   try{
     if(act==='ekle')await bulutCagri('/rest/v1/arkadaslar',{m:'POST',h:{Prefer:'return=minimal'},b:{kimden:oturum.id,kime:b.dataset.kid}});
@@ -2724,10 +2812,224 @@ async function arkEylem(b){
     arkMesaj(act==='ekle'?'İstek gönderildi ✅':act==='kabul'?'Artık arkadaşsınız 🎉':'Tamam.',1);
   }catch(e){b.disabled=false;arkMesaj(arkHata(e))}
 }
+/* ---- sohbet, altın, düello ---- */
+let canliT=0,duTT=0;
+function canliDur(){clearInterval(canliT);canliT=0;clearTimeout(duTT);duTT=0}
+let arkDuelListe=[],arkOkun={},sohbetKim=null,sohbetSon=0,duKim=null,dsDon='arkadaslar',dsBahis=50,dsHedef=5,duId=null,duKey='',duD=null,duGond=false,duSoru=null,duPesSor=false;
+const arkAdi=id=>{const a=arkListe.find(x=>x.k_id===id);return a?a.k_ad:'Arkadaş'};
+function arkRozetCiz(){
+  const ist=arkListe.filter(a=>a.s_durum==='bekliyor'&&a.gelen).length;
+  const ms=Object.values(arkOkun).reduce((s,x)=>s+x,0);
+  const du=arkDuelListe.filter(d=>d.d_durum==='bekliyor'&&oturum&&d.d_kime===oturum.id).length;
+  const n=ist+ms+du;
+  $('arkRozet').textContent=n;$('arkRozet').hidden=!n;
+}
+async function arkSunucuYukle(){
+  try{const r=await bulutCagri('/rest/v1/rpc/mesaj_okunmamis',{m:'POST',b:{}});arkOkun={};(Array.isArray(r)?r:[]).forEach(x=>{arkOkun[x.k_id]=Number(x.say)||0})}catch(e){}
+  try{const r=await bulutCagri('/rest/v1/rpc/duello_listesi',{m:'POST',b:{}});arkDuelListe=Array.isArray(r)?r:[];for(const d of arkDuelListe)if(d.d_ode>0)await duOdemeAl(d)}catch(e){}
+}
+async function duOdemeAl(d){
+  try{
+    const t=await bulutCagri('/rest/v1/rpc/duello_odeme',{m:'POST',b:{p_id:d.d_id}}),n=Number(t)||0;
+    if(n>0){kayit.para+=n;sakla();paraYaz();bildirim(d.d_durum==='bitti'?'🏆 Düello kazandın! +'+n+' 🪙':'↩️ Düello bahsin iade edildi: +'+n+' 🪙')}
+  }catch(e){}
+}
+async function canliGenel(){
+  if(!oturum||!bulutOk||document.hidden)return;
+  try{
+    const al=await bulutCagri('/rest/v1/rpc/altin_al',{m:'POST',b:{}});
+    if(Array.isArray(al)&&al.length){const top=al.reduce((s,x)=>s+(Number(x.a_miktar)||0),0);if(top>0){kayit.para+=top;sakla();paraYaz();bildirim('💰 Bir arkadaşın sana '+top+' altın yolladı!')}}
+    const r=await bulutCagri('/rest/v1/rpc/arkadas_listesi',{m:'POST',b:{}});if(Array.isArray(r))arkListe=r;
+  }catch(e){return}
+  await arkSunucuYukle();arkRozetCiz();
+  if(!$('arkadaslar').hidden){arkCiz()}
+}
+setInterval(canliGenel,10000);
+function arkDuelCiz(){
+  const me=oturum&&oturum.id,acik=arkDuelListe.filter(d=>['bekliyor','kabul','oynuyor'].includes(d.d_durum));
+  $('arkDuelB').hidden=!acik.length;
+  $('arkDuel').innerHTML=acik.map(d=>{
+    const ben=d.d_kimden===me,rak=ben?d.d_kime_ad:d.d_kimden_ad,bil=`🧮 Matematik · ${d.d_bahis} 🪙 · ${d.d_hedef} puan`;
+    const dg=d.d_durum==='bekliyor'?(ben?`<button type="button" data-act="duGir" data-did="${d.d_id}">Gör</button>`:`<button type="button" class="main" data-act="duKabul" data-did="${d.d_id}">Kabul</button><button type="button" data-act="duRed" data-did="${d.d_id}">Reddet</button>`):`<button type="button" class="main" data-act="duGir" data-did="${d.d_id}">Katıl</button>`;
+    return `<div class="arkSatir"><b>${esc(rak)}<small>${bil}</small></b>${dg}</div>`}).join('');
+}
+/* sohbet */
+function sohbetBalon(m){
+  const d=document.createElement('div'),t=new Date(m.zaman),saat=isNaN(t)?'':t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  if(m.tur==='altin'){d.className='msj altin';d.textContent=m.benim?`💰 ${m.miktar} altın gönderdin`:`💰 ${m.miktar} altın gönderdi`}
+  else{d.className='msj '+(m.benim?'ben':'o');d.textContent=m.metin}
+  const s=document.createElement('small');s.textContent=saat;d.appendChild(s);return d;
+}
+async function sohbetCek(ilk){
+  const kim=sohbetKim;
+  try{
+    const r=await bulutCagri('/rest/v1/rpc/mesaj_listesi',{m:'POST',b:{p_kisi:kim,p_son:sohbetSon}});
+    if(kim!==sohbetKim)return;
+    const alt=$('sohbetListe');
+    if(Array.isArray(r)&&r.length){
+      const dipte=ilk||alt.scrollTop+alt.clientHeight>=alt.scrollHeight-40,p=alt.querySelector('p.soft');if(p)p.remove();
+      r.forEach(m=>{sohbetSon=Math.max(sohbetSon,Number(m.m_id));alt.appendChild(sohbetBalon(m))});
+      if(dipte)alt.scrollTop=alt.scrollHeight;
+      if(arkOkun[kim]){delete arkOkun[kim];arkRozetCiz()}
+    }else if(ilk)alt.innerHTML='<p class="soft">Henüz mesaj yok. İlk mesajı sen yaz 👋</p>';
+  }catch(e){if(ilk)$('sohbetNot').textContent=arkHata(e)}
+}
+function sohbetAc(){
+  if(!oturum||!sohbetKim){git('arkadaslar');return}
+  sohbetSon=0;$('sohbetListe').innerHTML='';
+  $('sohbetAd').textContent='💬 '+arkAdi(sohbetKim);$('sohbetNot').textContent='';$('altinPanel').hidden=true;
+  sohbetCek(true);canliT=setInterval(()=>sohbetCek(false),2500);
+}
+$('sohbetForm').onsubmit=async e=>{
+  e.preventDefault();const i=$('sohbetYaz'),t=i.value.trim();if(!t||!sohbetKim)return;i.value='';
+  try{await bulutCagri('/rest/v1/rpc/mesaj_gonder',{m:'POST',b:{p_kime:sohbetKim,p_metin:t}});$('sohbetNot').textContent='';sohbetCek(false)}
+  catch(er){i.value=t;$('sohbetNot').textContent=arkHata(er)}
+};
+$('altinAcBtn').onclick=()=>{const p=$('altinPanel');p.hidden=!p.hidden};
+document.querySelectorAll('#altinChip button').forEach(b=>b.onclick=()=>{$('altinMiktar').value=b.dataset.v});
+$('altinGonderBtn').onclick=async()=>{
+  const n=Math.floor(Number($('altinMiktar').value)),nt=$('sohbetNot');
+  if(!(n>=1)){nt.textContent='Geçerli bir miktar yaz.';return}
+  if(n>1000000){nt.textContent='En fazla 1.000.000 altın gönderebilirsin.';return}
+  if(n>kayit.para){nt.textContent='Altının yetmiyor.';return}
+  $('altinGonderBtn').disabled=true;kayit.para-=n;sakla();paraYaz();
+  try{await bulutCagri('/rest/v1/rpc/altin_gonder',{m:'POST',b:{p_kime:sohbetKim,p_miktar:n}});nt.textContent=`💰 ${n} altın gönderildi!`;$('altinMiktar').value='';sohbetCek(false)}
+  catch(e){kayit.para+=n;sakla();paraYaz();nt.textContent=arkHata(e)}
+  $('altinGonderBtn').disabled=false;
+};
+$('sohbetDuelloBtn').onclick=()=>{duKim=sohbetKim;dsDon='sohbet';git('duelloSec')};
+/* düello seçimi */
+function dsCiz(yaz=true){
+  document.querySelectorAll('#dsBahisChip button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===dsBahis)));
+  document.querySelectorAll('#dsHedefChip button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===dsHedef)));
+  if(yaz){$('dsBahis').value=dsBahis;$('dsHedef').value=dsHedef}
+  $('dsOzet').textContent=`🧮 Matematik yarışı · Bahis: ${dsBahis} 🪙 · ${dsHedef} puanda biter`;
+}
+function dsAc(){
+  if(!oturum||!duKim){git('arkadaslar');return}
+  $('dsRakip').textContent='Rakip: '+arkAdi(duKim);$('dsNot').textContent='';dsCiz();
+}
+document.querySelectorAll('#dsBahisChip button').forEach(b=>b.onclick=()=>{dsBahis=Number(b.dataset.v);dsCiz()});
+document.querySelectorAll('#dsHedefChip button').forEach(b=>b.onclick=()=>{dsHedef=Number(b.dataset.v);dsCiz()});
+$('dsBahis').oninput=()=>{dsBahis=Math.max(0,Math.floor(Number($('dsBahis').value))||0);dsCiz(false)};
+$('dsHedef').oninput=()=>{dsHedef=Math.floor(Number($('dsHedef').value))||0;dsCiz(false)};
+$('dsGeri').onclick=()=>git(dsDon||'arkadaslar');
+$('dsBtn').onclick=async()=>{
+  const nt=$('dsNot');
+  if(!(dsHedef>=1&&dsHedef<=20)){nt.textContent='Hedef puan 1 ile 20 arasında olmalı.';return}
+  if(dsBahis>1000000){nt.textContent='Bahis en fazla 1.000.000 olabilir.';return}
+  if(dsBahis>kayit.para){nt.textContent='Altının yetmiyor.';return}
+  $('dsBtn').disabled=true;kayit.para-=dsBahis;sakla();paraYaz();
+  try{const id=await bulutCagri('/rest/v1/rpc/duello_teklif',{m:'POST',b:{p_kime:duKim,p_bahis:dsBahis,p_hedef:dsHedef}});duId=Number(id);git('duello')}
+  catch(e){kayit.para+=dsBahis;sakla();paraYaz();nt.textContent=/zaten acik/.test(e.message||'')?'Bu arkadaşınla zaten açık bir düello var. Arkadaş listesinden devam edebilirsin.':arkHata(e)}
+  $('dsBtn').disabled=false;
+};
+/* matematik soruları: iki oyuncuda aynı tohumdan aynı sorular */
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function soruUret(tohum,n){
+  const r=mulberry((Number(tohum)+n*7919)|0),op=Math.floor(r()*4);let a,b,c,s;
+  if(op===0){a=10+Math.floor(r()*90);b=10+Math.floor(r()*90);s=`${a} + ${b}`;c=a+b}
+  else if(op===1){a=20+Math.floor(r()*80);b=5+Math.floor(r()*(a-5));s=`${a} − ${b}`;c=a-b}
+  else if(op===2){a=2+Math.floor(r()*13);b=2+Math.floor(r()*11);s=`${a} × ${b}`;c=a*b}
+  else{b=2+Math.floor(r()*11);c=2+Math.floor(r()*12);a=b*c;s=`${a} ÷ ${b}`}
+  return {s,c};
+}
+/* düello ekranı */
+async function duKabulEt(d){
+  if(d.d_bahis>kayit.para)return 'Bahis için altının yetmiyor.';
+  kayit.para-=d.d_bahis;sakla();paraYaz();
+  try{await bulutCagri('/rest/v1/rpc/duello_cevapla',{m:'POST',b:{p_id:d.d_id,p_kabul:true}});return ''}
+  catch(e){kayit.para+=d.d_bahis;sakla();paraYaz();return arkHata(e)}
+}
+async function duRedEt(d){
+  try{await bulutCagri('/rest/v1/rpc/duello_cevapla',{m:'POST',b:{p_id:d.d_id,p_kabul:false}});return ''}catch(e){return arkHata(e)}
+}
+async function duCagri(fn,b){try{return await bulutCagri('/rest/v1/rpc/'+fn,{m:'POST',b})}catch(e){$('duHata').textContent=arkHata(e);return null}}
+function duAc(){
+  if(!oturum||!duId){git('arkadaslar');return}
+  duKey='';duD=null;duPesSor=false;$('duHata').textContent='';$('duKutu').innerHTML='<p class="soft">Yükleniyor…</p>';
+  duPoll();canliT=setInterval(duPoll,600);
+}
+async function duPoll(){
+  const id=duId;
+  try{
+    const r=await bulutCagri('/rest/v1/rpc/duello_listesi',{m:'POST',b:{p_id:id}});
+    if(id!==duId||$('duello').hidden)return;
+    const d=r&&r[0];
+    if(!d){$('duKutu').innerHTML='<p class="soft">Düello bulunamadı.</p>';canliDur();return}
+    duIsle(d);
+  }catch(e){if(!$('duello').hidden)$('duHata').textContent=arkHata(e)}
+}
+function duIsle(d){
+  const ben=d.d_kimden===oturum.id,benP=ben?d.d_puan_a:d.d_puan_b,rakP=ben?d.d_puan_b:d.d_puan_a,rak=ben?d.d_kime_ad:d.d_kimden_ad,benHazir=ben?d.d_hazir_a:d.d_hazir_b,rakHazir=ben?d.d_hazir_b:d.d_hazir_a;
+  const once=duD;duD=d;$('duHata').textContent='';
+  if(d.d_ode>0)duOdemeAl(d);
+  const sayim=d.d_durum==='oynuyor'&&d.d_kalan_ms!=null&&Number(d.d_kalan_ms)>0;
+  const key=d.d_durum+(d.d_durum==='kabul'?':'+benHazir+rakHazir:'')+(d.d_durum==='oynuyor'?(sayim?':sayim':':s'+d.d_soru_no):'');
+  if(key!==duKey){duKey=key;duCiz(d,{ben,benP,rakP,rak,benHazir,rakHazir,sayim,once})}
+  if(d.d_durum==='oynuyor'){
+    if(sayim){$('duSayi').textContent=Math.max(1,Math.ceil(Number(d.d_kalan_ms)/1000));clearTimeout(duTT);duTT=setTimeout(duPoll,Number(d.d_kalan_ms)+40)}
+    else $('duSkor').textContent=`Sen ${benP} - ${rakP} ${rak} · hedef ${d.d_hedef}`;
+  }
+  if(['bitti','red','iptal','iptal2'].includes(d.d_durum))canliDur();
+}
+function duCiz(d,c){
+  const k=$('duKutu'),g=id=>k.querySelector('#'+id),bilgi=`🧮 Matematik yarışı · Bahis: ${d.d_bahis} 🪙 · ${d.d_hedef} puanda biter`;
+  let hh='';duPesSor=false;
+  if(d.d_durum==='bekliyor'){
+    hh=`<p>${esc(bilgi)}</p>`+(c.ben?`<p>⏳ ${esc(c.rak)} teklifi kabul etsin diye bekleniyor…</p><button type="button" id="duIptal">Teklifi geri çek</button>`:`<p><b>${esc(c.rak)}</b> sana düello teklif etti!</p><div class="duIki"><button type="button" class="main" id="duKabul">Kabul et (−${d.d_bahis} 🪙)</button><button type="button" id="duRed">Reddet</button></div>`);
+  }else if(d.d_durum==='kabul'){
+    hh=`<p>${esc(bilgi)}</p><p>${c.benHazir?'✅ Sen hazırsın':'Hazır olunca düğmeye bas'} · ${c.rakHazir?'✅':'⏳'} ${esc(c.rak)}</p>${c.benHazir?'':'<button type="button" class="main" id="duHazir">Hazırım ✅</button>'}<button type="button" id="duBirak">Vazgeç (bahis iade edilir)</button>`;
+  }else if(d.d_durum==='oynuyor'&&c.sayim){
+    hh=`<p>${esc(bilgi)}</p><p>Hazır ol!</p><div class="duSayi" id="duSayi">3</div>`;
+  }else if(d.d_durum==='oynuyor'){
+    duSoru=soruUret(d.d_tohum,d.d_soru_no);
+    let flas='';
+    if(c.once&&c.once.d_soru_no<d.d_soru_no){const eski=c.ben?c.once.d_puan_a:c.once.d_puan_b;flas=c.benP>eski?'✅ Puanı sen aldın!':'⚡ '+c.rak+' puanı aldı';}
+    hh=`<p class="soft" id="duSkor"></p><p class="duFlas" id="duFlas">${esc(flas)}</p><div class="duSoru">${esc(duSoru.s)} = ?</div><input id="duCevap" type="number" inputmode="numeric" autocomplete="off" placeholder="Cevabı yaz"><button type="button" id="duPes">Pes et</button>`;
+  }else if(d.d_durum==='bitti'){
+    const kazandi=d.d_kazanan===oturum.id;
+    hh=`<div class="duSonuc">${kazandi?'🏆 Kazandın!':'😔 Kaybettin'}</div><p>Sen ${c.benP} - ${c.rakP} ${esc(c.rak)}</p>${d.d_bahis>0?`<p>${kazandi?`+${d.d_bahis*2} 🪙 hesabına eklenir (bahsinle birlikte)`:`−${d.d_bahis} 🪙`}</p>`:''}<button type="button" class="main" id="duGeri">Arkadaşlara dön</button>`;
+  }else if(d.d_durum==='red'){
+    hh=`<p>${c.ben?esc(c.rak)+' teklifi reddetti. Bahsin iade edilir.':'Teklifi reddettin.'}</p><button type="button" class="main" id="duGeri">Arkadaşlara dön</button>`;
+  }else{
+    hh=`<p>Düello iptal edildi. Bahisler iade edilir.</p><button type="button" class="main" id="duGeri">Arkadaşlara dön</button>`;
+  }
+  k.innerHTML=hh;
+  const bag=(id,f)=>{const e=g(id);if(e)e.onclick=f};
+  bag('duKabul',async()=>{g('duKabul').disabled=true;const h2=await duKabulEt(d);if(h2){$('duHata').textContent=h2;g('duKabul').disabled=false}else duPoll()});
+  bag('duRed',async()=>{const h2=await duRedEt(d);if(h2)$('duHata').textContent=h2;duPoll()});
+  bag('duIptal',async()=>{await duCagri('duello_birak',{p_id:d.d_id});duPoll()});
+  bag('duBirak',async()=>{await duCagri('duello_birak',{p_id:d.d_id});duPoll()});
+  bag('duHazir',async()=>{g('duHazir').disabled=true;await duCagri('duello_hazir',{p_id:d.d_id});duPoll()});
+  bag('duGeri',()=>git('arkadaslar'));
+  bag('duPes',async()=>{const e=g('duPes');if(!duPesSor){duPesSor=true;e.textContent='Emin misin? Rakip kazanır. Tekrar bas.';return}await duCagri('duello_birak',{p_id:d.d_id});duPoll()});
+  const inp=g('duCevap');
+  if(inp){
+    const yanlis=()=>{inp.classList.add('yanlis');setTimeout(()=>{inp.classList.remove('yanlis');inp.value=''},350)};
+    const dene=zorla=>{
+      const v=inp.value.trim();if(v==='')return;
+      if(Number(v)===duSoru.c)duGonder(d,inp);
+      else if(zorla||v.length>=String(duSoru.c).length)yanlis();
+    };
+    inp.oninput=()=>dene(false);
+    inp.onkeydown=e=>{if(e.key==='Enter')dene(true)};
+    inp.focus();
+  }
+}
+async function duGonder(d,inp){
+  if(duGond)return;duGond=true;inp.disabled=true;
+  let ok=null;
+  try{ok=await bulutCagri('/rest/v1/rpc/duello_cevap',{m:'POST',b:{p_id:d.d_id,p_soru:d.d_soru_no}})}catch(e){}
+  duGond=false;
+  if(ok!==true){inp.disabled=false;inp.value='';inp.focus()}
+  duPoll();
+}
 $('arkAraBtn').onclick=arkAra;
 $('arkAraNo').addEventListener('keydown',e=>{if(e.key==='Enter')arkAra()});
 $('arkadaslar').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)arkEylem(b)});
 setTimeout(()=>{if(oturum)arkYukle().catch(()=>{})},1500);
+setTimeout(canliGenel,3500);
 
 modUygula();
 seviyeOdulVer();
