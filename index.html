@@ -202,6 +202,31 @@ html[data-tema="bahar"]:not(.ozel):not(.bakim) #anaSeviye,html[data-tema="bahar"
 @keyframes gozKirp{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes agizOyna{0%,100%{transform:translateY(0)}50%{transform:translateY(1.2px)}}
 @media (prefers-reduced-motion:reduce){.hv *{animation:none!important}}
+
+html[data-tema="kar"]:not(.ozel):not(.bakim){--sky:#2a3f5c;--sky2:#9bb3cf;--card:#243752;--soft:#dbe7f5}
+html[data-tema="kar"]:not(.ozel):not(.bakim) body:not(.dogru):not(.yanlis):not(.alarm){background:#2a3f5c linear-gradient(#17243b,#2f4666 50%,#8aa4c4) fixed}
+html[data-tema="kar"]:not(.ozel):not(.bakim) h1,html[data-tema="kar"]:not(.ozel):not(.bakim) h2{text-shadow:0 2px 6px #0008}
+html[data-tema="kar"]:not(.ozel):not(.bakim) #anaSeviye,html[data-tema="kar"]:not(.ozel):not(.bakim) .imza,html[data-tema="kar"]:not(.ozel):not(.bakim) .ekran>.soft{text-shadow:0 1px 4px #000a}
+.kar{position:absolute;top:-10px;background:#fff;border-radius:50%;filter:blur(.4px);animation:karDus linear infinite}
+@keyframes karDus{0%{transform:translate(0,-10px)}25%{transform:translate(18px,26vh)}50%{transform:translate(-14px,52vh)}75%{transform:translate(16px,78vh)}100%{transform:translate(-4px,106vh)}}
+.bdGol{position:relative;max-width:420px;margin:8px auto;border-radius:14px;overflow:hidden;background:#1d3f55}.bdGol svg{width:100%;height:auto;display:block}
+.bdSkor{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0;font-size:.95rem}
+.bdFeed{list-style:none;margin:6px 0;padding:0;font-size:.85rem;display:flex;flex-direction:column;gap:3px;color:var(--soft)}
+#bdAt.uyar{animation:bdUyar .35s infinite alternate;background:var(--mint,#7ee8b0);color:#102}
+@keyframes bdUyar{to{transform:scale(1.05)}}
+.bdYemler{display:flex;flex-direction:column;gap:6px;margin:8px 0}.bdYemler label{display:flex;justify-content:space-between;align-items:center;gap:8px}.bdYemler input{width:70px}
+.bob{transform-box:fill-box;transform-origin:center}.bob.bek{animation:bobBek 2.4s ease-in-out infinite}.bob.dip{animation:bobDip .4s ease-in-out infinite}
+@keyframes bobBek{0%,100%{transform:translateY(0)}50%{transform:translateY(1.6px)}}@keyframes bobDip{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.dalga{transform-box:fill-box;transform-origin:center;animation:dalgaK 5s ease-in-out infinite}
+@keyframes dalgaK{0%,100%{transform:scale(.8);opacity:.2}50%{transform:scale(1.25);opacity:.6}}
+.atesBocek{animation:atesK 4s ease-in-out infinite}@keyframes atesK{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.9;transform:translateY(-6px)}}
+.bdBalon{position:absolute;left:12%;top:38%;opacity:0;pointer-events:none;font-size:.8rem;color:#fff;text-shadow:0 1px 3px #000}.bdBalon.r{left:auto;right:12%}
+.bdBalon span{display:flex;flex-direction:column;align-items:center;gap:2px}.bdBalon svg{width:46px}
+.bdBalon.goster{animation:balonUc 2.8s ease-out both}
+@keyframes balonUc{0%{opacity:0;transform:translateY(14px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+.duDavet{position:fixed;z-index:80;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(94vw,420px);background:#2a2060;border:2px solid var(--gold);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;text-align:center;box-shadow:0 8px 30px #000a}
+.duDavet.in{animation:davetIn .4s ease-out}@keyframes davetIn{from{transform:translate(-50%,-120%)}to{transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.kar,.bob,.dalga,.atesBocek,.duDavet.in{animation:none}}
 .mNot{background:var(--card,#ffffff14);border-radius:14px;padding:10px 12px;text-align:center;font-weight:700}
 .kutu small{font-size:.8rem;line-height:1.3}
 .kutu strong{font:800 1.05rem/1.2 var(--head)}
@@ -512,7 +537,7 @@ html:not(.arkadas) #sans>.iki{display:none}
   <button type="button" id="admBtn" class="adm" aria-label="Yönetici girişi, tehlikeli alan">☢</button>
   <button type="button" id="kapiBtn" class="kapiBtn" aria-label="Kapı deliği"><span></span></button>
   <button type="button" id="arkCik" class="arkCik">🚪 Arkadaş modundan çık</button>
-  <p class="imza">Sitemin tüm hakları <span class="ya">Deniz'in cebinde</span><span class="so">cebimde</span> saklıdır~<br>0.5 Sürüm - 2026</p>
+  <p class="imza">Sitemin tüm hakları <span class="ya">Deniz'in cebinde</span><span class="so">cebimde</span> saklıdır~<br>0.6 Sürüm - 2026</p>
 </div>
 
 <div class="ekran" id="kimlik" hidden>
@@ -868,12 +893,30 @@ html:not(.arkadas) #sans>.iki{display:none}
   <div class="panel">
     <h3>Oyun seç</h3>
     <div class="hayvanRaf">
-      <button type="button" class="hayvanKart genis" aria-pressed="true"><span style="font-size:2rem">🧮</span><b>Matematik yarışı</b><small>4 işlem sorusu · ilk doğru yazan puanı alır</small></button>
-      <button type="button" class="hayvanKart kilitli" disabled><span style="font-size:1.6rem">🎣</span><b>Balık düellosu</b><small>Yakında</small></button>
+      <button type="button" id="dsOyunMat" class="hayvanKart genis" aria-pressed="true"><span style="font-size:2rem">🧮</span><b>Matematik yarışı</b><small>4 işlem sorusu · ilk doğru yazan puanı alır</small></button>
+      <button type="button" id="dsOyunBal" class="hayvanKart genis" aria-pressed="false"><span style="font-size:2rem">🎣</span><b>Balık düellosu</b><small>Beraber balık tut ya da yarış yap</small></button>
       <button type="button" class="hayvanKart kilitli" disabled><span style="font-size:1.6rem">✂️</span><b>Taş-kâğıt-makas</b><small>Yakında</small></button>
     </div>
   </div>
-  <div class="panel">
+  <div class="panel" id="dsBalikPanel" hidden>
+    <h3>🎣 Balık düellosu</h3>
+    <div class="hayvanRaf" id="dbModSec">
+      <button type="button" class="hayvanKart genis" data-m="beraber" aria-pressed="true"><span style="font-size:2rem">🤝</span><b>Beraber balık tut</b><small>Yeminle birlikte tutarsınız, para kendinize gider</small></button>
+      <button type="button" class="hayvanKart genis" data-m="yaris" aria-pressed="false"><span style="font-size:2rem">🏁</span><b>Balık yarışı</b><small>Süre dolunca balık değeri yüksek olan bahsi alır</small></button>
+    </div>
+    <div id="dbYarisAyar" hidden>
+      <h3>Bahis</h3>
+      <div class="chipler" id="dbBahisChip"><button type="button" data-v="0">0</button><button type="button" data-v="50">50</button><button type="button" data-v="200">200</button><button type="button" data-v="500">500</button><button type="button" data-v="1000">1000</button></div>
+      <input id="dbBahis" class="ayarGiris" type="number" inputmode="numeric" min="0" placeholder="Kendi bahsin (🪙)">
+      <h3>Süre (dakika)</h3>
+      <div class="chipler" id="dbSureChip"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button></div>
+      <input id="dbSure" class="ayarGiris" type="number" inputmode="numeric" min="1" max="10" placeholder="1-10 dakika">
+    </div>
+    <p class="soft" id="dbOzet"></p>
+    <button type="button" class="main" id="dbBtn">🎣 Davet gönder</button>
+    <p class="soft" id="dbNot" aria-live="polite"></p>
+  </div>
+  <div class="panel" id="dsMatPanel">
     <h3>Bahis</h3>
     <div class="chipler" id="dsBahisChip"><button type="button" data-v="0">0</button><button type="button" data-v="50">50</button><button type="button" data-v="200">200</button><button type="button" data-v="500">500</button><button type="button" data-v="1000">1000</button></div>
     <input id="dsBahis" class="ayarGiris" type="number" inputmode="numeric" min="0" placeholder="Kendi bahsin (🪙)">
@@ -1194,7 +1237,7 @@ const ekranlar=['ana','kimlik','test','durum','kart','sans','profil','balik','or
 let kumarIzin=false;
 function goster(ad){
   document.documentElement.classList.toggle('ozel',['kapi','guvenlik','sans','fal'].includes(ad));window.__oz=ad;MZ.guncelle();
-  falTemizle();canliDur();madenDur();ahDur();
+  falTemizle();canliDur();madenDur();ahDur();bdDur();window.__bd=false;
   if(!kayit.arkadas&&['kimlik','test','durum','kart'].includes(ad))ad='ana';
   if(BAKIM&&!(ad==='sans'&&kumarIzin))ad='ana';
   if(ad!=='sans')kumarIzin=false;
@@ -2993,7 +3036,7 @@ async function arkSunucuYukle(){
 async function duOdemeAl(d){
   try{
     const t=await bulutCagri('/rest/v1/rpc/duello_odeme',{m:'POST',b:{p_id:d.d_id}}),n=Number(t)||0;
-    if(n>0){kayit.para+=n;sakla();paraYaz();bildirim(d.d_durum==='bitti'?'🏆 Düello kazandın! +'+n+' 🪙':'↩️ Düello bahsin iade edildi: +'+n+' 🪙')}
+    if(n>0){kayit.para+=n;sakla();paraYaz();bildirim(d.d_durum==='bitti'&&d.d_kazanan?'🏆 Düello kazandın! +'+n+' 🪙':'↩️ Düello bahsin iade edildi: +'+n+' 🪙')}
   }catch(e){}
 }
 async function canliGenel(){
@@ -3003,15 +3046,15 @@ async function canliGenel(){
     if(Array.isArray(al)&&al.length){const top=al.reduce((s,x)=>s+(Number(x.a_miktar)||0),0);if(top>0){kayit.para+=top;sakla();paraYaz();bildirim('💰 Bir arkadaşın sana '+top+' altın yolladı!')}}
     const r=await bulutCagri('/rest/v1/rpc/arkadas_listesi',{m:'POST',b:{}});if(Array.isArray(r))arkListe=r;
   }catch(e){return}
-  await arkSunucuYukle();arkRozetCiz();
+  await arkSunucuYukle();arkRozetCiz();duDavetKontrol();
   if(!$('arkadaslar').hidden){arkCiz()}
 }
-setInterval(canliGenel,10000);
+setInterval(canliGenel,5000);
 function arkDuelCiz(){
   const me=oturum&&oturum.id,acik=arkDuelListe.filter(d=>['bekliyor','kabul','oynuyor'].includes(d.d_durum));
   $('arkDuelB').hidden=!acik.length;
   $('arkDuel').innerHTML=acik.map(d=>{
-    const ben=d.d_kimden===me,rak=ben?d.d_kime_ad:d.d_kimden_ad,bil=`🧮 Matematik · ${d.d_bahis} 🪙 · ${d.d_hedef} puan`;
+    const ben=d.d_kimden===me,rak=ben?d.d_kime_ad:d.d_kimden_ad,bil=d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma':`🏁 Balık yarışı · ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik · ${d.d_bahis} 🪙 · ${d.d_hedef} puan`;
     const dg=d.d_durum==='bekliyor'?(ben?`<button type="button" data-act="duGir" data-did="${d.d_id}">Gör</button>`:`<button type="button" class="main" data-act="duKabul" data-did="${d.d_id}">Kabul</button><button type="button" data-act="duRed" data-did="${d.d_id}">Reddet</button>`):`<button type="button" class="main" data-act="duGir" data-did="${d.d_id}">Katıl</button>`;
     return `<div class="arkSatir"><b>${esc(rak)}<small>${bil}</small></b>${dg}</div>`}).join('');
 }
@@ -3069,13 +3112,42 @@ function dsCiz(yaz=true){
 }
 function dsAc(){
   if(!oturum||!duKim){git('arkadaslar');return}
-  $('dsRakip').textContent='Rakip: '+arkAdi(duKim);$('dsNot').textContent='';dsCiz();
+  $('dsRakip').textContent='Rakip: '+arkAdi(duKim);$('dsNot').textContent='';$('dbNot').textContent='';dsCiz();dsOyunCiz();
 }
 document.querySelectorAll('#dsBahisChip button').forEach(b=>b.onclick=()=>{dsBahis=Number(b.dataset.v);dsCiz()});
 document.querySelectorAll('#dsHedefChip button').forEach(b=>b.onclick=()=>{dsHedef=Number(b.dataset.v);dsCiz()});
 $('dsBahis').oninput=()=>{dsBahis=Math.max(0,Math.floor(Number($('dsBahis').value))||0);dsCiz(false)};
 $('dsHedef').oninput=()=>{dsHedef=Math.floor(Number($('dsHedef').value))||0;dsCiz(false)};
 $('dsGeri').onclick=()=>git(dsDon||'arkadaslar');
+/* balık düellosu kurulumu */
+let dsOyun='matematik',dbMod='beraber',dbBahis=0,dbDk=3;
+function dsOyunCiz(){
+  $('dsOyunMat').setAttribute('aria-pressed',String(dsOyun==='matematik'));$('dsOyunBal').setAttribute('aria-pressed',String(dsOyun==='balik'));
+  $('dsMatPanel').hidden=dsOyun!=='matematik';$('dsBalikPanel').hidden=dsOyun!=='balik';
+  document.querySelectorAll('#dbModSec button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===dbMod)));
+  $('dbYarisAyar').hidden=dbMod!=='yaris';
+  document.querySelectorAll('#dbBahisChip button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===dbBahis)));
+  document.querySelectorAll('#dbSureChip button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===dbDk)));
+  $('dbOzet').textContent=dbMod==='beraber'?'🤝 Beraber balık tut · Her biriniz kendi yeminle tutarsınız, balıkların parası kendinize gider. Yemler bitince biter.':`🏁 Balık yarışı · Bahis: ${dbBahis} 🪙 · Süre: ${dbDk} dk · Yem harcanmaz, balıklar para vermez. Balık değeri yüksek olan kazanır.`;
+}
+$('dsOyunMat').onclick=()=>{dsOyun='matematik';dsOyunCiz()};
+$('dsOyunBal').onclick=()=>{dsOyun='balik';dsOyunCiz()};
+document.querySelectorAll('#dbModSec button').forEach(b=>b.onclick=()=>{dbMod=b.dataset.m;dsOyunCiz()});
+document.querySelectorAll('#dbBahisChip button').forEach(b=>b.onclick=()=>{dbBahis=Number(b.dataset.v);$('dbBahis').value=dbBahis;dsOyunCiz()});
+document.querySelectorAll('#dbSureChip button').forEach(b=>b.onclick=()=>{dbDk=Number(b.dataset.v);$('dbSure').value=dbDk;dsOyunCiz()});
+$('dbBahis').oninput=()=>{dbBahis=Math.max(0,Math.floor(Number($('dbBahis').value))||0);dsOyunCiz()};
+$('dbSure').oninput=()=>{dbDk=Math.floor(Number($('dbSure').value))||0;dsOyunCiz()};
+$('dbBtn').onclick=async()=>{
+  const nt=$('dbNot'),yaris=dbMod==='yaris',bahis=yaris?dbBahis:0;
+  if(yaris&&!(dbDk>=1&&dbDk<=10)){nt.textContent='Süre 1 ile 10 dakika arasında olmalı.';return}
+  if(bahis>1000000){nt.textContent='Bahis en fazla 1.000.000 olabilir.';return}
+  if(bahis>kayit.para){nt.textContent='Altının yetmiyor.';return}
+  $('dbBtn').disabled=true;kayit.para-=bahis;sakla();paraYaz();
+  try{const id=await bulutCagri('/rest/v1/rpc/balik_teklif',{m:'POST',b:{p_kime:duKim,p_mod:dbMod,p_bahis:bahis,p_sure:yaris?dbDk*60:0}});duId=Number(id);git('duello')}
+  catch(e){kayit.para+=bahis;sakla();paraYaz();nt.textContent=/zaten acik/.test(e.message||'')?'Bu arkadaşınla zaten açık bir düello var. Arkadaş listesinden devam edebilirsin.':arkHata(e)}
+  $('dbBtn').disabled=false;
+};
+
 $('dsBtn').onclick=async()=>{
   const nt=$('dsNot');
   if(!(dsHedef>=1&&dsHedef<=20)){nt.textContent='Hedef puan 1 ile 20 arasında olmalı.';return}
@@ -3134,7 +3206,7 @@ function duIsle(d){
   const once=duD;duD=d;$('duHata').textContent='';
   if(d.d_ode>0)duOdemeAl(d);
   if(duAra)return;
-  if(once&&once.d_durum==='oynuyor'&&['oynuyor','bitti'].includes(d.d_durum)&&(once.d_puan_a+once.d_puan_b)<(d.d_puan_a+d.d_puan_b)){
+  if(d.d_oyun!=='balik'&&once&&once.d_durum==='oynuyor'&&['oynuyor','bitti'].includes(d.d_durum)&&(once.d_puan_a+once.d_puan_b)<(d.d_puan_a+d.d_puan_b)){
     const eski=ben?once.d_puan_a:once.d_puan_b,benAldi=benP>eski;
     duAra=true;const inp=$('duCevap');if(inp)inp.disabled=true;
     duYesil(benAldi?'✅ Doğru! Puanı sen aldın':'⚡ '+rak+' puanı aldı',(duSoru?duSoru.s+' = '+duSoru.c+' · ':'')+`Sen ${benP} - ${rakP} ${rak}`);
@@ -3146,24 +3218,29 @@ function duIsle(d){
   if(key!==duKey){duKey=key;duCiz(d,{ben,benP,rakP,rak,benHazir,rakHazir,sayim,once})}
   if(d.d_durum==='oynuyor'){
     if(sayim){$('duSayi').textContent=Math.max(1,Math.ceil(Number(d.d_kalan_ms)/1000));clearTimeout(duTT);duTT=setTimeout(duPoll,Number(d.d_kalan_ms)+40)}
+    else if(d.d_oyun==='balik')bdGuncelle(d,{benP,rakP});
     else $('duSkor').textContent=`Sen ${benP} - ${rakP} ${rak} · hedef ${d.d_hedef}`;
   }
   if(['bitti','red','iptal','iptal2'].includes(d.d_durum))canliDur();
 }
 function duCiz(d,c){
-  const k=$('duKutu'),g=id=>k.querySelector('#'+id),bilgi=`🧮 Matematik yarışı · Bahis: ${d.d_bahis} 🪙 · ${d.d_hedef} puanda biter`;
+  const k=$('duKutu'),g=id=>k.querySelector('#'+id),bilgi=d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma · yemler bitene kadar':`🏁 Balık yarışı · Bahis: ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik yarışı · Bahis: ${d.d_bahis} 🪙 · ${d.d_hedef} puanda biter`;
   let hh='';duPesSor=false;
   if(d.d_durum==='bekliyor'){
     hh=`<p>${esc(bilgi)}</p>`+(c.ben?`<p>⏳ ${esc(c.rak)} teklifi kabul etsin diye bekleniyor…</p><button type="button" id="duIptal">Teklifi geri çek</button>`:`<p><b>${esc(c.rak)}</b> sana düello teklif etti!</p><div class="duIki"><button type="button" class="main" id="duKabul">Kabul et (−${d.d_bahis} 🪙)</button><button type="button" id="duRed">Reddet</button></div>`);
   }else if(d.d_durum==='kabul'){
-    hh=`<p>${esc(bilgi)}</p><p>${c.benHazir?'✅ Sen hazırsın':'Hazır olunca düğmeye bas'} · ${c.rakHazir?'✅':'⏳'} ${esc(c.rak)}</p>${c.benHazir?'':'<button type="button" class="main" id="duHazir">Hazırım ✅</button>'}<button type="button" id="duBirak">Vazgeç (bahis iade edilir)</button>`;
+    hh=`<p>${esc(bilgi)}</p><p>${c.benHazir?'✅ Sen hazırsın':'Hazır olunca düğmeye bas'} · ${c.rakHazir?'✅':'⏳'} ${esc(c.rak)}</p>${c.benHazir?'':bdYemHtml(d)+'<button type="button" class="main" id="duHazir">Hazırım ✅</button>'}<button type="button" id="duBirak">Vazgeç (bahis iade edilir)</button>`;
   }else if(d.d_durum==='oynuyor'&&c.sayim){
     hh=`<p>${esc(bilgi)}</p><p>Hazır ol!</p><div class="duSayi" id="duSayi">3</div>`;
+  }else if(d.d_durum==='oynuyor'&&d.d_oyun==='balik'){
+    hh=bdHtml(d,c);
   }else if(d.d_durum==='oynuyor'){
     duSoru=soruUret(d.d_tohum,d.d_soru_no);
     let flas='';
     if(c.once&&c.once.d_soru_no<d.d_soru_no){const eski=c.ben?c.once.d_puan_a:c.once.d_puan_b;flas=c.benP>eski?'✅ Puanı sen aldın!':'⚡ '+c.rak+' puanı aldı';}
     hh=`<p class="soft" id="duSkor"></p><p class="duFlas" id="duFlas">${esc(flas)}</p><div class="duSoru">${esc(duSoru.s)} = ?</div><input id="duCevap" type="number" inputmode="numeric" autocomplete="off" placeholder="Cevabı yaz"><button type="button" id="duPes">Pes et</button>`;
+  }else if(d.d_durum==='bitti'&&d.d_oyun==='balik'){
+    hh=bdSonuc(d,c);
   }else if(d.d_durum==='bitti'){
     const kazandi=d.d_kazanan===oturum.id;
     hh=`<div class="duSonuc">${kazandi?'🏆 Kazandın!':'😔 Kaybettin'}</div><p>Sen ${c.benP} - ${c.rakP} ${esc(c.rak)}</p>${d.d_bahis>0?`<p>${kazandi?`+${d.d_bahis*2} 🪙 hesabına eklenir (bahsinle birlikte)`:`−${d.d_bahis} 🪙`}</p>`:''}<button type="button" class="main" id="duGeri">Arkadaşlara dön</button>`;
@@ -3178,9 +3255,10 @@ function duCiz(d,c){
   bag('duRed',async()=>{const h2=await duRedEt(d);if(h2)$('duHata').textContent=h2;duPoll()});
   bag('duIptal',async()=>{await duCagri('duello_birak',{p_id:d.d_id});duPoll()});
   bag('duBirak',async()=>{await duCagri('duello_birak',{p_id:d.d_id});duPoll()});
-  bag('duHazir',async()=>{g('duHazir').disabled=true;await duCagri('duello_hazir',{p_id:d.d_id});duPoll()});
+  bag('duHazir',async()=>{if(d.d_oyun==='balik'&&d.d_mod==='beraber'&&!bdYemOku()){$('duHata').textContent='En az 1 yem miktarı yaz.';return}g('duHazir').disabled=true;await duCagri('duello_hazir',{p_id:d.d_id});duPoll()});
   bag('duGeri',()=>git('arkadaslar'));
-  bag('duPes',async()=>{const e=g('duPes');if(!duPesSor){duPesSor=true;e.textContent='Emin misin? Rakip kazanır. Tekrar bas.';return}await duCagri('duello_birak',{p_id:d.d_id});duPoll()});
+  bag('duPes',async()=>{const e=g('duPes');if(!duPesSor){duPesSor=true;e.textContent=(d.d_oyun==='balik'&&d.d_mod==='beraber'?'Düellodan ayrılmak istiyor musun? Tekrar bas.':'Emin misin? Rakip kazanır. Tekrar bas.');return}await duCagri('duello_birak',{p_id:d.d_id});duPoll()});
+  if(d.d_durum==='oynuyor'&&d.d_oyun==='balik'&&!c.sayim)bdBagla(d,c);
   const inp=g('duCevap');
   if(inp){
     const yanlis=()=>{inp.classList.add('yanlis');setTimeout(()=>{inp.classList.remove('yanlis');inp.value=''},350)};
@@ -3203,10 +3281,144 @@ async function duGonder(d,inp){
   duPoll();
 }
 
+/* ---- balık düellosu: göl ---- */
+let bdS=null,bdTT=0,bdYem=null;
+const bdStok=y=>kayit.admin?99:stok('y_'+y.id);
+function bdYemHtml(d){
+  if(!(d.d_oyun==='balik'&&d.d_mod==='beraber'))return '';
+  return `<div class="bdYemler"><p class="soft">Bu balık tutmada kullanacağın yem miktarını yaz. Yemlerin bitince sen bitirmiş olursun.</p>`+yemler.map(y=>`<label>${y.em} ${y.ad} <small>(elinde ${bdStok(y)})</small><input class="bdYemIn" data-y="${y.id}" type="number" min="0" max="${bdStok(y)}" value="0" inputmode="numeric"></label>`).join('')+`</div>`;
+}
+function bdYemOku(){const m={};let t=0;document.querySelectorAll('.bdYemIn').forEach(i=>{const y=yemler.find(x=>x.id===i.dataset.y),n=Math.max(0,Math.min(bdStok(y),Math.floor(Number(i.value))||0));m[y.id]=n;t+=n});bdYem=m;return t>0}
+function bdHtml(d,c){
+  const coop=d.d_mod==='beraber';
+  const dalga=[[70,120],[180,135],[270,118],[120,160],[240,175],[60,190],[310,200]].map(([x,y],i)=>`<ellipse class="dalga" style="animation-delay:${-i*.9}s" cx="${x}" cy="${y}" rx="22" ry="4" fill="none" stroke="#fff" stroke-opacity=".22"/>`).join('');
+  const cam=[[40,70],[120,90],[200,60],[310,100],[330,150],[20,160]].map(([x,y],i)=>`<circle class="atesBocek" style="animation-delay:${-i*1.3}s" cx="${x}" cy="${y}" r="1.8" fill="#ffe9a0"/>`).join('');
+  const cam2=[[18,100],[30,95],[24,110],[335,98],[345,106],[340,92]].map(([x,y])=>`<path d="M${x} 150 L${x-2} ${y}" stroke="#4a6a3a" stroke-width="2"/><ellipse cx="${x-2}" cy="${y-4}" rx="2.6" ry="7" fill="#6b4a2a"/>`).join('');
+  const kisi=(x,renk,ad,sol)=>`<g transform="translate(${x} 190)"><rect x="-26" y="6" width="52" height="7" rx="2" fill="#7a5a3a"/><rect x="-9" y="-14" width="18" height="22" rx="7" fill="${renk}"/><circle cx="0" cy="-22" r="8" fill="#f0c9a0"/><path d="M-11 -24 Q0 -36 11 -24Z" fill="#e8c97a"/><ellipse cx="0" cy="-24" rx="14" ry="2.5" fill="#e8c97a"/></g><text x="${x}" y="222" text-anchor="middle" font-size="10" fill="#fff" opacity=".9">${esc(ad)}</text>`;
+  return `<div class="bdGol"><svg viewBox="0 0 360 230" role="img" aria-label="Sakin bir göl"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a7c"/><stop offset=".6" stop-color="#e3a98f"/><stop offset="1" stop-color="#f4d3ab"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c7d92"/><stop offset="1" stop-color="#1d3f55"/></linearGradient><radialGradient id="lg3"><stop offset="0" stop-color="#fff0c8" stop-opacity=".8"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="98" fill="url(#lg1)"/><circle cx="250" cy="78" r="60" fill="url(#lg3)"/><circle cx="250" cy="82" r="15" fill="#fff0c8"/>
+<path d="M0 98 L0 72 Q50 44 100 68 T200 64 T300 58 T360 70 V98Z" fill="#34475c"/><path d="M0 98 L0 84 Q60 66 120 82 T240 80 T360 84 V98Z" fill="#283a4b"/>
+<g fill="#223142">${[20,48,300,330,345].map((x,i)=>`<path d="M${x} 90 l-7 -16 h4 l-5 -12 h4 l-4 -10 l4 10 h4 l-5 12 h4z"/>`).join('')}</g>
+<rect y="98" width="360" height="132" fill="url(#lg2)"/><ellipse cx="250" cy="112" rx="34" ry="3" fill="#fff0c8" opacity=".35"/>${dalga}
+<ellipse cx="150" cy="176" rx="12" ry="4" fill="#4f8a4e"/><ellipse cx="205" cy="194" rx="10" ry="3.5" fill="#4f8a4e"/><circle cx="152" cy="173" r="2" fill="#f4b6c8"/>
+${cam2}${cam}
+<path d="M62 184 L108 134" stroke="#6b4a2a" stroke-width="2.5" stroke-linecap="round"/><path d="M298 184 L252 134" stroke="#6b4a2a" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M108 134 L112 168" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/><path d="M252 134 L248 168" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>
+${kisi(48,'#e07a5f','Sen')}${kisi(312,'#5fa8e0',c.rak)}
+<g transform="translate(112 168)"><g class="bob" id="bdBobBen"><circle r="4.5" fill="#fff"/><path d="M-4.5 0 A4.5 4.5 0 0 1 4.5 0Z" fill="#e5483a"/></g></g>
+<g transform="translate(248 168)"><g class="bob" id="bdBobRak"><circle r="4.5" fill="#fff"/><path d="M-4.5 0 A4.5 4.5 0 0 1 4.5 0Z" fill="#e5483a"/></g></g></svg>
+<div class="bdBalon" id="bdBalBen"></div><div class="bdBalon r" id="bdBalRak"></div></div>
+<div class="bdSkor"><b>Sen: <span id="bdBenP">${c.benP}</span> 🪙</b><span id="bdKalan">${coop?'🤝 Beraber':'⏱'}</span><b>${esc(c.rak)}: <span id="bdRakP">${c.rakP}</span> 🪙</b></div>
+${coop?'<div class="chipler" id="bdYemSec"></div>':'<p class="soft">Yarış: yem harcanmaz, balıklar para vermez. Değeri yüksek olan kazanır.</p>'}
+<button type="button" class="main" id="bdAt">🎣 Oltayı at</button><p class="soft" id="bdDurum" aria-live="polite">Hazırsan oltayı at.</p>
+<ul class="bdFeed" id="bdFeed"></ul>${coop?'<button type="button" id="bdBitir">✔ Ben bitirdim</button> ':''}<button type="button" id="duPes">Ayrıl</button>`;
+}
+function bdSonuc(d,c){
+  const coop=d.d_mod==='beraber',kaz=d.d_kazanan===oturum.id,ber=!d.d_kazanan;
+  if(coop)return `<div class="duSonuc">🤝 Güzel bir balık günüydü!</div><p>Sen ${c.benP} 🪙 · ${esc(c.rak)} ${c.rakP} 🪙 değerinde balık tuttunuz.</p><p class="soft">Balıkların parası zaten kasana eklendi.</p><button type="button" class="main" id="duGeri">Arkadaşlara dön</button>`;
+  return `<div class="duSonuc">${ber?'🤝 Berabere':kaz?'🏆 Yarışı kazandın!':'😔 Yarışı kaybettin'}</div><p>Sen ${c.benP} - ${c.rakP} ${esc(c.rak)} (balık değeri)</p>${d.d_bahis>0?`<p>${ber?'Bahisler iade edilir.':kaz?`+${d.d_bahis*2} 🪙 hesabına eklenir`:`−${d.d_bahis} 🪙`}</p>`:''}<button type="button" class="main" id="duGeri">Arkadaşlara dön</button>`;
+}
+function bdDur(){clearInterval(bdTT);bdTT=0;bdS=null;window.__bd=false}
+function bdBalik(yemId){
+  const y=yemler.find(x=>x.id===yemId)||yemler[1],w=y.oran;let s=w.reduce((a,b)=>a+b,0),q=Math.random()*s,i=0;
+  for(;i<w.length;i++){q-=w[i];if(q<0)break}i=Math.min(i,4);const n=nadirlik[i];
+  return{ad:n.balik[Math.floor(Math.random()*n.balik.length)],deger:n.deger,renk:n.renk,i};
+}
+function bdBagla(d,c){
+  bdDur();window.__bd=true;MZ.guncelle();
+  const coop=d.d_mod==='beraber';
+  if(coop&&!bdYem){bdYem={};yemler.forEach(y=>bdYem[y.id]=Math.min(10,bdStok(y)))}
+  const S=bdS={id:d.d_id,coop,sure:(Number(d.d_sure)||180)*1000,t0:performance.now()+Number(d.d_kalan_ms||0),faz:'bos',isirma:0,isirBit:0,sec:'',yem:coop?{...bdYem}:null,son:0,bitirGonder:false,bitti:false,rak:c.rak,feed:[],olayT:0,ilk:true};
+  if(coop)S.sec=(yemler.find(y=>S.yem[y.id]>0)||yemler[0]).id;
+  $('bdAt').onclick=bdTikla;
+  if($('bdBitir'))$('bdBitir').onclick=()=>{if(S.bitirGonder)return;S.bitirGonder=true;duCagri('balik_bitir',{p_id:S.id});bdDurum('Bitirdin. Arkadaşının bitirmesini bekliyoruz…')};
+  bdYemCiz();bdTT=setInterval(bdTick,120);bdTick();
+}
+function bdYemCiz(){
+  const S=bdS,k=$('bdYemSec');if(!S||!k)return;
+  k.replaceChildren(...yemler.map(y=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(S.sec===y.id));b.textContent=`${y.em} ×${S.yem[y.id]}`;b.onclick=()=>{if(S.faz==='bos'){S.sec=y.id;bdYemCiz()}};return b}));
+}
+const bdDurum=t=>{const e=$('bdDurum');if(e)e.textContent=t};
+function bdBob(s,kim){const e=$(kim||'bdBobBen');if(e)e.setAttribute('class','bob '+(s||''))}
+function bdBalon(ben,b){
+  const e=$(ben?'bdBalBen':'bdBalRak');if(!e)return;
+  e.innerHTML=`<span>${balikSvg(b.renk||'#9ee6df')}<b>${esc(b.ad)}</b> +${b.deger} 🪙</span>`;e.classList.remove('goster');void e.offsetWidth;e.classList.add('goster');
+}
+async function bdTikla(){
+  const S=bdS;if(!S)return;const now=performance.now();
+  if(S.faz==='bos'){
+    if(S.bitti)return;
+    if(S.coop){
+      if(!(S.yem[S.sec]>0)){const y=yemler.find(x=>S.yem[x.id]>0);if(!y)return;S.sec=y.id}
+      S.yem[S.sec]--;if(!kayit.admin)kayit.stok['y_'+S.sec]=Math.max(0,stok('y_'+S.sec)-1);sakla();bdYemCiz();
+    }
+    S.faz='bekle';S.isirma=now+(S.coop?2500+Math.random()*4000:2000+Math.random()*2500);bdBob('bek');MZ.su(.5);bdDurum('Olta suda… sabırla bekle.');
+  }else if(S.faz==='isir'){
+    S.faz='bos';bdBob('');
+    const b=bdBalik(S.coop?S.sec:'y2');let ok=false;
+    try{ok=(await bulutCagri('/rest/v1/rpc/balik_tut',{m:'POST',b:{p_id:S.id,p_balik:b.ad,p_deger:b.deger}}))===true}catch(e){}
+    if(ok){
+      bdBalon(true,b);MZ.su(1);bdDurum(`Tuttun: ${b.ad}!`+(S.coop?` +${b.deger} 🪙`:''));
+      if(S.coop){mPara(b.deger);kayit.balik[b.ad]=(kayit.balik[b.ad]||0)+1;sakla();paraYaz();xpEkle([2,3,5,10,15][b.i]||2,'🎣 '+nadirlik[b.i].ad+' balık')}
+    }else bdDurum('Balık kaçtı…');
+  }
+}
+function bdTick(){
+  const S=bdS;if(!S||$('duello').hidden||!$('bdAt')){bdDur();return}
+  const now=performance.now(),gec=now-S.t0;
+  if(!S.coop){const kal=Math.max(0,S.sure-gec);$('bdKalan').textContent='⏱ '+Math.floor(kal/60000)+':'+String(Math.floor(kal/1000)%60).padStart(2,'0');
+    if(kal<=0&&!S.bitti){S.bitti=true;S.faz='bos';bdBob('');bdDurum('Süre doldu! Sonuç hesaplanıyor…')}}
+  if(S.faz==='bekle'&&now>=S.isirma){S.faz='isir';S.isirBit=now+1800;bdBob('dip');MZ.su(.3);bdDurum('❗ Balık yakaladı! Çek!')}
+  else if(S.faz==='isir'&&now>S.isirBit){S.faz='bos';bdBob('');bdDurum('Kaçırdın, tekrar at.')}
+  const yem=S.coop?Object.values(S.yem).reduce((a,x)=>a+x,0):1;
+  if(S.coop&&yem===0&&S.faz==='bos'&&!S.bitirGonder){S.bitirGonder=true;duCagri('balik_bitir',{p_id:S.id});bdDurum('Yemlerin bitti. Arkadaşının bitirmesini bekliyoruz…')}
+  const b=$('bdAt');b.disabled=S.bitti||S.faz==='bekle'||(S.coop&&(S.bitirGonder||yem===0));
+  b.textContent=S.faz==='isir'?'🎣 ÇEK!':S.faz==='bekle'?'⏳ Bekleniyor…':'🎣 Oltayı at';b.classList.toggle('uyar',S.faz==='isir');
+}
+function bdGuncelle(d,c){
+  const S=bdS;if(!S||S.id!==d.d_id||!$('bdBenP'))return;
+  $('bdBenP').textContent=c.benP;$('bdRakP').textContent=c.rakP;
+  if(performance.now()-S.olayT>900){S.olayT=performance.now();bdOlayCek()}
+}
+async function bdOlayCek(){
+  const S=bdS;if(!S)return;
+  try{
+    const r=await bulutCagri('/rest/v1/rpc/balik_olaylar',{m:'POST',b:{p_id:S.id,p_son:S.son}});
+    if(bdS!==S||!Array.isArray(r))return;
+    r.forEach(o=>{
+      S.son=Math.max(S.son,Number(o.o_id));S.feed.unshift(o);
+      if(!o.o_ben&&Date.now()-new Date(o.o_zaman)<6000){const n=nadirlik.find(x=>x.balik.includes(o.o_balik))||nadirlik[0];bdBob('dip','bdBobRak');setTimeout(()=>bdBob('','bdBobRak'),900);bdBalon(false,{ad:o.o_balik,deger:o.o_deger,renk:n.renk});MZ.su(.6)}
+    });
+    S.feed=S.feed.slice(0,7);
+    const f=$('bdFeed');if(f)f.innerHTML=S.feed.map(o=>`<li>${o.o_ben?'Sen':esc(S.rak)}: ${esc(o.o_balik)} · ${o.o_deger} 🪙</li>`).join('');
+  }catch(e){}
+}
+/* ---- düello daveti (her ekranda) ---- */
+const duGor=new Set();
+function duDavetKontrol(){
+  if(!oturum)return;const me=oturum.id;
+  const d=arkDuelListe.find(x=>x.d_kime===me&&x.d_durum==='bekliyor'&&!duGor.has(x.d_id));if(!d)return;
+  duGor.add(d.d_id);if(!$('duello').hidden&&duId===d.d_id)return;duDavetGoster(d);
+}
+function duDavetGoster(d){
+  let e=$('duDavet');if(!e){e=document.createElement('div');e.id='duDavet';e.className='duDavet';document.body.appendChild(e)}
+  const oy=d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma':`🏁 Balık yarışı · ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik yarışı · ${d.d_bahis} 🪙 · ${d.d_hedef} puan`;
+  e.innerHTML=`<b>⚔️ ${esc(d.d_kimden_ad)} seni düelloya çağırıyor!</b><small>${esc(oy)}</small><div class="duIki"><button type="button" class="main" data-a="k">Kabul</button><button type="button" data-a="r">Reddet</button><button type="button" data-a="g">Gör</button></div>`;
+  e.hidden=false;e.classList.remove('in');void e.offsetWidth;e.classList.add('in');MZ.davet();
+  clearTimeout(e._t);e._t=setTimeout(()=>{e.hidden=true},40000);
+  e.onclick=async ev=>{
+    const a=ev.target.dataset&&ev.target.dataset.a;if(!a)return;
+    if(a==='r'){await duRedEt(d);e.hidden=true;canliGenel()}
+    else if(a==='k'){const h2=await duKabulEt(d);if(h2){bildirim(h2);return}e.hidden=true;duId=d.d_id;git('duello')}
+    else{e.hidden=true;duId=d.d_id;git('duello')}
+  };
+}
+
 /* ---- tema ---- */
 const TEMALAR=[{id:'',ad:'Varsayılan',em:'🌌',fiyat:0,elmas:0,on:'linear-gradient(#14133a,#35235e)',a:'Yıldızlı mor gece. Şu anki hali, bedava.'},
 {id:'yagmur',ad:'Yağmurlu gece',em:'🌧️',fiyat:2000,elmas:3,on:'linear-gradient(#070d18,#2a3c58)',a:'Karanlık gökyüzü, yağmur ve ara sıra şimşek.'},
 {id:'sakura',ad:'Sakura (Japonya)',em:'🌸',fiyat:3000,elmas:10,on:'linear-gradient(#e58bb0,#fde0ea)',a:'Japonya\'da pembe kiraz ağaçları, yaprak yağmuru.'},
+{id:'kar',ad:'Kar yağışı',em:'❄️',fiyat:3000,elmas:10,on:'linear-gradient(#1b2a44,#a9bfd8)',a:'Ay ışığında karlı çam ormanı, usulca yağan kar.'},
 {id:'bahar',ad:'Bahar mevsimi',em:'🌸',fiyat:1000,elmas:3,on:'linear-gradient(#3b8fd4,#cdeefb)',a:'Güneşli gökyüzü, yeşil kırlar ve çiçekler.'}];
 const BAHAR_SVG=(()=>{const cl=[[70,110,60,16],[120,98,36,12],[250,170,56,14],[300,158,34,11]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`).join('');
 const fl=[[40,612,'#f4b6c8'],[95,648,'#fff7e6'],[150,622,'#f6df8a'],[225,655,'#f4b6c8'],[285,632,'#fff7e6'],[350,664,'#f6df8a'],[125,680,'#ec9db6'],[325,606,'#ec9db6']].map(([x,y,c])=>`<path d="M${x} ${y} v12" stroke="#3d7a45" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/><circle cx="${x}" cy="${y}" r="1.3" fill="#e6a93a"/>`).join('');
@@ -3217,12 +3429,18 @@ const sol=[[150,300,34],[190,350,28],[110,330,30],[40,270,26],[90,390,24],[250,3
 const sag=[[330,470,28],[360,430,24],[290,430,26],[250,400,22],[340,520,22],[385,480,20],[300,380,18]];
 const cols=['#f4bfd1','#efa9c2','#f9d6e3','#e99bb7'];
 return '<svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" width="100%" height="100%"><defs><radialGradient id="gm"><stop offset="0" stop-color="#fff0f4" stop-opacity=".85"/><stop offset="1" stop-color="#fff0f4" stop-opacity="0"/></radialGradient><linearGradient id="kb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e1f24"/><stop offset=".5" stop-color="#4b3236"/><stop offset="1" stop-color="#2e1f24"/></linearGradient><linearGradient id="zm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b3c6"/><stop offset="1" stop-color="#c98aa3"/></linearGradient><filter id="yu"><feGaussianBlur stdDeviation="2.2"/></filter></defs><circle cx="300" cy="130" r="130" fill="url(#gm)"/><path d="M-10 700 Q20 520 60 420 Q90 340 150 300" stroke="url(#kb)" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M60 420 Q130 400 190 360 M80 380 Q40 330 20 270 M150 300 Q190 280 215 300" stroke="#3b2a2e" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M410 700 Q380 560 330 470 Q300 410 250 380" stroke="url(#kb)" stroke-width="20" fill="none" stroke-linecap="round"/><g filter="url(#yu)" opacity=".92">'+kume(sol,cols)+kume(sag,cols)+'</g><g opacity=".85">'+kume(sol.map(([x,y,r])=>[x+r*.3,y-r*.2,r*.45]),['#fde8ef'])+kume(sag.map(([x,y,r])=>[x-r*.3,y-r*.2,r*.45]),['#fde8ef'])+'</g><path d="M0 688 Q200 650 400 688 V700 H0Z" fill="url(#zm)"/></svg>'})();
+const KAR_SVG=(()=>{
+const cam=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -60 L-16 -28 H-8 L-22 0 H-10 L-26 34 H26 L10 0 H22 L8 -28 H16Z" fill="#1d3a40"/><path d="M0 -60 L-7 -42 L0 -46 L7 -42Z M-8 -28 L-14 -17 L-6 -20 L2 -17 L-2 -28Z M-10 0 L-17 12 L-8 8 L0 12 L-2 0Z" fill="#f4f8ff" opacity=".9"/><rect x="-3" y="34" width="6" height="8" fill="#3a2a22"/></g>`;
+return '<svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" width="100%" height="100%"><defs><radialGradient id="kg"><stop offset="0" stop-color="#eaf2ff" stop-opacity=".7"/><stop offset="1" stop-color="#eaf2ff" stop-opacity="0"/></radialGradient><linearGradient id="kz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fb"/><stop offset="1" stop-color="#c3d3e5"/></linearGradient></defs><circle cx="92" cy="96" r="110" fill="url(#kg)"/><circle cx="92" cy="96" r="22" fill="#f5f9ff"/>'+
+cam(40,560,.9)+cam(120,585,.7)+cam(330,555,1)+cam(375,590,.75)+cam(250,600,.6)+
+'<path d="M0 610 Q100 580 220 606 T400 596 V700 H0Z" fill="url(#kz)"/><path d="M0 660 Q120 632 250 656 T400 648 V700 H0Z" fill="#dce7f3"/></svg>'})();
+function karUret(){let s='';for(let i=0;i<34;i++){const b=2+Math.random()*4.5;s+=`<i class="kar" style="left:${Math.random()*100}%;width:${b}px;height:${b}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*18}s;opacity:${.55+Math.random()*.4}"></i>`}return s}
 function yaprakUret(){let s='';for(let i=0;i<14;i++)s+=`<i class="yaprak" style="left:${(i*4.7+Math.random()*6)%100}%;animation-duration:${16+Math.random()*10}s;animation-delay:${-Math.random()*22}s;transform-origin:center;width:${9+Math.random()*7}px;height:${7+Math.random()*5}px"></i>`;return s}
 function temaUygula(){
   const t=kayit.tema,k=$('temaKatman'),de=document.documentElement;
   if(t&&!TEMALAR.some(x=>x.id===t))kayit.tema='';
   if(kayit.tema)de.dataset.tema=kayit.tema;else delete de.dataset.tema;
-  const ic=kayit.tema==='yagmur'?'<div class="sis"></div><div class="yagYuz"></div><div class="yagYuz b"></div><div class="simsek"></div><div class="vinyet"></div>':kayit.tema==='bahar'?BAHAR_SVG:kayit.tema==='sakura'?SAKURA_SVG+yaprakUret():'';
+  const ic=kayit.tema==='yagmur'?'<div class="sis"></div><div class="yagYuz"></div><div class="yagYuz b"></div><div class="simsek"></div><div class="vinyet"></div>':kayit.tema==='bahar'?BAHAR_SVG:kayit.tema==='sakura'?SAKURA_SVG+yaprakUret():kayit.tema==='kar'?KAR_SVG+karUret():'';
   if(k.dataset.s!==kayit.tema){k.dataset.s=kayit.tema;k.innerHTML=ic}
   simsekKur();MZ.guncelle();
 }
@@ -3279,6 +3497,10 @@ const MZ=(()=>{
       const adim=()=>{if(sh.d)return;const a=A[k++%4];nota(sh.out,a[0]/2,'sine',.08,2.2,.1);a.forEach((f,i)=>sh.t.push(setTimeout(()=>{if(!sh.d&&ok())nota(sh.out,f*(i%2?1:2),'triangle',.05,1.5,.35)},200+i*260)));sh.t.push(setTimeout(adim,2500))};adim()},
     o_fal:sh=>{[146.8,220,293.7].forEach((f,i)=>osc(sh,f*(1+i*.0005),.016));const P=[587.3,659.3,698.5,880,987.8];
       don(sh,()=>nota(sh.out,sec(P),'sine',.05,4,.65),2800,3500);don(sh,()=>nota(sh.out,sec(P)*2,'sine',.015,3,.7),5000,5000)},
+    o_gol:sh=>{gur(sh,bufB,'lowpass',520,.5,.07);osc(sh,130.8,.012);osc(sh,196,.008);const P=[523.3,587.3,659.3,784,880];
+      don(sh,()=>{for(let i=0;i<3;i++)setTimeout(()=>{if(!sh.d&&ok())nota(sh.out,4300,'sine',.008,.08,0)},i*130)},1400,3000);don(sh,()=>nota(sh.out,sec(P),'triangle',.04,2.6,.45),4000,4500)},
+    kar:sh=>{const g=gur(sh,bufB,'lowpass',500,.5,.075);const lf=c.createOscillator(),lg=c.createGain();lf.frequency.value=.06;lg.gain.value=.04;lf.connect(lg);lg.connect(g.gain);lf.start();sh.s.push(lf);osc(sh,110,.014);osc(sh,164.8,.01);
+      const P=[1046.5,1174.7,1318.5,1568,1760,2093];let i=2;don(sh,()=>{i=Math.max(0,Math.min(P.length-1,i+sec([-2,-1,0,1,2])));nota(sh.out,P[i],'sine',.055,2.8,.65);nota(sh.out,P[i]*2,'sine',.012,1.6,.5)},1500,1800)},
     '':sh=>{[110,164.8,196,246.9].forEach((f,i)=>osc(sh,f*(1+i*.0007),.018));const P=[659.3,784,880,1046.5,1174.7];don(sh,()=>nota(sh.out,sec(P),'sine',.05,3.2,.5),2600,3800)},
     yagmur:sh=>{gur(sh,bufW,'bandpass',3200,.5,.085);gur(sh,bufW,'bandpass',1100,.4,.06);gur(sh,bufB,'lowpass',320,.5,.2);
       don(sh,()=>{const o=c.createOscillator(),e=c.createGain(),t=c.currentTime;o.type='sine';o.frequency.value=rnd(1800,3600);e.gain.setValueAtTime(.014,t);e.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(e);e.connect(sh.out);o.start(t);o.stop(t+.06)},110,260)},
@@ -3296,11 +3518,13 @@ const MZ=(()=>{
       const oz=document.documentElement.classList.contains('ozel')?window.__oz:'';
       const ister=kayit.muzik!==false&&oz!=='guvenlik'&&!document.documentElement.classList.contains('bakim')&&!document.hidden;
       if(!ister){dur();return}
-      const id=oz?'o_'+oz:(kayit.tema||'');if(sahne&&sahne.id===id)return;
+      const id=oz?'o_'+oz:(window.__bd?'o_gol':(kayit.tema||''));if(sahne&&sahne.id===id)return;
       dur();sahne=yeni(id);(SAHNE[id]||SAHNE[''])(sahne);
     },
     gok(gecikme){if(!ok()||!sahne||sahne.id!=='yagmur')return;const sh=sahne;
       setTimeout(()=>{if(sh!==sahne||!ok())return;const t=c.currentTime,s=c.createBufferSource();s.buffer=bufB;s.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(70,t+4);const e=c.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.95,t+.35);e.gain.linearRampToValueAtTime(.45,t+1.3);e.gain.exponentialRampToValueAtTime(.0001,t+4.6);s.connect(f);f.connect(e);e.connect(sh.out);s.start(t);s.stop(t+4.8)},(gecikme||1)*1000)},
+    su(v){if(!this.ac()||!ok())return;const t=c.currentTime,s=c.createBufferSource();s.buffer=bufW;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(300,t+.25);const e=c.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.18*(v||1),t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+.3);s.connect(f);f.connect(e);e.connect(master);s.start(t);s.stop(t+.35)},
+    davet(){if(!this.ac()||!ok())return;[880,1174.7,880,1174.7].forEach((f,i)=>setTimeout(()=>nota(master,f,'triangle',.14,.6,.2),i*160))},
     kazan(){if(!this.ac()||!ok())return;[523.3,659.3,784,1046.5].forEach((f,i)=>setTimeout(()=>{nota(master,f,'sine',.12,.5,.25);nota(master,f*2,'triangle',.04,.4,0)},i*110))}
   };
 })();
@@ -3380,7 +3604,7 @@ function ahDukkanCiz(){
 })();
 
 /* ---- maden ---- */
-const MB={toprak:{ad:'Toprak',em:'🟫',can:10,sat:25,renk:'#7a5233',nokta:''},tas:{ad:'Taş',em:'🪨',can:30,sat:150,renk:'#80879a',nokta:'#aab1c2'},bakir:{ad:'Bakır',em:'🟠',can:25,sat:125,renk:'#80879a',nokta:'#e0813a'},demir:{ad:'Demir',em:'⚪',can:30,sat:175,renk:'#80879a',nokta:'#efe6d6'},altin:{ad:'Altın',em:'🟡',can:40,sat:250,renk:'#80879a',nokta:'#ffd24a'},elmas:{ad:'Elmas',em:'💎',can:50,sat:0,renk:'#80879a',nokta:'#7ee8ff'}};
+const MB={toprak:{ad:'Toprak',em:'🟫',can:10,sat:30,renk:'#7a5233',nokta:''},tas:{ad:'Taş',em:'🪨',can:30,sat:180,renk:'#80879a',nokta:'#aab1c2'},bakir:{ad:'Bakır',em:'🟠',can:25,sat:150,renk:'#80879a',nokta:'#e0813a'},demir:{ad:'Demir',em:'⚪',can:30,sat:210,renk:'#80879a',nokta:'#efe6d6'},altin:{ad:'Altın',em:'🟡',can:40,sat:300,renk:'#80879a',nokta:'#ffd24a'},elmas:{ad:'Elmas',em:'💎',can:50,sat:0,renk:'#80879a',nokta:'#7ee8ff'}};
 const MK=[{id:'tas',ad:'Taş kazma',em:'🪨',can:30,fiyat:250,renk:'#aab1c2'},{id:'demir',ad:'Demir kazma',em:'⚙️',can:60,fiyat:500,renk:'#e6e9f2'},{id:'altin',ad:'Altın kazma',em:'🥇',can:90,fiyat:750,renk:'#ffd24a'},{id:'elmas',ad:'Elmas kazma',em:'💎',can:120,fiyat:1000,renk:'#7ee8ff'}];
 const MADEN=[null,{c:5,r:8,say:{toprak:20,tas:10,bakir:4,demir:2,altin:2,elmas:2},lv:5,odul:300,xp:10},{c:6,r:10,say:{toprak:27,tas:10,bakir:10,demir:5,altin:5,elmas:3},lv:8,odul:600,xp:15}];
 const MW=300,MH=400,MTOP=100;
