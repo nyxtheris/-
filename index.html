@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Deniz & Melis</title>
-<meta name="claude:search" content="Deniz ve Melis için arkadaşlık oyun sitesi. Karakter kimlikleri, hangimiz testi, durum tahmin oyunu, doğruluk cesaret kartları ve sevgi ölçer var. Gece temalı, çizgi film kafalı, renkli.">
+<title>Arkadaşlık oyun sitesi</title>
+<meta name="claude:search" content="Arkadaşlık oyun sitesi. Karakter kimlikleri, hangimiz testi, durum tahmin oyunu, doğruluk cesaret kartları ve sevgi ölçer var. Gece temalı, çizgi film kafalı, renkli.">
+<meta property="og:title" content="Arkadaşlık oyun sitesi"><meta property="og:type" content="website">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
 <style>
@@ -566,7 +567,7 @@ html:not(.arkadas) #sans>.iki{display:none}
 <div id="temaKatman" aria-hidden="true"></div>
 <div class="giris" id="giris" hidden>
   <form class="girisKutu" id="girisForm" autocomplete="on">
-    <h2>🎪 Oyun Odası</h2>
+    <h2>🎪 Ana Menü</h2>
     <p class="soft">Kullanıcı adın ve şifrenle gir. İlk kez mi geldin? Kullanıcı adı ve şifre yazıp <b>Kayıt ol</b>'a bas.</p>
     <input id="girisAd" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="16" placeholder="Kullanıcı adı">
     <input id="girisSifre" type="password" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)">
@@ -582,7 +583,7 @@ html:not(.arkadas) #sans>.iki{display:none}
   <div class="seviye" id="anaSeviye"></div>
   <div class="kafalar ya" id="anaKafa"></div>
   <h1 class="ya"><b>Deniz</b> &amp; <b>Melis</b></h1>
-  <h1 class="so">Oyun Odası</h1>
+  <h1 class="so">Ana Menü</h1>
   <p class="soft ya">Deniz çok yakışıklı, zeki ve kaslı 💪</p>
   <button type="button" id="hediye" class="hediye"></button>
   <button type="button" id="temaBtn" class="hediye temaBtn" data-git="tema">🎨 Tema</button>
@@ -2394,7 +2395,7 @@ function seviyeCiz(){
 const ARK_HASH='b5126d6e5942af0f164bc37b667e63ea221456484157a1def0eff8b8b749cda2';
 function modUygula(){
   document.documentElement.classList.toggle('arkadas',!!kayit.arkadas);
-  document.title=kayit.arkadas?'Deniz & Melis':'Oyun Odası';
+  document.title=kayit.arkadas?'Arkadaşlık oyun sitesi':'Ana Menü';
 }
 $('arkCik').onclick=()=>{kayit.arkadas=false;sakla();modUygula();anaGuncelle();profilCiz()};
 $('kapiBtn').onclick=()=>git('kapi');
@@ -3801,23 +3802,23 @@ function zrSoz(a){
   const l=[...ZR_SOZ[a],...(ek[a]||[])];return l[Math.floor(Math.random()*l.length)];
 }
 function zrKarakter(a,son,oz){
-  const D=!!kayit.arkadas,sac=D?'#7a4a2b':'#2b2230',hl=D?'#b07c52':'#6b5a80',gz=D?'#3f9d5a':'#7b5a2a',ck=D?'#25252d':'#1f3558',yk=D?'#34343f':'#2c4a78',ten='#f8caa0',gol='#e6b94a';
+  const D=!!kayit.arkadas,sac='#7a4a2b',hl='#a8754b',gz='#3f9d5a',bk='#4d2c18',ck=D?'#25252d':'#1f3558',yk=D?'#34343f':'#2c4a78',ten='#f8caa0',gol='#e6b94a';
   const sal=son==='bay'?0:oz==='sert'?.5:oz&&oz!=='barmen'?1.6:[0,1.6,3.4,6,9][a];
   const gozC=(x,y)=>{
     if(son==='bay')return `<path d="M${x-6} ${y-5}l12 10M${x+6} ${y-5}l-12 10" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/>`;
     if(son==='kus')return `<path d="M${x-8} ${y-2}l16 4M${x-8} ${y+5}l16 -4" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/>`;
     let ry=[6,5.6,5,4.6,6.4][a],kay=(a===3?(x<120?2.6:-2.6):a===2?1:0),lid=[0,0,2.8,4.2,0][a];if(oz&&oz!=='barmen'){kay=0;lid=oz==='sert'?3.2:0;ry=oz==='sert'?5.2:oz==='saf'?7.6:7.2}
-    return `<ellipse cx="${x}" cy="${y}" rx="9.2" ry="${ry}" fill="#fff"/><circle cx="${x+kay}" cy="${y+(a>=2?1:0)}" r="${a===4?3.6:4.9}" fill="${gz}"/><circle cx="${x+kay}" cy="${y+(a>=2?1:0)}" r="${a===4?1.4:2.3}" fill="#17100c"/><circle cx="${x+kay+1.8}" cy="${y-1.6}" r="1.4" fill="#fff"/>${oz==="saf"?`<circle cx="${x+kay-1.6}" cy="${y+1.6}" r="1" fill="#fff"/>`:""}${lid?`<path d="M${x-9.4} ${y}a9.4 ${lid+3} 0 0 1 18.8 0z" fill="${ten}"/>`:''}<path d="M${x-10} ${y-ry+.6}q10 -${a===0?4:2} 20 0" stroke="#2a1a14" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+    return `<ellipse cx="${x}" cy="${y}" rx="9.2" ry="${ry}" fill="#fff"/><circle cx="${x+kay}" cy="${y+(a>=2?1:0)}" r="${a===4?3.9:5.3}" fill="${gz}"/><circle cx="${x+kay}" cy="${y+(a>=2?1:0)}" r="${a===4?3:4.1}" fill="#6fcf8a" opacity=".55"/><circle cx="${x+kay}" cy="${y+(a>=2?1:0)}" r="${a===4?1.4:2.3}" fill="#17100c"/><circle cx="${x+kay+1.8}" cy="${y-1.6}" r="1.4" fill="#fff"/>${oz==="saf"?`<circle cx="${x+kay-1.6}" cy="${y+1.6}" r="1" fill="#fff"/>`:""}${lid?`<path d="M${x-9.4} ${y}a9.4 ${lid+3} 0 0 1 18.8 0z" fill="${ten}"/>`:''}<path d="M${x-10} ${y-ry+.6}q10 -${a===0?4:2} 20 0" stroke="#2a1a14" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
   };
-  const kas=oz==='sert'?`<path d="M86 86Q100 90 116 95" stroke="${sac}" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="M124 95Q140 90 154 86" stroke="${sac}" stroke-width="6.4" fill="none" stroke-linecap="round"/>`
-    :oz==='saf'?`<path d="M90 87Q101 80 114 86" stroke="${sac}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M126 86Q139 80 152 87" stroke="${sac}" stroke-width="5" fill="none" stroke-linecap="round"/>`
-    :oz==='masum'?`<path d="M90 91Q101 89 114 82" stroke="${sac}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M126 82Q139 89 152 91" stroke="${sac}" stroke-width="5" fill="none" stroke-linecap="round"/>`
-    :son?'<path d="M88 90q13 -2 27 4M125 94q13 -6 27 -4" stroke="'+sac+'" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
-    :[`<path d="M88 91Q101 84 115 89" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 87Q139 76 153 84" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
-      `<path d="M88 91Q101 85 115 90" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 89Q139 79 153 86" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
-      `<path d="M88 92Q101 88 115 92" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 92Q139 88 153 92" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
-      `<path d="M88 94Q101 94 115 86" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 86Q139 94 153 94" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
-      `<path d="M88 95Q101 96 115 85" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 85Q139 96 153 95" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`][a];
+  const kas=oz==='sert'?`<path d="M86 86Q100 90 116 95" stroke="${bk}" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="M124 95Q140 90 154 86" stroke="${bk}" stroke-width="6.4" fill="none" stroke-linecap="round"/>`
+    :oz==='saf'?`<path d="M90 87Q101 80 114 86" stroke="${bk}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M126 86Q139 80 152 87" stroke="${bk}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    :oz==='masum'?`<path d="M90 91Q101 89 114 82" stroke="${bk}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M126 82Q139 89 152 91" stroke="${bk}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    :son?'<path d="M88 90q13 -2 27 4M125 94q13 -6 27 -4" stroke="'+bk+'" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+    :[`<path d="M88 91Q101 84 115 89" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 87Q139 76 153 84" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
+      `<path d="M88 91Q101 85 115 90" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 89Q139 79 153 86" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
+      `<path d="M88 92Q101 88 115 92" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 92Q139 88 153 92" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
+      `<path d="M88 94Q101 94 115 86" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 86Q139 94 153 94" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
+      `<path d="M88 95Q101 96 115 85" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 85Q139 96 153 95" stroke="${bk}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`][a];
   const agiz=oz==='sert'?`<path d="M106 148Q120 145 134 149" stroke="#8a3d42" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M134 149q5 0 7 -6" stroke="#8a3d42" stroke-width="3" fill="none" stroke-linecap="round"/>`
     :oz==='saf'?`<path d="M107 143Q120 156 133 143" stroke="#8a3d42" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
     :oz==='masum'?`<path d="M108 147Q120 140 132 147" stroke="#8a3d42" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="120" cy="150" rx="3.4" ry="2.4" fill="#e87a8c"/>`
@@ -3836,18 +3837,15 @@ function zrKarakter(a,son,oz){
   <path d="M92 180L112 238L80 250H50C54 212 70 192 92 180zM148 180L128 238L160 250H190C186 212 170 192 148 180z" fill="${yk}"/>
   <path d="M96 180L120 236L144 180z" fill="#efe9dc"/><path d="M96 180Q120 200 144 180L120 236z" fill="#d8d0c0" opacity=".55"/>
   <path d="M100 186Q120 216 140 186" stroke="${gol}" stroke-width="2.6" fill="none"/><circle cx="120" cy="212" r="4" fill="${gol}"/>`}
-  <path d="M100 146V184Q120 198 140 184V146z" fill="#e9b88a"/><path d="M100 168Q120 182 140 168V176Q120 190 100 178z" fill="#0002"/>
-  <g class="zrBas"><ellipse cx="75" cy="114" rx="7" ry="12" fill="#f0bd92"/><ellipse cx="165" cy="114" rx="7" ry="12" fill="#f0bd92"/>
-  <path d="M77 92C77 66 97 54 120 54S163 66 163 92V124Q160 150 140 162Q130 168 120 168Q110 168 100 162Q80 150 77 124z" fill="${ten}"/>
-  <path d="M82 124Q88 152 108 162Q120 167 132 162Q152 152 158 124Q148 148 120 150Q92 148 82 124z" fill="${sac}" opacity=".2"/>
-  <path d="M77 92C77 66 97 54 120 54S163 66 163 92V124Q160 150 140 162Q130 168 120 168Q110 168 100 162Q80 150 77 124z" fill="#8fc96b" opacity="${yesil}"/>
+  <path d="M100 146V184Q120 198 140 184V146z" fill="#e9b88a"/><path d="M100 161Q120 175 140 161V169Q120 183 100 171z" fill="#0002"/>
+  <g class="zrBas"><g transform="translate(46.3 25.7) scale(1.2286)"><path d="M24 34C10 48 15 68 14 80q-1 7-5 12 10 2 16-4l2 10 10-14h46l10 14 2-10q6 6 16 4-4-5-5-12c-1-12 4-32-10-46z" fill="${sac}"/></g><ellipse cx="75" cy="114" rx="7" ry="12" fill="#f0bd92"/><ellipse cx="165" cy="114" rx="7" ry="12" fill="#f0bd92"/>
+  <path d="M77 92C77 66 97 54 120 54S163 66 163 92V122Q162 142 144 154Q133 161 120 161Q107 161 96 154Q78 142 77 122z" fill="${ten}"/>
+  <path d="M77 92C77 66 97 54 120 54S163 66 163 92V122Q162 142 144 154Q133 161 120 161Q107 161 96 154Q78 142 77 122z" fill="#8fc96b" opacity="${yesil}"/>
   <ellipse cx="92" cy="124" rx="10" ry="6" fill="#ff5d5d" opacity="${kiz}"/><ellipse cx="148" cy="124" rx="10" ry="6" fill="#ff5d5d" opacity="${kiz}"/>
   <path d="M120 104Q115 122 111 127Q120 131 129 127" stroke="#d9a07a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  ${gozC(102,101)}${gozC(138,101)}${kas}${agiz}${ter}
-  <path d="M72 106C60 64 88 34 122 32C156 30 182 58 168 106C167 88 160 74 150 66C138 76 114 74 100 64C88 74 78 88 72 106z" fill="${sac}"/>
-  <path d="M82 70C86 42 120 26 152 38C172 46 178 64 168 86C162 68 152 58 136 54C120 48 98 52 82 70z" fill="${sac}"/>
-  <path d="M96 52Q118 38 144 46M110 44Q132 36 156 50M88 66Q96 58 106 54" stroke="${hl}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-  <path d="M72 100v18M168 100v18" stroke="${sac}" stroke-width="7" stroke-linecap="round"/>${dag}</g></g>`;
+  ${gozC(102,101)}${gozC(138,101)}${kas}<g transform="translate(0 -6)">${agiz}</g>${ter}
+<g transform="translate(46.3 25.7) scale(1.2286)"><path d="M21 68C8 48 10 20 34 9 46-1 66-2 76 6c18 0 31 18 30 38q0 14-7 26 0-16-6-24l-1 9C88 40 78 32 70 29q6 10 2 19-2 6-9 8 5-8 1-16-3 8-13 12 4-6 3-11C46 49 37 52 29 51q-6 6-5 21z" fill="${sac}"/><path d="M36 18q14-12 34-8M80 16q14 6 18 20" stroke="${hl}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+  ${dag}</g></g>`;
 }
 const ZR_SAHNE=`<svg id="zrSvg" viewBox="0 0 360 300" role="img" aria-label="Bar"><defs><linearGradient id="zb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a2e"/><stop offset="1" stop-color="#4a2a30"/></linearGradient><radialGradient id="zb2"><stop offset="0" stop-color="#ffd58a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient><linearGradient id="zb3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6234"/><stop offset="1" stop-color="#5c3a1e"/></linearGradient></defs>
 <rect width="360" height="300" fill="url(#zb1)"/><circle cx="60" cy="40" r="70" fill="url(#zb2)"/><circle cx="310" cy="50" r="60" fill="url(#zb2)"/>
@@ -3970,7 +3968,7 @@ function zrBitir(){
 function zrTick(){const S=zrS;if(!S||!$('zrKutu')||$('duello').hidden){zrDur();return}if(!S.anim&&S.doc&&!S.kuyruk.length)zrDurumCiz()}
 $('dbSahne').innerHTML=ZR_SAHNE.replace(/id="zr(\w+)"/g,'id="db$1"');
 /* ---- Deniz'in Barı (arkadaş modu) ---- */
-const DB_HAL=['Normal Deniz','Saf Deniz 🥺','Sivri dilli Deniz 😏','Açık sözlü Deniz 😇'];
+const DB_HAL=['Ayık Deniz','1 bira içmiş Deniz 🍺','2 bira içmiş Deniz 🍺🍺','3 bira içmiş Deniz 🍺🍺🍺'];
 const DB_OZ=['','saf','sert','masum'];
 const DB_SOZ=[
 {laf:['Buyur, dinliyorum. Ne var ne yok?','Bir şey mi soracaktın? Çekinme, buradayım.','Bugün nasıl gidiyor? Yüzünden anlarım, anlat bakalım.','Sakin ol, acele yok. Oturalım, konuşalım.','Ben Deniz’im. Her derde deva olamam ama dinlerim.','Hayat kısa ama sohbet uzun olur. Devam et.','Bak, buradan bakınca her şey daha kolay görünüyor.','Bir şey içmeden de güzel konuşuruz, ama içersek daha eğlenceli olur 😎'],
@@ -4000,7 +3998,7 @@ function dbHal(){const h=Number(kayit.denizHal)||0;return h>=0&&h<=3?h:0}
 function dbCiz(){
   const h=dbHal();
   $('dbKarSvg').innerHTML=zrKarakter(h===0?0:1,'',DB_OZ[h]);
-  $('dbDurum').textContent=`${DB_HAL[h]} · 🍺 ${h}/3`;
+  $('dbDurum').textContent=DB_HAL[h];
   $('dbBira').hidden=h>=3;$('dbAyilt').hidden=h<3;
   paraYaz();
 }
