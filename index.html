@@ -221,6 +221,37 @@ html[data-tema="kar"]:not(.ozel):not(.bakim) #anaSeviye,html[data-tema="kar"]:no
 .kwSira{text-align:center;font-weight:600}
 .kwJoker{display:flex;gap:6px}.kwJoker button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;font-size:.9rem}.kwJoker button small{font-weight:700;color:var(--gold)}.kwJoker button:disabled{opacity:.5}
 .kwGir.yanlis input{animation:kwSal .3s}@keyframes kwSal{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.zrSahne{position:relative;border-radius:14px;overflow:hidden;background:#2a1a2e}.zrSahne svg{display:block;width:100%;height:auto}
+.zrSal{animation:zrSalla 2.6s ease-in-out infinite;transform-origin:120px 245px}
+@keyframes zrSalla{0%,100%{transform:rotate(calc(var(--sal) * -1deg))}50%{transform:rotate(calc(var(--sal) * 1deg))}}
+@keyframes zrIc{0%{transform:translate(300px,238px) rotate(0)}40%{transform:translate(186px,150px) rotate(0)}65%{transform:translate(186px,150px) rotate(-52deg)}100%{transform:translate(300px,238px) rotate(0)}}
+#zrMug{transform:translate(300px,238px)}
+@keyframes zrDam{from{transform:translateY(0);opacity:1}to{transform:translateY(34px);opacity:.3}}.zrDam{animation:zrDam .9s ease-in infinite}
+@keyframes zrDon{from{transform:translateX(-6px)}to{transform:translateX(6px)}}.zrDon{animation:zrDon 1s ease-in-out infinite alternate}
+.zrSoz{position:absolute;left:10px;right:10px;top:10px;padding:8px 12px;border-radius:14px;background:#fffffff0;color:#241a30;font-weight:600;font-size:.9rem;box-shadow:0 2px 10px #0006}
+.zrSoz[hidden]{display:none}
+.zrZar{position:absolute;right:12px;bottom:14px;font-size:3.6rem;line-height:1;filter:drop-shadow(0 3px 4px #0008);color:#fff}.zrZar[hidden]{display:none}.zrZar.at{animation:zrSal2 .3s linear infinite}@keyframes zrSal2{50%{transform:rotate(18deg) translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.zrSal,.zrDam,.zrDon,.zrZar.at{animation:none}}
+#dbMug{transform:translate(300px,238px)}
+.dbKonus{position:relative;margin:10px 0;padding:12px 14px;border-radius:14px;background:#ffffff1c;min-height:70px;max-height:34vh;overflow-y:auto;line-height:1.5;font-weight:500}
+.dbKonus.gel{animation:dbGel .35s ease-out}@keyframes dbGel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dbEylem{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.dbEylem button{padding:10px;border-radius:12px;font-weight:700}
+.dbDugme{display:flex;gap:8px;margin:8px 0}.dbDugme .main{flex:1}
+.bufCip{position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:55;padding:5px 10px;border-radius:999px;background:#3a2142e6;color:#ffe9a8;font-weight:700;font-size:.8rem;border:1px solid #ffffff33;pointer-events:none}.bufCip[hidden]{display:none}
+html.ozel .bufCip{display:none}
+.bgKart{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:16px;background:#ffffff18;color:inherit;border:1px solid #ffffff2a;text-align:center;width:100%;margin-bottom:10px}
+.bgKart svg{width:140px;height:auto;border-radius:12px;background:#2a1a2e}
+.bgKart b{font-size:1.1rem}.bgKart small{opacity:.8}
+.bmRaf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bmSise{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;background:#00000030;color:inherit;border:1px solid #ffffff22;font-size:.7rem;min-width:0}
+.bmSise b{font-size:.72rem;line-height:1.1;text-align:center}.bmSise small{opacity:.75;font-size:.62rem}.bmFiyat{font-weight:800;color:#ffd77a}
+.bmSlot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.bmSlotB{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:12px;background:#ffffff14;color:inherit;border:2px dashed #ffffff44;min-height:70px}.bmSlotB.dolu{border-style:solid;border-color:#ffd77a}
+.bmAktif ul{margin:4px 0;padding-left:18px}
+.bmShaker{position:absolute;right:20px;bottom:20px;font-size:3.2rem;filter:drop-shadow(0 3px 4px #0008)}.bmShaker[hidden]{display:none}.bmShaker.sal{animation:bmSal .25s linear infinite}
+@keyframes bmSal{0%,100%{transform:rotate(-18deg) translateY(0)}50%{transform:rotate(18deg) translateY(-10px)}}
+#bmMug{transform:translate(300px,238px)}
 .bdCubuk{position:relative;height:26px;margin:8px 0;border-radius:13px;background:#00000050;overflow:hidden;border:1px solid #ffffff30}
 .bdCubuk[hidden]{display:none}
 #bdYesil{position:absolute;top:0;bottom:0;background:#4cd37b99;border-left:2px solid #7dffa8;border-right:2px solid #7dffa8}
@@ -565,12 +596,13 @@ html:not(.arkadas) #sans>.iki{display:none}
     <button type="button" class="kutu" data-git="orman" style="background:var(--mint)"><span class="resim">🌲</span><strong>Orman</strong><small>Göl, kulübeler ve daha fazlası</small></button>
     <button type="button" class="kutu" data-git="maden" style="background:var(--sea)"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="8" fill="#2a2f66"/><path d="M0 70 V34 Q30 8 60 8 Q90 8 120 34 V70Z" fill="#6c4629"/><path d="M28 70 V40 Q60 14 92 40 V70Z" fill="#120d10"/><path d="M28 70 V40 M92 70 V40 M24 46 H96" stroke="#a6743c" stroke-width="4"/><circle cx="60" cy="56" r="6" fill="#ffd24a"/><circle cx="44" cy="62" r="3" fill="#8fe3ff"/><circle cx="78" cy="60" r="3" fill="#c9a7ff"/></svg></span><strong>Maden</strong><small>Kazı izni bekleniyor</small></button>
     <button type="button" class="kutu" data-git="ahir" style="background:var(--lila)"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="8" fill="#7ec3e6"/><rect y="52" width="120" height="18" fill="#58a14e"/><path d="M14 54 V28 L60 6 L106 28 V54Z" fill="#b5382e"/><path d="M14 28 L60 6 L106 28" fill="none" stroke="#f2e8d5" stroke-width="3"/><rect x="42" y="30" width="36" height="24" fill="#8a2a22" stroke="#f2e8d5" stroke-width="3"/><path d="M42 30 L78 54 M78 30 L42 54" stroke="#f2e8d5" stroke-width="3"/><circle cx="60" cy="20" r="4" fill="#f2e8d5"/></svg></span><strong>Ahırım</strong><small>Hayvan bölmeleri</small></button>
+    <button type="button" class="kutu ya" data-git="barGiris" style="background:#3a2142"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="8" fill="#2a1a2e"/><rect y="50" width="120" height="20" fill="#8a5630"/><rect x="14" y="14" width="8" height="22" rx="2" fill="#3f9d5a"/><rect x="26" y="14" width="8" height="22" rx="2" fill="#c8862a"/><circle cx="68" cy="30" r="13" fill="#f8caa0"/><path d="M54 28C52 14 66 10 74 12 84 14 84 24 82 30 78 22 66 20 54 28z" fill="#7a4a2b"/><path d="M50 52C52 42 60 40 68 40S84 42 86 52z" fill="#25252d"/><path d="M96 38h14l-1 14H97z" fill="#f5c04a" stroke="#a86a1a" stroke-width="1.5"/><path d="M96 38h14v5H96z" fill="#fff6dc"/></svg></span><strong>Deniz’in Barı</strong><small>Bira ısmarla, sohbet et</small></button>
   </nav>
   <button type="button" id="postaBtn" class="posta" data-git="posta" aria-label="Bildirimler">✉️<i id="postaNokta" hidden></i></button>
   <button type="button" id="admBtn" class="adm" aria-label="Yönetici girişi, tehlikeli alan">☢</button>
   <button type="button" id="kapiBtn" class="kapiBtn" aria-label="Kapı deliği"><span></span></button>
   <button type="button" id="arkCik" class="arkCik">🚪 Arkadaş modundan çık</button>
-  <p class="imza">Sitemin tüm hakları <span class="ya">Deniz'in cebinde</span><span class="so">cebimde</span> saklıdır~<br>0.6 Sürüm - 2026</p>
+  <p class="imza">Sitemin tüm hakları <span class="ya">Deniz'in cebinde</span><span class="so">cebimde</span> saklıdır~<br>0.7 Sürüm - 2026</p>
 </div>
 
 <div class="ekran" id="kimlik" hidden>
@@ -832,6 +864,36 @@ html:not(.arkadas) #sans>.iki{display:none}
   <div class="temaListe" id="temaListe"></div>
 </div>
 
+<div class="bufCip" id="bufCip" hidden></div>
+<div class="ekran" id="barGiris" hidden>
+  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <h2>🍺 Deniz’in Barı</h2>
+  <p class="soft" style="text-align:center">Bu gece kimle takılmak istersin?</p>
+  <button type="button" class="bgKart" data-git="denizBar"><svg id="bgSarhos" viewBox="0 0 240 250" aria-hidden="true"></svg><b>Sarhoş Deniz</b><small>Bira ısmarla, sohbet et, tavsiye ve masal dinle</small></button>
+  <button type="button" class="bgKart" data-git="barmen"><svg id="bgBarmen" viewBox="0 0 240 250" aria-hidden="true"></svg><b>Barmen Deniz</b><small>Karışım hazırlat, süreli güçler kazan</small></button>
+</div>
+<div class="ekran" id="barmen" hidden>
+  <button type="button" class="geri" data-git="barGiris">← Bar</button>
+  <h2>🍸 Barmen Deniz</h2>
+  <p class="paraYazi big2"></p>
+  <div class="zrSahne" id="bmSahne"></div>
+  <div class="dbKonus" id="bmSoz" aria-live="polite"></div>
+  <h3>Arka raf</h3><div class="bmRaf" id="bmRaf"></div>
+  <h3>Karışımın</h3><div class="bmSlot" id="bmSlot"></div>
+  <p class="soft" id="bmOzet"></p>
+  <button type="button" class="main" id="bmKaris" disabled>🍸 Karıştır</button>
+  <div class="bmAktif" id="bmAktif"></div>
+</div>
+<div class="ekran" id="denizBar" hidden>
+  <button type="button" class="geri" data-git="barGiris">← Bar</button>
+  <h2>🍺 Deniz’in Barı</h2>
+  <p class="paraYazi big2"></p>
+  <div class="zrSahne" id="dbSahne"></div>
+  <p class="kwSira" id="dbDurum"></p>
+  <div class="dbKonus" id="dbSoz" aria-live="polite"></div>
+  <div class="dbDugme"><button type="button" class="main" id="dbBira">🍺 Bira içir (100 🪙)</button><button type="button" class="main" id="dbAyilt" hidden>☕ Ayılt (100 🪙)</button></div>
+  <div class="dbEylem"><button type="button" data-e="laf">💬 Konuş</button><button type="button" data-e="tav">💡 Tavsiye</button><button type="button" data-e="saka">😂 Şaka</button><button type="button" data-e="masal">📖 Masal</button></div>
+</div>
 <div class="ekran" id="ahir" hidden>
   <button type="button" class="geri" data-git="ana">← Ana menü</button>
   <h2>Ahırım</h2>
@@ -930,6 +992,7 @@ html:not(.arkadas) #sans>.iki{display:none}
       <button type="button" id="dsOyunMat" class="hayvanKart genis" aria-pressed="true"><span style="font-size:2rem">🧮</span><b>Matematik yarışı</b><small>4 işlem sorusu · ilk doğru yazan puanı alır</small></button>
       <button type="button" id="dsOyunBal" class="hayvanKart genis" aria-pressed="false"><span style="font-size:2rem">🎣</span><b>Balık düellosu</b><small>Beraber balık tut ya da yarış yap</small></button>
       <button type="button" id="dsOyunKel" class="hayvanKart genis" aria-pressed="false"><span style="font-size:2rem">📝</span><b>Kelime savaşı</b><small>Konuya uygun kelimeler yaz · 15 saniye · 2 tur · jokerli</small></button>
+      <button type="button" id="dsOyunZar" class="hayvanKart genis" aria-pressed="false"><span style="font-size:2rem">🍺</span><b>Zar ve Bira</b><small id="dsZarKucuk"></small></button>
       <button type="button" class="hayvanKart kilitli" disabled><span style="font-size:1.6rem">✂️</span><b>Taş-kâğıt-makas</b><small>Yakında</small></button>
     </div>
   </div>
@@ -941,6 +1004,15 @@ html:not(.arkadas) #sans>.iki{display:none}
     <input id="dkBahis" class="ayarGiris" type="number" inputmode="numeric" min="0" placeholder="Kendi bahsin (🪙)">
     <button type="button" class="main" id="dkBtn">📝 Davet gönder</button>
     <p class="soft" id="dkNot" aria-live="polite"></p>
+  </div>
+  <div class="panel" id="dsZarPanel" hidden>
+    <h3>🍺 Zar ve Bira</h3>
+    <p class="soft" id="dzAciklama"></p>
+    <h3>Bahis</h3>
+    <div class="chipler" id="dzBahisChip"><button type="button" data-v="0">0</button><button type="button" data-v="50">50</button><button type="button" data-v="200">200</button><button type="button" data-v="500">500</button><button type="button" data-v="1000">1000</button></div>
+    <input id="dzBahis" class="ayarGiris" type="number" inputmode="numeric" min="0" placeholder="Kendi bahsin (🪙)">
+    <button type="button" class="main" id="dzBtn">🍺 Davet gönder</button>
+    <p class="soft" id="dzNot" aria-live="polite"></p>
   </div>
   <div class="panel" id="dsBalikPanel" hidden>
     <h3>🎣 Balık düellosu</h3>
@@ -1278,12 +1350,12 @@ function govde(kim,hal='normal',selam=true,giyim){
 }
 
 /* gezinme */
-const ekranlar=['ana','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','sohbet','duelloSec','duello','maden','ahir','tema'];
+const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','sohbet','duelloSec','duello','maden','ahir','tema'];
 let kumarIzin=false;
-function goster(ad){try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}
+function goster(ad){try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
   document.documentElement.classList.toggle('ozel',['kapi','guvenlik','sans','fal'].includes(ad));window.__oz=ad;MZ.guncelle();
   falTemizle();canliDur();madenDur();ahDur();bdDur();window.__bd=false;
-  if(!kayit.arkadas&&['kimlik','test','durum','kart'].includes(ad))ad='ana';
+  if(!kayit.arkadas&&['kimlik','test','durum','kart','denizBar','barGiris','barmen'].includes(ad))ad='ana';
   if(BAKIM&&!(ad==='sans'&&kumarIzin))ad='ana';
   if(ad!=='sans')kumarIzin=false;
   if(BAKIM){document.documentElement.classList.toggle('kumarHarap',ad==='sans');if(window.__kPlan)window.__kPlan()}
@@ -1294,6 +1366,9 @@ function goster(ad){try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e
   if(ad==='tema')temaCiz();
   if(ad==='maden')madenAc();
   if(ad==='ahir')ahAc();
+  if(ad==='denizBar')dbAc();
+  if(ad==='barGiris')bgAc();
+  if(ad==='barmen')bmAc();
   document.body.className='';
   durdur();
   clearInterval(tik);tik=null;
@@ -2300,7 +2375,7 @@ function xpEfekt(n,neden){
   ['anaSeviye','profilSeviye'].forEach(id=>{const b=document.getElementById(id);if(b){b.classList.remove('xpParla');void b.offsetWidth;b.classList.add('xpParla')}});
 }
 function xpEkle(n,neden){
-  if(!(n>0))return;
+  if(!(n>0))return;if(bufAktif('xp'))n*=2;
   kayit.xp=(kayit.xp||0)+n;xpEfekt(n,neden);seviyeOdulVer();sakla();seviyeCiz();
 }
 function seviyeCiz(){
@@ -2768,6 +2843,7 @@ function oyna(t){
 function vurdu(){
   const od=yemler.find(y=>y.id===secYem).oran;let r=Math.random()*100;const oi=od.findIndex(o=>(r-=o)<0),n=nadirlik[oi<0?0:oi];
   av={n,iyi:0,kotu:0,x:-50,p:0,t0:null};bekleme=null;
+  if(bufKullan('balik')){av.iyi=n.vurus;$('balikYazi').textContent='🍸 Olta Tılsımı!';return yakaladi()}
   $('cubuk').hidden=false;$('goller').classList.add('vurdu');
   yeniAlan();yuz('zor');dugme('Çek!');durumYaz('Bir şey vurdu!');
   kare=requestAnimationFrame(oyna);
@@ -3099,7 +3175,7 @@ function arkDuelCiz(){
   const me=oturum&&oturum.id,acik=arkDuelListe.filter(d=>['bekliyor','kabul','oynuyor'].includes(d.d_durum));
   $('arkDuelB').hidden=!acik.length;
   $('arkDuel').innerHTML=acik.map(d=>{
-    const ben=d.d_kimden===me,rak=ben?d.d_kime_ad:d.d_kimden_ad,bil=d.d_oyun==='kelime'?`📝 Kelime savaşı · ${d.d_bahis} 🪙`:d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma':`🏁 Balık yarışı · ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik · ${d.d_bahis} 🪙 · ${d.d_hedef} puan`;
+    const ben=d.d_kimden===me,rak=ben?d.d_kime_ad:d.d_kimden_ad,bil=d.d_oyun==='zar'?`🍺 Zar ve Bira · ${d.d_bahis} 🪙`:d.d_oyun==='kelime'?`📝 Kelime savaşı · ${d.d_bahis} 🪙`:d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma':`🏁 Balık yarışı · ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik · ${d.d_bahis} 🪙 · ${d.d_hedef} puan`;
     const dg=d.d_durum==='bekliyor'?(ben?`<button type="button" data-act="duGir" data-did="${d.d_id}">Gör</button>`:`<button type="button" class="main" data-act="duKabul" data-did="${d.d_id}">Kabul</button><button type="button" data-act="duRed" data-did="${d.d_id}">Reddet</button>`):`<button type="button" class="main" data-act="duGir" data-did="${d.d_id}">Katıl</button>`;
     return `<div class="arkSatir"><b>${esc(rak)}<small>${bil}</small></b>${dg}</div>`}).join('');
 }
@@ -3208,10 +3284,12 @@ $('dsBahis').oninput=()=>{dsBahis=Math.max(0,Math.floor(Number($('dsBahis').valu
 $('dsHedef').oninput=()=>{dsHedef=Math.floor(Number($('dsHedef').value))||0;dsCiz(false)};
 $('dsGeri').onclick=()=>git(dsDon||'arkadaslar');
 /* balık düellosu kurulumu */
-let dsOyun='matematik',dbMod='beraber',dbBahis=0,dbDk=3,dkBahis=0;
+let dsOyun='matematik',dbMod='beraber',dbBahis=0,dbDk=3,dkBahis=0,dzBahis=0;
 function dsOyunCiz(){
   $('dsOyunMat').setAttribute('aria-pressed',String(dsOyun==='matematik'));$('dsOyunBal').setAttribute('aria-pressed',String(dsOyun==='balik'));
-  $('dsMatPanel').hidden=dsOyun!=='matematik';$('dsBalikPanel').hidden=dsOyun!=='balik';$('dsKelPanel').hidden=dsOyun!=='kelime';$('dsOyunKel').setAttribute('aria-pressed',String(dsOyun==='kelime'));
+  $('dsMatPanel').hidden=dsOyun!=='matematik';$('dsBalikPanel').hidden=dsOyun!=='balik';$('dsKelPanel').hidden=dsOyun!=='kelime';$('dsZarPanel').hidden=dsOyun!=='zar';$('dsOyunZar').setAttribute('aria-pressed',String(dsOyun==='zar'));
+  {const ad=zrAd();$('dsZarKucuk').textContent=`Sırayla zar at, gelen sayı kadar ${ad}'ya bira içir. Kimin turunda kusarsa ya da bayılırsa o kaybeder.`;$('dzAciklama').textContent=`Sırayla zar atarsınız. Zarda ne gelirse ${ad} o kadar bira içer ve her bardakta biraz daha sarhoş olur. ${ad} kimin turunda kusarsa ya da bayılırsa o kişi bahsi kaybeder.`}
+  document.querySelectorAll('#dzBahisChip button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===dzBahis)));$('dsOyunKel').setAttribute('aria-pressed',String(dsOyun==='kelime'));
   document.querySelectorAll('#dkBahisChip button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===dkBahis)));
   document.querySelectorAll('#dbModSec button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===dbMod)));
   $('dbYarisAyar').hidden=dbMod!=='yaris';
@@ -3222,6 +3300,18 @@ function dsOyunCiz(){
 $('dsOyunMat').onclick=()=>{dsOyun='matematik';dsOyunCiz()};
 $('dsOyunBal').onclick=()=>{dsOyun='balik';dsOyunCiz()};
 $('dsOyunKel').onclick=()=>{dsOyun='kelime';dsOyunCiz()};
+$('dsOyunZar').onclick=()=>{dsOyun='zar';dsOyunCiz()};
+document.querySelectorAll('#dzBahisChip button').forEach(b=>b.onclick=()=>{dzBahis=Number(b.dataset.v);$('dzBahis').value=dzBahis;dsOyunCiz()});
+$('dzBahis').oninput=()=>{dzBahis=Math.max(0,Math.floor(Number($('dzBahis').value))||0);dsOyunCiz()};
+$('dzBtn').onclick=async()=>{
+  const nt=$('dzNot'),bahis=dzBahis;
+  if(bahis>1000000){nt.textContent='Bahis en fazla 1.000.000 olabilir.';return}
+  if(bahis>kayit.para){nt.textContent='Altının yetmiyor.';return}
+  $('dzBtn').disabled=true;kayit.para-=bahis;sakla();paraYaz();
+  try{const id=await bulutCagri('/rest/v1/rpc/zar_teklif',{m:'POST',b:{p_kime:duKim,p_bahis:bahis}});duId=Number(id);git('duello')}
+  catch(e){kayit.para+=bahis;sakla();paraYaz();nt.textContent=/zaten acik/.test(e.message||'')?'Bu arkadaşınla zaten açık bir düello var.':arkHata(e)}
+  $('dzBtn').disabled=false;
+};
 document.querySelectorAll('#dkBahisChip button').forEach(b=>b.onclick=()=>{dkBahis=Number(b.dataset.v);$('dkBahis').value=dkBahis;dsOyunCiz()});
 $('dkBahis').oninput=()=>{dkBahis=Math.max(0,Math.floor(Number($('dkBahis').value))||0);dsOyunCiz()};
 $('dkBtn').onclick=async()=>{
@@ -3307,7 +3397,7 @@ function duIsle(d){
   const once=duD;duD=d;$('duHata').textContent='';
   if(d.d_ode>0)duOdemeAl(d);
   if(duAra)return;
-  if(!['balik','kelime'].includes(d.d_oyun)&&once&&once.d_durum==='oynuyor'&&['oynuyor','bitti'].includes(d.d_durum)&&(once.d_puan_a+once.d_puan_b)<(d.d_puan_a+d.d_puan_b)){
+  if(!['balik','kelime','zar'].includes(d.d_oyun)&&once&&once.d_durum==='oynuyor'&&['oynuyor','bitti'].includes(d.d_durum)&&(once.d_puan_a+once.d_puan_b)<(d.d_puan_a+d.d_puan_b)){
     const eski=ben?once.d_puan_a:once.d_puan_b,benAldi=benP>eski;
     duAra=true;const inp=$('duCevap');if(inp)inp.disabled=true;
     duYesil(benAldi?'✅ Doğru! Puanı sen aldın':'⚡ '+rak+' puanı aldı',(duSoru?duSoru.s+' = '+duSoru.c+' · ':'')+`Sen ${benP} - ${rakP} ${rak}`);
@@ -3321,12 +3411,13 @@ function duIsle(d){
     if(sayim){$('duSayi').textContent=Math.max(1,Math.ceil(Number(d.d_kalan_ms)/1000));clearTimeout(duTT);duTT=setTimeout(duPoll,Number(d.d_kalan_ms)+40)}
     else if(d.d_oyun==='balik')bdGuncelle(d,{benP,rakP});
     else if(d.d_oyun==='kelime')kwOku();
+    else if(d.d_oyun==='zar')zrOku();
     else $('duSkor').textContent=`Sen ${benP} - ${rakP} ${rak} · hedef ${d.d_hedef}`;
   }
   if(['bitti','red','iptal','iptal2'].includes(d.d_durum))canliDur();
 }
 function duCiz(d,c){
-  const k=$('duKutu'),g=id=>k.querySelector('#'+id),bilgi=d.d_oyun==='kelime'?`📝 Kelime savaşı · Bahis: ${d.d_bahis} 🪙 · 2 tur · her sıra 15 sn`:d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma · yemler bitene kadar':`🏁 Balık yarışı · Bahis: ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik yarışı · Bahis: ${d.d_bahis} 🪙 · ${d.d_hedef} puanda biter`;
+  const k=$('duKutu'),g=id=>k.querySelector('#'+id),bilgi=d.d_oyun==='zar'?`🍺 Zar ve Bira · Bahis: ${d.d_bahis} 🪙 · kusan ya da bayılan turda kaybeder`:d.d_oyun==='kelime'?`📝 Kelime savaşı · Bahis: ${d.d_bahis} 🪙 · 2 tur · her sıra 15 sn`:d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma · yemler bitene kadar':`🏁 Balık yarışı · Bahis: ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik yarışı · Bahis: ${d.d_bahis} 🪙 · ${d.d_hedef} puanda biter`;
   let hh='';duPesSor=false;
   if(d.d_durum==='bekliyor'){
     hh=`<p>${esc(bilgi)}</p>`+(c.ben?`<p>⏳ ${esc(c.rak)} teklifi kabul etsin diye bekleniyor…</p><button type="button" id="duIptal">Teklifi geri çek</button>`:`<p><b>${esc(c.rak)}</b> sana düello teklif etti!</p><div class="duIki"><button type="button" class="main" id="duKabul">Kabul et (−${d.d_bahis} 🪙)</button><button type="button" id="duRed">Reddet</button></div>`);
@@ -3334,6 +3425,8 @@ function duCiz(d,c){
     hh=`<p>${esc(bilgi)}</p><p>${c.benHazir?'✅ Sen hazırsın':'Hazır olunca düğmeye bas'} · ${c.rakHazir?'✅':'⏳'} ${esc(c.rak)}</p>${c.benHazir?'':bdYemHtml(d)+'<button type="button" class="main" id="duHazir">Hazırım ✅</button>'}<button type="button" id="duBirak">Vazgeç (bahis iade edilir)</button>`;
   }else if(d.d_durum==='oynuyor'&&c.sayim){
     hh=`<p>${esc(bilgi)}</p><p>Hazır ol!</p><div class="duSayi" id="duSayi">3</div>`;
+  }else if(d.d_durum==='oynuyor'&&d.d_oyun==='zar'){
+    hh=zrHtml(d,c);
   }else if(d.d_durum==='oynuyor'&&d.d_oyun==='kelime'){
     hh=kwHtml(d,c);
   }else if(d.d_durum==='oynuyor'&&d.d_oyun==='balik'){
@@ -3343,6 +3436,8 @@ function duCiz(d,c){
     let flas='';
     if(c.once&&c.once.d_soru_no<d.d_soru_no){const eski=c.ben?c.once.d_puan_a:c.once.d_puan_b;flas=c.benP>eski?'✅ Puanı sen aldın!':'⚡ '+c.rak+' puanı aldı';}
     hh=`<p class="soft" id="duSkor"></p><p class="duFlas" id="duFlas">${esc(flas)}</p><div class="duSoru">${esc(duSoru.s)} = ?</div><input id="duCevap" type="number" inputmode="numeric" autocomplete="off" placeholder="Cevabı yaz"><button type="button" id="duPes">Pes et</button>`;
+  }else if(d.d_durum==='bitti'&&d.d_oyun==='zar'){
+    hh=zrSonuc(d,c);
   }else if(d.d_durum==='bitti'&&d.d_oyun==='kelime'){
     hh=kwSonuc(d,c);
   }else if(d.d_durum==='bitti'&&d.d_oyun==='balik'){
@@ -3366,6 +3461,7 @@ function duCiz(d,c){
   bag('duPes',async()=>{const e=g('duPes');if(!duPesSor){duPesSor=true;e.textContent=(d.d_oyun==='balik'&&d.d_mod==='beraber'?'Düellodan ayrılmak istiyor musun? Tekrar bas.':'Emin misin? Rakip kazanır. Tekrar bas.');return}await duCagri('duello_birak',{p_id:d.d_id});duPoll()});
   if(d.d_durum==='oynuyor'&&d.d_oyun==='balik'&&!c.sayim)bdBagla(d,c);
   if(d.d_durum==='oynuyor'&&d.d_oyun==='kelime'&&!c.sayim)kwBagla(d,c);
+  if(d.d_durum==='oynuyor'&&d.d_oyun==='zar'&&!c.sayim)zrBagla(d,c);
   const inp=g('duCevap');
   if(inp){
     const yanlis=()=>{inp.classList.add('yanlis');setTimeout(()=>{inp.classList.remove('yanlis');inp.value=''},350)};
@@ -3691,6 +3787,331 @@ async function kwJoker(t){
   const ok=await kwYaz(nd);
   if(!ok){kayit.para+=bed.a;kayit.elmas=(kayit.elmas||0)+bed.e;sakla();paraYaz();bildirim('Joker kullanılamadı, ücret iade edildi.')}
 }
+/* ---- zar ve bira ---- */
+const zrAd=()=>kayit.arkadas?'Deniz':'Kanka';
+const zrAsama=s=>s<15?0:s<35?1:s<55?2:s<75?3:4;
+const ZR_SOZ=[
+ ['Hadi bakalım, ilk bira benden.','Beni içirmeye mi çalışıyorsunuz? Güzel fikir.','Bir bira neyime… zar at hadi.'],
+ ['Ooo, ısınıyorum yavaş yavaş…','Bu bira çok güzel gitti ya.','Hâlâ ayığım, merak etmeyin 😎','Bir tane daha mı? Neden olmasın.'],
+ ['Ya ben iyiyim ya… hık… iyiyim.','Siz kaç kişisiniz? İkiden fazla gördüm sanki.','Hayatım boyunca bu kadar rahat hissetmedim!','Yemin ederim hiç etkilenmedim… hık!','Müzik mi açıldı? Ben mi kulaklıktayım?'],
+ ['Oda dönüyor mu ya, yoksa ben mi dönüyorum?','Sana bir şey söyleyeyim mi… sen çok iyisin… hık…','Ayakta mıyım ben? Oturuyorum değil mi?','Bu mekân neden sallanıyor lan?','Zarı sen mi attın? Kim attı?'],
+ ['Midem… ooof… bir dakika…','Yüzüm yeşil mi? Neden herkes yeşil bakıyor?','Bir daha içersem… hayır… hık… hayır…','Dünya fırıl fırıl dönüyor… dur…']];
+function zrSoz(a){
+  const ek=kayit.arkadas?[['Ben Deniz’im, beni kolay kolay deviremezsiniz.'],['Deniz bu işi bilir, merak etmeyin.'],['Deniz her zaman kontrolde… hık!'],['Ben… Deniz… ben… neredeyim?'],[]]:[['Ben kimseye yenilmem.'],['Kanka bu iş kolay.'],['Kanka… hık… seni seviyorum ya.'],['Kanka… ben… neredeyim?'],[]];
+  const l=[...ZR_SOZ[a],...(ek[a]||[])];return l[Math.floor(Math.random()*l.length)];
+}
+function zrKarakter(a,son,oz){
+  const D=!!kayit.arkadas,sac=D?'#7a4a2b':'#2b2230',hl=D?'#b07c52':'#6b5a80',gz=D?'#3f9d5a':'#7b5a2a',ck=D?'#25252d':'#1f3558',yk=D?'#34343f':'#2c4a78',ten='#f8caa0',gol='#e6b94a';
+  const sal=son==='bay'?0:oz==='sert'?.5:oz&&oz!=='barmen'?1.6:[0,1.6,3.4,6,9][a];
+  const gozC=(x,y)=>{
+    if(son==='bay')return `<path d="M${x-6} ${y-5}l12 10M${x+6} ${y-5}l-12 10" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/>`;
+    if(son==='kus')return `<path d="M${x-8} ${y-2}l16 4M${x-8} ${y+5}l16 -4" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/>`;
+    let ry=[6,5.6,5,4.6,6.4][a],kay=(a===3?(x<120?2.6:-2.6):a===2?1:0),lid=[0,0,2.8,4.2,0][a];if(oz&&oz!=='barmen'){kay=0;lid=oz==='sert'?3.2:0;ry=oz==='sert'?5.2:oz==='saf'?7.6:7.2}
+    return `<ellipse cx="${x}" cy="${y}" rx="9.2" ry="${ry}" fill="#fff"/><circle cx="${x+kay}" cy="${y+(a>=2?1:0)}" r="${a===4?3.6:4.9}" fill="${gz}"/><circle cx="${x+kay}" cy="${y+(a>=2?1:0)}" r="${a===4?1.4:2.3}" fill="#17100c"/><circle cx="${x+kay+1.8}" cy="${y-1.6}" r="1.4" fill="#fff"/>${oz==="saf"?`<circle cx="${x+kay-1.6}" cy="${y+1.6}" r="1" fill="#fff"/>`:""}${lid?`<path d="M${x-9.4} ${y}a9.4 ${lid+3} 0 0 1 18.8 0z" fill="${ten}"/>`:''}<path d="M${x-10} ${y-ry+.6}q10 -${a===0?4:2} 20 0" stroke="#2a1a14" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  };
+  const kas=oz==='sert'?`<path d="M86 86Q100 90 116 95" stroke="${sac}" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="M124 95Q140 90 154 86" stroke="${sac}" stroke-width="6.4" fill="none" stroke-linecap="round"/>`
+    :oz==='saf'?`<path d="M90 87Q101 80 114 86" stroke="${sac}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M126 86Q139 80 152 87" stroke="${sac}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    :oz==='masum'?`<path d="M90 91Q101 89 114 82" stroke="${sac}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M126 82Q139 89 152 91" stroke="${sac}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    :son?'<path d="M88 90q13 -2 27 4M125 94q13 -6 27 -4" stroke="'+sac+'" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+    :[`<path d="M88 91Q101 84 115 89" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 87Q139 76 153 84" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
+      `<path d="M88 91Q101 85 115 90" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 89Q139 79 153 86" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
+      `<path d="M88 92Q101 88 115 92" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 92Q139 88 153 92" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
+      `<path d="M88 94Q101 94 115 86" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 86Q139 94 153 94" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
+      `<path d="M88 95Q101 96 115 85" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M125 85Q139 96 153 95" stroke="${sac}" stroke-width="5.5" fill="none" stroke-linecap="round"/>`][a];
+  const agiz=oz==='sert'?`<path d="M106 148Q120 145 134 149" stroke="#8a3d42" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M134 149q5 0 7 -6" stroke="#8a3d42" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    :oz==='saf'?`<path d="M107 143Q120 156 133 143" stroke="#8a3d42" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
+    :oz==='masum'?`<path d="M108 147Q120 140 132 147" stroke="#8a3d42" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="120" cy="150" rx="3.4" ry="2.4" fill="#e87a8c"/>`
+    :son==='kus'?'<ellipse cx="120" cy="152" rx="12" ry="14" fill="#6e1f2b"/><path d="M110 148q10 10 20 0" fill="#8fc96b"/>'
+    :son==='bay'?'<ellipse cx="120" cy="151" rx="9" ry="11" fill="#6e1f2b"/><path d="M114 156q6 10 12 0z" fill="#e87a8c"/>'
+    :[`<path d="M104 145Q116 151 131 144Q136 142 139 137" stroke="#8a3d42" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M137 139q3 -1 4 -4" stroke="#d99a78" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+      `<path d="M103 142Q120 160 137 141Q120 147 103 142z" fill="#fff" stroke="#8a3d42" stroke-width="2.6" stroke-linejoin="round"/>`,
+      `<path d="M104 142Q120 166 136 141Q120 146 104 142z" fill="#7a2a33" stroke="#8a3d42" stroke-width="2.4"/><path d="M110 152q10 6 18 -1" stroke="#e87a8c" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+      `<path d="M104 150q5.5 -9 11 0t11 0t11 0" stroke="#8a3d42" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+      `<path d="M106 152q7 -10 14 0t14 0" stroke="#6e4a5a" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="98" cy="145" r="7" fill="#e3c27e" opacity=".7"/><circle cx="142" cy="145" r="7" fill="#e3c27e" opacity=".7"/>`][a];
+  const yesil=son==='kus'?.42:[0,0,0,.08,.3][a],kiz=oz==='saf'?.32:oz==='masum'?.42:oz==='sert'?.05:[0,.08,.2,.34,.2][a];
+  const dag=a>=3||son?`<path d="M94 38q-12 -8 -22 -2M126 30q4 -12 14 -14M150 36q12 -6 20 2" stroke="${sac}" stroke-width="5" fill="none" stroke-linecap="round"/>`:'';
+  const ter=(a>=4||son==='kus')?`<path d="M80 98q-4 8 0 12q4 -4 0 -12zM162 100q-4 8 0 12q4 -4 0 -12z" fill="#9fd6ff"/>`:'';
+  return `<g class="zrSal" style="--sal:${sal}">
+  ${oz==='barmen'?`<path d="M14 250C18 204 56 186 92 180H148C184 186 222 204 226 250z" fill="#f4f1ea"/><path d="M92 180L118 250H44C46 214 68 192 92 180zM148 180L122 250H196C194 214 172 192 148 180z" fill="#1d1d26"/><path d="M96 180L120 202L144 180L120 228z" fill="#f4f1ea"/><path d="M106 188L120 196L106 206zM134 188L120 196L134 206z" fill="#a8283a"/><circle cx="120" cy="196" r="3.6" fill="#8e1f2f"/><circle cx="100" cy="222" r="2" fill="#c9a24a"/><circle cx="140" cy="222" r="2" fill="#c9a24a"/>`:`<path d="M14 250C18 204 56 186 92 180H148C184 186 222 204 226 250z" fill="${ck}"/>
+  <path d="M92 180L112 238L80 250H50C54 212 70 192 92 180zM148 180L128 238L160 250H190C186 212 170 192 148 180z" fill="${yk}"/>
+  <path d="M96 180L120 236L144 180z" fill="#efe9dc"/><path d="M96 180Q120 200 144 180L120 236z" fill="#d8d0c0" opacity=".55"/>
+  <path d="M100 186Q120 216 140 186" stroke="${gol}" stroke-width="2.6" fill="none"/><circle cx="120" cy="212" r="4" fill="${gol}"/>`}
+  <path d="M100 146V184Q120 198 140 184V146z" fill="#e9b88a"/><path d="M100 168Q120 182 140 168V176Q120 190 100 178z" fill="#0002"/>
+  <g class="zrBas"><ellipse cx="75" cy="114" rx="7" ry="12" fill="#f0bd92"/><ellipse cx="165" cy="114" rx="7" ry="12" fill="#f0bd92"/>
+  <path d="M77 92C77 66 97 54 120 54S163 66 163 92V124Q160 150 140 162Q130 168 120 168Q110 168 100 162Q80 150 77 124z" fill="${ten}"/>
+  <path d="M82 124Q88 152 108 162Q120 167 132 162Q152 152 158 124Q148 148 120 150Q92 148 82 124z" fill="${sac}" opacity=".2"/>
+  <path d="M77 92C77 66 97 54 120 54S163 66 163 92V124Q160 150 140 162Q130 168 120 168Q110 168 100 162Q80 150 77 124z" fill="#8fc96b" opacity="${yesil}"/>
+  <ellipse cx="92" cy="124" rx="10" ry="6" fill="#ff5d5d" opacity="${kiz}"/><ellipse cx="148" cy="124" rx="10" ry="6" fill="#ff5d5d" opacity="${kiz}"/>
+  <path d="M120 104Q115 122 111 127Q120 131 129 127" stroke="#d9a07a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  ${gozC(102,101)}${gozC(138,101)}${kas}${agiz}${ter}
+  <path d="M72 106C60 64 88 34 122 32C156 30 182 58 168 106C167 88 160 74 150 66C138 76 114 74 100 64C88 74 78 88 72 106z" fill="${sac}"/>
+  <path d="M82 70C86 42 120 26 152 38C172 46 178 64 168 86C162 68 152 58 136 54C120 48 98 52 82 70z" fill="${sac}"/>
+  <path d="M96 52Q118 38 144 46M110 44Q132 36 156 50M88 66Q96 58 106 54" stroke="${hl}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M72 100v18M168 100v18" stroke="${sac}" stroke-width="7" stroke-linecap="round"/>${dag}</g></g>`;
+}
+const ZR_SAHNE=`<svg id="zrSvg" viewBox="0 0 360 300" role="img" aria-label="Bar"><defs><linearGradient id="zb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a2e"/><stop offset="1" stop-color="#4a2a30"/></linearGradient><radialGradient id="zb2"><stop offset="0" stop-color="#ffd58a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient><linearGradient id="zb3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6234"/><stop offset="1" stop-color="#5c3a1e"/></linearGradient></defs>
+<rect width="360" height="300" fill="url(#zb1)"/><circle cx="60" cy="40" r="70" fill="url(#zb2)"/><circle cx="310" cy="50" r="60" fill="url(#zb2)"/>
+<rect x="16" y="64" width="86" height="5" fill="#6b4226"/><rect x="258" y="64" width="86" height="5" fill="#6b4226"/>
+<g>${[[24,'#3f9d5a'],[40,'#c8862a'],[56,'#3a6fb0'],[74,'#a8453a'],[266,'#c8862a'],[284,'#3f9d5a'],[304,'#a8453a'],[322,'#3a6fb0']].map(([x,c])=>`<rect x="${x}" y="36" width="10" height="28" rx="3" fill="${c}"/><rect x="${x+3}" y="26" width="4" height="12" fill="${c}"/>`).join('')}</g>
+<text x="180" y="40" text-anchor="middle" font-family="system-ui" font-weight="800" font-size="20" fill="#ff5fa2" stroke="#ff9ccb" stroke-width=".6" opacity=".9">BAR</text>
+<svg id="zrKarSvg" x="60" y="22" width="240" height="250" viewBox="0 0 240 250"></svg>
+<g id="zrKusG" opacity="0"><g fill="#8fc96b">${[[0,0],[6,10],[-6,16],[3,24],[-3,32],[8,40]].map(([x,y],i)=>`<circle class="zrDam" style="animation-delay:${i*.08}s" cx="${180+x}" cy="${170+y}" r="${5-i*.4}"/>`).join('')}</g></g>
+<g id="zrYld" opacity="0" font-size="16"><text class="zrDon" x="140" y="62">💫</text><text class="zrDon" style="animation-delay:-1s" x="204" y="68">⭐</text></g>
+<rect y="252" width="360" height="48" fill="url(#zb3)"/><rect y="250" width="360" height="5" fill="#c58a52"/><path d="M0 266H360M0 282H360" stroke="#3d2916" stroke-width="1" opacity=".6"/>
+<ellipse id="zrPis" cx="182" cy="262" rx="0" ry="0" fill="#8fc96b"/>
+<g id="zrBos"></g>
+<g id="zrMugK"><g id="zrMug" style="transform-box:fill-box;transform-origin:50% 100%"><path d="M0 0h22l-2 26H2z" fill="#f5c04a" stroke="#a86a1a" stroke-width="1.5"/><path d="M0 0h22v7H0z" fill="#fff6dc"/><path d="M22 6q10 0 10 9t-10 9" fill="none" stroke="#a86a1a" stroke-width="3"/><circle cx="5" cy="-2" r="4" fill="#fff6dc"/><circle cx="12" cy="-4" r="4.5" fill="#fff6dc"/><circle cx="18" cy="-1" r="3.6" fill="#fff6dc"/></g></g></svg>`;
+function zrMugSvg(x,y){return `<g transform="translate(${x} ${y}) scale(.55)"><path d="M0 0h22l-2 26H2z" fill="#f5c04a" opacity=".8" stroke="#a86a1a" stroke-width="2"/><path d="M22 6q10 0 10 9t-10 9" fill="none" stroke="#a86a1a" stroke-width="3"/></g>`}
+function zrHtml(d,c){
+  return `<div class="zrKutu" id="zrKutu"><div class="kwBas"><b>🍺 Zar ve Bira</b><span id="zrBil">Bahis ${d.d_bahis} 🪙</span></div>
+<div class="zrSahne">${ZR_SAHNE}<div class="zrSoz" id="zrSoz" hidden></div><div class="zrZar" id="zrZar" hidden>🎲</div></div>
+<p class="kwSira" id="zrSira">Bağlanıyor…</p><p class="soft" id="zrOz" style="text-align:center">🍺 Toplam: 0 bira</p>
+<button type="button" class="main" id="zrAt" disabled>🎲 Zarı at</button></div><button type="button" id="duPes">Ayrıl</button>`;
+}
+function zrSonuc(d,c){
+  const kaz=d.d_kazanan===oturum.id,ber=!d.d_kazanan,ad=zrAd();
+  const nasil=zrS&&zrS.doc&&zrS.doc.son==='kus'?'kustu':zrS&&zrS.doc&&zrS.doc.son==='bay'?'bayıldı':'sınırı aştı';
+  const tur=zrS&&zrS.doc?(zrS.doc.by===zrS.ben?'senin':'rakibinin'):(kaz?'rakibinin':'senin');
+  return `<div class="duSonuc">${kaz?'🏆 Bahsi kazandın!':ber?'🤝 Berabere':'😵 Bahsi kaybettin'}</div><p>${ad} ${tur} turunda ${nasil}.</p>${d.d_bahis>0?`<p>${ber?'Bahisler iade edilir.':kaz?`+${d.d_bahis*2} 🪙 hesabına eklenir`:`−${d.d_bahis} 🪙`}</p>`:''}<button type="button" class="main" id="duGeri">Arkadaşlara dön</button>`;
+}
+let zrS=null,zrT=0;
+function zrDur(){clearInterval(zrT);zrT=0;zrS=null}
+const zrBekle=ms=>new Promise(r=>setTimeout(r,ms));
+function zrBagla(d,c){
+  zrDur();
+  const S=zrS={id:d.d_id,ben:d.d_kimden===oturum.id?'a':'b',tohum:Number(d.d_tohum)||0,rak:c.rak,doc:null,gos:0,okuyor:false,yazIs:false,anim:false,kuyruk:[],bitGon:false,toplam:0,sozT:0};
+  $('zrAt').onclick=zrAt;
+  zrCiz(0,'');zrT=setInterval(zrTick,300);zrOku();
+}
+function zrCiz(a,son){
+  const sv=$('zrKarSvg');if(!sv)return;
+  sv.innerHTML=zrKarakter(a,son);
+  const g=sv.firstElementChild;if(g&&son==='bay')g.style.cssText='transform:rotate(26deg) translateY(26px);transform-origin:120px 245px;transition:transform .8s';
+  $('zrYld').setAttribute('opacity',son==='bay'?'1':'0');
+}
+function zrSozYaz(t){
+  const e=$('zrSoz');if(!e)return;e.textContent=t;e.hidden=!t;
+}
+async function zrYaz(nd){
+  const S=zrS;if(!S)return false;S.yazIs=true;let ok=false;
+  try{ok=(await bulutCagri('/rest/v1/rpc/zar_yaz',{m:'POST',b:{p_id:S.id,p_v:nd.v,p_durum:nd}}))===true}catch(e){}
+  S.yazIs=false;if(zrS!==S)return false;
+  if(ok){S.doc=nd;zrKuyrukEkle(nd)}else zrOku();
+  return ok;
+}
+async function zrOku(){
+  const S=zrS;if(!S||S.okuyor)return;S.okuyor=true;
+  try{
+    const r=await bulutCagri('/rest/v1/rpc/zar_oku',{m:'POST',b:{p_id:S.id}});
+    if(zrS!==S)return;
+    if(!r||typeof r!=='object'||!r.v){if(S.ben==='a'&&!S.doc&&!S.yazIs){const nd={v:1,t:1,s:'a',sar:0,z:0,by:'',inc:[],son:'',bit:false,top:0};S.yazIs=true;let ok=false;try{ok=(await bulutCagri('/rest/v1/rpc/zar_yaz',{m:'POST',b:{p_id:S.id,p_v:1,p_durum:nd}}))===true}catch(e){}S.yazIs=false;if(ok&&zrS===S){S.doc=nd;zrDurumCiz()}}}
+    else if(!S.doc){S.doc=r;S.gos=r.sar;S.toplam=r.top||0;S.ilk=true;zrCiz(zrAsama(r.sar),r.bit?r.son:'');zrBosCiz();zrDurumCiz();if(r.bit)zrBitir()}
+    else if(r.v>S.doc.v){S.doc=r;zrKuyrukEkle(r)}
+  }catch(e){}
+  S.okuyor=false;
+}
+function zrKuyrukEkle(r){const S=zrS;if(!S)return;if(S.kuyruk.some(x=>x.v===r.v)||(S.sonV&&r.v<=S.sonV))return;S.kuyruk.push(r);zrKos()}
+async function zrKos(){
+  const S=zrS;if(!S||S.anim)return;
+  S.anim=true;zrDurumCiz();
+  while(S.kuyruk.length&&zrS===S){const r=S.kuyruk.shift();S.sonV=r.v;await zrOyna(r)}
+  if(zrS!==S)return;
+  S.anim=false;zrDurumCiz();
+  if(S.doc&&S.doc.bit)zrBitir();
+}
+async function zrOyna(r){
+  const S=zrS,kim=r.by===S.ben?'Sen':S.rak;
+  zrSozYaz('');$('zrSira').textContent=`🎲 ${kim} zar attı…`;
+  const z=$('zrZar');z.hidden=false;z.classList.add('at');
+  for(let i=0;i<9&&zrS===S;i++){z.textContent='⚀⚁⚂⚃⚄⚅'[Math.floor(Math.random()*6)];await zrBekle(90)}
+  z.classList.remove('at');z.textContent='⚀⚁⚂⚃⚄⚅'[r.z-1]||'🎲';
+  $('zrSira').textContent=`🎲 ${r.z}! ${zrAd()} ${r.inc.length} bira içiyor… 🍺`;
+  await zrBekle(700);if(zrS!==S)return;
+  for(let i=0;i<r.inc.length&&zrS===S;i++){
+    const m=$('zrMug');m.style.animation='none';void m.getBoundingClientRect();m.style.animation='zrIc 1s ease-in-out';
+    try{MZ.su(.5)}catch(e){}
+    await zrBekle(520);
+    S.gos+=r.inc[i];S.toplam++;
+    const son=(i===r.inc.length-1)?r.son:'';
+    zrCiz(zrAsama(S.gos),son);zrBosCiz();$('zrOz').textContent=`🍺 Toplam: ${S.toplam} bira`;
+    await zrBekle(520);
+  }
+  if(zrS!==S)return;
+  z.hidden=true;
+  if(r.son==='kus'){const k=$('zrKusG');k.setAttribute('opacity','1');$('zrPis').setAttribute('rx','44');$('zrPis').setAttribute('ry','5');zrSozYaz('Bluaaarrgh…! 🤢');await zrBekle(2200)}
+  else if(r.son==='bay'){zrSozYaz('…💤');await zrBekle(2200)}
+  else{zrSozYaz(zrSoz(zrAsama(S.gos)));await zrBekle(1800)}
+}
+function zrBosCiz(){
+  const S=zrS,g=$('zrBos');if(!S||!g)return;let h='';
+  for(let i=0;i<Math.min(S.toplam,12);i++)h+=zrMugSvg(14+i*17,236);
+  g.innerHTML=h;
+}
+function zrSiramMi(){const S=zrS;return !!(S&&S.doc&&!S.doc.bit&&S.doc.s===S.ben&&!S.anim&&!S.kuyruk.length&&!S.yazIs)}
+function zrDurumCiz(){
+  const S=zrS;if(!S||!S.doc||!$('zrKutu'))return;
+  const sira=zrSiramMi();$('zrAt').disabled=!sira;
+  if(!S.anim)$('zrSira').textContent=S.doc.bit?'Oyun bitti…':sira?`🎲 Sıra sende! Zarı at, ${zrAd()} o kadar bira içsin.`:`⏳ Sıra ${S.rak} kişisinde…`;
+  $('zrOz').textContent=`🍺 Toplam: ${S.toplam} bira`;
+}
+async function zrAt(){
+  const S=zrS;if(!S||!zrSiramMi())return;
+  const doc=S.doc,L=95+(S.tohum%16),z=1+Math.floor(Math.random()*6);
+  let sar=doc.sar;const inc=[];let son='';
+  for(let i=0;i<z;i++){const x=4+Math.floor(Math.random()*7);inc.push(x);sar+=x;if(sar>=L){son=Math.random()<.5?'kus':'bay';break}}
+  const nd={v:doc.v+1,t:doc.t+1,s:S.ben==='a'?'b':'a',sar,z,by:S.ben,inc,son,bit:!!son,top:(doc.top||0)+inc.length};
+  $('zrAt').disabled=true;
+  await zrYaz(nd);
+}
+function zrBitir(){
+  const S=zrS;if(!S||S.bitGon||!S.doc||!S.doc.bit)return;S.bitGon=true;
+  duCagri('zar_bitir',{p_id:S.id,p_kaybeden:S.doc.by});setTimeout(duPoll,600);
+}
+function zrTick(){const S=zrS;if(!S||!$('zrKutu')||$('duello').hidden){zrDur();return}if(!S.anim&&S.doc&&!S.kuyruk.length)zrDurumCiz()}
+$('dbSahne').innerHTML=ZR_SAHNE.replace(/id="zr(\w+)"/g,'id="db$1"');
+/* ---- Deniz'in Barı (arkadaş modu) ---- */
+const DB_HAL=['Normal Deniz','Saf Deniz 🥺','Sivri dilli Deniz 😏','Açık sözlü Deniz 😇'];
+const DB_OZ=['','saf','sert','masum'];
+const DB_SOZ=[
+{laf:['Buyur, dinliyorum. Ne var ne yok?','Bir şey mi soracaktın? Çekinme, buradayım.','Bugün nasıl gidiyor? Yüzünden anlarım, anlat bakalım.','Sakin ol, acele yok. Oturalım, konuşalım.','Ben Deniz’im. Her derde deva olamam ama dinlerim.','Hayat kısa ama sohbet uzun olur. Devam et.','Bak, buradan bakınca her şey daha kolay görünüyor.','Bir şey içmeden de güzel konuşuruz, ama içersek daha eğlenceli olur 😎'],
+ tav:['Sabah yataktan kalkınca ilk yaptığın şey telefona bakmak olmasın. Önce bir bardak su iç, sonra dünyaya karış.','Kimseyi kimseyle kıyaslama. Herkesin yolu ayrı, hızı ayrı.','Gönül koymak yorucu bir iş. Konuşabiliyorsan konuş, konuşamıyorsan bırak geç.','Sözünü tutamayacağın şeyi söyleme. Sessizlik bazen en dürüst cevaptır.','Param yok diye üzülme, ama parayı harcarken de bir dur düşün. Bir gün lazım olur.','Hata yapmaktan korkma. Korkulacak şey, aynı hatayı üçüncü kez yapmak.','Arkadaşını az ama sağlam seç. Kalabalık değil, güvenilir olan kazandırır.','Uykusuz kalıp verilen karar genelde yarın pişman eder. Önce uyu, sonra karar ver.'],
+ saka:['Neden bilgisayar soğuk almaz? Çünkü Windows’u hep açıktır. Hadi gülün biraz.','Bir balıkçı deniz kenarında oturmuş, balık tutmuyormuş. Sormuşlar: “Neden?” Demiş ki: “Ben balık tutmuyorum, sabır çalışıyorum.”','Matematik kitabı neden üzgün? Çünkü bir sürü problemi var.','Ben diyet yapıyorum. Tatlıya bakıyorum ama yemiyorum. Gözüm doyuyor, mide darılıyor.','Telefonun şarjı %1 olunca insan nasıl dua ediyor görsen. Hayatı boyunca o kadar samimi olmamıştır.','Bana “sabah insanı mısın?” dediler. Dedim ki “sabah insanı olmak için önce sabaha çıkmak lazım.”','Ağaç neden internete girmez? Çünkü zaten dalda sinyal yok.','Kedi neden bilgisayar kullanır? Fareyi yakalamak için.'],
+ masal:['Bir varmış, bir yokmuş. Dağın ardında küçük bir köy varmış. Köyün çocukları her akşam bir yıldız saymaya çıkarmış. Bir gün biri “Yıldızlar bitmez mi?” diye sormuş. Yaşlı bilge gülümsemiş: “Sen saymaya devam et. Her sayışında yenisi doğar.” O günden beri o çocuk hiç yorulmamış, çünkü bazı işler bitsin diye değil, insan güzelleşsin diye yapılırmış.','Bir zamanlar bir balıkçı varmış. Her gün denize çıkar, boş döner ama yine de güler dururmuş. “Neden gülüyorsun?” demişler. “Deniz bana balık vermiyor ama her sabah güneşi veriyor” demiş. Bir gün ağına bir inci takılmış. Balıkçı onu denize geri atmış: “Bu, bir sonraki sabah için sana kalsın.” Deniz de ertesi gün ağını balıkla doldurmuş.','Bir kez bir ağaç, rüzgâra kızmış: “Her gün beni sallıyorsun!” Rüzgâr cevap vermiş: “Seni sallıyorum ki kökün derine insin.” Fırtına gelince bütün ağaçlar devrilmiş, bir tek o ayakta kalmış. Ağaç o gün anlamış: Rahatsız eden herkes düşman değilmiş.','Küçük bir fener varmış, bir adada tek başına. “Kimse beni görmüyor” diye üzülürmüş. Karanlık bir gece uzaktan bir gemi görünmüş. Kaptan ışığı görünce yönünü bulmuş ve herkes kurtulmuş. Fener o gün anlamış: Bazen görülmek değil, yol göstermek önemliymiş.']},
+{laf:['Merhaba! Çok güzel bir gün, değil mi? Ben bir bira içtim, dünya bir tuhaf güzelleşti.','Aaa sen gelmişsin! Çok sevindim, yani ciddi söylüyorum!','Bak ben çok mutluyum, neden bilmiyorum ama mutluyum 🥺','Sen hiç ördek beslemeyi denedin mi? Ben denedim, çok tatlılar.','Bana bir şey sor, bildiğim her şeyi anlatırım! Pek bir şey bilmiyorum ama!','Hep böyle kal olur mu? Çok iyisin.','Bu bira bu kadar güzelse neden daha önce içmedim ki?','Bugün biri bana gülümsedi, ben de ona gülümsedim, sonra ağladık. Yani ben ağladım.'],
+ tav:['Su iç, çok iç. Bak ben bunu bir yerde okudum. Çok doğru bir şeymiş. Su iyi bir şey.','Birine kızgınsan bir şey yap: ona bir çikolata götür. Kızgınlık çikolatayla geçiyor, yemin ederim.','Üşüyorsan kalın giyin. Ama kalın giyinince terliyorsan da biraz çıkar. Bunu ben keşfettim 🥺','Sabah kahvaltı yapmayı unutma. Kahvaltı yapmayan biri öğlene kadar surat asıyor, çok üzücü.','Birisi sana “teşekkür ederim” derse sen de “rica ederim” de. Çok güzel bir şey, insan ısınıyor.','Zor bir gün geçirdiysen sarıl birine. Kimse yoksa ben varım! Ben iyi sarılırım.','Kedilere kötü davranma, bir daha kedi olmayabilirsin diye düşünüyorum ama emin değilim.','Yalan söyleme çünkü yalan söyleyince insan gözünü kaçırıyor, ben de hemen anlıyorum, çok kötü.'],
+ saka:['Bir sivrisinek bir inekle konuşmuş. İnek demiş ki: “Sen neden vızıldıyorsun?” Sivrisinek: “Çünkü şarkı söylemek istiyorum.” Ahaha çok tatlı değil mi?','Ben bir şaka biliyorum ama sonunu unuttum. Başı çok komikti ama.','Elma neden yuvarlanır? Çünkü ağaçta yer kalmamış. Bence mantıklı!','Bir civciv demiş ki yumurtaya: “Sen niye kabuklusun?” Yumurta: “Sen de bir gün kırılacaksın.” Çok üzülmüştüm bu şakaya, ama sonra güldüm.','Balıklar neden okula gitmez? Çünkü zaten sürü halindeler. Hıhı.','Bana “sen safsın” dediler. Ben de “peki sen neye benzersin?” dedim. Cevap vermediler. Kazandım sanırım?','Mum neden üzgün? Çünkü her ağladığında biraz kısalıyor.','Bir gün bir çiçeğe “Merhaba” dedim, çiçek cevap vermedi. Çok gururluymuş.'],
+ masal:['Bir varmış, bir yokmuş. Bir bulutun adı Pamuk’muş. Pamuk yağmur yağdıramıyormuş, çok üzülürmüş. Bir gün küçük bir kız çiçeğine su bulamamış. Pamuk ağlamış ve bir tek damla yağmur düşmüş. Çiçek açmış. Pamuk o günden beri “Ben de iyiyim” diyormuş. Ben çok seviyorum bu masalı, çünkü çiçekler açıyor 🥺','Küçük bir penguen varmış, adı Pıtır’mış. Pıtır uçmak istermiş ama uçamazmış. Hep gökyüzüne bakar, üzülürmüş. Bir gün bir martı ona demiş ki: “Sen yüzerken uçuyorsun zaten, sadece suyun içinde.” Pıtır çok sevinmiş. O günden beri herkese “Ben suda uçarım” diyormuş.','Bir zamanlar bir tavşan varmış, havuç yemeyi hiç sevmezmiş. Herkes ona gülermiş. Bir gün ormanda açlıktan kıvranan bir tilkiye kendi havucunu vermiş. Tilki o gün çok mutlu olmuş. Tavşan da “Ben havuç sevmem ama paylaşmayı severim” demiş.','Bir sefer bir ayı balık tutmaya çalışmış ama ayağı kayıp suya düşmüş. Balıklar kahkaha atmış. Ayı da kızmamış, o da gülmüş. Sonra hep birlikte oynamışlar. Çünkü bazen balık yakalamaktan çok, gülmek önemliymiş.']},
+{laf:['Ee? Konuşmaya mı geldin yoksa boş boş bakmaya mı?','Sen yine mi geldin? Ben seni son görüşümde daha mı akıllıydın, yoksa bana mı öyle geldi?','Dinliyorum, ama sıkarsan uyarırım. Peşinen söyleyeyim.','Bu bira iyiydi ama muhabbet kalitesi düşük. Sen düzelt.','Konuş hadi, saati ben ayarlamadım.','Bak, sana kırılmayacağım. Yaşıyorsun, o kadar da kırılmaz insan.','Gözlerimin içine bakma, sonra “ben mi dedim” demem.','Bugün hava güzel ama senin suratın bulutlu. Anlat.'],
+ tav:['Herkese iyi davranma, hak edene davran. Hak etmeyene iyilik, boşuna harcanan kahve gibi.','Mesaj atmadan önce iki kere oku. Çünkü üçüncüde zaten pişman olursun, ben senden bilirim.','İnsanlar sana “seni anlıyorum” derse bir kenara yaz, çoğu anlamıyor. Anlayana da zaten anlatmak gerekmez.','Para biriktirmiyorsan şikâyet etme. Cüzdanına bak, cevap orada.','Sabah erken kalkıyorum diye caka satma, akşam erken yatman gerekiyor, o kısmı atlama.','İlişkide “ben haklıyım” demek kolay, “özür dilerim” demek zor. Zoru dene bir kere.','Boş yere vaat verme. Söz ağızdan çıkar, ben kulaklarda kalırım.','Kendine acıma. Kimse sana yeni bir hayat sipariş etmiyor, ellerini kullan.'],
+ saka:['Sana bir şaka yapayım: Plan yaptım. Bak, şaka bitti. Ciddi, sen sonra beni dinle.','Senin gibiler için bir söz vardır: “Bilen bilmeyene anlatır, bilmeyen yine yapmaz.”','Ben bir film izledim, sonu çok kötüydü. Neden mi? Seni de çağırmıştım ama sen geç kaldın.','Alarm saati senden daha dakik. Ama cevap vermeyi bilmiyor, sen en azından özür dilersin.','Bilgisayarım ağır çalışıyor, tıpkı senin sabırsızlığın gibi. Çok hızlı yavaşlıyor.','Telefonum bile benden sıkılmıştı bugün, “Ekran süresi dolmuştur” dedi. Ben de ona bir bira vermek istedim.','Dedim ki: “Hayatta en çok sevdiğin şey ne?” “Uyumak.” Bunda bir tutarsızlık yok, çünkü uyurken kimseyle konuşmuyorsun.','Neyse fazla uzatmayayım, zaten dinlemiyordun.'],
+ masal:['Bir varmış, bir yokmuş. Bir ejderha varmış, çok hırçınmış. Her gelene alev saçarmış. Bir gün bir şövalye gelmiş, kılıcını çekmemiş. “Sana su getirdim” demiş. Ejderha bir şey diyememiş. İşte o gün öğrenmiş: Bağırmak yerine soran birine hâlâ cevap verilirmiş. Şövalye gitmiş, ejderha “Neyse” demiş ama içten içe sevinmiş.','Bir ormanda bir baykuş varmış, kendini çok akıllı sanırmış. Herkese akıl verirmiş ama kimse dinlemezmiş. Bir gün ağaç düşmüş, baykuş kanadını kırmış. Tilki gelmiş, demiş ki: “Sen bu kadar akıllıysan neden ağaca bakmadın?” Baykuş sus pus olmuş. Akıllı olmak bakmayı unutmak değilmiş.','Zengin bir adam varmış, her şeyi satın alırmış. Bir gün “Mutluluğu da alayım” demiş. Satıcı: “Fiyatı yüksek.” “Kaç?” “Vaktin.” Adam kızmış, gitmiş. Ama bir hafta sonra döndüğünde mutluluk ucuza gitmiş, çünkü sabırlı olan almış.','Bir kurbağa kendi gölüne tahammül edemezmiş. “Burası çok dar” dermiş. Bir gün büyük bir nehre gitmiş, akıntıya kapılmış, çok korkmuş. Sonra geri gelmiş: “Göl mü? Çok güzel bir göl!” demiş. Herkes ona gülmüş. Ama ben gülmedim, çünkü bazen insan uzaklaşınca anlıyor.']},
+{laf:['Ben mi? Ben bir şey demedim ki. Hiçbir şey. Ama istersen söylerim 😇','Sana bir sır vereyim mi? Vermeyeyim… Tamam veriyorum: Aslında seni biraz özledim.','Hıh, ben masumum. Bana bir şey sorarsan dürüst cevap veririm, sonra pişman olursun.','Bak, ben yalan söyleyemem. O yüzden bana kolay sorular sor. Zor soru sorma, çünkü cevap veririm.','Bugün hiçbir şey yapmadım. İyi de oldu, çünkü yapacak şeyleri düşününce yoruldum.','Ben herkese aynı şeyi söylüyorum: “Hiç kimseyi kandırmam.” Sonra bir de bakıyorum, kandırılan benim.','Sana bir şey söyleyeceğim ama kimseye söyleme: Söyledim, sen de duydun, ben suçsuzum.','Bir dakika, ne demiştim ben az önce? Bir şey demedim zaten 😇'],
+ tav:['Açık söyleyeyim: Sen bazen fazla düşünüyorsun. Düşünmek güzel ama bazen yapmak lazım. Ben söylemedim bunu ama.','Kendini çok yorma. Herkes senin kadar düşünmüyor, kimse seni hatırlamıyor bile, o yüzden rahat ol. Ya da hatırlıyordur, bilmiyorum.','İlişkilerde dürüst olmak lazım. Ama çok dürüst olursan yalnız kalırsın. Ben ikisini de denedim, hiçbir şey olmadı.','Birine kızdıysan söyle. İçinde tutarsan bir gün patlar, ben patlayanları gördüm, güzel değil.','Para harcarken bir kere düşün. “İhtiyacım mı?” de. “Canım istedi” de olur ama bir kere düşün.','Eski sevgiliye mesaj atma. Neden mi? Çünkü cevap gelirse yine duruma girersin, gelmezse yine üzülürsün. İkisi de kötü.','Güvenmediğin birine sır verme. Güvendiğin birine de bazen verme. Ben bir şey demedim, yanlış anlama.','Kendine bir iyilik yap: Telefonu kapat, bir kitap aç, sonra yine telefonu aç çünkü sıkıldın. Normal bu.'],
+ saka:['Bana “Sen çok masumsun” dediler. Ben de “Evet, kanıt yok” dedim. Mahkeme dağıldı 😇','Ben dedikodu yapmam. Sadece bilgi paylaşırım. Şu an kimin kimle ilgili ne dediğini bilmiyorum ama bilsem söylemezdim.','Bir arkadaşım var, adını vermeyeceğim, çok komik. Neden mi vermiyorum? Çünkü o arkadaş benim.','Çok dürüstüm: Bir şeyi unuttuğumda “unuttum” derim. Ama o şeyi kimin yaptığını asla unutmam.','Bir gün aynaya bakıp dedim ki: “Bu kadar yakışıklı olmak yasal mı?” Ayna cevap vermedi ama çatlayacak gibi oldu.','Beni suçlayanlar var ama ben masumum: Çünkü yakalanmadım.','Ben geç kalmam. Sadece herkes erken geliyor.','Hıhı, bu şakayı sevmediysen ben bir şey yapmadım. Şaka bana ait değil, ben sadece taşıyıcıyım.'],
+ masal:['Bir varmış, bir yokmuş. Bir adamın adı Deniz’miş… ben değil, benzeri. O Deniz, bir gün bir bar sandalyesine oturmuş ve “Ben içmem” demiş. Üçüncü bardakta bütün sırlarını anlatmış. Dinleyenler çok eğlenmiş. Sonra herkes “Deniz bir şey söylemedi” diye ant içmiş. Masalın sonunda herkes mutlu, ben masumum 😇','Bir kez bir tilki bir tavuğa demiş ki: “Ben seni yemeyeceğim, söz.” Tavuk: “Neden?” Tilki: “Çünkü kilo almak istemiyorum.” Tavuk anlamış ki dürüstlük her zaman güvenilirlik demek değilmiş, ama eğlenceli oluyormuş.','Bir kral varmış, herkese “Doğruyu söyleyin, cezalandırmam” dermiş. Biri çıkmış, “Kral hazretleri, tahtınız çok rahatsız duruyor, kendiniz de öyle” demiş. Kral gülmüş. Ertesi gün herkes ona doğrusunu söyler olmuş. Kral bir hafta sonra tahtı değiştirmiş ama o adamı tutuklamış. Çünkü doğru söylemek ayrı, dürüst olmak ayrı bir şey.','Bir kedi bir fareye “Seni yemeyeceğim, sadece oynayacağım” demiş. Fare: “Oynarken yersin.” Kedi: “Ben bir şey demedim.” Fare koşmuş, kedi arkasından “Aslında yalan söyledim” diye bağırmış. İşte o gün masumun da kandırdığı bir gün olmuş. Ben bir şey yapmadım.']}
+];
+const dbTorba={};
+function dbSec(h,tur){
+  const l=DB_SOZ[h][tur],k=h+tur;
+  if(!dbTorba[k]||!dbTorba[k].length)dbTorba[k]=l.map((_,i)=>i).sort(()=>Math.random()-.5);
+  return l[dbTorba[k].pop()];
+}
+function dbHal(){const h=Number(kayit.denizHal)||0;return h>=0&&h<=3?h:0}
+function dbCiz(){
+  const h=dbHal();
+  $('dbKarSvg').innerHTML=zrKarakter(h===0?0:1,'',DB_OZ[h]);
+  $('dbDurum').textContent=`${DB_HAL[h]} · 🍺 ${h}/3`;
+  $('dbBira').hidden=h>=3;$('dbAyilt').hidden=h<3;
+  paraYaz();
+}
+function dbSoyle(t){const e=$('dbSoz');e.textContent=t;e.classList.remove('gel');void e.offsetWidth;e.classList.add('gel');e.scrollTop=0}
+function dbAc(){
+  if(!kayit.arkadas){goster('ana');return}
+  dbCiz();dbSoyle(dbSec(dbHal(),'laf'));
+}
+function dbHarca(n){
+  if(!kayit.admin){if(kayit.para<n){dbSoyle('Altının yetmiyor 🪙');return false}kayit.para-=n}
+  return true;
+}
+$('dbBira').onclick=async()=>{
+  const h=dbHal();if(h>=3||!dbHarca(100))return;
+  $('dbBira').disabled=true;
+  const m=$('dbMug');m.style.animation='none';void m.getBoundingClientRect();m.style.animation='zrIc 1s ease-in-out';
+  try{MZ.su(.5)}catch(e){}
+  await zrBekle(1000);
+  kayit.denizHal=h+1;sakla();paraYaz();dbCiz();
+  dbSoyle(['','Ooo… bu bira bir başka. Ben bir garip hissediyorum, çok mutluyum 🥺','Hıh. İkincisi de gitti. Şimdi bana ne soracaksan sor, ama sonucuna katlan.','Üç oldu. Ben bir şey söylemedim ama sırlarım artık kendiliğinden dökülüyor 😇'][h+1]);
+  $('dbBira').disabled=false;
+};
+$('dbAyilt').onclick=()=>{
+  if(!dbHarca(100))return;
+  kayit.denizHal=0;sakla();paraYaz();dbCiz();dbSoyle('Üff… kafam dağıldı ama toparlandım. Sağ ol, kahve iyi geldi. Şimdi yine eski Deniz’im.');
+};
+document.querySelectorAll('#denizBar [data-e]').forEach(b=>b.onclick=()=>dbSoyle(dbSec(dbHal(),b.dataset.e)));
+$('bmSahne').innerHTML=ZR_SAHNE.replace(/id="zr(\w+)"/g,'id="bm$1"')+'<div class="bmShaker" id="bmShaker" hidden>🍸</div>';
+/* ---- Barmen Deniz + süreli etkiler ---- */
+const BUF_AD={balik:['🎣','Olta Tılsımı'],maden:['⛏️','Kazma Gücü'],xp:['📚','Bilgelik']};
+function bufAktif(t){
+  const b=kayit.buf&&kayit.buf[t];if(!b)return false;
+  if(Date.now()>b.bit||(t==='balik'&&!(b.kal>0))){delete kayit.buf[t];sakla();bufCiz();return false}
+  return true;
+}
+function bufKullan(t){
+  if(!bufAktif(t))return false;
+  if(t==='balik'){kayit.buf.balik.kal--;if(kayit.buf.balik.kal<=0)delete kayit.buf.balik;sakla();bufCiz()}
+  return true;
+}
+function bufCiz(){
+  const e=$('bufCip');if(!e)return;
+  const l=[];for(const t of Object.keys(BUF_AD)){const b=kayit.buf&&kayit.buf[t];if(b&&Date.now()<=b.bit&&!(t==='balik'&&!(b.kal>0)))l.push(`${BUF_AD[t][0]} ${t==='balik'?b.kal+'×':sureYaz(b.bit-Date.now())}`)}
+  e.hidden=!l.length;e.textContent=l.join('  ');
+  if($('bmAktif')&&!$('barmen').hidden)bmAktifCiz();
+}
+setInterval(bufCiz,1000);
+const BM_SISE=[
+ {id:'dalga',ad:'Mavi Dalga',em:'🌊',renk:'#3a8fd6',fiyat:40,tur:'balik'},
+ {id:'sis',ad:'Göl Sisi',em:'🌫️',renk:'#8fb9c9',fiyat:60,tur:'balik'},
+ {id:'cevher',ad:'Demir Cevheri',em:'⛓️',renk:'#8a8fa0',fiyat:50,tur:'maden'},
+ {id:'altin',ad:'Altın Toprak',em:'🪙',renk:'#d9a526',fiyat:70,tur:'maden'},
+ {id:'baykus',ad:'Bilge Baykuş',em:'🦉',renk:'#8a5aae',fiyat:55,tur:'xp'},
+ {id:'yildiz',ad:'Yıldız Tozu',em:'✨',renk:'#e0c34a',fiyat:80,tur:'xp'},
+ {id:'nane',ad:'Sihirli Nane',em:'🌿',renk:'#3fae6a',fiyat:30,tur:'joker'},
+ {id:'gul',ad:'Gül Suyu',em:'🌹',renk:'#e0587a',fiyat:20,tur:'joker'}];
+const BM_TUR={balik:'🎣 Balık',maden:'⛏️ Maden',xp:'📚 Bilgi',joker:'🃏 Joker'};
+const BM_ETKI={balik:{kal:[2,4,7],dk:10},maden:{dk:[2,4,7]},xp:{dk:[3,6,10]}};
+const BM_SIFAT=['','Hafif','Sağlam','Güçlü'];
+let bmSec=[];
+function bmSonuc(s){
+  const t={balik:0,maden:0,xp:0};let J=0;s.forEach(x=>x.tur==='joker'?J++:t[x.tur]++);
+  let best='xp',bs=-1;
+  for(const k of ['balik','maden','xp']){const pr=s.filter(x=>x.tur===k).reduce((a,x)=>a+x.fiyat,0),sc=t[k]*1000+pr;if(sc>bs){bs=sc;best=k}}
+  const sv=Math.max(1,Math.min(3,Math.floor(t[best]+J*.5)));
+  return {tur:best,sv};
+}
+function bmAciklama(r){
+  const e=BM_ETKI[r.tur];
+  return r.tur==='balik'?`Sonraki ${e.kal[r.sv-1]} balık anında tutulur (en fazla ${e.dk} dk içinde).`:r.tur==='maden'?`${e.dk[r.sv-1]} dakika boyunca kazmaların 2 kat güçlü olur.`:`${e.dk[r.sv-1]} dakika boyunca kazandığın XP 2 katı olur.`;
+}
+function bmSiseSvg(s){return `<svg viewBox="0 0 40 84" width="46" aria-hidden="true"><rect x="15" y="2" width="10" height="8" rx="2" fill="#8a5630"/><path d="M16 10h8v14q8 6 8 16v36q0 6-6 6H14q-6 0-6-6V40q0-10 8-16z" fill="${s.renk}" stroke="#0005" stroke-width="1.5"/><rect x="10" y="44" width="20" height="24" rx="3" fill="#f4f1ea"/><text x="20" y="61" text-anchor="middle" font-size="14">${s.em}</text><path d="M14 30q2-4 6-5" stroke="#fff8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
+function bmSoyle(t){const e=$('bmSoz');e.textContent=t;e.classList.remove('gel');void e.offsetWidth;e.classList.add('gel')}
+function bmToplam(){return bmSec.reduce((a,s)=>a+s.fiyat,0)}
+function bmCiz(){
+  $('bmRaf').replaceChildren(...BM_SISE.map(s=>{const b=document.createElement('button');b.type='button';b.className='bmSise';b.innerHTML=`${bmSiseSvg(s)}<b>${s.ad}</b><small>${BM_TUR[s.tur]}</small><span class="bmFiyat">${s.fiyat} 🪙</span>`;
+    b.onclick=()=>{if(bmSec.length>=3){bmSoyle('Üç şişe yeter. Birini çıkar istersen, sonra yenisini ekle.');return}bmSec.push(s);bmSoyle(['Güzel seçim, '+s.ad+' sağlam iştir.',s.ad+'… bununla iyi şeyler yaparız.','Hmm, '+s.ad+'. Zevkli çıktın.'][bmSec.length-1]);bmCiz()};return b}));
+  const sl=[];for(let i=0;i<3;i++){const s=bmSec[i],b=document.createElement('button');b.type='button';b.className='bmSlotB'+(s?' dolu':'');b.innerHTML=s?`<span style="font-size:1.6rem">${s.em}</span><small>${s.ad}</small>`:'<span style="opacity:.5">＋</span><small>boş</small>';if(s)b.onclick=()=>{bmSec.splice(i,1);bmCiz()};sl.push(b)}
+  $('bmSlot').replaceChildren(...sl);
+  if(bmSec.length===3){const r=bmSonuc(bmSec);$('bmOzet').textContent=`Tahmin: ${BM_SIFAT[r.sv]} ${BUF_AD[r.tur][1]} ${BUF_AD[r.tur][0]} — ${bmAciklama(r)} Ücret: ${kayit.admin?'bedava':bmToplam()+' 🪙'}`}
+  else $('bmOzet').textContent=`Arka raftan 3 şişe seç (${bmSec.length}/3). Aynı şişeyi birden çok kez de seçebilirsin.`;
+  $('bmKaris').disabled=bmSec.length<3;paraYaz();
+}
+function bmAktifCiz(){
+  const l=Object.keys(BUF_AD).filter(t=>kayit.buf&&kayit.buf[t]&&Date.now()<=kayit.buf[t].bit&&!(t==='balik'&&!(kayit.buf[t].kal>0))).map(t=>{const b=kayit.buf[t];return `<li>${BUF_AD[t][0]} <b>${BUF_AD[t][1]}</b> · ${t==='balik'?b.kal+' balık kaldı · ':''}${sureYaz(b.bit-Date.now())}</li>`});
+  $('bmAktif').innerHTML=l.length?`<h3>Etkin karışımların</h3><ul>${l.join('')}</ul>`:'';
+}
+function bmAc(){
+  if(!kayit.arkadas){goster('ana');return}
+  bmSec=[];$('bmKarSvg').innerHTML=zrKarakter(0,'','barmen');bmCiz();bmAktifCiz();
+  bmSoyle(['Hoş geldin! Ben Deniz, bu gece barmenim. Arkadaki şişelerden üç tane seç, ben de sana özel bir karışım hazırlayayım.','Buyur, tezgâh senin. Üç şişe seç, gerisini bana bırak.','Bugün ne içersin? Yani… ne içelim? Karışım sipariş vermek için üç şişe seç.'][Math.floor(Math.random()*3)]);
+}
+$('bmKaris').onclick=async()=>{
+  if(bmSec.length<3)return;const top=bmToplam();
+  if(!kayit.admin&&kayit.para<top){bmSoyle('Altının yetmiyor. Biraz kazan, sonra gel 🪙');return}
+  $('bmKaris').disabled=true;
+  if(!kayit.admin)kayit.para-=top;
+  const r=bmSonuc(bmSec),e=BM_ETKI[r.tur],dk=(r.tur==='balik'?e.dk:e.dk[r.sv-1]);
+  bmSoyle('Bir saniye, güzelce sallayalım…');const sh=$('bmShaker');sh.hidden=false;sh.classList.add('sal');
+  try{MZ.su(.6)}catch(x){}
+  await zrBekle(1700);sh.classList.remove('sal');sh.hidden=true;
+  if(!kayit.buf)kayit.buf={};
+  kayit.buf[r.tur]=r.tur==='balik'?{kal:e.kal[r.sv-1],bit:Date.now()+dk*60000}:{bit:Date.now()+dk*60000};
+  sakla();paraYaz();bufCiz();
+  bmSoyle(`Buyur, hazır! ${BM_SIFAT[r.sv]} ${BUF_AD[r.tur][1]} ${BUF_AD[r.tur][0]}. ${bmAciklama(r)} Afiyet olsun!`);
+  bmSec=[];bmCiz();bmAktifCiz();
+};
+function bgAc(){
+  if(!kayit.arkadas){goster('ana');return}
+  $('bgSarhos').innerHTML=zrKarakter(2,'');$('bgBarmen').innerHTML=zrKarakter(0,'','barmen');
+}
 /* ---- düello daveti (her ekranda) ---- */
 const duGor=new Set();
 function duDavetKontrol(){
@@ -3700,7 +4121,7 @@ function duDavetKontrol(){
 }
 function duDavetGoster(d){
   let e=$('duDavet');if(!e){e=document.createElement('div');e.id='duDavet';e.className='duDavet';document.body.appendChild(e)}
-  const oy=d.d_oyun==='kelime'?`📝 Kelime savaşı · ${d.d_bahis} 🪙 · 2 tur`:d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma':`🏁 Balık yarışı · ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik yarışı · ${d.d_bahis} 🪙 · ${d.d_hedef} puan`;
+  const oy=d.d_oyun==='zar'?`🍺 Zar ve Bira · ${d.d_bahis} 🪙`:d.d_oyun==='kelime'?`📝 Kelime savaşı · ${d.d_bahis} 🪙 · 2 tur`:d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma':`🏁 Balık yarışı · ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik yarışı · ${d.d_bahis} 🪙 · ${d.d_hedef} puan`;
   e.innerHTML=`<b>⚔️ ${esc(d.d_kimden_ad)} seni düelloya çağırıyor!</b><small>${esc(oy)}</small><div class="duIki"><button type="button" class="main" data-a="k">Kabul</button><button type="button" data-a="r">Reddet</button><button type="button" data-a="g">Gör</button></div>`;
   e.hidden=false;e.classList.remove('in');void e.offsetWidth;e.classList.add('in');MZ.davet();
   clearTimeout(e._t);e._t=setTimeout(()=>{e.hidden=true},40000);
@@ -3958,7 +4379,8 @@ function mBirakTikla(){
   const m=kayit.maden,s=mDur(m.sec);if(!s.h.some(x=>x>0))return;
   const k=MK.find(x=>x.id===mSec);
   if(!kayit.admin){if((kayit.stok['k_'+k.id]||0)<1){bildirim('Bu kazmadan kalmadı. Kazma mağazasına bak.');return}kayit.stok['k_'+k.id]--;}
-  mP={x:mX,y:16,vx:0,vy:0,can:k.can,max:k.can,renk:k.renk,t:0,son:0};
+  const kat=bufAktif('maden')?2:1;
+  mP={x:mX,y:16,vx:0,vy:0,can:k.can*kat,max:k.can*kat,renk:k.renk,t:0,son:0};
   sakla();mKazmaCiz();
 }
 function mCarp(p,s,d){
