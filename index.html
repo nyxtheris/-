@@ -562,6 +562,9 @@ html:not(.arkadas) #sans>.iki{display:none}
 .xpParla{animation:xpParla 1s ease-out}
 @keyframes xpParla{0%{filter:none}25%{filter:brightness(1.9) drop-shadow(0 0 8px #ffd24a)}100%{filter:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.menu.ana4 .kutu,.menu.grup .kutu{min-height:164px}
+.menu.ana4 .kutu .resim,.menu.grup .kutu .resim{font-size:3rem}
+.menu.grup .kutu:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 </head><body>
 <div id="yildizlar" aria-hidden="true"></div>
@@ -589,16 +592,11 @@ html:not(.arkadas) #sans>.iki{display:none}
   <button type="button" id="hediye" class="hediye"></button>
   <button type="button" id="temaBtn" class="hediye temaBtn" data-git="tema">🎨 Tema</button>
   <button type="button" id="adminCik" class="hediye" hidden>👑 Adminlikten çık</button>
-  <nav class="menu">
-    <button type="button" class="kutu ya" data-git="kimlik" style="background:var(--sea)"><span class="resim" id="menuKafa"></span><strong>Kimliklerimiz</strong><small>Kim kimdir, neyi sever?</small></button>
-    <button type="button" class="kutu ya" data-git="test" style="background:var(--rose)"><span class="resim">❓</span><strong>Hangimiz?</strong><small>25 soruluk tanıma testi</small></button>
-    <button type="button" class="kutu ya" data-git="durum" style="background:var(--gold)"><span class="resim">⏰</span><strong>Ne yapardı?</strong><small>Komik olaylar, komik seçenekler</small></button>
-    <button type="button" class="kutu ya" data-git="kart" style="background:var(--lila)"><span class="resim">🃏</span><strong>Pijama partisi</strong><small>Doğruluk, cesaret ve karakter kartları</small></button>
-    <button type="button" class="kutu" data-git="panayir" style="background:var(--peach)"><span class="resim">🎪</span><strong>Panayır Alanı</strong><small>Palyaço, dönme dolap, fal</small></button>
-    <button type="button" class="kutu" data-git="orman" style="background:var(--mint)"><span class="resim">🌲</span><strong>Orman</strong><small>Göl, kulübeler ve daha fazlası</small></button>
-    <button type="button" class="kutu" data-git="maden" style="background:var(--sea)"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="8" fill="#2a2f66"/><path d="M0 70 V34 Q30 8 60 8 Q90 8 120 34 V70Z" fill="#6c4629"/><path d="M28 70 V40 Q60 14 92 40 V70Z" fill="#120d10"/><path d="M28 70 V40 M92 70 V40 M24 46 H96" stroke="#a6743c" stroke-width="4"/><circle cx="60" cy="56" r="6" fill="#ffd24a"/><circle cx="44" cy="62" r="3" fill="#8fe3ff"/><circle cx="78" cy="60" r="3" fill="#c9a7ff"/></svg></span><strong>Maden</strong><small>Kazı izni bekleniyor</small></button>
+  <nav class="menu ana4">
+    <button type="button" class="kutu ya" data-git="grupDM" style="background:var(--sea)"><span class="resim" id="menuKafa"></span><strong>Deniz &amp; Melis</strong><small>Kimlikler, test, komik olaylar, kartlar</small></button>
+    <button type="button" class="kutu" data-git="grupSehir" style="background:var(--mint)"><span class="resim">🗺️</span><strong>Şehir Haritası</strong><small>Panayır, orman ve maden</small></button>
     <button type="button" class="kutu" data-git="ahir" style="background:var(--lila)"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="8" fill="#7ec3e6"/><rect y="52" width="120" height="18" fill="#58a14e"/><path d="M14 54 V28 L60 6 L106 28 V54Z" fill="#b5382e"/><path d="M14 28 L60 6 L106 28" fill="none" stroke="#f2e8d5" stroke-width="3"/><rect x="42" y="30" width="36" height="24" fill="#8a2a22" stroke="#f2e8d5" stroke-width="3"/><path d="M42 30 L78 54 M78 30 L42 54" stroke="#f2e8d5" stroke-width="3"/><circle cx="60" cy="20" r="4" fill="#f2e8d5"/></svg></span><strong>Ahırım</strong><small>Hayvan bölmeleri</small></button>
-    <button type="button" class="kutu ya" data-git="barGiris" style="background:#3a2142"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="8" fill="#2a1a2e"/><rect y="50" width="120" height="20" fill="#8a5630"/><rect x="14" y="14" width="8" height="22" rx="2" fill="#3f9d5a"/><rect x="26" y="14" width="8" height="22" rx="2" fill="#c8862a"/><circle cx="68" cy="30" r="13" fill="#f8caa0"/><path d="M54 28C52 14 66 10 74 12 84 14 84 24 82 30 78 22 66 20 54 28z" fill="#7a4a2b"/><path d="M50 52C52 42 60 40 68 40S84 42 86 52z" fill="#25252d"/><path d="M96 38h14l-1 14H97z" fill="#f5c04a" stroke="#a86a1a" stroke-width="1.5"/><path d="M96 38h14v5H96z" fill="#fff6dc"/></svg></span><strong>Deniz’in Barı</strong><small>Bira ısmarla, sohbet et</small></button>
+    <button type="button" class="kutu" data-git="barGiris" style="background:var(--peach)"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="bkD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7a8"/><stop offset="1" stop-color="#ff9fbd"/></linearGradient></defs><rect width="120" height="70" rx="8" fill="url(#bkD)"/><path d="M0 12Q30 22 60 12T120 12" stroke="#a8663c" stroke-width="1.4" fill="none"/><g fill="#fff3a8"><circle cx="12" cy="16" r="2.2"/><circle cx="30" cy="19" r="2.2"/><circle cx="48" cy="17" r="2.2"/><circle cx="66" cy="14" r="2.2"/><circle cx="84" cy="17" r="2.2"/><circle cx="102" cy="19" r="2.2"/></g><rect x="6" y="30" width="26" height="3" rx="1.5" fill="#b8733c"/><rect x="88" y="30" width="26" height="3" rx="1.5" fill="#b8733c"/><g><rect x="9" y="19" width="6" height="11" rx="2" fill="#7fd6c2"/><rect x="18" y="21" width="6" height="9" rx="2" fill="#ffffff"/><rect x="25" y="20" width="5" height="10" rx="2" fill="#a98bf0"/><rect x="91" y="20" width="6" height="10" rx="2" fill="#ffffff"/><rect x="100" y="19" width="6" height="11" rx="2" fill="#7fd6c2"/><rect x="108" y="21" width="5" height="9" rx="2" fill="#a98bf0"/></g><svg id="barKapakKafa" x="34" y="6" width="52" height="52" viewBox="0 0 120 120"></svg><path d="M26 56Q36 46 46 52H74Q84 46 94 56V60H26z" fill="#7b5cd6"/><rect y="54" width="120" height="16" fill="#b8733c"/><rect y="54" width="120" height="3" fill="#e3a468"/><g transform="translate(88 40)"><path d="M0 0h13l-1.5 13H1.5z" fill="#ffd36a" stroke="#c98a2b" stroke-width="1"/><path d="M0 0h13v3.5H0z" fill="#fff"/><path d="M13 3q5 0 5 4t-5 4" fill="none" stroke="#c98a2b" stroke-width="1.6"/><circle cx="4.5" cy="7.5" r=".9" fill="#7a3a2a"/><circle cx="8.5" cy="7.5" r=".9" fill="#7a3a2a"/><path d="M5 9.6q1.5 1.3 3 0" stroke="#7a3a2a" stroke-width=".8" fill="none"/></g><path d="M12 63l2 2 2-2" stroke="#fff" stroke-width="0" fill="none"/><path d="M20 60c-2-2 1-4 2-2 1-2 4 0 2 2l-2 2z" fill="#ff5f8f"/></svg></span><strong>Deniz’in Barı</strong><small>Bira ısmarla, sohbet et</small></button>
   </nav>
   <button type="button" id="postaBtn" class="posta" data-git="posta" aria-label="Bildirimler">✉️<i id="postaNokta" hidden></i></button>
   <button type="button" id="admBtn" class="adm" aria-label="Yönetici girişi, tehlikeli alan">☢</button>
@@ -607,27 +605,50 @@ html:not(.arkadas) #sans>.iki{display:none}
   <p class="imza">Sitemin tüm hakları <span class="ya">Deniz'in cebinde</span><span class="so">cebimde</span> saklıdır~<br>0.7 Sürüm - 2026</p>
 </div>
 
+<div class="ekran" id="grupDM" hidden>
+  <button type="button" class="geri" data-git="ana">✕ Kapat</button>
+  <h2><b>Deniz</b> &amp; <b>Melis</b></h2>
+  <nav class="menu grup">
+    <button type="button" class="kutu" data-git="kimlik" style="background:var(--sea)"><span class="resim">🪪</span><strong>Kimliklerimiz</strong><small>Kim kimdir, neyi sever?</small></button>
+    <button type="button" class="kutu" data-git="test" style="background:var(--rose)"><span class="resim">❓</span><strong>Hangimiz?</strong><small>25 soruluk tanıma testi</small></button>
+    <button type="button" class="kutu" data-git="durum" style="background:var(--gold)"><span class="resim">⏰</span><strong>Ne yapardı?</strong><small>Komik olaylar, komik seçenekler</small></button>
+    <button type="button" class="kutu" data-git="kart" style="background:var(--lila)"><span class="resim">🃏</span><strong>Pijama partisi</strong><small>Doğruluk, cesaret ve karakter kartları</small></button>
+  </nav>
+  <button type="button" class="main" data-git="ana">✕ Kapat</button>
+</div>
+
+<div class="ekran" id="grupSehir" hidden>
+  <button type="button" class="geri" data-git="ana">✕ Kapat</button>
+  <h2>🗺️ Şehir Haritası</h2>
+  <nav class="menu grup">
+    <button type="button" class="kutu" data-git="panayir" style="background:var(--peach)"><span class="resim">🎪</span><strong>Panayır Alanı</strong><small>Palyaço, dönme dolap, fal</small></button>
+    <button type="button" class="kutu" data-git="orman" style="background:var(--mint)"><span class="resim">🌲</span><strong>Orman</strong><small>Göl, kulübeler ve daha fazlası</small></button>
+    <button type="button" class="kutu" data-git="maden" style="background:var(--sea)"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="8" fill="#2a2f66"/><path d="M0 70 V34 Q30 8 60 8 Q90 8 120 34 V70Z" fill="#6c4629"/><path d="M28 70 V40 Q60 14 92 40 V70Z" fill="#120d10"/><path d="M28 70 V40 M92 70 V40 M24 46 H96" stroke="#a6743c" stroke-width="4"/><circle cx="60" cy="56" r="6" fill="#ffd24a"/><circle cx="44" cy="62" r="3" fill="#8fe3ff"/><circle cx="78" cy="60" r="3" fill="#c9a7ff"/></svg></span><strong>Maden</strong><small>Kazı izni bekleniyor</small></button>
+  </nav>
+  <button type="button" class="main" data-git="ana">✕ Kapat</button>
+</div>
+
 <div class="ekran" id="kimlik" hidden>
-  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <button type="button" class="geri" data-git="grupDM">← Deniz &amp; Melis</button>
   <h2>Kimliklerimiz</h2>
   <div class="iki"><button type="button" class="sec" data-kim="Deniz"></button><button type="button" class="sec" data-kim="Melis"></button></div>
   <div class="panel kimlik" id="kimlikKart"><p class="soft">Bir kafaya dokun, kimliği açılsın.</p></div>
 </div>
 
 <div class="ekran" id="test" hidden>
-  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <button type="button" class="geri" data-git="grupDM">← Deniz &amp; Melis</button>
   <h2>Hangimiz?</h2>
   <div class="panel" id="testPanel"></div>
 </div>
 
 <div class="ekran" id="durum" hidden>
-  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <button type="button" class="geri" data-git="grupDM">← Deniz &amp; Melis</button>
   <h2>Ne yapardı?</h2>
   <div class="panel" id="durumPanel"></div>
 </div>
 
 <div class="ekran" id="kart" hidden>
-  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <button type="button" class="geri" data-git="grupDM">← Deniz &amp; Melis</button>
   <h2>Pijama partisi</h2>
   <div class="parti" id="parti"></div>
   <div class="iki" id="kartSecim"><button type="button" class="main" data-deste="dc">Doğruluk mu cesaret mi</button><button type="button" class="main" data-deste="dm" style="background:var(--sea)">Deniz &amp; Melis</button></div>
@@ -827,7 +848,7 @@ html:not(.arkadas) #sans>.iki{display:none}
 </div>
 
 <div class="ekran" id="panayir" hidden>
-  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <button type="button" class="geri" data-git="grupSehir">← Şehir Haritası</button>
   <h2>Panayır Alanı</h2>
   <p class="paraYazi big2"></p>
   <div class="ormanKatman" id="panayirKatman">
@@ -845,7 +866,7 @@ html:not(.arkadas) #sans>.iki{display:none}
 
 
 <div class="ekran" id="maden" hidden>
-  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <button type="button" class="geri" data-git="grupSehir">← Şehir Haritası</button>
   <h2>Maden</h2>
   <p class="paraYazi big2"></p>
   <div class="sekme" id="mSekmeler" style="grid-template-columns:repeat(2,1fr)"><button type="button" data-l="1" aria-pressed="true">⛏️ Maden 1</button><button type="button" data-l="2" aria-pressed="false">⛏️ Maden 2</button></div>
@@ -918,7 +939,7 @@ html:not(.arkadas) #sans>.iki{display:none}
 </div>
 
 <div class="ekran" id="orman" hidden>
-  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <button type="button" class="geri" data-git="grupSehir">← Şehir Haritası</button>
   <h2>Orman</h2>
   <p class="paraYazi big2"></p>
   <div class="ormanKatman" id="ormanKatman">
@@ -1117,6 +1138,30 @@ function kafa(kim,hal='normal'){
   const goz=({Mira:'#2d8f6b',Kaan:'#6b4a2f',Zeynep:'#5a3b22',Bora:'#3a3a3a'})[kim]||(d?'#3f9d5a':ada?'#3d7fd1':can?'#8a6a2f':'#6b3f23');
   const ten=({Deniz:'#f8caa0',Bora:'#d9a679',Zeynep:'#efbb94',Kaan:'#fbd2b4'})[kim]||'#ffd5b0';
   let ek='';
+  const bar=d&&/^(b[0-4]|bsaf|bsert|bmasum|bbarmen|bay|bkus)$/.test(hal);
+  const BM=c=>`<path d="${c}" stroke="#8c3440" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,DIL='<path d="M53 89q7 5 14 0q-7-3-14 0z" fill="#e87a8c"/>';
+  const BX={ /* kaşlar, ağız, yanak kızarması, yeşil ton */
+    b0:['M38 50q7-4 14 0M68 50q7-4 14 0',BM('M49 83q11 8 22 0'),0,0],
+    b1:['M38 49q7-5 14-1M68 48q7-4 14 1',BM('M47 82q13 12 26 0'),.25,0],
+    b2:['M38 52q7-3 14 0M68 52q7-3 14 0','<path d="M46 81q14 19 28 0z" fill="#8c3440"/>'+DIL,.4,0],
+    b3:['M38 53q7-5 14-3M68 50q7-2 14 3',BM('M48 84q11 9 24-1'),.55,.06],
+    b4:['M38 50q7-5 14 0M68 50q7-5 14 0','<path d="M45 80q15 25 30 0z" fill="#8c3440"/><path d="M52 90q8 7 16 0q-8-4-16 0z" fill="#e87a8c"/>',.6,.16],
+    bsaf:['M38 47q7-5 14-1M68 46q7-4 14 1',BM('M50 84q10 7 20 0'),.35,0],
+    bsert:['M38 49l14 3M82 49l-14 3',BM('M50 85q10 4 21-1'),.15,0],
+    bmasum:['M38 52l14-5M82 52l-14-5',BM('M52 85q8 5 16 0'),.5,0],
+    bbarmen:['M38 50q7-4 14 0M68 50q7-4 14 0',BM('M48 82q12 13 24 0'),.15,0],
+    bay:['M38 51l14-6M82 51l-14-6','<ellipse cx="60" cy="88" rx="6" ry="8" fill="#8c3440"/>',0,.12],
+    bkus:['M38 51l14-6M82 51l-14-6','<ellipse cx="60" cy="90" rx="9" ry="10" fill="#6e1f2b"/><path d="M52 86q8 8 16 0" fill="#8fc96b"/>',0,.35]
+  };
+  const barGoz=x=>{
+    const L=x<60;
+    if(hal==='bay')return `<path d="M${x-5} 59l10 10M${x+5} 59l-10 10" stroke="#3a2418" stroke-width="3" stroke-linecap="round"/>`;
+    if(hal==='bkus')return `<path d="M${L?x-6:x+6} 58l${L?11:-11} 6-${L?11:-11} 6" stroke="#3a2418" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if(hal==='b4')return `<path d="M${x-7} 66q7-9 14 0" stroke="#3a2418" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+    const o={b2:{l:60.5},b3:{l:62,k:L?1.6:-1.6},bsaf:{ry:7.6,s:1},bsert:{l:60.8},bmasum:{ry:6.8,r:5.6,s:1}}[hal]||{};
+    const ry=o.ry||6,r=o.r||5,k=o.k||0;
+    return `<g class="goz"><ellipse cx="${x}" cy="63" rx="7" ry="${ry}" fill="#fff"/><circle cx="${x+k}" cy="64" r="${r}" fill="${goz}"/><circle cx="${x+k}" cy="64" r="2.2" fill="#1c1210"/><circle cx="${x+k+2}" cy="61.5" r="1.6" fill="#fff"/>${o.s?`<circle cx="${x+k-1.8}" cy="66" r="1" fill="#fff"/>`:''}</g>${o.l?`<path d="M${x-8} 54H${x+8}V${o.l}Q${x} ${o.l+2.4} ${x-8} ${o.l}z" fill="${ten}"/>`:''}`;
+  };
   const arka=d?`<path d="M24 34C10 48 15 68 14 80q-1 7-5 12 10 2 16-4l2 10 10-14h46l10 14 2-10q6 6 16 4-4-5-5-12c-1-12 4-32-10-46z" fill="${sac}"/>`:`<path d="M14 58C8 18 36 4 60 6s54 14 46 54c-2 22 6 36 8 46-12 8-26 6-30-2H36c-6 9-22 9-30 1 6-12 10-26 8-47z" fill="${sac}"/>`;
   const on=d?`<path d="M21 68C8 48 10 20 34 9 46-1 66-2 76 6c18 0 31 18 30 38q0 14-7 26 0-16-6-24l-1 9C88 40 78 32 70 29q6 10 2 19-2 6-9 8 5-8 1-16-3 8-13 12 4-6 3-11C46 49 37 52 29 51q-6 6-5 21z" fill="${sac}"/><path d="M36 18q14-12 34-8M80 16q14 6 18 20" stroke="#a8754b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
             :`<path d="M24 56C22 28 40 16 60 16s38 12 36 40c-10-6-18-16-22-27-10 15-30 25-50 27z" fill="${sac}"/>`;
@@ -1127,14 +1172,15 @@ function kafa(kim,hal='normal'){
   if(kaan){arkaS='';onS=`<path d="M26 56C20 26 40 10 62 10s36 14 32 46c-6-10-12-16-20-18-10 10-30 16-48 18z" fill="${sac}"/>`;ek=`<g fill="none" stroke="#2b2230" stroke-width="3"><circle cx="45" cy="63" r="11"/><circle cx="75" cy="63" r="11"/><path d="M56 62h8"/></g>`}
   if(zey){arkaS=`<path d="M12 60C10 18 36 4 60 4s50 14 48 56c0 24 4 44 8 56-14 4-22 0-26-6H30c-4 6-12 10-26 6 4-12 8-32 8-56z" fill="${sac}"/>`;onS=`<path d="M22 46C22 14 40 4 60 4s38 10 38 42z" fill="#d94a5c"/><rect x="20" y="38" width="80" height="12" rx="6" fill="#b8374a"/><path d="M24 52q2 10 6 18-8-4-6-18zM96 52q-2 10-6 18 8-4 6-18z" fill="${sac}"/>`}
   if(bora){arkaS='';onS=`<path d="M26 66C26 92 42 112 60 112s34-20 34-46c-6 12-14 18-34 18S32 78 26 66z" fill="${sac}"/><path d="M25 56C22 26 40 14 60 14s38 12 35 42c-6-12-12-18-20-20-14 8-34 8-50 20z" fill="${sac}"/>`}
-  const gz=x=>hal==='cansiz'?`<ellipse cx="${x}" cy="64" rx="7" ry="7" fill="#e4e4ec"/><ellipse cx="${x}" cy="73" rx="7" ry="2.4" fill="#0003"/>`:hal==='zor'?`<path d="M${x<60?x-6:x+6} 58l${x<60?11:-11} 6-${x<60?11:-11} 6" stroke="#3a2418" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:hal==='uyku'?`<path d="M${x-7} 63q7 6 14 0" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/>`
+  const gz=x=>bar?barGoz(x):hal==='cansiz'?`<ellipse cx="${x}" cy="64" rx="7" ry="7" fill="#e4e4ec"/><ellipse cx="${x}" cy="73" rx="7" ry="2.4" fill="#0003"/>`:hal==='zor'?`<path d="M${x<60?x-6:x+6} 58l${x<60?11:-11} 6-${x<60?11:-11} 6" stroke="#3a2418" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:hal==='uyku'?`<path d="M${x-7} 63q7 6 14 0" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/>`
     :`<g class="goz"><ellipse cx="${x}" cy="63" rx="7" ry="${hal==='panik'?9:d?6:7.5}" fill="#fff"/><circle cx="${x}" cy="64" r="${hal==='panik'?3.5:5}" fill="${goz}"/><circle cx="${x}" cy="64" r="2.2" fill="#1c1210"/><circle cx="${x+2}" cy="61.5" r="1.6" fill="#fff"/></g>`;
-  const agiz=hal==='cansiz'?'<path d="M49 88h22" stroke="#6b3a44" stroke-width="3.5" stroke-linecap="round"/>':hal==='zor'?'<rect x="47" y="82" width="26" height="10" rx="4" fill="#fff" stroke="#8c3440" stroke-width="2.5"/><path d="M56 82v10M64 82v10" stroke="#8c3440" stroke-width="1.5"/>':hal==='uzgun'?'<path d="M49 90q11-10 22 0" stroke="#8c3440" stroke-width="3.5" fill="none" stroke-linecap="round"/>':hal==='mutlu'?'<path d="M46 81q14 20 28 0z" fill="#8c3440"/>':hal==='panik'?'<ellipse cx="60" cy="87" rx="6" ry="8" fill="#8c3440"/>':hal==='uyku'?'<circle cx="60" cy="85" r="4" fill="#8c3440"/>':hal==='sakin'?'<path d="M50 85q11 4 21-3" stroke="#8c3440" stroke-width="3.5" fill="none" stroke-linecap="round"/>':'<path d="M48 82q12 13 24 0" stroke="#8c3440" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
-  const kas=hal==='cansiz'?'M38 55h14M68 55h14':hal==='zor'?'M38 47l14 7M82 47l-14 7':hal==='panik'||hal==='uzgun'?'M38 51l14-6M82 51l-14-6':'M38 50q7-4 14 0M68 50q7-4 14 0';
-  return `<svg class="kafa" viewBox="0 0 120 120" role="img" aria-label="${kim}">${arkaS}<circle cx="24" cy="66" r="7" fill="#f6c7a2"/><circle cx="96" cy="66" r="7" fill="#f6c7a2"/>${d?`<path d="M25 55C25 32 40 23 60 23s35 9 35 32v18c0 10-17 31-35 31S25 83 25 73z" fill="${ten}"/>`:`<ellipse cx="60" cy="63" rx="36" ry="41" fill="${ten}"/>`}${onS}<path d="${kas}" stroke="${d?'#4d2c18':sac}" stroke-width="${d?5:3.5}" fill="none" stroke-linecap="round"/>${gz(45)}${gz(75)}${ek}${d||can||kaan||bora?'':'<circle cx="34" cy="77" r="6" fill="#ff9ab4" opacity=".55"/><circle cx="86" cy="77" r="6" fill="#ff9ab4" opacity=".55"/>'}<path d="M58 72q-2 5 3 5" stroke="#d99a77" stroke-width="2" fill="none" stroke-linecap="round"/>${agiz}${hal==='zor'||hal==='panik'?'<path d="M101 38q9 13 0 17-9-4 0-17z" fill="#8fd3ff"/>':''}</svg>`;
+  const agiz=bar?BX[hal][1]:hal==='cansiz'?'<path d="M49 88h22" stroke="#6b3a44" stroke-width="3.5" stroke-linecap="round"/>':hal==='zor'?'<rect x="47" y="82" width="26" height="10" rx="4" fill="#fff" stroke="#8c3440" stroke-width="2.5"/><path d="M56 82v10M64 82v10" stroke="#8c3440" stroke-width="1.5"/>':hal==='uzgun'?'<path d="M49 90q11-10 22 0" stroke="#8c3440" stroke-width="3.5" fill="none" stroke-linecap="round"/>':hal==='mutlu'?'<path d="M46 81q14 20 28 0z" fill="#8c3440"/>':hal==='panik'?'<ellipse cx="60" cy="87" rx="6" ry="8" fill="#8c3440"/>':hal==='uyku'?'<circle cx="60" cy="85" r="4" fill="#8c3440"/>':hal==='sakin'?'<path d="M50 85q11 4 21-3" stroke="#8c3440" stroke-width="3.5" fill="none" stroke-linecap="round"/>':'<path d="M48 82q12 13 24 0" stroke="#8c3440" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  const kas=bar?BX[hal][0]:hal==='cansiz'?'M38 55h14M68 55h14':hal==='zor'?'M38 47l14 7M82 47l-14 7':hal==='panik'||hal==='uzgun'?'M38 51l14-6M82 51l-14-6':'M38 50q7-4 14 0M68 50q7-4 14 0';
+  return `<svg class="kafa" viewBox="0 0 120 120" role="img" aria-label="${kim}">${arkaS}<circle cx="24" cy="66" r="7" fill="#f6c7a2"/><circle cx="96" cy="66" r="7" fill="#f6c7a2"/>${d?`<path d="M25 55C25 32 40 23 60 23s35 9 35 32v18c0 10-17 31-35 31S25 83 25 73z" fill="${ten}"/>`:`<ellipse cx="60" cy="63" rx="36" ry="41" fill="${ten}"/>`}${bar&&BX[hal][3]?`<path d="M25 55C25 32 40 23 60 23s35 9 35 32v18c0 10-17 31-35 31S25 83 25 73z" fill="#8fc96b" opacity="${BX[hal][3]}"/>`:''}${onS}<path d="${kas}" stroke="${d?'#4d2c18':sac}" stroke-width="${d?5:3.5}" fill="none" stroke-linecap="round"/>${gz(45)}${gz(75)}${ek}${bar&&BX[hal][2]?`<circle cx="34" cy="77" r="6.5" fill="#ff9ab4" opacity="${BX[hal][2]}"/><circle cx="86" cy="77" r="6.5" fill="#ff9ab4" opacity="${BX[hal][2]}"/>`:''}${d||can||kaan||bora?'':'<circle cx="34" cy="77" r="6" fill="#ff9ab4" opacity=".55"/><circle cx="86" cy="77" r="6" fill="#ff9ab4" opacity=".55"/>'}<path d="M58 72q-2 5 3 5" stroke="#d99a77" stroke-width="2" fill="none" stroke-linecap="round"/>${agiz}${hal==='zor'||hal==='panik'?'<path d="M101 38q9 13 0 17-9-4 0-17z" fill="#8fd3ff"/>':''}</svg>`;
 }
 $('anaKafa').innerHTML=kafa('Deniz')+kafa('Melis');
 $('menuKafa').innerHTML=kafa('Deniz','sakin')+kafa('Melis');
+$('barKapakKafa').innerHTML=kafa('Deniz','b1').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
 
 /* kayıt: yalnızca bu cihazdaki tarayıcıda */
 const ANAHTAR='dm-kayit';
@@ -1416,12 +1462,12 @@ function govde(kim,hal='normal',selam=true,giyim){
 }
 
 /* gezinme */
-const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','sohbet','duelloSec','duello','maden','ahir','tema'];
+const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','grupDM','grupSehir','sohbet','duelloSec','duello','maden','ahir','tema'];
 let kumarIzin=false;
 function goster(ad){try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
   document.documentElement.classList.toggle('ozel',['kapi','guvenlik','sans','fal'].includes(ad));window.__oz=ad;MZ.guncelle();
   falTemizle();canliDur();madenDur();ahDur();bdDur();window.__bd=false;
-  if(!kayit.arkadas&&['kimlik','test','durum','kart','denizBar','barGiris','barmen'].includes(ad))ad='ana';
+  if(!kayit.arkadas&&['grupDM','kimlik','test','durum','kart'].includes(ad))ad='ana';
   if(BAKIM&&!(ad==='sans'&&kumarIzin))ad='ana';
   if(ad!=='sans')kumarIzin=false;
   if(BAKIM){document.documentElement.classList.toggle('kumarHarap',ad==='sans');if(window.__kPlan)window.__kPlan()}
@@ -2461,6 +2507,7 @@ const ARK_HASH='b5126d6e5942af0f164bc37b667e63ea221456484157a1def0eff8b8b749cda2
 function modUygula(){
   document.documentElement.classList.toggle('arkadas',!!kayit.arkadas);
   document.title=kayit.arkadas?'Arkadaşlık oyun sitesi':'Ana Menü';
+  try{barIsimler()}catch(e){}
 }
 $('arkCik').onclick=()=>{kayit.arkadas=false;sakla();modUygula();anaGuncelle();profilCiz()};
 $('kapiBtn').onclick=()=>git('kapi');
@@ -3868,6 +3915,7 @@ function zrSoz(a){
 }
 function zrKarakter(a,son,oz){
   const D=!!kayit.arkadas,sac='#7a4a2b',hl='#a8754b',gz='#3f9d5a',bk='#4d2c18',ck=D?'#25252d':'#1f3558',yk=D?'#34343f':'#2c4a78',ten='#f8caa0',gol='#e6b94a';
+  const kod=son==='bay'?'bay':son==='kus'?'bkus':oz==='sert'?'bsert':oz==='saf'?'bsaf':oz==='masum'?'bmasum':oz==='barmen'?'bbarmen':'b'+a;
   const sal=son==='bay'?0:oz==='sert'?.5:oz&&oz!=='barmen'?1.6:[0,1.6,3.4,6,9][a];
   const gozC=(x,y)=>{
     if(son==='bay')return `<path d="M${x-6} ${y-5}l12 10M${x+6} ${y-5}l-12 10" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/>`;
@@ -3902,14 +3950,8 @@ function zrKarakter(a,son,oz){
   <path d="M92 180L112 238L80 250H50C54 212 70 192 92 180zM148 180L128 238L160 250H190C186 212 170 192 148 180z" fill="${yk}"/>
   <path d="M96 180L120 236L144 180z" fill="#efe9dc"/><path d="M96 180Q120 200 144 180L120 236z" fill="#d8d0c0" opacity=".55"/>
   <path d="M100 186Q120 216 140 186" stroke="${gol}" stroke-width="2.6" fill="none"/><circle cx="120" cy="212" r="4" fill="${gol}"/>`}
-  <path d="M100 146V184Q120 198 140 184V146z" fill="#e9b88a"/><path d="M100 161Q120 175 140 161V169Q120 183 100 171z" fill="#0002"/>
-  <g class="zrBas"><g transform="translate(46.3 25.7) scale(1.2286)"><path d="M24 34C10 48 15 68 14 80q-1 7-5 12 10 2 16-4l2 10 10-14h46l10 14 2-10q6 6 16 4-4-5-5-12c-1-12 4-32-10-46z" fill="${sac}"/></g><ellipse cx="75" cy="114" rx="7" ry="12" fill="#f0bd92"/><ellipse cx="165" cy="114" rx="7" ry="12" fill="#f0bd92"/>
-  <path d="M77 92C77 66 97 54 120 54S163 66 163 92V122Q162 142 144 154Q133 161 120 161Q107 161 96 154Q78 142 77 122z" fill="${ten}"/>
-  <path d="M77 92C77 66 97 54 120 54S163 66 163 92V122Q162 142 144 154Q133 161 120 161Q107 161 96 154Q78 142 77 122z" fill="#8fc96b" opacity="${yesil}"/>
-  <ellipse cx="92" cy="124" rx="10" ry="6" fill="#ff5d5d" opacity="${kiz}"/><ellipse cx="148" cy="124" rx="10" ry="6" fill="#ff5d5d" opacity="${kiz}"/>
-  <path d="M120 104Q115 122 111 127Q120 131 129 127" stroke="#d9a07a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  ${gozC(102,101)}${gozC(138,101)}${kas}<g transform="translate(0 -6)">${agiz}</g>${ter}
-<g transform="translate(46.3 25.7) scale(1.2286)"><path d="M21 68C8 48 10 20 34 9 46-1 66-2 76 6c18 0 31 18 30 38q0 14-7 26 0-16-6-24l-1 9C88 40 78 32 70 29q6 10 2 19-2 6-9 8 5-8 1-16-3 8-13 12 4-6 3-11C46 49 37 52 29 51q-6 6-5 21z" fill="${sac}"/><path d="M36 18q14-12 34-8M80 16q14 6 18 20" stroke="${hl}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+  <path d="M100 146V184Q120 198 140 184V146z" fill="#efb98c"/><path d="M103 166Q120 178 137 166V172Q120 185 103 173z" fill="#0002"/>
+  <g class="zrBas"><g transform="translate(46.3 25.7) scale(1.2286)">${kafa('Deniz',kod).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>
   ${dag}</g></g>`;
 }
 const ZR_SAHNE=`<svg id="zrSvg" viewBox="0 0 360 300" role="img" aria-label="Bar"><defs><linearGradient id="zb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a2e"/><stop offset="1" stop-color="#4a2a30"/></linearGradient><radialGradient id="zb2"><stop offset="0" stop-color="#ffd58a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient><linearGradient id="zb3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6234"/><stop offset="1" stop-color="#5c3a1e"/></linearGradient></defs>
@@ -4032,7 +4074,17 @@ function zrBitir(){
 }
 function zrTick(){const S=zrS;if(!S||!$('zrKutu')||$('duello').hidden){zrDur();return}if(!S.anim&&S.doc&&!S.kuyruk.length)zrDurumCiz()}
 $('dbSahne').innerHTML=ZR_SAHNE.replace(/id="zr(\w+)"/g,'id="db$1"');
-/* ---- Deniz'in Barı (arkadaş modu) ---- */
+/* ---- Bar (iki modda da açık; sıradan modda karakter adı yok) ---- */
+function barT(t){
+  if(kayit.arkadas)return t;
+  return String(t).replace(/Ben Deniz’im\./g,'Ben buranın müdavimiyim.').replace(/Bir adamın adı Deniz’miş… ben değil, benzeri\. O Deniz,/g,'Bir adam varmış… ben değil, benzeri. O adam,').replace(/“Deniz bir şey söylemedi”/g,'“Adam bir şey söylemedi”').replace(/eski Deniz’im/g,'eski halim').replace(/Ben Deniz, bu gece barmenim/g,'Ben bu gece barmenim').replace(/ Deniz(?= 🍺|$)/g,'');
+}
+function barIsimler(){
+  const D=!!kayit.arkadas,q=(x,t)=>{const e=document.querySelector(x);if(e)e.textContent=t};
+  q('#barGiris h2',D?'🍺 Deniz’in Barı':'🍺 Bar');q('#denizBar h2',D?'🍺 Deniz’in Barı':'🍺 Bar');q('#barmen h2',D?'🍸 Barmen Deniz':'🍸 Barmen');
+  const bs=document.querySelectorAll('#barGiris .bgKart b');if(bs[0])bs[0].textContent=D?'Sarhoş Deniz':'Sarhoş';if(bs[1])bs[1].textContent=D?'Barmen Deniz':'Barmen';
+  q('#ana [data-git="barGiris"] strong',D?'Deniz’in Barı':'Bar');
+}
 const DB_HAL=['Ayık Deniz','1 bira içmiş Deniz 🍺','2 bira içmiş Deniz 🍺🍺','3 bira içmiş Deniz 🍺🍺🍺'];
 const DB_OZ=['','saf','sert','masum'];
 const DB_SOZ=[
@@ -4063,13 +4115,12 @@ function dbHal(){const h=Number(kayit.denizHal)||0;return h>=0&&h<=3?h:0}
 function dbCiz(){
   const h=dbHal();
   $('dbKarSvg').innerHTML=zrKarakter(h===0?0:1,'',DB_OZ[h]);
-  $('dbDurum').textContent=DB_HAL[h];
+  $('dbDurum').textContent=barT(DB_HAL[h]);
   $('dbBira').hidden=h>=3;$('dbAyilt').hidden=h<3;
   paraYaz();
 }
-function dbSoyle(t){const e=$('dbSoz');e.textContent=t;e.classList.remove('gel');void e.offsetWidth;e.classList.add('gel');e.scrollTop=0}
+function dbSoyle(t){const e=$('dbSoz');e.textContent=barT(t);e.classList.remove('gel');void e.offsetWidth;e.classList.add('gel');e.scrollTop=0}
 function dbAc(){
-  if(!kayit.arkadas){goster('ana');return}
   dbCiz();dbSoyle(dbSec(dbHal(),'laf'));
 }
 function dbHarca(n){
@@ -4112,14 +4163,14 @@ function bufCiz(){
 }
 setInterval(bufCiz,1000);
 const BM_SISE=[
- {id:'dalga',ad:'Mavi Dalga',em:'🌊',renk:'#3a8fd6',fiyat:40,tur:'balik'},
- {id:'sis',ad:'Göl Sisi',em:'🌫️',renk:'#8fb9c9',fiyat:60,tur:'balik'},
- {id:'cevher',ad:'Demir Cevheri',em:'⛓️',renk:'#8a8fa0',fiyat:50,tur:'maden'},
- {id:'altin',ad:'Altın Toprak',em:'🪙',renk:'#d9a526',fiyat:70,tur:'maden'},
- {id:'baykus',ad:'Bilge Baykuş',em:'🦉',renk:'#8a5aae',fiyat:55,tur:'xp'},
- {id:'yildiz',ad:'Yıldız Tozu',em:'✨',renk:'#e0c34a',fiyat:80,tur:'xp'},
- {id:'nane',ad:'Sihirli Nane',em:'🌿',renk:'#3fae6a',fiyat:30,tur:'joker'},
- {id:'gul',ad:'Gül Suyu',em:'🌹',renk:'#e0587a',fiyat:20,tur:'joker'}];
+ {id:'dalga',ad:'Mavi Dalga',em:'🌊',renk:'#3a8fd6',fiyat:120,tur:'balik'},
+ {id:'sis',ad:'Göl Sisi',em:'🌫️',renk:'#8fb9c9',fiyat:180,tur:'balik'},
+ {id:'cevher',ad:'Demir Cevheri',em:'⛓️',renk:'#8a8fa0',fiyat:150,tur:'maden'},
+ {id:'altin',ad:'Altın Toprak',em:'🪙',renk:'#d9a526',fiyat:210,tur:'maden'},
+ {id:'baykus',ad:'Bilge Baykuş',em:'🦉',renk:'#8a5aae',fiyat:220,tur:'xp'},
+ {id:'yildiz',ad:'Yıldız Tozu',em:'✨',renk:'#e0c34a',fiyat:320,tur:'xp'},
+ {id:'nane',ad:'Sihirli Nane',em:'🌿',renk:'#3fae6a',fiyat:90,tur:'joker'},
+ {id:'gul',ad:'Gül Suyu',em:'🌹',renk:'#e0587a',fiyat:60,tur:'joker'}];
 const BM_TUR={balik:'🎣 Balık',maden:'⛏️ Maden',xp:'📚 Bilgi',joker:'🃏 Joker'};
 const BM_ETKI={balik:{kal:[2,4,7],dk:10},maden:{dk:[2,4,7]},xp:{dk:[3,6,10]}};
 const BM_SIFAT=['','Hafif','Sağlam','Güçlü'];
@@ -4136,7 +4187,7 @@ function bmAciklama(r){
   return r.tur==='balik'?`Sonraki ${e.kal[r.sv-1]} balık anında tutulur (en fazla ${e.dk} dk içinde).`:r.tur==='maden'?`${e.dk[r.sv-1]} dakika boyunca kazmaların 2 kat güçlü olur.`:`${e.dk[r.sv-1]} dakika boyunca kazandığın XP 2 katı olur.`;
 }
 function bmSiseSvg(s){return `<svg viewBox="0 0 40 84" width="46" aria-hidden="true"><rect x="15" y="2" width="10" height="8" rx="2" fill="#8a5630"/><path d="M16 10h8v14q8 6 8 16v36q0 6-6 6H14q-6 0-6-6V40q0-10 8-16z" fill="${s.renk}" stroke="#0005" stroke-width="1.5"/><rect x="10" y="44" width="20" height="24" rx="3" fill="#f4f1ea"/><text x="20" y="61" text-anchor="middle" font-size="14">${s.em}</text><path d="M14 30q2-4 6-5" stroke="#fff8" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
-function bmSoyle(t){const e=$('bmSoz');e.textContent=t;e.classList.remove('gel');void e.offsetWidth;e.classList.add('gel')}
+function bmSoyle(t){const e=$('bmSoz');e.textContent=barT(t);e.classList.remove('gel');void e.offsetWidth;e.classList.add('gel')}
 function bmToplam(){return bmSec.reduce((a,s)=>a+s.fiyat,0)}
 function bmCiz(){
   $('bmRaf').replaceChildren(...BM_SISE.map(s=>{const b=document.createElement('button');b.type='button';b.className='bmSise';b.innerHTML=`${bmSiseSvg(s)}<b>${s.ad}</b><small>${BM_TUR[s.tur]}</small><span class="bmFiyat">${s.fiyat} 🪙</span>`;
@@ -4152,7 +4203,6 @@ function bmAktifCiz(){
   $('bmAktif').innerHTML=l.length?`<h3>Etkin karışımların</h3><ul>${l.join('')}</ul>`:'';
 }
 function bmAc(){
-  if(!kayit.arkadas){goster('ana');return}
   bmSec=[];$('bmKarSvg').innerHTML=zrKarakter(0,'','barmen');bmCiz();bmAktifCiz();
   bmSoyle(['Hoş geldin! Ben Deniz, bu gece barmenim. Arkadaki şişelerden üç tane seç, ben de sana özel bir karışım hazırlayayım.','Buyur, tezgâh senin. Üç şişe seç, gerisini bana bırak.','Bugün ne içersin? Yani… ne içelim? Karışım sipariş vermek için üç şişe seç.'][Math.floor(Math.random()*3)]);
 }
@@ -4172,7 +4222,6 @@ $('bmKaris').onclick=async()=>{
   bmSec=[];bmCiz();bmAktifCiz();
 };
 function bgAc(){
-  if(!kayit.arkadas){goster('ana');return}
   $('bgSarhos').innerHTML=zrKarakter(2,'');$('bgBarmen').innerHTML=zrKarakter(0,'','barmen');
 }
 /* ---- düello daveti (her ekranda) ---- */
