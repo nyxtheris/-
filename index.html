@@ -15,6 +15,7 @@ body{background:var(--sky) linear-gradient(var(--sky),var(--sky2)) fixed;color:v
 .girisKutu{width:100%;max-width:380px;background:var(--card);border-radius:24px;padding:24px 18px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .girisKutu input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:2px solid #4a4290;background:var(--sky);color:var(--ink);font:700 1rem var(--body)}
 .girisKutu input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.kadForm{display:flex;flex-direction:column;gap:10px;text-align:left}.kadForm label{display:flex;flex-direction:column;gap:4px;font-weight:700}.kadForm input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:2px solid #4a4290;background:var(--sky);color:var(--ink);font:700 1rem var(--body)}.kadForm input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .girisMesaj{min-height:1.4em;font-weight:700}
 .girisIki{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .arkRozet{display:inline-block;min-width:18px;padding:0 5px;border-radius:99px;background:var(--rose);color:var(--dark);font:800 .75rem/18px var(--body);font-style:normal;margin-left:4px}
@@ -701,6 +702,14 @@ html:not(.arkadas) #sans>.iki{display:none}
   <div class="panel">
     <h3>👤 Hesap</h3>
     <p class="soft" id="hesapBilgi"></p>
+    <button type="button" id="kadBtn" hidden>✏️ Kullanıcı adını değiştir</button>
+    <form id="kadForm" class="kadForm" autocomplete="off" hidden>
+      <p class="soft">Bundan sonra yeni adınla giriş yapacaksın. Onay için şu anki şifreni yaz.</p>
+      <label>Yeni kullanıcı adı<input id="kadYeni" maxlength="16" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="3-16 karakter: harf, rakam, _"></label>
+      <label>Şu anki şifren<input id="kadSifre" type="password" autocomplete="current-password" placeholder="Şifre"></label>
+      <div class="iki"><button type="submit" class="main" id="kadOnay">Değiştir</button><button type="button" id="kadIptal">Vazgeç</button></div>
+      <p class="soft" id="kadMesaj" role="status"></p>
+    </form>
     <button type="button" id="cikisBtn">Çıkış yap</button>
   </div>
   <div class="panel">
@@ -1230,6 +1239,61 @@ $('girisForm').onsubmit=e=>{e.preventDefault();girisYap(false)};
 $('kayitBtn').onclick=()=>girisYap(true);
 $('cevrimBtn').onclick=girisKapat;
 $('cikisBtn').onclick=()=>{oturum?cikisYap():girisAc()};
+/* ---- kullanıcı adı değiştirme (şifre onaylı) ---- */
+function kadMesaj(t,ok){const e=$('kadMesaj');e.textContent=t;e.style.color=ok?'var(--mint)':'var(--rose)'}
+function kadAc(a){$('kadForm').hidden=!a;$('kadBtn').hidden=a||!oturum;if(a){kadMesaj('');$('kadYeni').value='';$('kadSifre').value='';$('kadYeni').focus()}}
+$('kadBtn').onclick=()=>kadAc(true);
+$('kadIptal').onclick=()=>kadAc(false);
+$('kadForm').onsubmit=e=>{e.preventDefault();kadDegis()};
+async function kadDegis(){
+  if(!oturum){kadMesaj('Önce giriş yapmalısın.');return}
+  const yeni=$('kadYeni').value.trim().toLowerCase(),sifre=$('kadSifre').value;
+  if(!/^[a-z0-9_]{3,16}$/.test(yeni)){kadMesaj('Kullanıcı adı 3-16 karakter olmalı: İngilizce harf, rakam veya _ kullan.');return}
+  if(sifre.length<6){kadMesaj('Onay için şu anki şifreni yaz.');return}
+  $('kadOnay').disabled=true;kadMesaj('Bekle…',1);
+  let eski='',tablo=false;
+  const geri=async()=>{if(tablo){try{await sb('/rest/v1/kayitlar?id=eq.'+oturum.id,{m:'PATCH',auth:1,h:{Prefer:'return=minimal'},b:{kullanici:eski}})}catch(x){}tablo=false}};
+  try{
+    const me=await bulutCagri('/auth/v1/user');
+    eski=String((me&&me.email)||'').split('@')[0]||oturum.u;
+    if(yeni===eski){kadMesaj('Zaten bu kullanıcı adını kullanıyorsun.');$('kadOnay').disabled=false;return}
+    let j;
+    try{j=await sb('/auth/v1/token?grant_type=password',{m:'POST',b:{email:eposta(eski),password:sifre}})}
+    catch(e){if(e instanceof TypeError||e.kod===429)throw e;kadMesaj('Şifre yanlış.');$('kadOnay').disabled=false;return}
+    oturumKaydet(j);
+    try{
+      const r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kullanici',{m:'PATCH',auth:1,h:{Prefer:'return=representation'},b:{kullanici:yeni}});
+      if(!Array.isArray(r)||!r.length)throw Object.assign(new Error('izin'),{izin:1});
+      tablo=true;
+    }catch(e){
+      if(e.izin){kadMesaj('Sunucu kullanıcı adı değişikliğine izin vermiyor. Site sahibi SQL ayarını yapmalı.');$('kadOnay').disabled=false;return}
+      if(/duplicate|unique|already/i.test(e.message||'')||e.kod===409){kadMesaj('Bu kullanıcı adı alınmış, başka bir tane dene.');$('kadOnay').disabled=false;return}
+      throw e;
+    }
+    let u2;
+    try{u2=await sb('/auth/v1/user',{m:'PUT',auth:1,b:{email:eposta(yeni)}})}
+    catch(e){
+      await geri();
+      if(e instanceof TypeError)throw e;
+      if(/already|exists|registered/i.test(e.message||'')||e.kod===422&&/email/i.test(e.message||''))kadMesaj('Bu kullanıcı adı alınmış, başka bir tane dene.');
+      else if(e.kod===429)kadMesaj('Çok fazla deneme yaptın, biraz bekleyip tekrar dene.');
+      else kadMesaj('Olmadı: '+(e.message||'hata'));
+      $('kadOnay').disabled=false;return;
+    }
+    if(!u2||String(u2.email||'').toLowerCase()!==eposta(yeni)){
+      await geri();
+      kadMesaj('Sunucu e-posta onayı istiyor. Site sahibi Supabase\'de "Confirm email" ayarını kapatmalı.');$('kadOnay').disabled=false;return;
+    }
+    oturum.u=yeni;try{localStorage.setItem(OTUR,JSON.stringify(oturum))}catch(x){}
+    $('hesapBilgi').textContent='Giriş yapıldı: '+oturum.u+(oturum.no?' · ID: '+oturum.no:'')+' · Kayıtların bulutta saklanıyor ☁️';
+    kadAc(false);bildirim('Kullanıcı adın değişti. Bundan sonra "'+yeni+'" ile gir.');
+  }catch(e){
+    await geri();
+    kadMesaj(e instanceof TypeError?'Sunucuya ulaşılamadı. İnternetini kontrol et.':'Olmadı: '+(e.message||'hata'));
+  }
+  $('kadOnay').disabled=false;
+}
+
 (async function bulutBasla(){
   if(!oturum){girisAc();return}
   bulutOk=true;
@@ -1257,6 +1321,7 @@ function profilEkrani(){
   seviyeCiz();
   $('hesapBilgi').textContent=oturum?'Giriş yapıldı: '+oturum.u+(oturum.no?' · ID: '+oturum.no:'')+' · Kayıtların bulutta saklanıyor ☁️':'Misafir: kayıtlar sadece bu cihazda duruyor.';
   $('cikisBtn').textContent=oturum?'Çıkış yap':'Giriş ekranına dön';
+  $('kadBtn').hidden=!oturum;$('kadForm').hidden=true;
   $('adKutu').value=kayit.ad;
   $('profilGovde').innerHTML=kayit.avatar==='golge'?'<p class="soft">Henüz karakterin yok. Aşağıdan bir fotoğrafa dokun.</p>'+golgeSvg(true):'<div class="balon">Selam! 👋</div>'+petli(govde(kayit.avatar),kayit.hayvanEv,kayit.hayvanlar);
   hayvanListeCiz();
