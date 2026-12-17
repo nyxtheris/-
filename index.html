@@ -43,6 +43,20 @@ body{background:var(--sky) linear-gradient(var(--sky),var(--sky2)) fixed;color:v
 .hayvanKart small{color:var(--gold)}
 .hayvanKart[aria-pressed="true"]{outline:3px solid var(--gold)}
 .hayvanKart.genis,.genis{grid-column:1/-1}
+.hvSahne{position:relative;height:260px;overflow:hidden;border-radius:14px;background:linear-gradient(#8fd3f4 0 46%,#6cc070 46% 100%);border:2px solid var(--card)}
+.hvSahne .hvEv{position:absolute;left:5%;bottom:46%;width:120px}
+.hvSahne .hvEv svg{width:100%;height:auto;display:block}
+.hvPet{position:absolute;width:74px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;transition:left 3.4s ease-in-out,bottom 3.4s ease-in-out;text-align:center;cursor:pointer}
+.hvPet svg{width:100%;height:auto;display:block;animation:hvZip .6s infinite alternate ease-in-out}
+.hvPet.sol svg{transform:scaleX(-1)}
+.hvPet[aria-pressed="true"]{outline:2px dashed var(--gold);border-radius:12px}
+.hvAd{display:block;font-size:.7rem;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}
+.hvKalp{position:absolute;font-size:1.5rem;pointer-events:none;animation:hvKalp 1.4s ease-out forwards;z-index:999}
+@keyframes hvZip{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.hvPet.sol svg{animation-name:hvZipS}
+@keyframes hvZipS{from{transform:scaleX(-1) translateY(0)}to{transform:scaleX(-1) translateY(-4px)}}
+@keyframes hvKalp{from{opacity:1;transform:translateY(0) scale(.7)}to{opacity:0;transform:translateY(-70px) scale(1.4)}}
+.hvSes{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .petKatman{display:flex;flex-direction:column;align-items:center;max-width:100%}
 .petSira{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px;margin-top:-6px;max-width:100%}
 .petYan{width:58px}
@@ -767,6 +781,7 @@ html:not(.arkadas) #sans>.iki{display:none}
     <h3>Profil fotoğrafı</h3>
     <div id="fotolar"></div>
     <p id="istatistik"></p><p class="soft" id="rekor"></p>
+    <button type="button" class="main" id="hvBtn">🐾 Evcil Hayvanlarım</button>
     <h3>🏠 Evcil hayvan evim</h3>
     <div class="hayvanRaf" id="evcilEv"></div>
     <h3>🐾 Evcil hayvanlarım</h3>
@@ -1103,9 +1118,25 @@ html:not(.arkadas) #sans>.iki{display:none}
     <div id="arkPGovde" class="skinSahne"></div>
     <p class="soft" id="arkPGiyim"></p>
     <p id="arkPIstat"></p>
+    <button type="button" class="main" id="arkHvBtn">🐾 Evcil hayvanlarını ziyaret et</button>
     <div id="arkPAdmin" class="panel" hidden></div>
     <h3>Balık koleksiyonu</h3>
     <ul id="arkKoleksiyon"></ul>
+  </div>
+</div>
+
+<div class="ekran" id="hayvanlarim" hidden>
+  <button type="button" class="geri" id="hvGeri">← Geri</button>
+  <h2 id="hvBaslik">🐾 Evcil Hayvanlarım</h2>
+  <div class="panel">
+    <p class="soft" id="hvNot"></p>
+    <div class="hvSahne" id="hvSahne" hidden></div>
+    <div class="hvSes" id="hvSes" hidden>
+      <b id="hvSecAd"></b>
+      <div id="hvAdSatir"><label for="hvAdKutu">Özel isim</label><input id="hvAdKutu" maxlength="14" autocomplete="off" placeholder="Bir isim ver"><button type="button" id="hvAdKaydet">İsmi kaydet</button></div>
+      <button type="button" class="main" id="hvSev">💗 Sev</button>
+    </div>
+    <button type="button" class="main" id="hvEvAl" hidden>🏠 Ev satın al</button>
   </div>
 </div>
 
@@ -1213,6 +1244,7 @@ if(!kayit.maden||typeof kayit.maden!=='object')kayit.maden={};
 ['st','env','bitti'].forEach(k=>{if(!kayit.maden[k]||typeof kayit.maden[k]!=='object')kayit.maden[k]={}});if(!(kayit.maden.sec>0))kayit.maden.sec=1;
 if(!kayit.hayvanlar||typeof kayit.hayvanlar!=='object')kayit.hayvanlar={};
 if(typeof kayit.hayvan!=='string')kayit.hayvan='';
+if(!kayit.hayvanAd||typeof kayit.hayvanAd!=='object')kayit.hayvanAd={};
 if(typeof kayit.hayvanEv!=='number')kayit.hayvanEv=0;
 function sakla(){bulutPlan();try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit));return true}catch(e){return false}}
 /* ---- bulut hesabı (Supabase) ---- */
@@ -1484,15 +1516,17 @@ function govde(kim,hal='normal',selam=true,giyim){
     duvArka=`<path d="M24 44Q6 112 10 172L31 166Q23 112 31 70Z" fill="${dr}" opacity=".5" stroke="#e6e0f2" stroke-width="1.5"/><path d="M96 44Q114 112 110 172L89 166Q97 112 89 70Z" fill="${dr}" opacity=".5" stroke="#e6e0f2" stroke-width="1.5"/>`;
     duvOn=`<path d="M24 40Q60 -6 96 40Q60 22 24 40Z" fill="${dr}" opacity=".85" stroke="#e6e0f2" stroke-width="1.5"/><circle cx="60" cy="14" r="4" fill="#ff9ab4"/><circle cx="52" cy="17" r="3" fill="#fff"/><circle cx="68" cy="17" r="3" fill="#fff"/>`;
   }
-  const sapkaS=sapkaYol(sapka);
+  const SAPKA_OT={bere:[1.2,0],kep:[1.18,4],hasir:[1.2,3],buyucu:[1.22,5],tac:[1.25,10],gelintaci:[1.22,8],cicek:[1.2,6]};
+  const so=sapka?(SAPKA_OT[sapka.tip||sapka.id]||[1.15,8]):null;
+  const sapkaS=sapka?`<g transform="translate(60 46) scale(${so[0]}) translate(-60 -46) translate(0 ${so[1]/so[0]})">${sapkaYol(sapka)}</g>`:'';
   const gozS=gozYol(goz);
   return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="${kim}"><ellipse cx="60" cy="262" rx="34" ry="6" fill="#000" opacity=".25"/><g stroke="${ten}" stroke-width="13" stroke-linecap="round" fill="none"><path d="M45 212V250"/><path d="M75 212V250"/></g><ellipse cx="45" cy="256" rx="10" ry="5" fill="${ten}"/><ellipse cx="75" cy="256" rx="10" ry="5" fill="${ten}"/>${elb?'':altS}${elb?'':ayakS}<path d="M38 126q-12 26-8 54" stroke="${ten}" stroke-width="11" stroke-linecap="round" fill="none"/><rect x="52" y="104" width="16" height="22" rx="6" fill="${ten}"/>${ustS}${elb?ayakS:''}<g class="${selam?'selam':''}"><path d="M84 128q18-4 22-38" stroke="${ten}" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="107" cy="84" r="8" fill="${ten}"/>${kolS}</g><g transform="translate(0 10)">${duvArka}${bas}${boyunS}${sapkaS}${duvOn}${gozS}</g></svg>`;
 }
 
 /* gezinme */
-const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','grupDM','grupSehir','sohbet','duelloSec','duello','maden','ahir','tema'];
+const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','hayvanlarim','grupDM','grupSehir','sohbet','duelloSec','duello','maden','ahir','tema'];
 let kumarIzin=false;
-function goster(ad){try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
+function goster(ad){try{hvDur()}catch(e){}try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
   document.documentElement.classList.toggle('ozel',['kapi','guvenlik','sans','fal'].includes(ad));window.__oz=ad;MZ.guncelle();
   falTemizle();canliDur();madenDur();ahDur();bdDur();window.__bd=false;
   if(!kayit.arkadas&&['grupDM','kimlik','test','durum','kart'].includes(ad))ad='ana';
@@ -1503,7 +1537,9 @@ function goster(ad){try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e
   if(ad==='skin'&&!secSkin)ad='profil';
   ekranlar.forEach(e=>$(e).hidden=e!==ad);
   $('evSheet').hidden=true;$('pnSheet').hidden=true;
+  if(ad==='hayvanlarim'&&hvZiyaret&&!arkProf[arkProfKim])ad='arkadaslar';
   if(ad==='tema')temaCiz();
+  if(ad==='hayvanlarim')hvAc();
   if(ad==='maden')madenAc();
   if(ad==='ahir')ahAc();
   if(ad==='denizBar')dbAc();
@@ -2143,7 +2179,7 @@ const EMV={sapka:'🧢',gozluk:'🕶️',ust:'👕',alt:'👖',elbise:'👗',aya
 ['gotik','elbise','gotik','gelbise2','Mor gotik uzun elbise',5000,'#2a1a44'],['gotik','elbise','gotik','gelbise3','Bordo gotik uzun elbise',5000,'#4a0f1f'],
 ['gotik','ayak','bot','gbot2','Bordo gotik bot',1500,'#4a0f1f'],['gotik','ayak','topuklu','gtop','Siyah gotik topuklu',1400,'#17151e'],['gotik','ayak','spor','gspor','Siyah gotik spor ayakkabı',900,'#17151e'],
 ['gotik','boyun','elmas','gtasma2','Elmaslı bordo tasma',4000,'#4a0f1f',{elmas:3}],['gotik','boyun','fular','gfular','Siyah fular',500,'#17151e'],
-['gelin','sapka','gelintaci','gelintaci','Süslü gelin tacı',0,'#ffffff',{elmas:10,kenar:'#cfc9e0'}],['gelin','sapka','tac','gtac3','Gümüş gelin tacı',4000,'#e6e8f2',{kenar:'#9aa0b5'}],
+['gelin','sapka','gelintaci','gelintaci','Süslü gelin tacı',3000,'#ffffff',{elmas:10,kenar:'#cfc9e0'}],['gelin','sapka','tac','gtac3','Gümüş gelin tacı',4000,'#e6e8f2',{kenar:'#9aa0b5'}],
 ['gelin','duvak','duvak','duvak2','Pembe duvak',2500,'#ffc9dc',{lv:5}],['gelin','duvak','duvak','duvak3','Krem duvak',2500,'#f6ecd9',{lv:5}],
 ['gelin','boyun','elmas','gelmas','Elmas gelin gerdanlığı',3000,'#c9c9da',{elmas:2}],
 ['gelin','elbise','gelinlik','gelinlik2','Pembe gelinlik',2000,'#ffd6e4',{elmas:8,lv:5}],['gelin','elbise','gelinlik','gelinlik3','Krem gelinlik',2000,'#f6ecd9',{elmas:8,lv:5}],
@@ -2307,6 +2343,68 @@ $('hayvanBtn').onclick=()=>{
   if(!hSec)return;
   const m=hSec==='ev'?evAlYukselt():hayvanAl(hSec);
   hayvanMarketCiz();$('hayvanNot').textContent=m;
+};
+
+/* Evcil Hayvanlarım ekranı */
+let hvZiyaret=false,hvV=null,hvSec=null,hvZm=null;
+const HV_SES={kedi:'Miyav! 🐱',kopek:'Hav hav! 🐶',karga:'Gaak! 🪶',sincap:'Cik cik! 🐿️'};
+function hvDur(){if(hvZm){clearInterval(hvZm);hvZm=null}}
+function hvAd(id){const a=hvV&&hvV.hayvanAd&&typeof hvV.hayvanAd==='object'?hvV.hayvanAd[id]:'';return typeof a==='string'&&a.trim()?a.trim().slice(0,14):HAYVAN[id].ad}
+function hvRast(a,b){return a+Math.random()*(b-a)}
+function hvAc(){
+  hvDur();hvSec=null;
+  hvV=hvZiyaret?arkProf[arkProfKim]:kayit;
+  const a=hvZiyaret?arkListe.find(x=>x.k_id===arkProfKim):null;
+  $('hvBaslik').textContent=hvZiyaret?`🐾 ${a?a.k_ad:'Arkadaşının'} evcil hayvanları`:'🐾 Evcil Hayvanlarım';
+  const ev=Math.min(Math.max(Number(hvV&&hvV.hayvanEv)||0,0),4);
+  const ids=Object.keys(HAYVAN).filter(id=>hvV&&hvV.hayvanlar&&typeof hvV.hayvanlar==='object'&&hvV.hayvanlar[id]);
+  const sah=$('hvSahne');$('hvSes').hidden=true;$('hvEvAl').hidden=true;sah.hidden=true;sah.replaceChildren();
+  if(!ev){
+    $('hvNot').textContent=hvZiyaret?'Bu kişinin henüz evcil hayvan evi yok.':'Evcil hayvan evin yok. Hayvanlarını gezdirmek için önce bir ev satın al.';
+    $('hvEvAl').hidden=hvZiyaret;return;
+  }
+  sah.hidden=false;
+  $('hvNot').textContent=ids.length?'Bir hayvana dokun: ismini değiştir ya da sev.':(hvZiyaret?'Evi var ama henüz hayvanı yok.':'Evin hazır ama hayvanın yok. Markette 🐾 Evcil sekmesinden hayvan al.');
+  if(hvZiyaret&&ids.length)$('hvNot').textContent='Bir hayvana dokun: sevebilirsin.';
+  sah.innerHTML=`<span class="hvEv">${evSvg(ev)}</span>`+ids.map(id=>`<button type="button" class="hvPet" data-id="${id}" aria-pressed="false" aria-label="${esc(hvAd(id))}">${HAYVAN[id].svg}<span class="hvAd">${esc(hvAd(id))}</span></button>`).join('');
+  const hareket=ilk=>sah.querySelectorAll('.hvPet').forEach(p=>{
+    const x=hvRast(4,76),y=hvRast(2,34),eski=parseFloat(p.style.left)||x;
+    p.classList.toggle('sol',x<eski);p.style.left=x+'%';p.style.bottom=y+'%';p.style.zIndex=100-Math.round(y);
+  });
+  sah.querySelectorAll('.hvPet').forEach(p=>{p.style.left=hvRast(4,76)+'%';p.style.bottom=hvRast(2,34)+'%'});
+  if(ids.length)hvZm=setInterval(()=>{if(!sah.isConnected||sah.hidden){hvDur();return}
+    sah.querySelectorAll('.hvPet').forEach(p=>{if(Math.random()<.65){const x=hvRast(4,76),y=hvRast(2,34),eski=parseFloat(p.style.left)||x;p.classList.toggle('sol',x<eski);p.style.left=x+'%';p.style.bottom=y+'%';p.style.zIndex=100-Math.round(y)}})},3600);
+}
+function hvSecimCiz(){
+  const id=hvSec;$('hvSes').hidden=!id;
+  document.querySelectorAll('#hvSahne .hvPet').forEach(p=>p.setAttribute('aria-pressed',p.dataset.id===id));
+  if(!id)return;
+  $('hvSecAd').textContent=`${hvAd(id)} · ${HAYVAN[id].ad}`;
+  $('hvAdSatir').hidden=hvZiyaret;
+  if(!hvZiyaret)$('hvAdKutu').value=(kayit.hayvanAd[id]||'');
+}
+function hvKalp(p){
+  const s=$('hvSahne'),r=p.getBoundingClientRect(),sr=s.getBoundingClientRect();
+  for(let i=0;i<3;i++){const k=document.createElement('span');k.className='hvKalp';k.textContent=['💗','💖','💕'][i];
+    k.style.left=(r.left-sr.left+r.width/2-10+(i-1)*16)+'px';k.style.top=(r.top-sr.top+4)+'px';k.style.animationDelay=(i*.15)+'s';
+    s.appendChild(k);setTimeout(()=>k.remove(),1800)}
+}
+$('hvBtn').onclick=()=>{hvZiyaret=false;git('hayvanlarim')};
+$('arkHvBtn').onclick=()=>{hvZiyaret=true;git('hayvanlarim')};
+$('hvGeri').onclick=()=>git(hvZiyaret?'arkProfil':'profil');
+$('hvEvAl').onclick=()=>{git('market');const b=document.querySelector('#marketSekme [data-s="hayvan"]');if(b)b.click()};
+$('hvSahne').addEventListener('click',e=>{const p=e.target.closest('.hvPet');if(!p)return;hvSec=p.dataset.id;hvSecimCiz()});
+$('hvSev').onclick=()=>{
+  const p=document.querySelector(`#hvSahne .hvPet[data-id="${hvSec}"]`);if(!p)return;
+  hvKalp(p);$('hvNot').textContent=`${hvAd(hvSec)}: ${HV_SES[hvSec]||'💗'} Seni çok sevdi!`;
+  p.style.transitionDuration='.3s';p.style.bottom=(parseFloat(p.style.bottom)+4)+'%';setTimeout(()=>{p.style.bottom=Math.max(2,parseFloat(p.style.bottom)-4)+'%';setTimeout(()=>p.style.transitionDuration='',400)},300);
+};
+$('hvAdKaydet').onclick=()=>{
+  if(hvZiyaret||!hvSec)return;
+  const t=$('hvAdKutu').value.trim().slice(0,14);
+  if(t)kayit.hayvanAd[hvSec]=t;else delete kayit.hayvanAd[hvSec];
+  sakla();const p=document.querySelector(`#hvSahne .hvPet[data-id="${hvSec}"] .hvAd`);if(p)p.textContent=hvAd(hvSec);
+  $('hvSecAd').textContent=`${hvAd(hvSec)} · ${HAYVAN[hvSec].ad}`;$('hvNot').textContent=t?`Yeni ismi: ${t} 💗`:'İsim sıfırlandı.';
 };
 function hayvanListeCiz(){
   const ev=kayit.hayvanEv,say=hayvanSay();
