@@ -70,6 +70,16 @@ body{background:var(--sky) linear-gradient(var(--sky),var(--sky2)) fixed;color:v
 .duIki{display:flex;gap:8px}
 .duIki button{flex:1}
 .duSayi{font:800 4.5rem var(--head);color:var(--gold)}
+.duVs{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0}
+.vsKart{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;background:linear-gradient(#3b3480,#55427f);border-radius:18px;padding:10px 6px 8px;overflow:hidden;box-shadow:inset 0 0 0 2px #ffffff22}
+.vsPoz{display:grid;place-items:end center}.vsPoz svg{height:205px;width:auto;max-width:100%;display:block}
+.duVs.orta .vsPoz svg{height:140px}
+.vsKart.sag .vsPoz{transform:scaleX(-1)}
+.vsKart.sol{animation:vsSol .55s ease-out both}.vsKart.sag{animation:vsSag .55s ease-out both}
+.vsAd{font:800 1rem var(--head);overflow-wrap:anywhere;line-height:1.15}
+.vsLv{background:var(--gold);color:var(--dark);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.78rem}
+.vsMerkez{font:800 2.1rem var(--head);color:var(--gold);text-shadow:0 3px 0 #0007;animation:vsDarbe 1s ease-in-out infinite}
+@keyframes vsSol{from{transform:translateX(-70px);opacity:0}}@keyframes vsSag{from{transform:translateX(70px);opacity:0}}@keyframes vsDarbe{50%{transform:scale(1.25)}}
 .duSoru{font:800 2.6rem var(--head)}
 .duFlas{min-height:1.4em;color:var(--mint);font-weight:800}
 #duCevap{width:100%;box-sizing:border-box;text-align:center;font:800 1.8rem var(--head);padding:12px;border-radius:14px;border:2px solid #4a4290;background:var(--sky);color:var(--ink)}
@@ -404,8 +414,8 @@ body.alarm::before{content:"";position:fixed;inset:0;background:radial-gradient(
 .podyum .platform{width:82%;height:30px;margin-top:-14px;border-radius:14px 14px 0 0;background:linear-gradient(#c3a3da,#6a4a8c);box-shadow:inset 0 3px 0 #ffffff55}
 #giyimListe{display:flex;flex-direction:column;gap:10px;text-align:left}
 #giyimListe h3{margin-top:6px}
-.esyalar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.esyalar button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--sky);padding:10px 6px;min-width:0;font-size:.85rem}
+.esyalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.altBaslik{margin:8px 0 0;font:700 .92rem var(--head);color:var(--soft)}.esyalar .pe{display:grid;place-items:center;height:64px}.esyalar .pe svg{width:66px;height:60px;display:block;overflow:visible}
+.esyalar button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--sky);padding:10px 6px;min-width:0;font-size:.78rem;text-align:center}
 .esyalar button[aria-pressed="true"]{outline:3px solid var(--gold)}
 .esyalar small{color:var(--soft)}
 #sahne{width:100%;height:auto;display:block;border-radius:20px}
@@ -1401,6 +1411,37 @@ $('skinBtn').onclick=()=>{
 $('adKutu').oninput=()=>{kayit.ad=$('adKutu').value.trim();$('kayitNotu').textContent=sakla()?'Kaydedildi.':'Bu tarayıcı kayda izin vermiyor.';profilCiz()};
 
 function golgeSvg(b){return `<svg class="${b?'govde':'kafa'}" viewBox="${b?'0 0 120 270':'0 0 120 120'}" role="img" aria-label="Karakter yok"><g fill="#fff" opacity=".85">${b?'<circle cx="60" cy="52" r="34"/><path d="M20 262V170q0-34 40-34t40 34v92z"/>':'<circle cx="60" cy="48" r="28"/><path d="M12 120q4-40 48-40t48 40z"/>'}</g><text x="60" y="${b?'66':'60'}" text-anchor="middle" font-size="36" font-weight="800" fill="#8a82b0">?</text></svg>`}
+function sapkaYol(sapka){
+  const c=sapka?sapka.renk:'';
+  return !sapka?'':({
+    bere:`<path d="M22 48C22 16 40 6 60 6s38 10 38 42z" fill="${c}"/><rect x="19" y="42" width="82" height="13" rx="6" fill="${c}"/><rect x="19" y="42" width="82" height="13" rx="6" fill="#0003"/><circle cx="60" cy="5" r="6" fill="#fff"/>`,
+    kep:`<path d="M24 46C24 20 42 12 60 12s36 8 36 34z" fill="${c}"/><path d="M84 44h26q5 7-3 9H84z" fill="${c}"/><path d="M84 44h26q5 7-3 9H84z" fill="#0003"/>`,
+    hasir:`<ellipse cx="60" cy="42" rx="54" ry="10" fill="${c}"/><path d="M32 42C32 14 48 6 60 6s28 8 28 36z" fill="${c}"/><rect x="32" y="33" width="56" height="7" fill="#b8374a"/>`,
+    buyucu:`<path d="M24 46L64 -14 98 46z" fill="${c}"/><ellipse cx="61" cy="46" rx="42" ry="8" fill="${c}"/><path d="M24 40q36 10 74 0" stroke="${sapka.kenar||'#ffd24a'}" stroke-width="5" fill="none"/>`,
+    cicek:`<path d="M26 46Q60 4 94 46" stroke="#4aa86a" stroke-width="4" fill="none" stroke-linecap="round"/>${[[32,38,'#fff'],[43,24,'#ff9ab4'],[60,17,'#fff'],[77,24,'#ff9ab4'],[88,38,'#fff']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="6" fill="${f}" stroke="#e6d6e0" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.2" fill="#ffd24a"/>`).join('')}`,
+    gelintaci:`<path d="M24 36Q60 18 96 36" stroke="#cfc9e0" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M24 36Q60 18 96 36" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>${[[30,33.2,6],[42,29.2,10],[51,27.5,14],[60,27,21],[69,27.5,14],[78,29.2,10],[90,33.2,6]].map(([x,y,h])=>`<path d="M${x-4} ${y}L${x} ${y-h}L${x+4} ${y}Z" fill="#fff" stroke="#cfc9e0" stroke-width="1.2" stroke-linejoin="round"/><path d="M${x-2.2} ${y}Q${x} ${y-h*.5} ${x+2.2} ${y}" stroke="#e3dcf0" fill="none" stroke-width=".9"/><path d="M${x} ${y-h-5}l2.7 2.7-2.7 2.7-2.7-2.7z" fill="#bff3ff" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/>`).join('')}${[[48,28],[60,27],[72,28]].map(([x,y],i)=>`<path d="M${x} ${y-(i===1?4.6:3.4)}l${i===1?4:3} ${i===1?4.6:3.4}-${i===1?4:3} ${i===1?4.6:3.4}-${i===1?4:3}-${i===1?4.6:3.4}z" fill="#bff3ff" stroke="#fff" stroke-width=".9" stroke-linejoin="round"/>`).join('')}${[[36,31.4],[84,31.4],[54,27.2],[66,27.2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#fff" stroke="#cfc9e0" stroke-width=".8"/>`).join('')}<path d="M57 3l1.2 3.2 3.2 1.2-3.2 1.2L57 11.8l-1.2-3.2-3.2-1.2 3.2-1.2z" fill="#fff" opacity=".9"/>`,
+    tac:`<path d="M30 30l8-22 12 14 10-22 10 22 12-14 8 22z" fill="${c}" stroke="${sapka.kenar||'#c9961a'}" stroke-width="2" stroke-linejoin="round"/>`})[sapka.tip||sapka.id]||'';
+}
+function gozYol(goz){
+  const k=goz?goz.renk:'';
+  return !goz?'':({
+    gyuvarlak:`<g fill="none" stroke="${k}" stroke-width="3"><circle cx="45" cy="63" r="11"/><circle cx="75" cy="63" r="11"/><path d="M56 62h8"/></g>`,
+    gunes:`<g fill="${k}"><rect x="32" y="54" width="26" height="17" rx="7"/><rect x="62" y="54" width="26" height="17" rx="7"/><rect x="56" y="58" width="8" height="3"/></g>`,
+    gkalp:`<g fill="${k}"><path d="M45 74C31 65 31 54 39 54c4 0 6 3 6 5 0-2 2-5 6-5 8 0 8 11-6 20z"/><path d="M75 74C61 65 61 54 69 54c4 0 6 3 6 5 0-2 2-5 6-5 8 0 8 11-6 20z"/></g>`})[goz.tip||goz.id]||'';
+}
+function boyunYol(boyun){
+  return ({
+    elmas:`<path d="M51 111Q60 118 69 111" stroke="${boyun.renk||'#14121c'}" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="53" cy="112" r="1" fill="#c0c0d0"/><circle cx="67" cy="112" r="1" fill="#c0c0d0"/><path d="M60 117L66 124L60 134L54 124Z" fill="#bff3ff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M54 124H66M60 117V134M57 120.5L60 124L63 120.5" stroke="#fff" stroke-width=".9" opacity=".75" fill="none"/><path d="M71 119l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z" fill="#fff"/>`,
+    inci:`${[[50,110],[52,114],[55,117],[60,118],[65,117],[68,114],[70,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.3" fill="#fff7f0" stroke="#d9cfe0" stroke-width=".8"/>`).join('')}`,
+    zincir:`<path d="M51 110Q60 120 69 110" stroke="${boyun.renk||'#e8b43a'}" stroke-width="2.2" fill="none"/><circle cx="60" cy="121" r="3.4" fill="${boyun.renk||'#e8b43a'}" stroke="#0003" stroke-width=".8"/><circle cx="60" cy="121" r="1.2" fill="#fff" opacity=".7"/>`,
+    fular:`<path d="M47 109Q60 123 73 109L75 117Q60 131 45 117Z" fill="${boyun.renk||'#d94a5c'}"/><path d="M47 109Q60 123 73 109L75 117Q60 131 45 117Z" fill="#0002"/><path d="M59 121l8 19-8-5-5 9z" fill="${boyun.renk||'#d94a5c'}"/><path d="M59 121l8 19-8-5-5 9z" fill="#0002"/><path d="M50 114q10 9 20 0" stroke="#fff" stroke-width="1.4" fill="none" opacity=".5"/>`,
+    hac:`<path d="M51 111Q60 117 69 111" stroke="#14121c" stroke-width="2.5" fill="none"/><path d="M60 116V130M55 120H65" stroke="#c9c9da" stroke-width="3" stroke-linecap="round"/>`})[boyun.tip]||'';
+}
+function ayakYol(ayak){
+  return !ayak?'':ayak.tip==='topuklu'?`<ellipse cx="43" cy="256" rx="13" ry="5.5" fill="${ayak.renk}" stroke="#d9d4e8" stroke-width="1.5"/><ellipse cx="77" cy="256" rx="13" ry="5.5" fill="${ayak.renk}" stroke="#d9d4e8" stroke-width="1.5"/><path d="M34 256l-3 7h4zM86 256l3 7h-4z" fill="${ayak.renk}" stroke="#d9d4e8" stroke-width="1"/>`:(ayak.tip||ayak.id)==='bot'
+    ?`<path d="M45 243v9M75 243v9" stroke="${ayak.renk}" stroke-width="14"/><ellipse cx="43" cy="256" rx="14" ry="7" fill="${ayak.renk}"/><ellipse cx="77" cy="256" rx="14" ry="7" fill="${ayak.renk}"/>`
+    :`<ellipse cx="43" cy="256" rx="14" ry="6.5" fill="${ayak.renk}"/><ellipse cx="77" cy="256" rx="14" ry="6.5" fill="${ayak.renk}"/><path d="M31 259h24M65 259h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+}
 function govde(kim,hal='normal',selam=true,giyim){
   const ten=({Deniz:'#f8caa0',Bora:'#d9a679',Zeynep:'#efbb94',Kaan:'#fbd2b4'})[kim]||'#ffd5b0';
   const gy=giyim||(kayit.giyim&&kayit.giyim[kim])||{};
@@ -1412,9 +1453,7 @@ function govde(kim,hal='normal',selam=true,giyim){
     :alt.tip==='etek'?`<path d="M36 184H84L97 228Q60 236 23 228Z" fill="${alt.renk}"/><path d="M36 184H84" stroke="#0003" stroke-width="2"/><path d="M48 190L42 230M60 190V232M72 190L78 230" stroke="#0002" stroke-width="1.5"/>`
     :alt.tip==='sort'?`<path d="${sortYol}" fill="${alt.renk}"/>`
     :`<path d="M36 184H84L83 253H67.5L60 210L52.5 253H37Z" fill="${alt.renk}"/>`;
-  const ayakS=!ayak?'':ayak.tip==='topuklu'?`<ellipse cx="43" cy="256" rx="13" ry="5.5" fill="${ayak.renk}" stroke="#d9d4e8" stroke-width="1.5"/><ellipse cx="77" cy="256" rx="13" ry="5.5" fill="${ayak.renk}" stroke="#d9d4e8" stroke-width="1.5"/><path d="M34 256l-3 7h4zM86 256l3 7h-4z" fill="${ayak.renk}" stroke="#d9d4e8" stroke-width="1"/>`:(ayak.tip||ayak.id)==='bot'
-    ?`<path d="M45 243v9M75 243v9" stroke="${ayak.renk}" stroke-width="14"/><ellipse cx="43" cy="256" rx="14" ry="7" fill="${ayak.renk}"/><ellipse cx="77" cy="256" rx="14" ry="7" fill="${ayak.renk}"/>`
-    :`<ellipse cx="43" cy="256" rx="14" ry="6.5" fill="${ayak.renk}"/><ellipse cx="77" cy="256" rx="14" ry="6.5" fill="${ayak.renk}"/><path d="M31 259h24M65 259h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  const ayakS=ayakYol(ayak);
   const uzun=ust&&ust.tip!=='tisort';
   let ustS=`<path d="M38 124h14q8 10 16 0h14l6 20-4 42H36l-4-42z" fill="#fff" stroke="#d6d2e4" stroke-width="2" stroke-linejoin="round"/>`,kolS='';
   if(ust){
@@ -1432,32 +1471,21 @@ function govde(kim,hal='normal',selam=true,giyim){
     if(elb.tip==='gelinlik'){
       ustS=`<path d="${T}" fill="${ten}"/><path d="M35 140Q47 149 60 144Q73 149 85 140L89 186H31Z" fill="${r}" stroke="#d9d4e8" stroke-width="1.6"/><path d="M33 186L10 246Q60 258 110 246L87 186Z" fill="${r}" stroke="#d9d4e8" stroke-width="1.6" stroke-linejoin="round"/><path d="M42 188L28 244M60 188V251M78 188L92 244" stroke="#d9d4e8" stroke-width="1.6" opacity=".9"/><path d="M31 186H89" stroke="#ff9ab4" stroke-width="4"/><path d="M10 246${'q5 7 10 0'.repeat(10)}" stroke="#fff" stroke-width="2.5" fill="none"/>`;
       kolS='';
+    }else if(elb.tip==='yazlik'){
+      ustS=`<path d="${T}" fill="${r}"/><circle cx="38" cy="126" r="6.5" fill="${r}"/><circle cx="82" cy="126" r="6.5" fill="${r}"/><path d="M38 126Q33.8 135.1 31.6 144.4" stroke="${r}" stroke-width="12.5" stroke-linecap="round" fill="none"/><path d="M36 184H84L98 232Q60 242 22 232Z" fill="${r}"/><path d="M36 186H84" stroke="#0003" stroke-width="3"/><path d="M47 190L38 233M60 190V238M73 190L82 233" stroke="#0002" stroke-width="1.5"/><path d="M52 126q8 10 16 0" stroke="#0003" stroke-width="2" fill="none"/>`;
+      kolS=`<path d="M84 128Q90.3 126.6 94.9 121.5" stroke="${r}" stroke-width="12.5" stroke-linecap="round" fill="none"/>`;
     }else{
       ustS=`<path d="${T}" fill="${r}"/><circle cx="38" cy="126" r="6.5" fill="${r}"/><circle cx="82" cy="126" r="6.5" fill="${r}"/><path d="M38 126Q27.2 149.4 29.4 174.4" stroke="${r}" stroke-width="12.5" stroke-linecap="round" fill="none"/><circle cx="30" cy="180" r="6" fill="${ten}"/><path d="M52 132L60 142L68 132" stroke="#8a5bd8" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M50 150h20M50 160h20M50 170h20" stroke="#8a5bd8" stroke-width="1.8" opacity=".8"/><path d="M36 184H84L100 238Q60 248 20 238Z" fill="${r}"/><path d="M36 186H84" stroke="#8a5bd8" stroke-width="4"/><path d="M60 188L46 240M60 188L74 240M60 188V244" stroke="#2c2740" stroke-width="1.6"/><path d="M20 238${'q4 7 8 0'.repeat(10)}" stroke="#8a5bd8" stroke-width="2.2" fill="none"/>`;
       kolS=`<path d="M84 128Q97.5 125 103.1 105.1" stroke="${r}" stroke-width="12.5" stroke-linecap="round" fill="none"/>`;
     }
   }
-  if(boyun)boyunS=({
-    elmas:`<path d="M51 111Q60 118 69 111" stroke="#14121c" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="53" cy="112" r="1" fill="#c0c0d0"/><circle cx="67" cy="112" r="1" fill="#c0c0d0"/><path d="M60 117L66 124L60 134L54 124Z" fill="#bff3ff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M54 124H66M60 117V134M57 120.5L60 124L63 120.5" stroke="#fff" stroke-width=".9" opacity=".75" fill="none"/><path d="M71 119l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z" fill="#fff"/>`,
-    inci:`${[[50,110],[52,114],[55,117],[60,118],[65,117],[68,114],[70,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.3" fill="#fff7f0" stroke="#d9cfe0" stroke-width=".8"/>`).join('')}`,
-    hac:`<path d="M51 111Q60 117 69 111" stroke="#14121c" stroke-width="2.5" fill="none"/><path d="M60 116V130M55 120H65" stroke="#c9c9da" stroke-width="3" stroke-linecap="round"/>`})[boyun.tip]||'';
-  if(duv){
-    duvArka=`<path d="M24 44Q6 112 10 172L31 166Q23 112 31 70Z" fill="#fff" opacity=".5" stroke="#e6e0f2" stroke-width="1.5"/><path d="M96 44Q114 112 110 172L89 166Q97 112 89 70Z" fill="#fff" opacity=".5" stroke="#e6e0f2" stroke-width="1.5"/>`;
-    duvOn=`<path d="M24 40Q60 -6 96 40Q60 22 24 40Z" fill="#fff" opacity=".85" stroke="#e6e0f2" stroke-width="1.5"/><circle cx="60" cy="14" r="4" fill="#ff9ab4"/><circle cx="52" cy="17" r="3" fill="#fff"/><circle cx="68" cy="17" r="3" fill="#fff"/>`;
+  if(boyun)boyunS=boyunYol(boyun);
+  if(duv){const dr=duv.renk||'#fff';
+    duvArka=`<path d="M24 44Q6 112 10 172L31 166Q23 112 31 70Z" fill="${dr}" opacity=".5" stroke="#e6e0f2" stroke-width="1.5"/><path d="M96 44Q114 112 110 172L89 166Q97 112 89 70Z" fill="${dr}" opacity=".5" stroke="#e6e0f2" stroke-width="1.5"/>`;
+    duvOn=`<path d="M24 40Q60 -6 96 40Q60 22 24 40Z" fill="${dr}" opacity=".85" stroke="#e6e0f2" stroke-width="1.5"/><circle cx="60" cy="14" r="4" fill="#ff9ab4"/><circle cx="52" cy="17" r="3" fill="#fff"/><circle cx="68" cy="17" r="3" fill="#fff"/>`;
   }
-  const c=sapka?sapka.renk:'';
-  const sapkaS=!sapka?'':({
-    bere:`<path d="M22 48C22 16 40 6 60 6s38 10 38 42z" fill="${c}"/><rect x="19" y="42" width="82" height="13" rx="6" fill="${c}"/><rect x="19" y="42" width="82" height="13" rx="6" fill="#0003"/><circle cx="60" cy="5" r="6" fill="#fff"/>`,
-    kep:`<path d="M24 46C24 20 42 12 60 12s36 8 36 34z" fill="${c}"/><path d="M84 44h26q5 7-3 9H84z" fill="${c}"/><path d="M84 44h26q5 7-3 9H84z" fill="#0003"/>`,
-    hasir:`<ellipse cx="60" cy="42" rx="54" ry="10" fill="${c}"/><path d="M32 42C32 14 48 6 60 6s28 8 28 36z" fill="${c}"/><rect x="32" y="33" width="56" height="7" fill="#b8374a"/>`,
-    buyucu:`<path d="M24 46L64 -14 98 46z" fill="${c}"/><ellipse cx="61" cy="46" rx="42" ry="8" fill="${c}"/><path d="M24 40q36 10 74 0" stroke="${sapka.kenar||'#ffd24a'}" stroke-width="5" fill="none"/>`,
-    cicek:`<path d="M26 46Q60 4 94 46" stroke="#4aa86a" stroke-width="4" fill="none" stroke-linecap="round"/>${[[32,38,'#fff'],[43,24,'#ff9ab4'],[60,17,'#fff'],[77,24,'#ff9ab4'],[88,38,'#fff']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="6" fill="${f}" stroke="#e6d6e0" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.2" fill="#ffd24a"/>`).join('')}`,
-    tac:`<path d="M30 30l8-22 12 14 10-22 10 22 12-14 8 22z" fill="${c}" stroke="${sapka.kenar||'#c9961a'}" stroke-width="2" stroke-linejoin="round"/>`})[sapka.tip||sapka.id]||'';
-  const k=goz?goz.renk:'';
-  const gozS=!goz?'':({
-    gyuvarlak:`<g fill="none" stroke="${k}" stroke-width="3"><circle cx="45" cy="63" r="11"/><circle cx="75" cy="63" r="11"/><path d="M56 62h8"/></g>`,
-    gunes:`<g fill="${k}"><rect x="32" y="54" width="26" height="17" rx="7"/><rect x="62" y="54" width="26" height="17" rx="7"/><rect x="56" y="58" width="8" height="3"/></g>`,
-    gkalp:`<g fill="${k}"><path d="M45 74C31 65 31 54 39 54c4 0 6 3 6 5 0-2 2-5 6-5 8 0 8 11-6 20z"/><path d="M75 74C61 65 61 54 69 54c4 0 6 3 6 5 0-2 2-5 6-5 8 0 8 11-6 20z"/></g>`})[goz.tip||goz.id]||'';
+  const sapkaS=sapkaYol(sapka);
+  const gozS=gozYol(goz);
   return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="${kim}"><ellipse cx="60" cy="262" rx="34" ry="6" fill="#000" opacity=".25"/><g stroke="${ten}" stroke-width="13" stroke-linecap="round" fill="none"><path d="M45 212V250"/><path d="M75 212V250"/></g><ellipse cx="45" cy="256" rx="10" ry="5" fill="${ten}"/><ellipse cx="75" cy="256" rx="10" ry="5" fill="${ten}"/>${elb?'':altS}${elb?'':ayakS}<path d="M38 126q-12 26-8 54" stroke="${ten}" stroke-width="11" stroke-linecap="round" fill="none"/><rect x="52" y="104" width="16" height="22" rx="6" fill="${ten}"/>${ustS}${elb?ayakS:''}<g class="${selam?'selam':''}"><path d="M84 128q18-4 22-38" stroke="${ten}" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="107" cy="84" r="8" fill="${ten}"/>${kolS}</g><g transform="translate(0 10)">${duvArka}${bas}${boyunS}${sapkaS}${duvOn}${gozS}</g></svg>`;
 }
 
@@ -1957,7 +1985,7 @@ $('cek').onclick=()=>{
 
 /* market, bahçe, günlük hediye */
 const urunler=[{id:'cilek',ad:'Çilek',em:'🍓',tohum:5,sure:120,sat:10},{id:'havuc',ad:'Havuç',em:'🥕',tohum:10,sure:180,sat:20},{id:'domates',ad:'Domates',em:'🍅',tohum:15,sure:300,sat:30},{id:'misir',ad:'Mısır',em:'🌽',tohum:25,sure:480,sat:50},{id:'kestane',ad:'Kestane',em:'🌰',tohum:40,sure:900,sat:80},{id:'uzum',ad:'Üzüm',em:'🍇',tohum:60,sure:1200,sat:120},{id:'bugday',ad:'Buğday',em:'🌾',tohum:10,sure:240,sat:20}];
-const yemler=[{id:'y1',ad:'Sıradan yem',em:'🪱',fiyat:15,oran:[70,30,0,0,0]},{id:'y2',ad:'Destansı yem',em:'🦐',fiyat:50,oran:[10,15,75,0,0]},{id:'y3',ad:'Efsanevi yem',em:'✨',fiyat:110,oran:[0,0,35,40,25]}];
+const yemler=[{id:'y1',ad:'Sıradan yem',em:'🪱',fiyat:10,oran:[70,30,0,0,0]},{id:'y2',ad:'Destansı yem',em:'🦐',fiyat:50,oran:[10,15,75,0,0]},{id:'y3',ad:'Efsanevi yem',em:'✨',fiyat:110,oran:[0,0,35,40,25]}];
 let secYem='y1';
 const arsaFiyat=[0,125,300,600,1250,2500,5000,10000];
 const DAY=86400000;
@@ -1967,13 +1995,13 @@ function paraYaz(){const m=`🪙 ${paraGor()} · 💎 ${elmasGor()}`;document.qu
 const sureYaz=ms=>{const s=Math.ceil(ms/1000),sa=Math.floor(s/3600),d=Math.floor(s%3600/60);return sa?`${sa} sa ${d} dk`:d?`${d} dk ${s%60} sn`:`${s} sn`};
 function odulGuncelle(){
   const b=$('hediye'),kalan=kayit.odul+DAY-Date.now(),hazir=kayit.odul===0||kalan<=0;
-  const t=kayit.admin?'👑 Admin modu: sınırsız altın':hazir?'🎁 Günlük hediyeni al: +50 🪙':`🎁 Sonraki hediye: ${sureYaz(kalan)}`;
+  const t=kayit.admin?'👑 Admin modu: sınırsız altın':hazir?'🎁 Günlük hediyeni al: +100 🪙':`🎁 Sonraki hediye: ${sureYaz(kalan)}`;
   if(b.textContent!==t)b.textContent=t;b.disabled=kayit.admin||!hazir;
 }
 $('hediye').onclick=()=>{
   if(kayit.admin)return;
   if(kayit.odul!==0&&Date.now()-kayit.odul<DAY)return;
-  kayit.odul=Date.now();kayit.para+=50;sakla();paraYaz();odulGuncelle();xpEkle(5,'🎁 Günlük hediye');
+  kayit.odul=Date.now();kayit.para+=100;sakla();paraYaz();odulGuncelle();xpEkle(5,'🎁 Günlük hediye');
 };
 setInterval(odulGuncelle,1000);
 
@@ -2054,7 +2082,7 @@ const esyalar=[
 {id:'kot',slot:'alt',tip:'pantolon',ad:'Kot pantolon',em:'👖',fiyat:550,renk:'#3d5fa3'},
 {id:'esofman',slot:'alt',tip:'pantolon',ad:'Gri eşofman',em:'👖',fiyat:500,renk:'#9aa0b5'},
 {id:'kumas',slot:'alt',tip:'pantolon',ad:'Siyah pantolon',em:'👖',fiyat:700,renk:'#2a2833'},
-{id:'spor',slot:'ayak',ad:'Spor ayakkabı',em:'👟',fiyat:450,renk:'#e0485e'},
+{id:'spor',slot:'ayak',tip:'spor',ad:'Spor ayakkabı',em:'👟',fiyat:450,renk:'#e0485e'},
 {id:'bot',slot:'ayak',ad:'Kahverengi bot',em:'🥾',fiyat:700,renk:'#7a4a2b'},
 {id:'bere2',slot:'sapka',tip:'bere',ad:'Mavi bere',em:'🧶',fiyat:300,renk:'#3a82d6'},
 {id:'kep2',slot:'sapka',tip:'kep',ad:'Sarı şapka',em:'🧢',fiyat:350,renk:'#e8b43a'},
@@ -2067,8 +2095,8 @@ const esyalar=[
 {id:'beyazpan',slot:'alt',tip:'pantolon',ad:'Beyaz pantolon',em:'👖',fiyat:600,renk:'#eceaf4'},
 {id:'etekp',slot:'alt',tip:'etek',ad:'Pembe etek',em:'👗',fiyat:500,renk:'#ff8fb1'},
 {id:'etekk',slot:'alt',tip:'etek',ad:'Kot etek',em:'👗',fiyat:550,renk:'#3d5fa3'},
-{id:'spor2',slot:'ayak',ad:'Mavi spor ayakkabı',em:'👟',fiyat:450,renk:'#3a82d6'},
-{id:'spor3',slot:'ayak',ad:'Beyaz spor ayakkabı',em:'👟',fiyat:450,renk:'#f0f0f6'},
+{id:'spor2',slot:'ayak',tip:'spor',ad:'Mavi spor ayakkabı',em:'👟',fiyat:450,renk:'#3a82d6'},
+{id:'spor3',slot:'ayak',tip:'spor',ad:'Beyaz spor ayakkabı',em:'👟',fiyat:450,renk:'#f0f0f6'},
 {id:'bot2',slot:'ayak',tip:'bot',ad:'Pembe bot',em:'🥾',fiyat:750,renk:'#ff8fb1'},
 {id:'gtac',kat:'gotik',slot:'sapka',tip:'tac',ad:'Siyah taç',em:'👑',fiyat:3000,renk:'#1b1822',kenar:'#8a5bd8'},
 {id:'gelbise',kat:'gotik',slot:'elbise',tip:'gotik',ad:'Siyah gotik uzun elbise',em:'🖤',fiyat:5000,renk:'#17151e'},
@@ -2080,10 +2108,47 @@ const esyalar=[
 {id:'gpan',kat:'gotik',slot:'alt',tip:'pantolon',ad:'Siyah deri pantolon',em:'👖',fiyat:900,renk:'#1c1a22'},
 {id:'gceket',kat:'gotik',slot:'ust',tip:'ceket',ad:'Mor astarlı ceket',em:'🧥',fiyat:1600,renk:'#2a1f3d'},
 {id:'gelinlik',kat:'gelin',slot:'elbise',tip:'gelinlik',ad:'Beyaz gelinlik',em:'👰',fiyat:2000,elmas:10,lv:5,renk:'#fbfaff'},
-{id:'duvak',kat:'gelin',slot:'duvak',ad:'Duvak',em:'🌸',elmas:5,lv:5},
+{id:'duvak',kat:'gelin',slot:'duvak',tip:'duvak',ad:'Duvak',em:'🌸',elmas:5,lv:5},
 {id:'gcicek',kat:'gelin',slot:'sapka',tip:'cicek',ad:'Çiçek tacı',em:'🌸',fiyat:1200},
 {id:'ginci',kat:'gelin',slot:'boyun',tip:'inci',ad:'İnci kolye',em:'📿',fiyat:900},
 {id:'gayak',kat:'gelin',slot:'ayak',tip:'topuklu',ad:'Beyaz topuklu',em:'👠',fiyat:1200,renk:'#fbfaff'}];
+const EMV={sapka:'🧢',gozluk:'🕶️',ust:'👕',alt:'👖',elbise:'👗',ayak:'👟',boyun:'📿',duvak:'🌸'};
+/* [kat, slot, tip, id, ad, fiyat, renk, ekstra] */
+[
+['gunluk','sapka','bere','bere3','Yeşil bere',300,'#3fae6b'],['gunluk','sapka','bere','bere4','Siyah bere',300,'#2a2833'],['gunluk','sapka','bere','bere5','Pembe bere',300,'#ff8fb1'],
+['gunluk','sapka','kep','kep3','Siyah kasket',350,'#2a2833'],['gunluk','sapka','kep','kep4','Kırmızı kasket',350,'#d94a5c'],
+['gunluk','sapka','hasir','hasir2','Beyaz hasır şapka',450,'#f3ead2'],['gunluk','sapka','hasir','hasir3','Pembe hasır şapka',450,'#ffb3c9'],
+['gunluk','sapka','buyucu','buyucu2','Mavi büyücü şapkası',1200,'#2f5fb5',{kenar:'#ffd24a'}],['gunluk','sapka','tac','tac2','Gümüş taç',3000,'#d6d9e6',{kenar:'#8f94ab'}],
+['gunluk','gozluk','gyuvarlak','gyuvarlak2','Kahverengi yuvarlak gözlük',250,'#7a4a2b'],['gunluk','gozluk','gyuvarlak','gyuvarlak3','Kırmızı yuvarlak gözlük',250,'#d94a5c'],
+['gunluk','gozluk','gunes','gunes2','Kırmızı güneş gözlüğü',400,'#c43a4d'],['gunluk','gozluk','gunes','gunes3','Mavi güneş gözlüğü',400,'#2f7fd1'],
+['gunluk','gozluk','gkalp','gkalp2','Mor kalp gözlük',350,'#8e5bd0'],['gunluk','gozluk','gkalp','gkalp3','Mavi kalp gözlük',350,'#3a82d6'],
+['gunluk','ust','tisort','tsari','Sarı tişört',300,'#f2c230'],['gunluk','ust','tisort','tsiyah','Siyah tişört',300,'#2a2833'],['gunluk','ust','tisort','tbeyaz','Beyaz tişört',300,'#f3f2fa'],
+['gunluk','ust','tisort','tmor','Mor tişört',300,'#8e5bd0'],['gunluk','ust','tisort','tlaci','Lacivert tişört',300,'#2f3f7a'],['gunluk','ust','tisort','tturkuaz','Turkuaz tişört',300,'#2ec4c4'],
+['gunluk','ust','hirka','hirka3','Yeşil hırka',650,'#3fae6b'],['gunluk','ust','hirka','hirka4','Pembe hırka',650,'#ff8fb1'],['gunluk','ust','hirka','hirka5','Lacivert hırka',650,'#2f3f7a'],
+['gunluk','ust','hoodie','hoodie3','Siyah kapüşonlu',850,'#2a2833'],['gunluk','ust','hoodie','hoodie4','Kırmızı kapüşonlu',850,'#c43a4d'],['gunluk','ust','hoodie','hoodie5','Yeşil kapüşonlu',850,'#3fae6b'],['gunluk','ust','hoodie','hoodie6','Mor kapüşonlu',850,'#6b3fb0'],
+['gunluk','ust','ceket','ceket2','Kot ceket',1400,'#3d5fa3'],['gunluk','ust','ceket','ceket3','Kahverengi deri ceket',1500,'#7a4a2b'],['gunluk','ust','ceket','ceket4','Kırmızı ceket',1500,'#c43a4d'],
+['gunluk','alt','sort','sort3','Kırmızı şort',300,'#d94a5c'],['gunluk','alt','sort','sort4','Yeşil şort',300,'#3fae6b'],['gunluk','alt','sort','sort5','Beyaz şort',300,'#f0f0f6'],['gunluk','alt','sort','sort6','Haki şort',300,'#8a8a5a'],
+['gunluk','alt','pantolon','kot2','Siyah kot pantolon',550,'#1d2433'],['gunluk','alt','pantolon','haki','Haki pantolon',600,'#8a8a5a'],['gunluk','alt','pantolon','bordopan','Bordo pantolon',650,'#7a1f36'],['gunluk','alt','pantolon','krempan','Krem pantolon',600,'#e8dcc0'],['gunluk','alt','pantolon','yesilpan','Yeşil eşofman',500,'#3f8f5a'],
+['gunluk','alt','etek','etek3','Siyah etek',500,'#2a2833'],['gunluk','alt','etek','etek4','Mor etek',500,'#8e5bd0'],['gunluk','alt','etek','etek5','Kırmızı etek',500,'#d94a5c'],['gunluk','alt','etek','etek6','Beyaz etek',500,'#f3f2fa'],
+['gunluk','elbise','yazlik','yelbise1','Kırmızı yazlık elbise',900,'#e0485e'],['gunluk','elbise','yazlik','yelbise2','Mavi yazlık elbise',900,'#3a82d6'],['gunluk','elbise','yazlik','yelbise3','Sarı yazlık elbise',900,'#f2c230'],['gunluk','elbise','yazlik','yelbise4','Pembe yazlık elbise',900,'#ff8fb1'],
+['gunluk','ayak','spor','spor4','Siyah spor ayakkabı',450,'#2a2833'],['gunluk','ayak','spor','spor5','Sarı spor ayakkabı',450,'#f2c230'],['gunluk','ayak','spor','spor6','Yeşil spor ayakkabı',450,'#3fae6b'],['gunluk','ayak','spor','spor7','Mor spor ayakkabı',450,'#8e5bd0'],
+['gunluk','ayak','bot','bot3','Siyah bot',700,'#2a2833'],['gunluk','ayak','bot','bot4','Beyaz bot',750,'#f0f0f6'],
+['gunluk','ayak','topuklu','topuklu1','Kırmızı topuklu',1000,'#d9344f'],['gunluk','ayak','topuklu','topuklu2','Siyah topuklu',1000,'#2a2833'],
+['gunluk','boyun','zincir','zincir1','Altın zincir',800,'#e8b43a'],['gunluk','boyun','zincir','zincir2','Gümüş zincir',800,'#c9c9da'],
+['gunluk','boyun','fular','fular1','Kırmızı fular',500,'#d94a5c'],['gunluk','boyun','fular','fular2','Mavi fular',500,'#3a82d6'],['gunluk','boyun','fular','fular3','Sarı fular',500,'#f2c230'],
+['gotik','sapka','tac','gtac2','Bordo taç',3000,'#4a0f1f',{kenar:'#d94a5c'}],['gotik','sapka','buyucu','gcadi2','Bordo cadı şapkası',1500,'#4a0f1f',{kenar:'#d94a5c'}],['gotik','sapka','buyucu','gcadi3','Mor cadı şapkası',1500,'#3a1f66',{kenar:'#8a5bd8'}],
+['gotik','gozluk','gunes','glens2','Mor camlı gözlük',600,'#6b2fa0'],['gotik','gozluk','gkalp','glens3','Siyah kalp gözlük',400,'#14122a'],['gotik','gozluk','gyuvarlak','glens4','Siyah yuvarlak gözlük',300,'#17151e'],
+['gotik','ust','tisort','gtisort','Siyah gotik tişört',500,'#17151e'],['gotik','ust','hoodie','ghoodie','Siyah gotik kapüşonlu',1000,'#17151e'],['gotik','ust','hirka','ghirka','Bordo hırka',900,'#4a0f1f'],['gotik','ust','ceket','gceket2','Siyah deri ceket',1700,'#14121a'],
+['gotik','alt','etek','getek','Siyah gotik etek',800,'#17151e'],['gotik','alt','etek','getek2','Mor gotik etek',800,'#2a1a44'],['gotik','alt','pantolon','gpan2','Bordo deri pantolon',950,'#4a0f1f'],['gotik','alt','sort','gsort','Siyah gotik şort',500,'#17151e'],
+['gotik','elbise','gotik','gelbise2','Mor gotik uzun elbise',5000,'#2a1a44'],['gotik','elbise','gotik','gelbise3','Bordo gotik uzun elbise',5000,'#4a0f1f'],
+['gotik','ayak','bot','gbot2','Bordo gotik bot',1500,'#4a0f1f'],['gotik','ayak','topuklu','gtop','Siyah gotik topuklu',1400,'#17151e'],['gotik','ayak','spor','gspor','Siyah gotik spor ayakkabı',900,'#17151e'],
+['gotik','boyun','elmas','gtasma2','Elmaslı bordo tasma',4000,'#4a0f1f',{elmas:3}],['gotik','boyun','fular','gfular','Siyah fular',500,'#17151e'],
+['gelin','sapka','gelintaci','gelintaci','Süslü gelin tacı',0,'#ffffff',{elmas:10,kenar:'#cfc9e0'}],['gelin','sapka','tac','gtac3','Gümüş gelin tacı',4000,'#e6e8f2',{kenar:'#9aa0b5'}],
+['gelin','duvak','duvak','duvak2','Pembe duvak',2500,'#ffc9dc',{lv:5}],['gelin','duvak','duvak','duvak3','Krem duvak',2500,'#f6ecd9',{lv:5}],
+['gelin','boyun','elmas','gelmas','Elmas gelin gerdanlığı',3000,'#c9c9da',{elmas:2}],
+['gelin','elbise','gelinlik','gelinlik2','Pembe gelinlik',2000,'#ffd6e4',{elmas:8,lv:5}],['gelin','elbise','gelinlik','gelinlik3','Krem gelinlik',2000,'#f6ecd9',{elmas:8,lv:5}],
+['gelin','ayak','topuklu','gayak2','Gümüş topuklu',1200,'#d9dbe8'],['gelin','ayak','topuklu','gayak3','Pembe topuklu',1200,'#ffc9dc'],['gelin','ayak','bot','gayak4','Beyaz gelin botu',1200,'#fbfaff']
+].forEach(([kat,slot,tip,id,ad,fiyat,renk,ek])=>esyalar.push({id,kat,slot,tip,ad,em:EMV[slot],...(fiyat?{fiyat}:{}),renk,...ek}));
 const slotAd={sapka:'Şapkalar',duvak:'Duvaklar',gozluk:'Gözlükler',boyun:'Takılar',ust:'Üst giyim',alt:'Pantolon, şort ve etek',elbise:'Elbiseler',ayak:'Ayakkabılar'};
 let secEsya=null,mSekme='tarim';
 document.querySelectorAll('#marketSekme button').forEach(b=>b.onclick=()=>{
@@ -2093,6 +2158,43 @@ document.querySelectorAll('#marketSekme button').forEach(b=>b.onclick=()=>{
   $('mTarim').hidden=mSekme!=='tarim';$('mYem').hidden=mSekme!=='yem';$('mGiyim').hidden=mSekme!=='giyim';$('mHayvan').hidden=mSekme!=='hayvan';
   marketCiz();
 });
+const esyaTip=e=>e.tip||e.id;
+const GRUP={sapka:{bere:'Bereler',kep:'Kasketler',hasir:'Hasır şapkalar',buyucu:'Büyücü ve cadı şapkaları',tac:'Taçlar',gelintaci:'Gelin tacları',cicek:'Çiçek tacları'},
+duvak:{duvak:'Duvaklar'},gozluk:{gyuvarlak:'Yuvarlak gözlükler',gunes:'Güneş gözlükleri',gkalp:'Kalp gözlükler'},
+boyun:{elmas:'Elmaslı takılar',inci:'İnci kolyeler',hac:'Haç kolyeler',zincir:'Zincirler',fular:'Fularlar'},
+ust:{tisort:'Tişörtler',hirka:'Hırkalar',hoodie:'Kapüşonlular',ceket:'Ceketler'},alt:{pantolon:'Pantolonlar',sort:'Şortlar',etek:'Etekler'},
+elbise:{yazlik:'Yazlık elbiseler',gotik:'Gotik elbiseler',gelinlik:'Gelinlikler'},ayak:{spor:'Spor ayakkabılar',bot:'Botlar',topuklu:'Topuklu ayakkabılar'}};
+function esyaIkon(e){
+  const c=e.renk||(e.slot==='duvak'?'#ffffff':'#9aa0b5'),t=esyaTip(e),G='stroke="#0002" stroke-width="1"';
+  const S=(vb,ic)=>`<svg viewBox="${vb}" aria-hidden="true" focusable="false">${ic}</svg>`;
+  if(e.slot==='sapka')return S(({bere:'14 -2 92 58',kep:'12 6 104 52',hasir:'2 0 116 52',buyucu:'12 -18 96 68',tac:'24 0 72 34',gelintaci:'18 -2 84 42',cicek:'20 8 80 40'})[t]||'2 -20 116 80',sapkaYol(e));
+  if(e.slot==='gozluk')return S('28 50 64 28',gozYol(e));
+  if(e.slot==='boyun')return S(({elmas:'38 98 44 44',inci:'44 104 32 18',hac:'42 100 36 34',zincir:'44 104 32 24',fular:'38 100 44 46'})[t]||'36 98 48 48',boyunYol(e));
+  if(e.slot==='ayak'){
+    if(t==='bot')return S('0 0 60 60',`<path d="M14 8h17v22l16 5q9 3 9 11v4H14z" fill="${c}" ${G}/><path d="M14 46h42v5H14z" fill="#0004"/><path d="M14 14h17" stroke="#0003" stroke-width="2"/>`);
+    if(t==='topuklu')return S('0 0 60 60',`<path d="M10 14q4-1 6 3l6 16q14 4 28 3 8 1 8 7v2H24q-10 0-13-8z" fill="${c}" ${G}/><path d="M10 14l-1 3 4 24h3z" fill="${c}"/><path d="M10 44v10h3l2-10z" fill="${c}" ${G}/><path d="M24 43h34" stroke="#0003" stroke-width="2"/>`);
+    return S('0 0 60 60',`<path d="M6 46V28q0-3 4-3h9l5 7h12q15 2 20 11v3z" fill="${c}" ${G}/><path d="M6 46h48v5H6z" fill="#f4f4fa" stroke="#0002"/><path d="M26 33l4 3M31 31l4 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`);
+  }
+  if(e.slot==='duvak')return S('0 0 60 60',`<path d="M10 14Q2 40 6 56L18 52Q14 36 18 22Z" fill="${c}" opacity=".85" stroke="#cfc9e0" stroke-width="1"/><path d="M50 14Q58 40 54 56L42 52Q46 36 42 22Z" fill="${c}" opacity=".85" stroke="#cfc9e0" stroke-width="1"/><path d="M8 20Q30 -6 52 20Q30 12 8 20Z" fill="${c}" stroke="#cfc9e0" stroke-width="1"/><circle cx="30" cy="7" r="3.2" fill="#ff9ab4"/>`);
+  if(e.slot==='ust'){
+    if(t==='tisort')return S('0 0 60 60',`<path d="M19 9l-13 7 5 11 7-3v24h24V24l7 3 5-11-13-7q-4 6-11 6t-11-6z" fill="${c}" ${G}/><path d="M23 9q7 7 14 0" stroke="#0003" stroke-width="2" fill="none"/>`);
+    const B=`<path d="M20 8L7 14 3 46l8 2 5-17v24h28V31l5 17 8-2-4-32-13-6q-3 6-10 6t-10-6z" fill="${c}" ${G}/>`;
+    if(t==='hirka')return S('0 0 60 60',B+`<path d="M30 12V55" stroke="#0003" stroke-width="2"/><circle cx="26" cy="24" r="1.8" fill="#fff"/><circle cx="26" cy="34" r="1.8" fill="#fff"/><circle cx="26" cy="44" r="1.8" fill="#fff"/>`);
+    if(t==='hoodie')return S('0 0 60 60',B+`<path d="M22 8q8 13 16 0" stroke="#0004" stroke-width="3" fill="none"/><path d="M26 18v9M34 18v9" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M19 42h22" stroke="#0003" stroke-width="2.5" stroke-linecap="round"/>`);
+    return S('0 0 60 60',B+`<path d="M30 8l-7 15 7 26 7-26z" fill="#fff"/><path d="M30 8l-7 15M30 8l7 15" stroke="#0005" stroke-width="1.6"/><circle cx="30" cy="42" r="1.6" fill="#888"/>`);
+  }
+  if(e.slot==='alt'){
+    if(t==='sort')return S('0 0 60 60',`<path d="M13 10h34l4 28H34l-4-12-4 12H9z" fill="${c}" ${G}/><path d="M13 10h34" stroke="#0004" stroke-width="3"/>`);
+    if(t==='etek')return S('0 0 60 60',`<path d="M18 8h24l13 40q-25 8-50 0z" fill="${c}" ${G}/><path d="M18 8h24" stroke="#0004" stroke-width="3"/><path d="M24 14L14 50M30 14V52M36 14L46 50" stroke="#0002" stroke-width="1.4"/>`);
+    return S('0 0 60 60',`<path d="M16 6h28l3 48H34l-4-30-4 30H13z" fill="${c}" ${G}/><path d="M16 6h28" stroke="#0004" stroke-width="3"/><path d="M30 6v18" stroke="#0003" stroke-width="1.4"/>`);
+  }
+  if(e.slot==='elbise'){
+    if(t==='gelinlik')return S('0 0 60 60',`<path d="M24 5h12l3 15H21z" fill="${c}" stroke="#d9d4e8" stroke-width="1.2"/><path d="M21 20h18l17 36q-26 6-52 0z" fill="${c}" stroke="#d9d4e8" stroke-width="1.5" stroke-linejoin="round"/><path d="M21 20h18" stroke="#ff9ab4" stroke-width="3"/><path d="M30 22L22 54M30 22V56M30 22L38 54" stroke="#d9d4e8" stroke-width="1.2"/>`);
+    if(t==='gotik')return S('0 0 60 60',`<path d="M22 4h16l4 14-6 10 14 28q-20 6-40 0l14-28-6-10z" fill="${c}" ${G}/><path d="M24 20h12" stroke="#8a5bd8" stroke-width="2.5"/><path d="M8 56q5 5 10 0 5 5 10 0 5 5 10 0 5 5 10 0 4 3 6 0" stroke="#8a5bd8" stroke-width="2" fill="none"/>`);
+    return S('0 0 60 60',`<path d="M22 6l-10 6 4 9 6-3v8L14 56q16 5 32 0L38 26v-8l6 3 4-9-10-6q-4 5-8 5t-8-5z" fill="${c}" ${G}/><path d="M22 28h16" stroke="#0003" stroke-width="2.5"/>`);
+  }
+  return '';
+}
 let gKat='gunluk';
 const esyaKilit=e=>!!(e.lv&&!lvOk(e.lv));
 const esyaFiyat=e=>[e.fiyat?e.fiyat+' 🪙':'',e.elmas?e.elmas+' 💎':''].filter(Boolean).join(' · ');
@@ -2116,13 +2218,20 @@ function giyimCiz(){
     const liste=esyalar.filter(e=>(e.kat||'gunluk')===gKat&&e.slot===s);
     if(!liste.length)return [];
     const h=document.createElement('h3');h.textContent=slotAd[s];
-    const g=document.createElement('div');g.className='esyalar';
-    liste.forEach(e=>{
-      const b=document.createElement('button'),sahip=!!kayit.esya[e.id],giyildi=giyili[e.slot]===e.id,kil=esyaKilit(e);
-      b.type='button';b.className=kil?'kilitli':'';b.setAttribute('aria-pressed',e.id===secEsya);
-      b.innerHTML=`<span class="pe">${e.em}</span><b>${e.ad}</b><small>${kil?'🔒 Seviye '+e.lv:giyildi?'Giyili ✓':sahip?'Sahipsin':esyaFiyat(e)}</small>`;
-      b.onclick=()=>{secEsya=e.id;giyimCiz()};g.appendChild(b)});
-    return [h,g];
+    const cikti=[h],gr=GRUP[s]||{},anahtar=Object.keys(gr),bol={};
+    liste.forEach(e=>{const t=esyaTip(e),k=gr[t]?t:'_';(bol[k]=bol[k]||[]).push(e)});
+    [...anahtar,'_'].forEach(k=>{
+      const ls=bol[k];if(!ls||!ls.length)return;
+      if(anahtar.length>1||k==='_'){const h4=document.createElement('h4');h4.className='altBaslik';h4.textContent=k==='_'?'Diğer':gr[k];cikti.push(h4)}
+      const g=document.createElement('div');g.className='esyalar';
+      ls.forEach(e=>{
+        const b=document.createElement('button'),sahip=!!kayit.esya[e.id],giyildi=giyili[e.slot]===e.id,kil=esyaKilit(e);
+        b.type='button';b.className=kil?'kilitli':'';b.setAttribute('aria-pressed',e.id===secEsya);
+        b.innerHTML=`<span class="pe">${esyaIkon(e)}</span><b>${e.ad}</b><small>${kil?'🔒 Seviye '+e.lv:giyildi?'Giyili ✓':sahip?'Sahipsin':esyaFiyat(e)}</small>`;
+        b.onclick=()=>{secEsya=e.id;giyimCiz()};g.appendChild(b)});
+      cikti.push(g);
+    });
+    return cikti;
   }));
 }
 $('giyimBtn').onclick=()=>{
@@ -3529,15 +3638,30 @@ function duIsle(d){
   }
   if(['bitti','red','iptal','iptal2'].includes(d.d_durum))canliDur();
 }
+let duProfYuk=false;
+async function duProfYukle(){
+  if(duProfYuk)return;duProfYuk=true;
+  try{const p=await bulutCagri('/rest/v1/rpc/arkadas_profilleri',{m:'POST',b:{}});(Array.isArray(p)?p:[]).forEach(x=>{if(x&&x.k_id&&x.veri&&typeof x.veri==='object')arkProf[x.k_id]=x.veri})}catch(e){}
+  duVsDoldur(true);
+}
+const duVsPoz=(av,gy)=>av&&avatarlar.includes(av)?govde(av,'normal',true,gy||{}):golgeSvg(true);
+function duVsDoldur(sonra){
+  const e=document.getElementById('duVs'),d=duD;if(!e||!d||!oturum)return;
+  const ben=d.d_kimden===oturum.id,rakId=ben?d.d_kime:d.d_kimden,rakAd=ben?d.d_kime_ad:d.d_kimden_ad,v=arkProf[rakId];
+  const bAv=kayit.avatar,bGy=(kayit.giyim&&kayit.giyim[bAv])||{},rAv=v&&v.avatar,rGy=(v&&v.giyim&&rAv&&v.giyim[rAv])||{};
+  const kart=(ad,lv,poz,sol)=>`<div class="vsKart ${sol?'sol':'sag'}"><div class="vsPoz">${poz}</div><b class="vsAd">${esc(ad)}</b><small class="vsLv">${lv?'Seviye '+lv:'Seviye ?'}</small></div>`;
+  e.innerHTML=kart(kayit.ad||oturum.u||'Sen',seviyeBilgi().l,duVsPoz(bAv,bGy),true)+'<div class="vsMerkez">VS</div>'+kart((v&&v.ad)||rakAd||'Rakip',v?seviyeBilgi(Number(v.xp)||0).l:0,duVsPoz(rAv,rGy),false);
+  if(!v&&!sonra)duProfYukle();
+}
 function duCiz(d,c){
   const k=$('duKutu'),g=id=>k.querySelector('#'+id),bilgi=d.d_oyun==='zar'?`🍺 Zar ve Bira · Bahis: ${d.d_bahis} 🪙 · kusan ya da bayılan turda kaybeder`:d.d_oyun==='kelime'?`📝 Kelime savaşı · Bahis: ${d.d_bahis} 🪙 · 2 tur · her sıra 15 sn`:d.d_oyun==='balik'?(d.d_mod==='beraber'?'🎣 Beraber balık tutma · yemler bitene kadar':`🏁 Balık yarışı · Bahis: ${d.d_bahis} 🪙 · ${Math.round(d.d_sure/60)} dk`):`🧮 Matematik yarışı · Bahis: ${d.d_bahis} 🪙 · ${d.d_hedef} puanda biter`;
   let hh='';duPesSor=false;
   if(d.d_durum==='bekliyor'){
     hh=`<p>${esc(bilgi)}</p>`+(c.ben?`<p>⏳ ${esc(c.rak)} teklifi kabul etsin diye bekleniyor…</p><button type="button" id="duIptal">Teklifi geri çek</button>`:`<p><b>${esc(c.rak)}</b> sana düello teklif etti!</p><div class="duIki"><button type="button" class="main" id="duKabul">Kabul et (−${d.d_bahis} 🪙)</button><button type="button" id="duRed">Reddet</button></div>`);
   }else if(d.d_durum==='kabul'){
-    hh=`<p>${esc(bilgi)}</p><p>${c.benHazir?'✅ Sen hazırsın':'Hazır olunca düğmeye bas'} · ${c.rakHazir?'✅':'⏳'} ${esc(c.rak)}</p>${c.benHazir?'':bdYemHtml(d)+'<button type="button" class="main" id="duHazir">Hazırım ✅</button>'}<button type="button" id="duBirak">Vazgeç (bahis iade edilir)</button>`;
+    hh=`<div class="duVs orta" id="duVs"></div><p>${esc(bilgi)}</p><p>${c.benHazir?'✅ Sen hazırsın':'Hazır olunca düğmeye bas'} · ${c.rakHazir?'✅':'⏳'} ${esc(c.rak)}</p>${c.benHazir?'':bdYemHtml(d)+'<button type="button" class="main" id="duHazir">Hazırım ✅</button>'}<button type="button" id="duBirak">Vazgeç (bahis iade edilir)</button>`;
   }else if(d.d_durum==='oynuyor'&&c.sayim){
-    hh=`<p>${esc(bilgi)}</p><p>Hazır ol!</p><div class="duSayi" id="duSayi">3</div>`;
+    hh=`<div class="duVs" id="duVs"></div><p>${esc(bilgi)}</p><p>Hazır ol!</p><div class="duSayi" id="duSayi">3</div>`;
   }else if(d.d_durum==='oynuyor'&&d.d_oyun==='zar'){
     hh=zrHtml(d,c);
   }else if(d.d_durum==='oynuyor'&&d.d_oyun==='kelime'){
@@ -3563,7 +3687,7 @@ function duCiz(d,c){
   }else{
     hh=`<p>Düello iptal edildi. Bahisler iade edilir.</p><button type="button" class="main" id="duGeri">Arkadaşlara dön</button>`;
   }
-  k.innerHTML=hh;
+  k.innerHTML=hh;duVsDoldur();
   const bag=(id,f)=>{const e=g(id);if(e)e.onclick=f};
   bag('duKabul',async()=>{g('duKabul').disabled=true;const h2=await duKabulEt(d);if(h2){$('duHata').textContent=h2;g('duKabul').disabled=false}else duPoll()});
   bag('duRed',async()=>{const h2=await duRedEt(d);if(h2)$('duHata').textContent=h2;duPoll()});
