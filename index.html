@@ -1379,7 +1379,17 @@ async function bulutYaz(ka){
   if(!oturum||!bulutOk)return;
   if(!await tazele())return;
   const t=new Date().toISOString();
-  try{await sb('/rest/v1/kayitlar?id=eq.'+oturum.id,{m:'PATCH',auth:1,ka,h:{Prefer:'return=minimal'},b:{kayit,guncelleme:t}});senkYaz(t)}catch(e){}
+  const g={para:kayit.para,elmas:kayit.elmas,xp:kayit.xp};
+    try{
+      const r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit',{m:'PATCH',auth:1,ka,h:{Prefer:'return=representation'},b:{kayit,guncelleme:t}});
+      senkYaz(t);
+      const sv=Array.isArray(r)&&r[0]&&r[0].kayit;
+      if(sv&&!kayit.admin){
+        let d=0;
+        ['para','elmas','xp'].forEach(x=>{const f=(Number(g[x])||0)-(Number(sv[x])||0);if(f>0.5){kayit[x]=(Number(kayit[x])||0)-f;d=1}});
+        if(d){try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit))}catch(e){}paraYaz();seviyeCiz();bildirim('Sunucu bakiyeni düzeltti.')}
+      }
+    }catch(e){}
 }
 function bulutPlan(){if(!oturum||!bulutOk)return;bulutBekle=true;clearTimeout(bulutT);bulutT=setTimeout(()=>bulutYaz(),2500)}
 function bulutHemen(){if(bulutBekle){clearTimeout(bulutT);bulutYaz(true)}}
@@ -3564,6 +3574,7 @@ function arkHata(e){
   const m=e&&e.message||'';
   if(e instanceof TypeError)return 'Sunucuya ulaşılamadı. İnternetini kontrol et.';
   if(/function|schema cache|does not exist|permission denied|relation/i.test(m))return 'Arkadaş tabloları kurulmamış. SQL kodu çalıştırılmalı. ('+m+')';
+  if(/altin yetersiz/.test(m))return 'Sunucudaki bakiyen yetmiyor. Birkaç saniye bekleyip tekrar dene.';
   return 'Olmadı: '+m;
 }
 async function arkYukle(){
@@ -3588,14 +3599,14 @@ function arkProfCiz(){
   const balik=(v.balik&&typeof v.balik==='object')?v.balik:{},hasat=(v.hasat&&typeof v.hasat==='object')?v.hasat:{};
   const bT=Object.values(balik).reduce((x,y)=>x+(Number(y)||0),0),hT=Object.values(hasat).reduce((x,y)=>x+(Number(y)||0),0);
   $('arkPIstat').textContent=`Tutulan balık: ${bT} · Hasat: ${hT} · ♟️ Satranç puanı: ${Number(v.satrancPuan)||0}`;
-  const ap=$('arkPAdmin');ap.hidden=!kayit.admin;
-  if(kayit.admin){
+  const ap=$('arkPAdmin'),yet=!!(kayit.admin||(oturum&&oturum.no===1));ap.hidden=!yet;
+  if(yet){
     const n=x=>Number(x)||0,ob=o=>(o&&typeof o==='object')?o:{},st=ob(v.stok);
     const yem=yemler.map(y=>y.em+' '+n(st['y_'+y.id])).join(' · ');
     const ur=urunler.map(u=>u.em+' '+n(st['u_'+u.id])).join(' · ');
     const hv=Object.keys(ob(v.hayvanlar)).length,ev=n(v.hayvanEv);
     const kiy=Object.keys(ob(v.esya)).length;
-    ap.innerHTML=`<h3>👑 Admin görünümü</h3><ul class="adminListe"><li>🪙 Altın: <b>${n(v.para)}</b></li><li>💎 Elmas: <b>${n(v.elmas)}</b></li><li>⭐ XP: <b>${n(v.xp)}</b> (seviye ${s.l})</li><li>👕 Kıyafet: <b>${kiy}</b></li><li>🏠 Evcil hayvan evi: <b>${ev?'seviye '+ev:'yok'}</b> · 🐾 Hayvan: <b>${hv}</b></li><li>🪱 Yemler: ${yem}</li><li>🌾 Ürünler: ${ur}</li></ul>`;
+    ap.innerHTML=`<h3>👑 Admin görünümü</h3><ul class="adminListe"><li>👤 Kullanıcı adı: <b>${esc(a.k_ad)}</b></li><li>🪙 Altın: <b>${n(v.para)}</b></li><li>💎 Elmas: <b>${n(v.elmas)}</b></li><li>⭐ XP: <b>${n(v.xp)}</b> (seviye ${s.l})</li><li>👕 Kıyafet: <b>${kiy}</b></li><li>🏠 Evcil hayvan evi: <b>${ev?'seviye '+ev:'yok'}</b> · 🐾 Hayvan: <b>${hv}</b></li><li>🪱 Yemler: ${yem}</li><li>🌾 Ürünler: ${ur}</li></ul>`;
   }
   $('arkKoleksiyon').innerHTML=nadirlik.flatMap(n=>n.balik.map(b=>{const c=Number(balik[b])||0;return `<li style="border-color:${n.renk}"><b>${c?b:'???'}</b><span>${n.ad}${c?' ×'+c:''}</span></li>`})).join('');
 }
@@ -5070,6 +5081,20 @@ const PT_FIYAT=12,PT=[
 const ptSahip=id=>Array.isArray(kayit.profTemalar)&&kayit.profTemalar.includes(id);
 function ptUygula(){const e=$('profilGovde');if(!e)return;const t=PT.find(x=>x.id===kayit.profTema&&ptSahip(x.id));e.style.background=t?t.bg:''}
 {const _pc=profilCiz;profilCiz=function(){const r=_pc.apply(this,arguments);ptUygula();return r}}
+{const _ap=arkProfCiz;arkProfCiz=function(){const r=_ap.apply(this,arguments);const e=$('arkPGovde'),v=arkProf[arkProfKim];if(e){const t=v&&Array.isArray(v.profTemalar)&&PT.find(x=>x.id===v.profTema&&v.profTemalar.includes(x.id));e.style.background=t?t.bg:''}
+  const ap=$('arkPAdmin'),a=arkListe.find(x=>x.k_id===arkProfKim);
+  if(ap&&v&&a&&!ap.hidden&&oturum&&oturum.no===1){
+    ap.insertAdjacentHTML('beforeend','<h3>🔑 Şifre sıfırla</h3><p class="soft">Oyuncuya geçici bir şifre ver. Eski şifre geçersiz olur.</p><input id="arkSifYeni" class="ayarGiris" type="text" autocomplete="off" placeholder="Yeni geçici şifre (en az 6 karakter)"><button type="button" class="main" id="arkSifBtn">Şifreyi sıfırla</button><p class="soft" id="arkSifNot" aria-live="polite"></p>');
+    $('arkSifBtn').onclick=async()=>{
+      const y=$('arkSifYeni').value,nt=$('arkSifNot');
+      if(y.length<6){nt.textContent='En az 6 karakter yaz.';return}
+      $('arkSifBtn').disabled=true;
+      try{await bulutCagri('/rest/v1/rpc/admin_sifre_sifirla',{m:'POST',b:{p_id:a.k_id,p_yeni:y}});nt.textContent='Tamam. '+a.k_ad+' artık "'+y+'" şifresiyle girebilir.';$('arkSifYeni').value=''}
+      catch(e){nt.textContent=arkHata(e)}
+      $('arkSifBtn').disabled=false;
+    };
+  }
+  return r}}
 function ptCiz(){
   $('ptBilgi').textContent='💎 '+elmasGor()+' elmasın var · Her tema '+PT_FIYAT+' 💎';
   $('ptListe').innerHTML=`<div class="ptKart"><div class="ptOnizle" style="background:linear-gradient(#3b3480,#55427f)">🎨</div><b>Varsayılan</b><button type="button" data-t="" ${kayit.profTema?'':'disabled'}>${kayit.profTema?'Uygula':'Kullanılıyor ✓'}</button></div>`+PT.map(t=>{const s=ptSahip(t.id),k=kayit.profTema===t.id;return `<div class="ptKart"><div class="ptOnizle" style="background:${t.bg}">${t.e}</div><b>${t.ad}</b><button type="button" data-t="${t.id}" ${k?'disabled':''}>${s?(k?'Kullanılıyor ✓':'Uygula'):'Satın al · '+PT_FIYAT+' 💎'}</button></div>`}).join('');
