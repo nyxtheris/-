@@ -2866,13 +2866,17 @@ function kapiBas(){
 }
 async function kapiDene(){
   if(kapiMesgul)return;
-  let hex='';
-  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('kapiSifre').value));hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}
+  let hex='',hex2='';
+  try{const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');const v=$('kapiSifre').value;hex=await sha(v);hex2=await sha(v.trim().toLowerCase())}catch(e){}
   if(hex===ARK_HASH){
     kapiMesgul=true;$('kapiSifre').disabled=true;$('kapiGonder').disabled=true;
     kapiSoyle('“Doğru şifre! Bekle, açıyorum...”');kapiAc=performance.now();
     kapiZ.push(setTimeout(()=>kapiSoyle('“Gir bakalım, seni bekliyorduk!”'),900));
     kapiZ.push(setTimeout(()=>{kayit.arkadas=true;sakla();modUygula();git('ana')},2300));
+  }else if(hex2===BALO_HASH){
+    kapiMesgul=true;$('kapiSifre').disabled=true;$('kapiGonder').disabled=true;
+    kapiSoyle('“Bu şifreyi bekliyordum... Bu gece kapı başka bir yere açılıyor.”');kapiAc=performance.now();
+    kapiZ.push(setTimeout(baloBaslat,1700));
   }else{
     kapiSoyle('“Hayır, bu değil. Bu kapıyı açamam.”');kapiKiz=performance.now()+1600;
     const k=$('kapiKatman');k.classList.remove('titre');void k.offsetWidth;k.classList.add('titre');
@@ -2881,6 +2885,145 @@ async function kapiDene(){
 }
 $('kapiGonder').onclick=kapiDene;
 $('kapiSifre').addEventListener('keydown',e=>{if(e.key==='Enter')kapiDene()});
+/* ===== Gizli kapı şifresi: bal daveti sahnesi ===== */
+const BALO_HASH='5927ad411fd4d02372c6e1f3bd5dba5e9046633712092d86975093b6a0c41b53';
+let baloK=null;
+function baloSvg(){
+  const S=.62,FY=395,Y=FY-S*262,GD={ust:'ceket',alt:'kumas',ayak:'gbot'},GM={elbise:'gelinlik',duvak:'duvak'};
+  const par=(h,x,y)=>h.replace('<svg class="govde"',`<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(120*S).toFixed(1)}" height="${(270*S).toFixed(1)}" overflow="visible"`);
+  const kel=(x,y)=>`<g transform="translate(${(x+60*S).toFixed(1)} ${(y+127*S).toFixed(1)}) scale(${S})"><path d="M-9-5L0 0-9 5ZM9-5L0 0 9 5Z" fill="#b8374a"/><circle r="2.4" fill="#8a2234"/></g>`;
+  const gol=(cx,rx)=>`<ellipse cx="${cx}" cy="${FY+1}" rx="${rx}" ry="5" fill="#000" opacity=".32"/>`;
+  const mel=cx=>par(govde('Melis','normal',false,GM),cx-60*S,Y);
+  const denS=cx=>par(govde('Deniz','b1',false,GD),cx-60*S,Y)+kel(cx-60*S,Y);
+  const kx=112,ky=FY-17-S*205,kX=kx-60*S,ly=ky+S*205;
+  const denK=`<clipPath id="bKes"><rect x="-500" y="-500" width="1300" height="${(ly+500).toFixed(1)}"/></clipPath><g clip-path="url(#bKes)">${par(govde('Deniz','b0',false,GD),kX,ky)}${kel(kX,ky)}</g>
+    <g fill="none" stroke="#2a2833" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M${kx+4} ${ly-3}L${kx+30} ${ly-10}L${kx+32} ${FY-3}"/><path d="M${kx-6} ${ly-3}L${kx-11} ${FY-3}L${kx-34} ${FY-4}"/></g>
+    <ellipse cx="${kx+37}" cy="${FY-1}" rx="8" ry="3.5" fill="#17151e"/><ellipse cx="${kx-38}" cy="${FY-4}" rx="5" ry="3" fill="#17151e"/>`;
+  const rows=[285,296,309,325,345,370,402,440],X=(c,y)=>(150+(c-6)*.34*(y-190)).toFixed(1);
+  let zem='';for(let r=0;r<7;r++)for(let c=-4;c<16;c++){if(c>=4&&c<8)continue;zem+=`<polygon points="${X(c,rows[r])},${rows[r]} ${X(c+1,rows[r])},${rows[r]} ${X(c+1,rows[r+1])},${rows[r+1]} ${X(c,rows[r+1])},${rows[r+1]}" fill="${(r+c)%2?'#2b1d33':'#d9c9a8'}"/>`}
+  const pen=[[30,285,92],[119,285,181],[208,285,270]].map(([a,,b])=>`M${a} 250V165Q${a} 122 ${(a+b)/2} 122Q${b} 122 ${b} 165V250Z`);
+  const mask=pen.map(d=>`<path d="${d}" fill="#000"/>`).join('');
+  const cerceve=pen.map((d,i)=>{const a=[30,119,208][i],b=a+62,m=a+31;return `<path d="${d}" fill="none" stroke="#d9b45a" stroke-width="3"/><path d="M${m} 122V250M${a} 190H${b}" stroke="#d9b45a" stroke-width="1.5" opacity=".8"/><rect x="${a-4}" y="250" width="${b-a+8}" height="6" rx="2" fill="#c9a24a"/>`}).join('');
+  let alev='';[118,134,150,166,182].forEach((x,i)=>{alev+=`<g><rect x="${x-1.6}" y="73" width="3.2" height="9" fill="#f6ecd0"/><ellipse class="bFl" style="animation-delay:${i*.07}s" cx="${x}" cy="70" rx="2.4" ry="4.4" fill="#ffd27a"/></g>`});
+  const gul=Array.from({length:14},(_,i)=>`<ellipse cx="${60+((i*47)%190)}" cy="${300+((i*29)%82)}" rx="4" ry="2" fill="${i%3?'#ff8fb1':'#ff5d8f'}" opacity=".85" transform="rotate(${i*37} ${60+((i*47)%190)} ${300+((i*29)%82)})"/>`).join('');
+  const mum=x=>`<g><rect x="${x-3}" y="330" width="6" height="64" fill="#c9a24a"/><rect x="${x-9}" y="392" width="18" height="5" rx="2" fill="#a8842f"/><rect x="${x-6}" y="318" width="12" height="12" fill="#f6ecd0"/><ellipse class="bFl" cx="${x}" cy="314" rx="3.4" ry="6" fill="#ffd27a"/></g>`;
+  return `<svg class="bSahne" viewBox="0 0 300 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs>
+<linearGradient id="bDuvar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="285"><stop offset="0" stop-color="#5e1a33"/><stop offset="1" stop-color="#2b0b17"/></linearGradient>
+<linearGradient id="bAlt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset="1" stop-color="#c9922a"/></linearGradient>
+<linearGradient id="bZG" gradientUnits="userSpaceOnUse" x1="0" y1="285" x2="0" y2="440"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<radialGradient id="bIsik"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></radialGradient>
+<mask id="bPen" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="2300" height="1400"><rect x="-1000" y="-1000" width="2300" height="1400" fill="#fff"/>${mask}</mask>
+</defs>
+<rect x="-1000" y="-1000" width="2300" height="1285" fill="url(#bDuvar)" mask="url(#bPen)"/>
+<g mask="url(#bPen)" stroke="#d9b45a" stroke-opacity=".35" fill="none"><path d="M0 112H300M0 262H300"/><rect x="100" y="130" width="12" height="125"/><rect x="188" y="130" width="12" height="125"/></g>
+${cerceve}
+<rect x="-1000" y="285" width="2300" height="1200" fill="#1a0f1c"/>
+${zem}
+<polygon points="${X(4,285)},285 ${X(8,285)},285 ${X(8,440)},440 ${X(4,440)},440" fill="#7a1230"/>
+<path d="M${X(4,285)} 285L${X(4,440)} 440M${X(8,285)} 285L${X(8,440)} 440" stroke="#d9b45a" stroke-width="2.5"/>
+<rect x="-1000" y="285" width="2300" height="1200" fill="url(#bZG)"/>
+<rect x="-1000" y="440" width="2300" height="1000" fill="#1a0f1c"/>
+<path d="M0 -40H27Q16 90 25 190Q15 240 22 290H0Z" fill="#7a1230"/><path d="M300 -40H273Q284 90 275 190Q285 240 278 290H300Z" fill="#7a1230"/>
+<path d="M10 -40Q6 120 11 280M19 -40Q15 120 20 280M290 -40Q294 120 289 280M281 -40Q285 120 280 280" stroke="#4d0a1e" stroke-width="2" fill="none"/>
+<path d="M0 -40H300" stroke="#d9b45a" stroke-width="0"/>
+<g class="bSk"><text x="150" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-weight="700" letter-spacing="5" fill="url(#bAlt)" stroke="#5a3a08" stroke-width=".8">2027</text><text x="82" y="42" font-size="22" text-anchor="middle">🎆</text><text x="218" y="42" font-size="22" text-anchor="middle">🎆</text></g>
+<circle cx="150" cy="82" r="62" fill="url(#bIsik)" class="bIs"/>
+<g><path d="M150 52V66" stroke="#d9b45a" stroke-width="2"/><path d="M116 80Q150 100 184 80" stroke="#d9b45a" stroke-width="3" fill="none"/><path d="M128 84Q150 96 172 84" stroke="#c9a24a" stroke-width="2" fill="none"/><circle cx="150" cy="66" r="5" fill="#d9b45a"/>${alev}${[126,142,158,174].map(x=>`<path d="M${x} 90l-3 6 3 6 3-6z" fill="#e8f4ff" opacity=".9"/>`).join('')}</g>
+${mum(30)}${mum(270)}
+<ellipse cx="150" cy="365" rx="135" ry="42" fill="url(#bIsik)" class="bIs"/>
+${gul}
+<g class="bDizG">${gol(112,34)}${gol(205,30)}${denK}${mel(205)}</g>
+<g class="bDansG"><g class="bOrbit">${gol(134,26)}${gol(176,26)}<g class="bSw1">${denS(134)}</g><g class="bSw2">${mel(176)}</g></g></g>
+<g id="bKalp"></g>
+</svg>`;
+}
+function baloBaslat(){
+  if(baloK)return;
+  const Z=[],pal=['#ffd27a','#ff6b8f','#7ad7ff','#b58cff','#8dffb0','#ffffff'],yeni=t=>{const x=document.createElement('style');x.textContent=t;document.head.appendChild(x);return x};
+  window.__balo=true;try{MZ.guncelle()}catch(e){}
+  const css=yeni(`.baloK{position:fixed;inset:0;z-index:99999;background:#080518;overflow:hidden;color:#fff;font-family:Georgia,'Times New Roman',serif;opacity:0;transition:opacity 1.1s}
+.baloK.ac{opacity:1}.baloK canvas{position:absolute;inset:0;width:100%;height:100%}
+.bSahne{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2.4s;overflow:visible}.bSahne.ac{opacity:1}
+.b27Buyuk{position:absolute;left:0;right:0;top:32%;text-align:center;font-size:clamp(64px,24vw,190px);font-weight:700;letter-spacing:.08em;color:#ffe08a;text-shadow:0 0 18px #ffb84a,0 0 54px #ff7a3a;animation:b27 4.4s ease-out forwards;pointer-events:none}
+@keyframes b27{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}30%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(1.18)}}
+.bAtla{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:5;background:#0008;color:#fff;border:1px solid #fff5;border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.bDlg{position:absolute;left:50%;bottom:max(18px,4vh);transform:translate(-50%,20px);width:min(92vw,420px);background:rgba(24,8,26,.9);border:2px solid #d9b45a;border-radius:16px;padding:16px 18px;text-align:center;opacity:0;transition:opacity .9s,transform .9s;pointer-events:none;z-index:4;box-shadow:0 10px 40px #000a}
+.bDlg.ac{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.bDlg b{display:block;color:#ffd27a;font-size:15px;letter-spacing:.06em;margin-bottom:6px}.bDlg p{margin:0 0 14px;font-size:20px;line-height:1.35}
+.bDlg div{display:flex;gap:12px}.bDlg button{flex:1;padding:13px 8px;border-radius:12px;border:0;font:inherit;font-size:18px;font-weight:700;background:linear-gradient(#f6e2a0,#c9922a);color:#3a2306;cursor:pointer}
+.bDansG,.bDizG{transition:opacity .9s}.bDansG{opacity:0}.bDans .bDansG{opacity:1}.bDans .bDizG{opacity:0}
+.bOrbit{animation:bOrbit 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bOrbit{0%,100%{transform:translate(-14px,0)}25%{transform:translate(0,-5px)}50%{transform:translate(14px,0)}75%{transform:translate(0,3px)}}
+.bSw1,.bSw2{animation:bSw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.bSw2{animation-direction:reverse}
+@keyframes bSw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.bFl{animation:bFl .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes bFl{from{transform:scale(1,.88)}to{transform:scale(1.12,1.15)}}
+.bSk{animation:bGl 2.6s ease-in-out infinite alternate}@keyframes bGl{from{filter:drop-shadow(0 0 2px #ffb84a)}to{filter:drop-shadow(0 0 9px #ffd27a)}}
+.bIs{animation:bIs 3s ease-in-out infinite alternate}@keyframes bIs{from{opacity:.65}to{opacity:1}}
+.bHrt{font-size:15px;fill:#ff6b8f;animation:bYuk 3.2s ease-out forwards;transform-box:fill-box}
+@keyframes bYuk{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-80px) scale(1.25)}}
+.bVeil{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 2.2s;pointer-events:none;z-index:6}.bVeil.ac{opacity:1}
+.bZarfEk{position:absolute;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#000}.bZarfEk.ac{display:flex}
+.bZarf{position:relative;width:min(80vw,310px);aspect-ratio:3/2;border:0;background:none;padding:0;cursor:pointer;perspective:900px;animation:bZs 2.4s ease-in-out infinite;font:inherit}.bZarf.ac{animation:none;cursor:default}
+@keyframes bZs{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.zG{position:absolute;inset:0;background:#e6d1a6;border-radius:8px;box-shadow:0 14px 44px #000c,0 0 40px #ffd27a33}
+.zK{position:absolute;left:6%;right:6%;top:8%;height:84%;background:#fffdf5;border-radius:6px;padding:12px 14px;color:#3a2a1a;text-align:left;z-index:1;transition:transform 1.1s .55s ease,opacity .3s;opacity:0;overflow:hidden}
+.bZarf.ac .zK{opacity:1;transform:translateY(-58%)}
+.zK h3{margin:0 0 6px;font-size:19px;color:#7a1230}.zK p{margin:0;font-size:15px;line-height:1.45}
+.zO{position:absolute;inset:0;border-radius:8px;background:#efdcb4;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.zF{position:absolute;left:0;right:0;top:0;height:60%;background:#dcc08a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.bZarf.ac .zF{transform:rotateX(180deg);z-index:0}
+.zM{position:absolute;left:50%;top:62%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8465f,#8a1226);color:#fff;font-size:16px;line-height:30px;text-align:center}
+.bZarfEk p{margin:0;color:#e9d8a8;font-size:16px}.bZarfEk button.bKapat{padding:12px 28px;border-radius:12px;border:0;font:inherit;font-size:17px;font-weight:700;background:linear-gradient(#f6e2a0,#c9922a);color:#3a2306;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}.bKapat.ac{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.bOrbit,.bSw1,.bSw2,.bZarf{animation:none}}`);
+  const el=document.createElement('div');el.className='baloK';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Bal daveti');
+  el.innerHTML=`<canvas></canvas>${baloSvg()}<div class="b27Buyuk" aria-hidden="true">2027</div><button type="button" class="bAtla">Atla ✕</button>
+<div class="bDlg" role="group" aria-label="Deniz soruyor"><b>Deniz</b><p>Bu dansı bana lütfeder misin?</p><div><button type="button" class="bEvet">Evet</button><button type="button" class="bEvet">Evet</button></div></div>
+<div class="bVeil"></div>
+<div class="bZarfEk"><button type="button" class="bZarf" aria-label="Zarfı aç"><div class="zG"></div><div class="zK"><h3>Deniz'den</h3><p>evet bu sahneden sonrası gerdek orayı oyuna ekleyemem şansına küs AGDĞWHDKĞHS</p></div><div class="zO"></div><div class="zF"><div class="zM">♥</div></div></button><p class="bIp">Zarfa dokun</p><button type="button" class="bKapat">Kapat</button></div>`;
+  document.body.appendChild(el);baloK=el;
+  const $q=s=>el.querySelector(s),cv=$q('canvas'),g=cv.getContext('2d'),dlg=$q('.bDlg'),veil=$q('.bVeil'),zEk=$q('.bZarfEk'),zarf=$q('.bZarf'),kal=el.querySelector('#bKalp');
+  let faz=0,raf=0,W=0,H=0,dpr=1,son=0,muzik=null;const P=[];
+  const boyut=()=>{dpr=Math.min(2,window.devicePixelRatio||1);W=cv.width=Math.round(innerWidth*dpr);H=cv.height=Math.round(innerHeight*dpr)};boyut();window.addEventListener('resize',boyut);
+  const sesli=()=>kayit.muzik!==false;
+  function boom(){if(faz>=2||!sesli())return;const m=MZ.ctx();if(!m)return;try{const c=m.c,t=c.currentTime,o=c.createOscillator(),e=c.createGain();o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(.3,t+.01);e.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(e);e.connect(m.master);o.start(t);o.stop(t+.5)}catch(x){}}
+  function patla(x,y){const n=64+Math.floor(Math.random()*30),a1=pal[Math.floor(Math.random()*pal.length)],a2=Math.random()<.4?pal[Math.floor(Math.random()*pal.length)]:a1,hz=(2+Math.random()*2.6)*dpr;for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.05,h=hz*(i%2?1:.62);P.push({x,y,vx:Math.cos(a)*h,vy:Math.sin(a)*h,a:1,c:i%2?a1:a2,d:.011+Math.random()*.008})}boom()}
+  function dongu(t){if(!baloK)return;g.globalCompositeOperation='source-over';g.fillStyle='rgba(8,5,24,.2)';g.fillRect(0,0,W,H);
+    if(t-son>(faz>=1?950:420)){son=t;patla(W*(.12+Math.random()*.76),H*(.08+Math.random()*.3))}
+    g.globalCompositeOperation='lighter';
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035*dpr;p.a-=p.d;if(p.a<=0){P.splice(i,1);continue}g.globalAlpha=p.a;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,1.8*dpr,0,6.283);g.fill()}
+    g.globalAlpha=1;raf=requestAnimationFrame(dongu)}
+  function baloMuzik(sn){
+    const m=sesli()?MZ.ctx():null;if(!m)return{durdur(){}};
+    const c=m.c,mix=c.createGain(),t0=c.currentTime+.2,bt=60/84,br=bt*3,bit=t0+sn;
+    mix.gain.setValueAtTime(.0001,t0);mix.gain.linearRampToValueAtTime(1.5,t0+1.5);mix.gain.setValueAtTime(1.5,bit-3.5);mix.gain.linearRampToValueAtTime(.0001,bit);mix.connect(m.master);
+    const dl=c.createDelay(1),fb=c.createGain(),lp=c.createBiquadFilter();dl.delayTime.value=.34;fb.gain.value=.36;lp.type='lowpass';lp.frequency.value=2200;dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(mix);
+    const nt=(f,t,d,gn,tip,send)=>{if(t>=bit)return;const o=c.createOscillator(),e=c.createGain();o.type=tip;o.frequency.value=f;e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(gn,t+.012);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);e.connect(mix);if(send){const s=c.createGain();s.gain.value=send;e.connect(s);s.connect(dl)}o.start(t);o.stop(t+d+.05)};
+    const pad=(f,t,d,gn)=>{if(t>=bit)return;const o=c.createOscillator(),fl=c.createBiquadFilter(),e=c.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=650;e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(gn,t+.5);e.gain.linearRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(e);e.connect(mix);o.start(t);o.stop(t+d+.05)};
+    const prog=[[130.81,[329.63,392,523.25]],[110,[261.63,329.63,440]],[87.31,[261.63,349.23,440]],[98,[246.94,293.66,392]]];
+    const MA=[[[0,2,659.25],[2,1,783.99]],[[0,1.5,880],[1.5,.5,783.99],[2,1,659.25]],[[0,1,698.46],[1,1,880],[2,1,1046.5]],[[0,2,987.77],[2,1,783.99]]];
+    const MB=[[[0,1,783.99],[1,1,1046.5],[2,1,987.77]],[[0,2,880],[2,1,659.25]],[[0,1,698.46],[1,1,783.99],[2,1,880]],[[0,3,783.99]]];
+    for(let b=0;b<16;b++){const t=t0+b*br;if(t>=bit)break;const [bas,ch]=prog[b%4],ml=((b>>2)%2?MB:MA)[b%4];
+      nt(bas,t,bt*2.6,.2,'sine',.15);
+      [1,2].forEach(k=>ch.forEach((f,i)=>nt(f,t+k*bt+i*.03,bt*1.3,.05,'triangle',.35)));
+      ch.forEach(f=>pad(f,t,br*1.05,.018));
+      ml.forEach(([s,d,f])=>{nt(f,t+s*bt,d*bt*1.15,.12,'triangle',.45);nt(f/2,t+s*bt,d*bt,.03,'sine',0)})}
+    return{durdur(){try{mix.gain.cancelScheduledValues(c.currentTime);mix.gain.setTargetAtTime(0,c.currentTime,.12)}catch(e){}setTimeout(()=>{try{mix.disconnect();dl.disconnect()}catch(e){}},800)}}}
+  function kalp(){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('class','bHrt');t.setAttribute('x',String(125+Math.random()*60));t.setAttribute('y',String(300+Math.random()*30));t.textContent='♥';kal.appendChild(t);setTimeout(()=>t.remove(),3300)}
+  function dansla(){if(faz>=2)return;faz=2;dlg.classList.remove('ac');el.classList.add('bDans');muzik=baloMuzik(30);Z.push(setInterval(kalp,420));Z.push(setTimeout(bitir,31000))}
+  function bitir(){if(faz>=3)return;faz=3;veil.classList.add('ac');Z.push(setTimeout(()=>{cancelAnimationFrame(raf);cv.style.display='none';zEk.classList.add('ac');zarf.focus()},2400))}
+  function kapat(){Z.forEach(t=>{clearTimeout(t);clearInterval(t)});cancelAnimationFrame(raf);window.removeEventListener('resize',boyut);window.removeEventListener('keydown',tus);if(muzik)muzik.durdur();el.remove();css.remove();baloK=null;window.__balo=false;try{MZ.guncelle()}catch(e){}kapiBas();git('ana')}
+  const tus=e=>{if(e.key==='Escape')kapat()};window.addEventListener('keydown',tus);
+  $q('.bAtla').onclick=kapat;$q('.bKapat').onclick=kapat;
+  el.querySelectorAll('.bEvet').forEach(b=>b.onclick=dansla);
+  zarf.onclick=()=>{if(zarf.classList.contains('ac'))return;zarf.classList.add('ac');$q('.bIp').style.visibility='hidden';Z.push(setTimeout(()=>$q('.bKapat').classList.add('ac'),1900))};
+  requestAnimationFrame(()=>el.classList.add('ac'));
+  raf=requestAnimationFrame(dongu);
+  Z.push(setTimeout(()=>patla(W*.3,H*.25),250),setTimeout(()=>patla(W*.7,H*.2),700),setTimeout(()=>patla(W*.5,H*.3),1200));
+  Z.push(setTimeout(()=>{faz=1;$q('.bSahne').classList.add('ac')},3900));
+  Z.push(setTimeout(()=>{dlg.classList.add('ac');const b=dlg.querySelector('button');if(b)b.focus()},7400));
+}
+
 function kapiCiz(){
   if(!oxK)oxK=$('kapiTuval').getContext('2d');
   ox=oxK;
@@ -5227,7 +5370,7 @@ const MZ=(()=>{
     guncelle(){
       if(!c)return;
       const oz=document.documentElement.classList.contains('ozel')?window.__oz:'';
-      const ister=kayit.muzik!==false&&oz!=='guvenlik'&&!document.documentElement.classList.contains('bakim')&&!document.hidden;
+      const ister=kayit.muzik!==false&&!window.__balo&&oz!=='guvenlik'&&!document.documentElement.classList.contains('bakim')&&!document.hidden;
       if(!ister){dur();return}
       const id=oz?'o_'+oz:(window.__bd?'o_gol':(kayit.tema||''));if(sahne&&sahne.id===id)return;
       dur();sahne=yeni(id);(SAHNE[id]||SAHNE[''])(sahne);
@@ -5235,6 +5378,7 @@ const MZ=(()=>{
     gok(gecikme){if(!ok()||!sahne||sahne.id!=='yagmur')return;const sh=sahne;
       setTimeout(()=>{if(sh!==sahne||!ok())return;const t=c.currentTime,s=c.createBufferSource();s.buffer=bufB;s.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(70,t+4);const e=c.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.95,t+.35);e.gain.linearRampToValueAtTime(.45,t+1.3);e.gain.exponentialRampToValueAtTime(.0001,t+4.6);s.connect(f);f.connect(e);e.connect(sh.out);s.start(t);s.stop(t+4.8)},(gecikme||1)*1000)},
     su(v){if(!this.ac()||!ok())return;const t=c.currentTime,s=c.createBufferSource();s.buffer=bufW;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(300,t+.25);const e=c.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.18*(v||1),t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+.3);s.connect(f);f.connect(e);e.connect(master);s.start(t);s.stop(t+.35)},
+    ctx(){return this.ac()?{c,master}:null},
     davet(){if(!this.ac()||!ok())return;[880,1174.7,880,1174.7].forEach((f,i)=>setTimeout(()=>nota(master,f,'triangle',.14,.6,.2),i*160))},
     kazan(){if(!this.ac()||!ok())return;[523.3,659.3,784,1046.5].forEach((f,i)=>setTimeout(()=>{nota(master,f,'sine',.12,.5,.25);nota(master,f*2,'triangle',.04,.4,0)},i*110))}
   };
