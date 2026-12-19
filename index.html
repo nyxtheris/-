@@ -679,10 +679,12 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 .apLogo{font:800 1.9rem var(--head);color:#ffd24a;text-shadow:0 0 16px #ff9a3c;text-align:center}
 #apSplash .cvBar i{transition:width .1s}
 .apEkle{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;padding:8px 12px;border-radius:999px;background:#ffffff1c;color:#ffe09a;border:1px solid #ffe09a88;font-size:.8rem}
+.apBil{padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,#ffe27a,#ffb300);color:#3a2a00;font-weight:800;border:2px solid #fff1a8;animation:apParla 1.6s ease-in-out infinite alternate}
+@keyframes apParla{from{box-shadow:0 0 10px #ffd24a,0 0 22px #ffb30088}to{box-shadow:0 0 22px #fff1a8,0 0 48px #ffb300cc;transform:scale(1.05)}}
 .apRehber{max-width:340px;margin:0;background:#0009;border:2px solid #ffd24a;border-radius:14px;padding:10px 14px;font-weight:700;line-height:1.5;color:#fff1c9}
 </style>
 </head><body>
-<div id="apSplash"><div class="apLogo">Arkadaşlık Oyun Sitesi</div><div class="cvBar"><i id="apBar"></i></div><p class="apYaz soft">Yükleniyor…</p><button type="button" class="main" id="apBtn" hidden>Başla</button><p class="apRehber" id="apRehber" hidden></p><button type="button" class="apEkle" id="apEkle">Siteyi ana ekrana ekle</button></div>
+<div id="apSplash"><div class="apLogo">Arkadaşlık Oyun Sitesi</div><div class="cvBar"><i id="apBar"></i></div><p class="apYaz soft">Yükleniyor…</p><button type="button" class="main" id="apBtn" hidden>Başla</button><button type="button" class="apBil" id="apBil" hidden>Bildirimleri Aç</button><p class="apRehber" id="apRehber" hidden></p><button type="button" class="apEkle" id="apEkle">Siteyi ana ekrana ekle</button></div>
 <div id="yildizlar" aria-hidden="true"></div>
 <div id="temaKatman" aria-hidden="true"></div>
 <div class="giris" id="giris" hidden>
@@ -6240,8 +6242,40 @@ ek.onclick=async()=>{
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   re.textContent=ios?'iPhone/iPad: Alttaki (veya üstteki) Paylaş simgesine dokun, aşağı kaydır ve "Ana Ekrana Ekle"yi seç.':'Android: Tarayıcının sağ üstteki ⋮ menüsüne dokun ve "Ana ekrana ekle" ya da "Uygulamayı yükle"yi seç.';
   re.hidden=!re.hidden};
-let p=0;const iv=setInterval(()=>{p+=7+Math.random()*8;b.style.width=Math.min(100,p)+'%';if(p>=100){clearInterval(iv);if(app||!document.documentElement.requestFullscreen)kapa();else{sp.querySelector('.apYaz').textContent='Hazır';btn.hidden=false}}},110);
+let p=0;const iv=setInterval(()=>{p+=7+Math.random()*8;b.style.width=Math.min(100,p)+'%';if(p>=100){clearInterval(iv);if((app||!document.documentElement.requestFullscreen)&&!(dsk&&Notification.permission==='default'))kapa();else{sp.querySelector('.apYaz').textContent='Hazır';btn.hidden=false}}},110);
 btn.onclick=()=>{try{const r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}kapa()};
+/* bildirimler (Web Push) */
+const bil=document.getElementById('apBil'),VK='BC9NgqV2g2ac2jMuBXk8R-aUy-mwGdFlRsvZAc8Nv_TwHYHTm4Sf5QPncQZ6kdysQZB4bzmyPeYctc6RAemd-GM',SK='push-sub',SY='push-sync';
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const dsk='Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;
+const u8=b=>{const x=atob((b+'='.repeat((4-b.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(x,c=>c.charCodeAt(0))};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+async function abone(){
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VK)});
+  ls(SK,JSON.stringify(sub.toJSON()));return sub;
+}
+async function senk(){
+  try{
+    if(!oturum||!oturum.id)return;const j=ls(SK);if(!j)return;const s=JSON.parse(j),imza=oturum.id+'|'+s.endpoint;
+    if(ls(SY)===imza)return;if(!await tazele())return;
+    await sb('/rest/v1/rpc/push_kaydet',{m:'POST',auth:true,b:{p_endpoint:s.endpoint,p_p256dh:s.keys.p256dh,p_auth:s.keys.auth}});ls(SY,imza);
+  }catch(e){}
+}
+const kayitli=()=>dsk&&Notification.permission==='granted'&&!!ls(SK);
+bil.hidden=!((dsk&&!kayitli())||(IOS&&!app));
+if(dsk&&Notification.permission==='granted'&&!ls(SK))abone().then(()=>{bil.hidden=true;senk()}).catch(()=>{});
+setInterval(senk,6000);senk();
+bil.onclick=async()=>{
+  const yaz=t=>{re.textContent=t;re.hidden=false};
+  if(!dsk){yaz(IOS?'iPhone/iPad: Bildirim için önce siteyi ana ekrana ekle, sonra ana ekrandaki uygulamadan açıp bu butona bas.':'Bu tarayıcı bildirimleri desteklemiyor.');return}
+  try{
+    const iz=await Notification.requestPermission();
+    if(iz!=='granted'){yaz('Bildirim izni verilmedi. İstersen telefon/tarayıcı ayarlarından bu siteye bildirim izni verebilirsin.');return}
+    await abone();bil.hidden=true;yaz('Bildirimler açıldı! Giriş yapınca mesaj, düello, arkadaşlık isteği ve duyuru bildirimleri gelecek.');senk();
+  }catch(e){yaz('Bildirim kurulamadı. sw.js dosyası index.html ile aynı klasörde ve HTTPS üzerinde olmalı.')}
+};
 /* fon müziği: herhangi bir dokunuşta ses kilidini aç */
 const mz=()=>{try{if(!MZ.ac())return;const r=MZ.ctx().c.resume();(r&&r.then?r:Promise.resolve()).then(()=>MZ.guncelle()).catch(()=>{})}catch(e){}};
 ['pointerup','touchend','click','keydown'].forEach(n=>document.addEventListener(n,mz,{passive:true,capture:true}));
