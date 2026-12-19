@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.yemGit{display:block;margin:0 auto 8px 0;padding:6px 12px;border:2px solid #ffe09a;border-radius:999px;background:#ffe09a22;color:#ffe09a;font:700 .85rem var(--body);cursor:pointer}.yemGit:hover{background:#ffe09a44}.yemGit:focus-visible{outline:3px solid #fff;outline-offset:2px}
+<html lang="tr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#14133a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.yemGit{display:block;margin:0 auto 8px 0;padding:6px 12px;border:2px solid #ffe09a;border-radius:999px;background:#ffe09a22;color:#ffe09a;font:700 .85rem var(--body);cursor:pointer}.yemGit:hover{background:#ffe09a44}.yemGit:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .svForm{border-left-color:#ff9ab4}.svForm summary{cursor:pointer;margin-bottom:8px}.svForm label{display:flex;flex-direction:column;gap:4px;font-weight:700;margin:6px 0}.svForm input,.svForm select,.svForm textarea{padding:10px;border-radius:12px;border:2px solid #4a4290;background:var(--sky);color:var(--ink);font:700 1rem var(--body);width:100%;box-sizing:border-box}.svOdul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 </style>
 <title>Arkadaşlık oyun sitesi</title>
@@ -670,8 +670,17 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 @keyframes cvPar{to{box-shadow:0 0 28px #fff1a8,0 0 60px #ffb300aa,inset 0 0 22px #ffd24a88}}
 .cvNotKutu p{margin:0 0 12px;font-weight:700;line-height:1.5;color:#fff1c9}
 .cvNotKutu button{background:#ffd24a;color:#3a2a00;font-weight:800;padding:10px 26px;border:2px solid #fff1a8}
+.cvCoin{width:1.1em;height:1.1em;vertical-align:-.2em}
+.cvUyari{font-weight:800;color:#ffd24a;border:2px solid #ffd24a88;border-radius:12px;padding:8px 14px;background:#0006}
+#apSplash{position:fixed;inset:0;z-index:500;background:radial-gradient(#2a1a5e,#0b0820);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s;padding:16px;box-sizing:border-box}
+#apSplash.kapa{opacity:0;pointer-events:none}
+.apLogo{font:800 1.9rem var(--head);color:#ffd24a;text-shadow:0 0 16px #ff9a3c;text-align:center}
+#apSplash .cvBar i{transition:width .1s}
+.apEkle{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;padding:8px 12px;border-radius:999px;background:#ffffff1c;color:#ffe09a;border:1px solid #ffe09a88;font-size:.8rem}
+.apRehber{max-width:340px;margin:0;background:#0009;border:2px solid #ffd24a;border-radius:14px;padding:10px 14px;font-weight:700;line-height:1.5;color:#fff1c9}
 </style>
 </head><body>
+<div id="apSplash"><div class="apLogo">Arkadaşlık Oyun Sitesi</div><div class="cvBar"><i id="apBar"></i></div><p class="apYaz soft">Yükleniyor…</p><button type="button" class="main" id="apBtn" hidden>Başla</button><p class="apRehber" id="apRehber" hidden></p><button type="button" class="apEkle" id="apEkle">Siteyi ana ekrana ekle</button></div>
 <div id="yildizlar" aria-hidden="true"></div>
 <div id="temaKatman" aria-hidden="true"></div>
 <div class="giris" id="giris" hidden>
@@ -5444,7 +5453,7 @@ const MZ=(()=>{
   return{
     ac(){if(!c&&!kur())return false;if(c.state==='suspended')c.resume();return true},
     guncelle(){
-      if(!c)return;
+      if(!c||c.state!=='running')return;
       const oz=document.documentElement.classList.contains('ozel')?window.__oz:'';
       const ister=kayit.muzik!==false&&!window.__balo&&oz!=='guvenlik'&&!document.documentElement.classList.contains('bakim')&&!document.hidden;
       if(!ister){dur();return}
@@ -5709,16 +5718,16 @@ odulGuncelle();
 goster(location.hash.slice(1));
 </script>
 <div id="cvOyun" hidden>
-  <div class="cvEk" id="cvYukle" hidden><h1>🧟 Canavar Avcısı</h1><div class="cvBar"><i id="cvBarI"></i></div><p>Gece çöküyor… yükleniyor</p></div>
-  <div class="cvEk" id="cvMenu" hidden><h1>🧟 Canavar Avcısı</h1><p id="cvMJ"></p><button type="button" class="cvB on" id="cvBaslat">▶ Oyunu Başlat</button><button type="button" class="cvB" id="cvMag">🛒 Mağaza</button><button type="button" class="cvB" id="cvCik">✕ Oyundan çık</button></div>
-  <div class="cvEk" id="cvSeviye" hidden><h2>🌙 Gece seç</h2><div class="cvList" id="cvSL"></div><button type="button" class="cvB" data-don="cvMenu">← Menü</button></div>
-  <div class="cvEk" id="cvMagaza" hidden><h2>🛒 Mağaza <span id="cvMG"></span></h2><div class="cvList" id="cvMListe"></div><button type="button" class="cvB" data-don="cvMenu">← Menü</button></div>
+  <div class="cvEk" id="cvYukle" hidden><h1>Canavar Avcısı</h1><div class="cvBar"><i id="cvBarI"></i></div><p>Gece çöküyor… yükleniyor</p><p class="cvUyari">Telefonu yan çevirmeni tavsiye ederiz.</p></div>
+  <div class="cvEk" id="cvMenu" hidden><h1>Canavar Avcısı</h1><p id="cvMJ"></p><button type="button" class="cvB on" id="cvBaslat">Oyunu Başlat</button><button type="button" class="cvB" id="cvMag">Mağaza</button><button type="button" class="cvB" id="cvCik">Oyundan çık</button></div>
+  <div class="cvEk" id="cvSeviye" hidden><h2>Gece seç</h2><div class="cvList" id="cvSL"></div><button type="button" class="cvB" data-don="cvMenu">← Menü</button></div>
+  <div class="cvEk" id="cvMagaza" hidden><h2>Mağaza <span id="cvMG"></span></h2><div class="cvList" id="cvMListe"></div><button type="button" class="cvB" data-don="cvMenu">← Menü</button></div>
   <div class="cvEk" id="cvOyna" hidden>
-    <div class="cvHud"><span>🏰</span><span class="cvHp"><i id="cvHpI"></i></span><span id="cvZ">⏳</span><span id="cvK">🧟</span><span id="cvJ">🪙 0</span><button type="button" id="cvBirak">Bırak</button></div>
+    <div class="cvHud"><span>Kule</span><span class="cvHp"><i id="cvHpI"></i></span><span id="cvZ"></span><span id="cvK"></span><span id="cvJ"></span><button type="button" id="cvBirak">Bırak</button></div>
     <div class="cvAlan"><canvas id="cvCan" width="800" height="360"></canvas></div>
-    <div id="cvSonuc" hidden><h2 id="cvSB"></h2><p id="cvSM"></p><button type="button" class="cvB on" id="cvTekrar">↻ Tekrar oyna</button><button type="button" class="cvB" id="cvSeviyeBtn">🌙 Geceler</button><button type="button" class="cvB" data-don="cvMenu">Menü</button></div>
+    <div id="cvSonuc" hidden><h2 id="cvSB"></h2><p id="cvSM"></p><button type="button" class="cvB on" id="cvTekrar">Tekrar oyna</button><button type="button" class="cvB" id="cvSeviyeBtn">Geceler</button><button type="button" class="cvB" data-don="cvMenu">Menü</button></div>
   </div>
-  <div class="cvNotKatman" id="cvNot" hidden><div class="cvNotKutu"><p>⚠️ Oyun beta sürümündedir oynanışın değiştirilmesi ya da kaybettiğiniz oyun ilerlemesi ve jetonlar bizim sorumluluğumuzda değildir. Gerçek sürümü bekleyebilir ya da deneyebilirsiniz!</p><button type="button" id="cvOnay">Onayla</button></div></div>
+  <div class="cvNotKatman" id="cvNot" hidden><div class="cvNotKutu"><p>Oyun beta sürümündedir oynanışın değiştirilmesi ya da kaybettiğiniz oyun ilerlemesi ve jetonlar bizim sorumluluğumuzda değildir. Gerçek sürümü bekleyebilir ya da deneyebilirsiniz!</p><button type="button" id="cvOnay">Onayla</button></div></div>
 </div>
 <script>
 document.getElementById('oyunGrid').addEventListener('click',e=>{const b=e.target.closest('[data-oy]');if(!b)return;if(b.dataset.oy==='canavar'){window.cvAc();return}document.getElementById('oyunNot').textContent='Yakında.'});
@@ -5727,55 +5736,56 @@ document.getElementById('paraKazanBtn').addEventListener('click',()=>{document.g
 <script>
 (function(){
 const $c=id=>document.getElementById(id),cv=$c('cvOyun'),cx=$c('cvCan').getContext('2d');
-const E={zombi:{e:'🧟',hp:30,d:6,h:26,j:1},iskelet:{e:'💀',hp:22,d:8,h:46,j:2},vampir:{e:'🧛',hp:70,d:14,h:36,j:4},cadi:{e:'🧙‍♀️',hp:50,d:20,h:30,j:6,m:170}};
+const COIN='<svg class="cvCoin" viewBox="0 0 32 32" aria-label="canavar jetonu"><circle cx="16" cy="16" r="14.5" fill="#ffc21a" stroke="#7a4a05" stroke-width="1.5"/><circle cx="12" cy="10" r="6" fill="#fff2a8" opacity=".55"/><circle cx="16" cy="16" r="11.2" fill="none" stroke="#8a3fd0" stroke-width="1.4"/><path d="M8.5 8.5l3.5 4.5M23.5 8.5L20 13" stroke="#4a1a78" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="12.3" cy="15" rx="2" ry="2.5" fill="#4a1a78"/><ellipse cx="19.7" cy="15" rx="2" ry="2.5" fill="#4a1a78"/><path d="M10.2 20q5.8 4.2 11.6 0z" fill="#4a1a78"/><path d="M12.4 21.2l1 2.3 1-1.8M19.6 21.2l-1 2.3-1-1.8" fill="#fff"/></svg>';
+const E={zombi:{t:'z',hp:30,d:6,h:26,j:1,z:1},iskelet:{t:'i',hp:22,d:8,h:46,j:2,z:.95},vampir:{t:'v',hp:70,d:14,h:36,j:4,z:1.08},cadi:{t:'c',hp:50,d:20,h:30,j:6,m:170,z:1}};
 const L=[{s:60,n:{zombi:30}},{s:80,n:{zombi:30,iskelet:16}},{s:100,n:{zombi:30,iskelet:20,vampir:10}},{s:120,n:{zombi:30,iskelet:24,vampir:16,cadi:8}},{s:150,n:{zombi:36,iskelet:30,vampir:20,cadi:14}}];
-const UP={d:{ad:'Ok hasarı',em:'🏹'},r:{ad:'Atış hızı',em:'⚡'},h:{ad:'Kule canı',em:'🏰'}};
-const MAXU=10,TX=60,W=800,H=360,EK=['cvYukle','cvMenu','cvSeviye','cvMagaza','cvOyna'];
+const UP={d:'Ok hasarı',r:'Atış hızı',h:'Kule canı'};
+const MAXU=10,TX=70,W=800,H=360,EK=['cvYukle','cvMenu','cvSeviye','cvMagaza','cvOyna'];
 const K=()=>{kayit.cvJeton=Number(kayit.cvJeton)||0;kayit.cvSv=Number(kayit.cvSv)||1;if(!kayit.cvUp)kayit.cvUp={d:0,r:0,h:0};return kayit};
 const st=()=>{const u=K().cvUp;return{dmg:12+4*(u.d||0),rate:2+.25*(u.r||0),hp:150+40*(u.h||0)}};
 const maliyet=n=>Math.round(8*Math.pow(n+1,1.7));
-const ekr=a=>{EK.forEach(x=>$c(x).hidden=x!==a);const j='🪙 '+K().cvJeton;$c('cvMJ').textContent='Canavar jetonu: '+j;$c('cvMG').textContent=j;if(a==='cvSeviye')seviyeler();if(a==='cvMagaza')magaza()};
+const ekr=a=>{EK.forEach(x=>$c(x).hidden=x!==a);const j=K().cvJeton;$c('cvMJ').innerHTML='Canavar jetonu: '+COIN+' '+j;$c('cvMG').innerHTML=COIN+' '+j;if(a==='cvSeviye')seviyeler();if(a==='cvMagaza')magaza()};
 const yon=()=>cv.classList.toggle('don',innerHeight>innerWidth);
 addEventListener('resize',yon);
-let g=null,raf=0,son=0,yt=0;
+let g=null,raf=0,son=0,yt=0,ownFs=false,jc=-1;
 function ac(){
-  K();cv.hidden=false;document.body.style.overflow='hidden';g=null;
-  try{const r=cv.requestFullscreen&&cv.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+  K();cv.hidden=false;document.body.style.overflow='hidden';g=null;ownFs=false;
+  try{if(!document.fullscreenElement&&cv.requestFullscreen){ownFs=true;const r=cv.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
   try{const o=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(o&&o.catch)o.catch(()=>{})}catch(e){}
   yon();setTimeout(yon,400);EK.forEach(x=>$c(x).hidden=true);$c('cvNot').hidden=false;
 }
 function kapat(){
   g=null;cancelAnimationFrame(raf);clearInterval(yt);cv.hidden=true;document.body.style.overflow='';
-  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+  try{if(ownFs&&document.fullscreenElement)document.exitFullscreen()}catch(e){}
   try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
 }
 window.cvAc=ac;
 $c('cvOnay').onclick=()=>{
   $c('cvNot').hidden=true;ekr('cvYukle');let p=0;const b=$c('cvBarI');b.style.width='0';clearInterval(yt);
-  yt=setInterval(()=>{p+=4+Math.random()*6;b.style.width=Math.min(100,p)+'%';if(p>=100){clearInterval(yt);ekr('cvMenu')}},120);
+  yt=setInterval(()=>{p+=2;b.style.width=p+'%';if(p>=100){clearInterval(yt);ekr('cvMenu')}},100);
 };
 $c('cvBaslat').onclick=()=>ekr('cvSeviye');$c('cvMag').onclick=()=>ekr('cvMagaza');$c('cvCik').onclick=kapat;
 cv.addEventListener('click',e=>{const b=e.target.closest('[data-don]');if(b){g=null;cancelAnimationFrame(raf);ekr(b.dataset.don)}});
 $c('cvSeviyeBtn').onclick=()=>{g=null;ekr('cvSeviye')};
-function seviyeler(){const k=K();$c('cvSL').innerHTML=L.map((l,i)=>{const kilit=i+1>k.cvSv;return `<button type="button" class="cvB" data-l="${i}" ${kilit?'disabled':''}>${kilit?'🔒':'🌙'} Gece ${i+1}<br><small>${l.s} sn · ${Object.values(l.n).reduce((a,b)=>a+b)} canavar</small></button>`}).join('')}
+function seviyeler(){const k=K();$c('cvSL').innerHTML=L.map((l,i)=>{const kilit=i+1>k.cvSv;return `<button type="button" class="cvB" data-l="${i}" ${kilit?'disabled':''}>Gece ${i+1}<br><small>${kilit?'Kilitli':l.s+' sn · '+Object.values(l.n).reduce((a,b)=>a+b)+' canavar'}</small></button>`}).join('')}
 $c('cvSL').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!b.disabled)basla(+b.dataset.l)};
 function magaza(){const k=K(),s=st();
   $c('cvMListe').innerHTML=Object.keys(UP).map(id=>{const n=k.cvUp[id]||0,mx=n>=MAXU,c=maliyet(n),v={d:s.dmg+' hasar',r:s.rate.toFixed(2)+' atış/sn',h:s.hp+' can'}[id];
-    return `<button type="button" class="cvB" data-u="${id}" ${mx||k.cvJeton<c?'disabled':''}>${UP[id].em} ${UP[id].ad}<br><small>Sv ${n}/${MAXU} · ${v} · ${mx?'MAKS':'🪙 '+c}</small></button>`}).join('')}
+    return `<button type="button" class="cvB" data-u="${id}" ${mx||k.cvJeton<c?'disabled':''}>${UP[id]}<br><small>Sv ${n}/${MAXU} · ${v} · ${mx?'MAKS':COIN+' '+c}</small></button>`}).join('')}
 $c('cvMListe').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const k=K(),id=b.dataset.u,n=k.cvUp[id]||0,c=maliyet(n);if(n>=MAXU||k.cvJeton<c)return;k.cvJeton-=c;k.cvUp[id]=n+1;sakla();ekr('cvMagaza')};
 function basla(i){
   const l=L[i],s=st(),q=[];for(const t in l.n)for(let j=0;j<l.n[t];j++)q.push(t);
   for(let j=q.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[q[j],q[r]]=[q[r],q[j]]}
   const ar=l.s*.8/q.length;
-  g={i,l,s,m:1+.25*i,t:0,q:q.map((t,j)=>({t,at:j*ar+1})),en:[],hp:s.hp,max:s.hp,cd:0,jeton:0,kills:0,fl:[],bit:false};
+  g={i,l,s,m:1+.25*i,t:0,q:q.map((t,j)=>({t,at:j*ar+1})),en:[],hp:s.hp,max:s.hp,cd:0,jeton:0,kills:0,fl:[],bit:false};jc=-1;
   $c('cvSonuc').hidden=true;ekr('cvOyna');son=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(dongu);
 }
 $c('cvTekrar').onclick=()=>{if(g)basla(g.i)};
 $c('cvBirak').onclick=()=>{if(g&&!g.bit)bitir(false)};
 function dongu(now){if(!g||g.bit)return;const dt=Math.min(.05,(now-son)/1000);son=now;gunc(dt);ciz();raf=requestAnimationFrame(dongu)}
 function gunc(dt){const G=g;G.t+=dt;
-  while(G.q.length&&G.q[0].at<=G.t){const d=E[G.q.shift().t];G.en.push({d,x:W+20,y:245+Math.random()*60,hp:Math.round(d.hp*G.m),mx:Math.round(d.hp*G.m),dm:Math.round(d.d*G.m),cd:0})}
-  for(const e of G.en){const dur=e.d.m?TX+e.d.m:TX+40;if(e.x>dur)e.x-=e.d.h*dt;else{e.cd-=dt;if(e.cd<=0){e.cd=e.d.m?1.5:1;G.hp-=e.dm}}}
+  while(G.q.length&&G.q[0].at<=G.t){const d=E[G.q.shift().t];G.en.push({d,x:W+20,y:252+Math.random()*52,ph:Math.random()*6,hp:Math.round(d.hp*G.m),mx:Math.round(d.hp*G.m),dm:Math.round(d.d*G.m),cd:0})}
+  for(const e of G.en){const dur=e.d.m?TX+e.d.m:TX+42;if(e.x>dur)e.x-=e.d.h*dt;else{e.cd-=dt;if(e.cd<=0){e.cd=e.d.m?1.5:1;G.hp-=e.dm}}}
   G.cd-=dt;
   if(G.cd<=0&&G.en.length){let t=null;for(const e of G.en)if(e.x<W&&(!t||e.x<t.x))t=e;
     if(t){t.hp-=G.s.dmg;G.fl.push({x:t.x,y:t.y,l:.1});G.cd=1/G.s.rate;if(t.hp<=0){G.jeton+=t.d.j;G.kills++;G.en.splice(G.en.indexOf(t),1)}}}
@@ -5784,25 +5794,100 @@ function gunc(dt){const G=g;G.t+=dt;
 }
 function bitir(kazan){const G=g;G.bit=true;const k=K(),bonus=kazan?10*(G.i+1):0;
   k.cvJeton+=G.jeton+bonus;if(kazan)k.cvSv=Math.max(k.cvSv,Math.min(L.length,G.i+2));sakla();
-  $c('cvSB').textContent=kazan?'☀️ Sabah oldu! Kule ayakta.':'💥 Kule yıkıldı!';
-  $c('cvSM').innerHTML=`Öldürülen: ${G.kills} · Canavar jetonu: 🪙 ${G.jeton}${bonus?' + bonus '+bonus:''}<br>${kazan?(G.i+1<L.length?'Sonraki gece açıldı.':'Tüm geceleri bitirdin!'):'Jetonların senin ama bu geceyi baştan oynamalısın.'}`;
+  $c('cvSB').textContent=kazan?'Sabah oldu! Kule ayakta.':'Kule yıkıldı!';
+  $c('cvSM').innerHTML=`Öldürülen: ${G.kills} · Canavar jetonu: ${COIN} ${G.jeton}${bonus?' + bonus '+bonus:''}<br>${kazan?(G.i+1<L.length?'Sonraki gece açıldı.':'Tüm geceleri bitirdin!'):'Jetonların senin ama bu geceyi baştan oynamalısın.'}`;
   $c('cvSonuc').hidden=false;ciz();
 }
 const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
+const ln=(a,b,c,d)=>{cx.beginPath();cx.moveTo(a,b);cx.lineTo(c,d);cx.stroke()};
+const ci=(x,y,r,f)=>{cx.fillStyle=f;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()};
+const rr=(x,y,w,h,r,f)=>{cx.fillStyle=f;cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,r);else cx.rect(x,y,w,h);cx.fill()};
+function figur(e,t){
+  const d=e.d,T=d.t,ph=e.ph+t*d.h*.13,sw=Math.sin(ph),y=-Math.abs(Math.cos(ph))*2.2;
+  const skin={z:'#7fae62',i:'#ece6d2',v:'#ebe6f2',c:'#8fcf7a'}[T];
+  cx.save();cx.translate(e.x,e.y);cx.scale(d.z,d.z);cx.lineCap='round';cx.lineJoin='round';
+  cx.fillStyle='#0007';cx.beginPath();cx.ellipse(0,1,15,4,0,0,7);cx.fill();
+  if(T==='c'){
+    cx.fillStyle='#4a2a7a';cx.beginPath();cx.moveTo(-5,-46+y);cx.lineTo(-15+sw*2,0);cx.lineTo(15+sw*2,0);cx.lineTo(7,-46+y);cx.fill();
+    rr(-14+sw*2,-6,28,6,3,'#6a3fa8');
+  }else{
+    cx.strokeStyle={z:'#3b3a5a',i:'#ece6d2',v:'#1c0f22'}[T];cx.lineWidth=T==='i'?4:6;
+    ln(-3,-22+y,-3-sw*9,0);ln(4,-22+y,4+sw*9,0);
+    if(T==='v'){cx.fillStyle='#a8122e';cx.beginPath();cx.moveTo(5,-48+y);cx.lineTo(25+sw*4,-4);cx.lineTo(-1,-18);cx.fill()}
+    rr(-9,-49+y,18,29,5,{z:'#5a4a7a',i:'#d9d3bd',v:'#2a1633'}[T]);
+    cx.lineWidth=1.5;
+    if(T==='i'){cx.strokeStyle='#5a5546';for(let k=0;k<4;k++)ln(-6,-44+y+k*5,6,-44+y+k*5);ln(0,-47+y,0,-24+y)}
+    if(T==='z'){cx.strokeStyle='#3a2a52';ln(-6,-30+y,-2,-24+y);ln(2,-38+y,6,-31+y)}
+    if(T==='v'){cx.strokeStyle='#a8122e';ln(-3,-49+y,0,-38+y);ln(3,-49+y,0,-38+y)}
+  }
+  cx.strokeStyle=skin;cx.lineWidth=T==='i'?3.5:5;
+  if(T==='z'){ln(-6,-42+y,-27,-41+y+sw*2);ln(-3,-38+y,-25,-36+y-sw*2)}
+  else if(T==='c'){ln(-5,-40+y,-17,-33+y);cx.strokeStyle='#5a3a1a';cx.lineWidth=3;ln(-18,-62+y,-18,-2);ci(-18,-66+y,5,'#7dff6a');ci(-18,-66+y,8,'#7dff6a33')}
+  else{ln(-6,-42+y,-14-sw*4,-26+y);ln(5,-42+y,12+sw*4,-26+y)}
+  ci(-2,-57+y,9,skin);
+  if(T==='v'){cx.fillStyle='#14091a';cx.beginPath();cx.arc(-2,-59+y,9.5,Math.PI,0);cx.lineTo(4,-58+y);cx.lineTo(-8,-55+y);cx.fill()}
+  if(T==='c'){cx.fillStyle='#1d1230';cx.beginPath();cx.moveTo(-12,-63+y);cx.lineTo(8,-63+y);cx.lineTo(8,-80+y);cx.lineTo(-3,-90+y);cx.fill();rr(-16,-66+y,28,5,2,'#1d1230');rr(-9,-71+y,13,3,1,'#ffd24a')}
+  const ec={z:'#ffe14a',i:'#ff4d3d',v:'#ff2a3d',c:'#ffe14a'}[T];
+  if(T==='i'){ci(-6,-58+y,2.5,'#111');ci(0,-58+y,2.5,'#111')}
+  ci(-6,-58+y,T==='i'?1:1.8,ec);ci(0,-58+y,T==='i'?1:1.8,ec);
+  if(T==='v'){cx.fillStyle='#fff';cx.beginPath();cx.moveTo(-6,-52+y);cx.lineTo(-5,-48+y);cx.lineTo(-4,-52+y);cx.moveTo(-1,-52+y);cx.lineTo(0,-48+y);cx.lineTo(1,-52+y);cx.fill()}
+  else if(T!=='i'){cx.strokeStyle='#2a1a1a';cx.lineWidth=1.3;ln(-6,-52+y,-1,-52+y)}
+  cx.restore();
+}
+function kule(G,t){
+  const x=TX,b=292,hh=190,top=b-hh;
+  const gr=cx.createLinearGradient(x-38,0,x+38,0);gr.addColorStop(0,'#6b6078');gr.addColorStop(.5,'#968ba5');gr.addColorStop(1,'#4d4459');
+  cx.fillStyle=gr;cx.beginPath();cx.moveTo(x-38,b);cx.lineTo(x-30,top);cx.lineTo(x+30,top);cx.lineTo(x+38,b);cx.fill();
+  cx.strokeStyle='#0003';cx.lineWidth=1;
+  for(let r=0;r<10;r++){const yy=b-r*19;ln(x-38+r*.8,yy,x+38-r*.8,yy);for(let c=-2;c<=2;c++)ln(x+c*14+(r%2?7:0),yy,x+c*14+(r%2?7:0),yy-19)}
+  rr(x-42,top-4,84,12,2,'#5f5570');
+  for(let i=0;i<5;i++)rr(x-42+i*18,top-18,12,16,1,'#7a6f89');
+  const fl=.6+.4*Math.sin(t*9);
+  for(const wy of [b-70,b-130]){rr(x-5,wy,10,22,5,'#ffb347');cx.fillStyle='#ffb34733';cx.beginPath();cx.arc(x,wy+10,14*fl,0,7);cx.fill()}
+  cx.fillStyle='#2a1a14';cx.beginPath();cx.moveTo(x-13,b);cx.lineTo(x-13,b-30);cx.arc(x,b-30,13,Math.PI,0);cx.lineTo(x+13,b);cx.fill();
+  rr(x+22,b-34,3,22,1,'#5a3a1a');ci(x+23.5,b-40,5*fl+2,'#ff9a2a');ci(x+23.5,b-41,3*fl+1,'#ffe27a');
+  cx.strokeStyle='#4a3a2a';cx.lineWidth=3;ln(x-4,top-18,x-4,top-62);
+  const w=Math.sin(t*4);cx.fillStyle='#c1121f';cx.beginPath();cx.moveTo(x-4,top-62);cx.quadraticCurveTo(x+14,top-62+w*3,x+30,top-52+w*4);cx.quadraticCurveTo(x+14,top-50,x-4,top-42);cx.fill();
+  ci(x+10,top-24,5,'#e8c9a0');cx.fillStyle='#2a6a4a';cx.beginPath();cx.arc(x+10,top-25,6,Math.PI,0);cx.fill();
+  cx.strokeStyle='#8a5a2a';cx.lineWidth=2;cx.beginPath();cx.arc(x+20,top-24,10,-1.2,1.2);cx.stroke();
+  const o=Math.max(0,Math.min(1,G.hp/G.max));
+  rr(x-34,18,68,8,3,'#400');rr(x-34,18,68*o,8,3,o>.35?'#4cd37b':'#ff4d3d');
+}
 function ciz(){const G=g,p=Math.min(1,G.t/G.l.s),q=p*p;
   const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,mix([20,8,40],[255,150,90],q));gr.addColorStop(1,mix([45,16,62],[255,210,140],q));
   cx.fillStyle=gr;cx.fillRect(0,0,W,H);
-  cx.font='34px serif';cx.globalAlpha=1-p;cx.fillText('🌕',90+p*160,60);cx.globalAlpha=p;cx.fillText('☀️',380,230-p*170);cx.globalAlpha=1;
-  cx.fillStyle='#1d1228';cx.fillRect(0,225,W,H-225);cx.fillStyle='#3a2a3f';cx.fillRect(0,240,W,80);
-  cx.font='28px serif';[50,190,330,470,610].forEach((x,i)=>cx.fillText(i%2?'🪦':'🌲',x,232));
-  cx.font='60px serif';cx.fillText('🏰',TX-30,285);
-  cx.fillStyle='#400';cx.fillRect(TX-30,168,64,7);cx.fillStyle='#4cd37b';cx.fillRect(TX-30,168,64*G.hp/G.max,7);
-  cx.font='30px serif';
-  for(const e of G.en){cx.fillText(e.d.e,e.x-15,e.y);cx.fillStyle='#400';cx.fillRect(e.x-14,e.y-36,28,4);cx.fillStyle='#ff4d6d';cx.fillRect(e.x-14,e.y-36,28*e.hp/e.mx,4)}
-  cx.strokeStyle='#ffd24a';cx.lineWidth=3;for(const f of G.fl){cx.beginPath();cx.moveTo(TX+30,200);cx.lineTo(f.x,f.y-12);cx.stroke()}
-  $c('cvHpI').style.width=(100*G.hp/G.max)+'%';$c('cvZ').textContent='⏳ '+Math.max(0,Math.ceil(G.l.s-G.t))+' sn';
-  $c('cvK').textContent='🧟 '+(G.q.length+G.en.length);$c('cvJ').textContent='🪙 '+G.jeton;
+  cx.globalAlpha=1-p;ci(520-p*200,60,24,'#ffe9b0');ci(512-p*200,54,4,'#e6d19c');ci(530-p*200,68,3,'#e6d19c');cx.globalAlpha=p;
+  const sy=230-p*170;cx.strokeStyle='#ffd36a';cx.lineWidth=3;for(let a=0;a<12;a++){const r=a*Math.PI/6;ln(400+Math.cos(r)*30,sy+Math.sin(r)*30,400+Math.cos(r)*42,sy+Math.sin(r)*42)}ci(400,sy,22,'#ffd36a');cx.globalAlpha=1;
+  cx.fillStyle='#1d1228';cx.fillRect(0,232,W,H-232);cx.fillStyle='#3a2a3f';cx.fillRect(0,244,W,76);
+  for(const x of [230,380,520,660]){rr(x,214,20,26,8,'#4d4459');ln(x+10,222,x+10,232)}
+  cx.strokeStyle='#120a18';cx.lineWidth=4;for(const x of [300,590,740]){ln(x,236,x,190);ln(x,210,x-14,194);ln(x,200,x+12,184)}
+  kule(G,G.t);
+  for(const e of G.en.slice().sort((a,b)=>a.y-b.y)){figur(e,G.t);const hy=e.y-78*e.d.z;rr(e.x-14,hy,28,4,2,'#400');rr(e.x-14,hy,28*e.hp/e.mx,4,2,'#ff4d6d')}
+  cx.strokeStyle='#ffd24a';cx.lineWidth=3;for(const f of G.fl)ln(TX+30,130,f.x,f.y-30);
+  $c('cvHpI').style.width=(100*G.hp/G.max)+'%';$c('cvZ').textContent='Şafağa '+Math.max(0,Math.ceil(G.l.s-G.t))+' sn';
+  $c('cvK').textContent='Canavar: '+(G.q.length+G.en.length);if(jc!==G.jeton){jc=G.jeton;$c('cvJ').innerHTML=COIN+' '+G.jeton}
 }
+})();
+</script>
+<script>
+(function(){const sp=document.getElementById('apSplash'),b=document.getElementById('apBar'),btn=document.getElementById('apBtn'),ek=document.getElementById('apEkle'),re=document.getElementById('apRehber');
+const app=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true,kapa=()=>{sp.classList.add('kapa');setTimeout(()=>sp.remove(),500)};
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});addEventListener('appinstalled',()=>{ek.hidden=true});
+if(app)ek.hidden=true;
+try{const ik=n=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#2a1a5e';x.fillRect(0,0,n,n);x.fillStyle='#ffd24a';x.beginPath();x.arc(n*.5,n*.5,n*.28,0,7);x.fill();x.fillStyle='#2a1a5e';x.beginPath();x.arc(n*.6,n*.44,n*.25,0,7);x.fill();return c.toDataURL('image/png')};
+  const u=location.href.split('#')[0].split('?')[0],mf={name:'Arkadaşlık Oyun Sitesi',short_name:'Oyun Sitesi',start_url:u,scope:u.replace(/[^/]*$/,''),display:'standalone',background_color:'#14133a',theme_color:'#14133a',icons:[{src:ik(192),sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:ik(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));document.head.appendChild(l);
+  const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ik(180);document.head.appendChild(a)}catch(e){}
+ek.onclick=async()=>{
+  if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  re.textContent=ios?'iPhone/iPad: Alttaki (veya üstteki) Paylaş simgesine dokun, aşağı kaydır ve "Ana Ekrana Ekle"yi seç.':'Android: Tarayıcının sağ üstteki ⋮ menüsüne dokun ve "Ana ekrana ekle" ya da "Uygulamayı yükle"yi seç.';
+  re.hidden=!re.hidden};
+let p=0;const iv=setInterval(()=>{p+=7+Math.random()*8;b.style.width=Math.min(100,p)+'%';if(p>=100){clearInterval(iv);if(app||!document.documentElement.requestFullscreen)kapa();else{sp.querySelector('.apYaz').textContent='Hazır';btn.hidden=false}}},110);
+btn.onclick=()=>{try{const r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}kapa()};
+/* fon müziği: herhangi bir dokunuşta ses kilidini aç */
+const mz=()=>{try{if(!MZ.ac())return;const r=MZ.ctx().c.resume();(r&&r.then?r:Promise.resolve()).then(()=>MZ.guncelle()).catch(()=>{})}catch(e){}};
+['pointerup','touchend','click','keydown'].forEach(n=>document.addEventListener(n,mz,{passive:true,capture:true}));
 })();
 </script>
 
