@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#14133a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.yemGit{display:block;margin:0 auto 8px 0;padding:6px 12px;border:2px solid #ffe09a;border-radius:999px;background:#ffe09a22;color:#ffe09a;font:700 .85rem var(--body);cursor:pointer}.yemGit:hover{background:#ffe09a44}.yemGit:focus-visible{outline:3px solid #fff;outline-offset:2px}
+<html lang="tr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#14133a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.yemGit{display:block;margin:0 auto 8px 0;padding:6px 12px;border:2px solid #ffe09a;border-radius:999px;background:#ffe09a22;color:#ffe09a;font:700 .85rem var(--body);cursor:pointer}.yemGit:hover{background:#ffe09a44}.yemGit:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .svForm{border-left-color:#ff9ab4}.svForm summary{cursor:pointer;margin-bottom:8px}.svForm label{display:flex;flex-direction:column;gap:4px;font-weight:700;margin:6px 0}.svForm input,.svForm select,.svForm textarea{padding:10px;border-radius:12px;border:2px solid #4a4290;background:var(--sky);color:var(--ink);font:700 1rem var(--body);width:100%;box-sizing:border-box}.svOdul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 </style>
 <title>Arkadaşlık oyun sitesi</title>
@@ -6241,10 +6241,7 @@ function ciz(){const G=g,p=Math.min(1,G.kills/G.tot),q=p*p;
 const app=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true,kapa=()=>{sp.classList.add('kapa');setTimeout(()=>sp.remove(),500)};
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});addEventListener('appinstalled',()=>{ek.hidden=true});
 if(app){const pn=document.getElementById('apEkPanel');if(pn)pn.hidden=true}
-try{const ik=n=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#2a1a5e';x.fillRect(0,0,n,n);x.fillStyle='#ffd24a';x.beginPath();x.arc(n*.5,n*.5,n*.28,0,7);x.fill();x.fillStyle='#2a1a5e';x.beginPath();x.arc(n*.6,n*.44,n*.25,0,7);x.fill();return c.toDataURL('image/png')};
-  const u=location.href.split('#')[0].split('?')[0],mf={name:'Arkadaşlık Oyun Sitesi',short_name:'Oyun Sitesi',start_url:u,scope:u.replace(/[^/]*$/,''),display:'standalone',background_color:'#14133a',theme_color:'#14133a',icons:[{src:ik(192),sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:ik(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
-  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));document.head.appendChild(l);
-  const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ik(180);document.head.appendChild(a)}catch(e){}
+
 ek.onclick=async()=>{
   if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -6277,12 +6274,14 @@ if(dsk&&Notification.permission==='granted'&&!ls(SK))abone().then(()=>{dur();sen
 setInterval(senk,6000);senk();
 bil.onclick=async()=>{
   const yaz=t=>{const n=document.getElementById('ayarNot');n.textContent=t;n.hidden=false};
-  if(!dsk){yaz(IOS?'iPhone/iPad: Bildirim için önce siteyi ana ekrana ekle, sonra ana ekrandaki uygulamadan açıp bu butona bas.':'Bu tarayıcı bildirimleri desteklemiyor.');return}
+  yaz('Kontrol ediliyor…');
+  if(!dsk){const e=[];if(!('Notification' in window))e.push('Notification yok');if(!('serviceWorker' in navigator))e.push('serviceWorker yok');if(!('PushManager' in window))e.push('PushManager yok');
+    yaz((IOS?'iPhone/iPad: bildirim için siteyi Safari\'den "Ana Ekrana Ekle" ile ekleyip oradaki uygulamadan aç (iOS 16.4 veya üstü gerekir). Eski ana ekran simgesi varsa sil ve yeniden ekle. ':'Bu tarayıcıda bildirim desteklenmiyor. ')+'['+e.join(', ')+']');return}
   try{
-    const iz=await Notification.requestPermission();
-    if(iz!=='granted'){yaz('Bildirim izni verilmedi. İstersen telefon/tarayıcı ayarlarından bu siteye bildirim izni verebilirsin.');return}
-    await abone();dur();yaz('Bildirimler açıldı! Giriş yapınca mesaj, düello, arkadaşlık isteği ve duyuru bildirimleri gelecek.');senk();
-  }catch(e){yaz('Bildirim kurulamadı. sw.js dosyası index.html ile aynı klasörde ve HTTPS üzerinde olmalı.')}
+    const iz=await new Promise(r=>{const p=Notification.requestPermission(ok=>r(ok));if(p&&p.then)p.then(r)});
+    if(iz!=='granted'){yaz('Bildirim izni verilmedi ('+iz+'). Telefon ayarlarından bu uygulamaya bildirim izni verebilirsin.');return}
+    yaz('İzin alındı, kaydediliyor…');await abone();dur();yaz('Bildirimler açıldı! Giriş yapınca mesaj, düello, arkadaşlık isteği ve duyuru bildirimleri gelecek.');senk();
+  }catch(e){yaz('Bildirim kurulamadı: '+(e&&e.name?e.name+' - ':'')+(e&&e.message?e.message:'')+' (sw.js ve manifest.webmanifest dosyaları index.html ile aynı klasörde olmalı)')}
 };
 /* fon müziği: herhangi bir dokunuşta ses kilidini aç */
 const mz=()=>{try{if(!MZ.ac())return;const r=MZ.ctx().c.resume();(r&&r.then?r:Promise.resolve()).then(()=>MZ.guncelle()).catch(()=>{})}catch(e){}};
