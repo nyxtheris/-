@@ -678,13 +678,14 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 #apSplash.kapa{opacity:0;pointer-events:none}
 .apLogo{font:800 1.9rem var(--head);color:#ffd24a;text-shadow:0 0 16px #ff9a3c;text-align:center}
 #apSplash .cvBar i{transition:width .1s}
-.apEkle{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;padding:8px 12px;border-radius:999px;background:#ffffff1c;color:#ffe09a;border:1px solid #ffe09a88;font-size:.8rem}
+.apEkle{padding:10px 18px;border-radius:999px;background:#ffffff1c;color:#ffe09a;border:1px solid #ffe09a88;font-weight:800}
 .apBil{padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,#ffe27a,#ffb300);color:#3a2a00;font-weight:800;border:2px solid #fff1a8;animation:apParla 1.6s ease-in-out infinite alternate}
 @keyframes apParla{from{box-shadow:0 0 10px #ffd24a,0 0 22px #ffb30088}to{box-shadow:0 0 22px #fff1a8,0 0 48px #ffb300cc;transform:scale(1.05)}}
+.apBil.sakin{animation:none;background:#2b6a46;color:#fff;border-color:#4cd37b}
 .apRehber{max-width:340px;margin:0;background:#0009;border:2px solid #ffd24a;border-radius:14px;padding:10px 14px;font-weight:700;line-height:1.5;color:#fff1c9}
 </style>
 </head><body>
-<div id="apSplash"><div class="apLogo">Arkadaşlık Oyun Sitesi</div><div class="cvBar"><i id="apBar"></i></div><p class="apYaz soft">Yükleniyor…</p><button type="button" class="main" id="apBtn" hidden>Başla</button><button type="button" class="apBil" id="apBil" hidden>Bildirimleri Aç</button><p class="apRehber" id="apRehber" hidden></p><button type="button" class="apEkle" id="apEkle">Siteyi ana ekrana ekle</button></div>
+<div id="apSplash"><div class="apLogo">Arkadaşlık Oyun Sitesi</div><div class="cvBar"><i id="apBar"></i></div><p class="apYaz soft">Yükleniyor…</p><button type="button" class="main" id="apBtn" hidden>Başla</button></div>
 <div id="yildizlar" aria-hidden="true"></div>
 <div id="temaKatman" aria-hidden="true"></div>
 <div class="giris" id="giris" hidden>
@@ -700,7 +701,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 </div>
 <main>
 <div class="ekran" id="ana">
-  <div class="ust"><div class="profKol"><button type="button" class="profil" data-git="profil"><span id="profilFoto"></span><span><b id="profilAd"></b><small id="profilPara"></small></span></button><button type="button" class="kisa" id="kulubeBtn">🛖 Kulübem</button></div><div class="kisalar"><button type="button" class="kisa" data-git="bahce">🌱 Bahçem</button><button type="button" class="kisa" data-git="market">🧙 Market</button><button type="button" class="kisa" data-git="arkadaslar">👥 Arkadaşlar<i class="arkRozet" id="arkRozet" hidden></i></button></div></div>
+  <div class="ust"><div class="profKol"><button type="button" class="profil" data-git="profil"><span id="profilFoto"></span><span><b id="profilAd"></b><small id="profilPara"></small></span></button><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="kisa" id="kulubeBtn">🛖 Kulübem</button><button type="button" class="kisa" data-git="ayarlar">⚙️ Ayarlar</button></div></div><div class="kisalar"><button type="button" class="kisa" data-git="bahce">🌱 Bahçem</button><button type="button" class="kisa" data-git="market">🧙 Market</button><button type="button" class="kisa" data-git="arkadaslar">👥 Arkadaşlar<i class="arkRozet" id="arkRozet" hidden></i></button></div></div>
   
   <div class="seviye" id="anaSeviye"></div>
   <div class="kafalar ya" id="anaKafa"></div>
@@ -1101,6 +1102,13 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <button type="button" class="main" id="evBtn2"></button>
     <p id="ormanNot" class="soft" aria-live="polite"></p>
   </div>
+</div>
+
+<div class="ekran" id="ayarlar" hidden>
+  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <h2>⚙️ Ayarlar</h2>
+  <div class="panel"><h3>Bildirimler</h3><p class="soft">Mesaj, düello daveti, arkadaşlık isteği ve admin duyurusu geldiğinde site kapalıyken de haber verir.</p><button type="button" class="apBil" id="apBil">Bildirimleri Aç</button><p id="ayarNot" class="soft" hidden></p></div>
+  <div class="panel" id="apEkPanel"><h3>Ana ekran</h3><p class="soft">Siteyi telefonunun ana ekranına uygulama gibi ekle.</p><button type="button" class="apEkle" id="apEkle">Siteyi ana ekrana ekle</button><p class="apRehber" id="apRehber" hidden></p></div>
 </div>
 
 <div class="ekran" id="oyunSec" hidden>
@@ -1765,7 +1773,7 @@ function govde(kim,hal='normal',selam=true,giyim,sacO){
 }
 
 /* gezinme */
-const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','hayvanlarim','grupDM','grupSehir','sohbet','duelloSec','duello','satrancSkin','maden','ahir','tema','profTema','oyunSec','gardrop'];
+const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','hayvanlarim','grupDM','grupSehir','sohbet','duelloSec','duello','satrancSkin','maden','ahir','tema','profTema','oyunSec','gardrop','ayarlar'];
 let kumarIzin=false;
 function goster(ad){try{hvDur()}catch(e){}try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
   document.documentElement.classList.toggle('ozel',['kapi','guvenlik','sans','fal'].includes(ad));window.__oz=ad;MZ.guncelle();
@@ -6232,7 +6240,7 @@ function ciz(){const G=g,p=Math.min(1,G.kills/G.tot),q=p*p;
 (function(){const sp=document.getElementById('apSplash'),b=document.getElementById('apBar'),btn=document.getElementById('apBtn'),ek=document.getElementById('apEkle'),re=document.getElementById('apRehber');
 const app=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true,kapa=()=>{sp.classList.add('kapa');setTimeout(()=>sp.remove(),500)};
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});addEventListener('appinstalled',()=>{ek.hidden=true});
-if(app)ek.hidden=true;
+if(app){const pn=document.getElementById('apEkPanel');if(pn)pn.hidden=true}
 try{const ik=n=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#2a1a5e';x.fillRect(0,0,n,n);x.fillStyle='#ffd24a';x.beginPath();x.arc(n*.5,n*.5,n*.28,0,7);x.fill();x.fillStyle='#2a1a5e';x.beginPath();x.arc(n*.6,n*.44,n*.25,0,7);x.fill();return c.toDataURL('image/png')};
   const u=location.href.split('#')[0].split('?')[0],mf={name:'Arkadaşlık Oyun Sitesi',short_name:'Oyun Sitesi',start_url:u,scope:u.replace(/[^/]*$/,''),display:'standalone',background_color:'#14133a',theme_color:'#14133a',icons:[{src:ik(192),sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:ik(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
   const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));document.head.appendChild(l);
@@ -6242,7 +6250,7 @@ ek.onclick=async()=>{
   const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   re.textContent=ios?'iPhone/iPad: Alttaki (veya üstteki) Paylaş simgesine dokun, aşağı kaydır ve "Ana Ekrana Ekle"yi seç.':'Android: Tarayıcının sağ üstteki ⋮ menüsüne dokun ve "Ana ekrana ekle" ya da "Uygulamayı yükle"yi seç.';
   re.hidden=!re.hidden};
-let p=0;const iv=setInterval(()=>{p+=7+Math.random()*8;b.style.width=Math.min(100,p)+'%';if(p>=100){clearInterval(iv);if((app||!document.documentElement.requestFullscreen)&&!(dsk&&Notification.permission==='default'))kapa();else{sp.querySelector('.apYaz').textContent='Hazır';btn.hidden=false}}},110);
+let p=0;const iv=setInterval(()=>{p+=7+Math.random()*8;b.style.width=Math.min(100,p)+'%';if(p>=100){clearInterval(iv);if(app||!document.documentElement.requestFullscreen)kapa();else{sp.querySelector('.apYaz').textContent='Hazır';btn.hidden=false}}},110);
 btn.onclick=()=>{try{const r=document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}kapa()};
 /* bildirimler (Web Push) */
 const bil=document.getElementById('apBil'),VK='BC9NgqV2g2ac2jMuBXk8R-aUy-mwGdFlRsvZAc8Nv_TwHYHTm4Sf5QPncQZ6kdysQZB4bzmyPeYctc6RAemd-GM',SK='push-sub',SY='push-sync';
@@ -6264,16 +6272,16 @@ async function senk(){
   }catch(e){}
 }
 const kayitli=()=>dsk&&Notification.permission==='granted'&&!!ls(SK);
-bil.hidden=!((dsk&&!kayitli())||(IOS&&!app));
-if(dsk&&Notification.permission==='granted'&&!ls(SK))abone().then(()=>{bil.hidden=true;senk()}).catch(()=>{});
+const dur=()=>{if(kayitli()){bil.textContent='Bildirimler açık ✓';bil.disabled=true;bil.classList.add('sakin')}};dur();
+if(dsk&&Notification.permission==='granted'&&!ls(SK))abone().then(()=>{dur();senk()}).catch(()=>{});
 setInterval(senk,6000);senk();
 bil.onclick=async()=>{
-  const yaz=t=>{re.textContent=t;re.hidden=false};
+  const yaz=t=>{const n=document.getElementById('ayarNot');n.textContent=t;n.hidden=false};
   if(!dsk){yaz(IOS?'iPhone/iPad: Bildirim için önce siteyi ana ekrana ekle, sonra ana ekrandaki uygulamadan açıp bu butona bas.':'Bu tarayıcı bildirimleri desteklemiyor.');return}
   try{
     const iz=await Notification.requestPermission();
     if(iz!=='granted'){yaz('Bildirim izni verilmedi. İstersen telefon/tarayıcı ayarlarından bu siteye bildirim izni verebilirsin.');return}
-    await abone();bil.hidden=true;yaz('Bildirimler açıldı! Giriş yapınca mesaj, düello, arkadaşlık isteği ve duyuru bildirimleri gelecek.');senk();
+    await abone();dur();yaz('Bildirimler açıldı! Giriş yapınca mesaj, düello, arkadaşlık isteği ve duyuru bildirimleri gelecek.');senk();
   }catch(e){yaz('Bildirim kurulamadı. sw.js dosyası index.html ile aynı klasörde ve HTTPS üzerinde olmalı.')}
 };
 /* fon müziği: herhangi bir dokunuşta ses kilidini aç */
