@@ -641,6 +641,35 @@ html:not(.arkadas) #barGiris .bgKart[data-git="denizBar"]{display:none}
 .kutu:disabled{opacity:.72;cursor:not-allowed}
 html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 
+.oyGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.oyKutu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:24px;padding:10px 8px;min-height:172px;min-width:0;color:var(--ink);background:var(--card)}
+.oyKutu svg{width:100%;height:auto;display:block;border-radius:16px}
+.oyKutu strong{font:800 1rem/1.2 var(--head)}
+.oyKorku{background:#12061d;border:1px solid #5b2a7a;box-shadow:0 0 18px #7a1fa855,inset 0 0 22px #00000088}
+.oyKorku strong{color:#e9d3ff;text-shadow:0 0 8px #a23cd6}
+.oyKara{background:#08080b;border:1px solid #26242e;color:#7d7a8c}
+.oyKara strong{font-size:1.35rem;color:#8a869a}
+#oyunNot{min-height:1.6em;font-weight:800;color:var(--gold)}
+#cvOyun{position:fixed;left:0;top:0;width:100vw;height:100dvh;z-index:300;background:radial-gradient(#2a0f3f,#07030d);color:#f1e6ff;font-family:var(--body);overflow:hidden}
+#cvOyun.don{width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+.cvEk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;box-sizing:border-box;text-align:center;overflow:auto}
+.cvEk h1{margin:0;font:800 2.2rem var(--head);color:#ff4d6d;text-shadow:0 0 14px #a2123b}.cvEk h2{margin:0}
+.cvB{min-width:210px;background:#2b1642;color:#f1e6ff;border:2px solid #7a3fb0;border-radius:14px;padding:10px 14px}.cvB:disabled{opacity:.45}
+.cvB.on{background:#ffd24a;color:#3a2a00;border-color:#fff1a8}
+.cvList{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cvBar{width:min(360px,70%);height:14px;border-radius:9px;background:#0007;overflow:hidden;border:1px solid #7a3fb0}.cvBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4d6d,#ffd24a)}
+#cvOyna{justify-content:flex-start;gap:0;padding:0}
+.cvHud{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;padding:6px 10px;box-sizing:border-box;font-weight:800;background:#0009}
+.cvHp{flex:1;height:12px;background:#400;border-radius:8px;overflow:hidden;max-width:220px}.cvHp i{display:block;height:100%;width:100%;background:#4cd37b}
+.cvHud button{padding:4px 10px;font-size:.8rem}
+.cvAlan{flex:1;min-height:0;width:100%}
+#cvCan{width:100%;height:100%;object-fit:contain;display:block}
+#cvSonuc{position:absolute;inset:0;background:#000b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:3;text-align:center;padding:10px}
+.cvNotKatman{position:absolute;inset:0;z-index:5;background:#000d;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.cvNotKutu{max-width:460px;border:4px solid #ffd24a;border-radius:18px;padding:18px;background:#1a1226;box-shadow:0 0 18px #ffd24a,0 0 40px #ffb30088,inset 0 0 14px #ffd24a55;animation:cvPar 1.8s ease-in-out infinite alternate}
+@keyframes cvPar{to{box-shadow:0 0 28px #fff1a8,0 0 60px #ffb300aa,inset 0 0 22px #ffd24a88}}
+.cvNotKutu p{margin:0 0 12px;font-weight:700;line-height:1.5;color:#fff1c9}
+.cvNotKutu button{background:#ffd24a;color:#3a2a00;font-weight:800;padding:10px 26px;border:2px solid #fff1a8}
 </style>
 </head><body>
 <div id="yildizlar" aria-hidden="true"></div>
@@ -673,7 +702,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <button type="button" class="kutu" data-git="grupSehir" style="background:var(--mint)"><span class="resim">🗺️</span><strong>Şehir Haritası</strong><small>Panayır, orman ve maden</small></button>
     <button type="button" class="kutu" data-git="ahir" style="background:var(--lila)"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="8" fill="#7ec3e6"/><rect y="52" width="120" height="18" fill="#58a14e"/><path d="M14 54 V28 L60 6 L106 28 V54Z" fill="#b5382e"/><path d="M14 28 L60 6 L106 28" fill="none" stroke="#f2e8d5" stroke-width="3"/><rect x="42" y="30" width="36" height="24" fill="#8a2a22" stroke="#f2e8d5" stroke-width="3"/><path d="M42 30 L78 54 M78 30 L42 54" stroke="#f2e8d5" stroke-width="3"/><circle cx="60" cy="20" r="4" fill="#f2e8d5"/></svg></span><strong>Ahırım</strong><small>Hayvan bölmeleri</small></button>
     <button type="button" class="kutu" data-git="barGiris" style="background:var(--peach)"><span class="resim kapak"><svg viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="bkD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7a8"/><stop offset="1" stop-color="#ff9fbd"/></linearGradient></defs><rect width="120" height="70" rx="8" fill="url(#bkD)"/><path d="M0 12Q30 22 60 12T120 12" stroke="#a8663c" stroke-width="1.4" fill="none"/><g fill="#fff3a8"><circle cx="12" cy="16" r="2.2"/><circle cx="30" cy="19" r="2.2"/><circle cx="48" cy="17" r="2.2"/><circle cx="66" cy="14" r="2.2"/><circle cx="84" cy="17" r="2.2"/><circle cx="102" cy="19" r="2.2"/></g><rect x="6" y="30" width="26" height="3" rx="1.5" fill="#b8733c"/><rect x="88" y="30" width="26" height="3" rx="1.5" fill="#b8733c"/><g><rect x="9" y="19" width="6" height="11" rx="2" fill="#7fd6c2"/><rect x="18" y="21" width="6" height="9" rx="2" fill="#ffffff"/><rect x="25" y="20" width="5" height="10" rx="2" fill="#a98bf0"/><rect x="91" y="20" width="6" height="10" rx="2" fill="#ffffff"/><rect x="100" y="19" width="6" height="11" rx="2" fill="#7fd6c2"/><rect x="108" y="21" width="5" height="9" rx="2" fill="#a98bf0"/></g><svg id="barKapakKafa" x="34" y="6" width="52" height="52" viewBox="0 0 120 120"></svg><path d="M26 56Q36 46 46 52H74Q84 46 94 56V60H26z" fill="#7b5cd6"/><rect y="54" width="120" height="16" fill="#b8733c"/><rect y="54" width="120" height="3" fill="#e3a468"/><g transform="translate(88 40)"><path d="M0 0h13l-1.5 13H1.5z" fill="#ffd36a" stroke="#c98a2b" stroke-width="1"/><path d="M0 0h13v3.5H0z" fill="#fff"/><path d="M13 3q5 0 5 4t-5 4" fill="none" stroke="#c98a2b" stroke-width="1.6"/><circle cx="4.5" cy="7.5" r=".9" fill="#7a3a2a"/><circle cx="8.5" cy="7.5" r=".9" fill="#7a3a2a"/><path d="M5 9.6q1.5 1.3 3 0" stroke="#7a3a2a" stroke-width=".8" fill="none"/></g><path d="M12 63l2 2 2-2" stroke="#fff" stroke-width="0" fill="none"/><path d="M20 60c-2-2 1-4 2-2 1-2 4 0 2 2l-2 2z" fill="#ff5f8f"/></svg></span><strong>Deniz’in Barı</strong><small>Bira ısmarla, sohbet et</small></button>
-    <button type="button" class="kutu" id="paraKazanBtn" disabled aria-disabled="true" style="background:var(--gold)"><span class="resim">🎮</span><strong>Oyun - Para Kazan</strong><small>🔒 Çok yakında</small></button>
+    <button type="button" class="kutu" id="paraKazanBtn" data-git="oyunSec" style="background:var(--gold)"><span class="resim">🎮</span><strong>Oyun - Para Kazan</strong><small>Oyun seç</small></button>
   </nav>
   <button type="button" id="postaBtn" class="posta" data-git="posta" aria-label="Bildirimler">✉️<i id="postaNokta" hidden></i></button>
   <button type="button" id="admBtn" class="adm" aria-label="Yönetici girişi, tehlikeli alan">☢</button>
@@ -879,7 +908,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <div class="panel"><h3>Tohum al</h3><div class="raf" id="alRaf"></div></div>
     <div class="panel"><h3>Ürün sat</h3><div class="raf" id="satRaf"></div></div>
   </div>
-  <div id="mYem" hidden><div class="panel"><h3>Yem al</h3><div class="raf" id="yemRaf"></div></div></div>
+  <div id="mYem" hidden><div class="panel"><h3>Yem al</h3><label for="yemAdet">Kaç tane almak istiyorsun?</label><input id="yemAdet" type="number" inputmode="numeric" min="1" max="9999" step="1" value="1"><div class="raf" id="yemRaf"></div></div></div>
   <div id="mGiyim" hidden>
     <div class="podyum" id="podyum"></div>
     <p id="giyimNot" aria-live="polite"></p>
@@ -1029,6 +1058,18 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <button type="button" class="main" id="evBtn2"></button>
     <p id="ormanNot" class="soft" aria-live="polite"></p>
   </div>
+</div>
+
+<div class="ekran" id="oyunSec" hidden>
+  <button type="button" class="geri" data-git="ana">← Ana menü</button>
+  <h2>🎮 Oyun seç</h2>
+  <div class="oyGrid" id="oyunGrid">
+    <button type="button" class="oyKutu oyKorku" data-oy="canavar"><svg viewBox="0 0 160 120" role="img" aria-label="Canavar Avcısı kapağı"><defs><linearGradient id="cvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d0b3f"/><stop offset="1" stop-color="#07030d"/></linearGradient><radialGradient id="cvA"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient></defs><rect width="160" height="120" fill="url(#cvG)"/><circle cx="122" cy="30" r="30" fill="url(#cvA)"/><circle cx="122" cy="30" r="13" fill="#fff1c9"/><circle cx="118" cy="26" r="3" fill="#e6d19c"/><circle cx="126" cy="35" r="2" fill="#e6d19c"/><path d="M22 20q4-6 8 0q4-6 8 0q-4 2-8 1q-4 1-8-1zM96 12q3-5 6 0q3-5 6 0q-3 2-6 1q-3 1-6-1z" fill="#0a0410"/><path d="M0 104Q40 90 80 102T160 98V120H0z" fill="#05020a"/><path d="M20 112V74l-9-12M20 86l11-14M20 96l-9-8M20 74l6-10" stroke="#05020a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 106V80Q60 64 71 60L65 42l11 8h8l11-8-6 18Q100 64 100 80v26z" fill="#0b0414"/><ellipse cx="72" cy="74" rx="4" ry="2.4" fill="#ff2a3d"/><ellipse cx="88" cy="74" rx="4" ry="2.4" fill="#ff2a3d"/><path d="M70 88l3 6 3-6 4 6 4-6 3 6 3-6" stroke="#f3eadf" stroke-width="1.6" fill="none"/><ellipse cx="128" cy="104" rx="2.2" ry="1.4" fill="#ff2a3d"/><ellipse cx="136" cy="104" rx="2.2" ry="1.4" fill="#ff2a3d"/><ellipse cx="38" cy="108" rx="2" ry="1.3" fill="#7dff6a"/><ellipse cx="45" cy="108" rx="2" ry="1.3" fill="#7dff6a"/></svg><strong>Canavar Avcısı</strong></button>
+    <button type="button" class="oyKutu" data-oy="kamyon" style="background:#ffb454;color:#3a2000"><svg viewBox="0 0 160 120" role="img" aria-label="Yemek Kamyonu kapağı"><defs><linearGradient id="ykG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs><rect width="160" height="120" fill="url(#ykG)"/><rect y="100" width="160" height="20" fill="#5b4a6b"/><rect x="18" y="42" width="92" height="52" rx="6" fill="#ffd24a" stroke="#8a5a10" stroke-width="2"/><path d="M110 56h22l14 20v18h-36z" fill="#e8503a" stroke="#8a5a10" stroke-width="2"/><rect x="118" y="62" width="14" height="12" rx="2" fill="#bfe8ff"/><rect x="30" y="52" width="64" height="24" rx="3" fill="#5b3a2a"/><path d="M26 50h72l-4 10H30z" fill="#e8503a"/><path d="M38 50l-2 10M50 50l-2 10M62 50l-2 10M74 50l-2 10M86 50l-2 10" stroke="#fff" stroke-width="3"/><circle cx="48" cy="98" r="9" fill="#2a2430"/><circle cx="48" cy="98" r="4" fill="#bbb"/><circle cx="128" cy="98" r="9" fill="#2a2430"/><circle cx="128" cy="98" r="4" fill="#bbb"/><text x="64" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#8a3a10" font-family="system-ui,sans-serif">BURGER</text><circle cx="52" cy="30" r="6" fill="#ffffff88"/><circle cx="62" cy="22" r="5" fill="#ffffff66"/></svg><strong>Yemek Kamyonu</strong></button>
+    <button type="button" class="oyKutu" data-oy="sudoku" style="background:#3550a8"><svg viewBox="0 0 160 120" role="img" aria-label="Sudoku kapağı"><rect width="160" height="120" fill="#243a7a"/><rect x="40" y="6" width="108" height="108" rx="6" fill="#f4f1ff" transform="translate(-14 0)"/><g stroke="#8a86b8" stroke-width="1"><path d="M44 6v108M62 6v108M98 6v108M116 6v108M134 6v108M26 24h108M26 42h108M26 78h108M26 96h108"/></g><g stroke="#243a7a" stroke-width="2.4"><path d="M80 6v108M26 60h108"/></g><g font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#243a7a" text-anchor="middle"><text x="35" y="19">5</text><text x="71" y="19">3</text><text x="107" y="19">7</text><text x="53" y="37">8</text><text x="89" y="55">2</text><text x="125" y="37">9</text><text x="35" y="73">6</text><text x="107" y="73">1</text><text x="71" y="91">4</text><text x="53" y="109">7</text><text x="125" y="109">3</text></g></svg><strong>Sudoku</strong></button>
+    <button type="button" class="oyKutu oyKara" data-oy="yakinda"><strong>Yakında.</strong></button>
+  </div>
+  <p id="oyunNot" aria-live="polite"></p>
 </div>
 
 <div class="ekran" id="bahce" hidden>
@@ -1513,7 +1554,7 @@ async function kadDegis(){
 const avatarlar=['Deniz','Melis','Ada','Can','Mira','Kaan','Zeynep','Bora','g1','g2','g3','g4','e1','e2','e3','e4'];
 const SKIN_FIYAT=500;
 let secSkin=null;
-const paraGor=()=>kayit.admin?'∞':kayit.para;
+const paraGor=()=>kayit.admin?'∞':Math.floor(Number(kayit.para)||0);
 function profilCiz(){
   if(BAKIM){$('profilFoto').innerHTML=korkuYuz();$('profilAd').textContent='Biri izliyor';$('profilPara').textContent='🪙 ░░░';return}
   $('profilFoto').innerHTML=kafa(kayit.avatar);
@@ -1640,7 +1681,7 @@ function govde(kim,hal='normal',selam=true,giyim){
 }
 
 /* gezinme */
-const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','hayvanlarim','grupDM','grupSehir','sohbet','duelloSec','duello','satrancSkin','maden','ahir','tema','profTema'];
+const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','hayvanlarim','grupDM','grupSehir','sohbet','duelloSec','duello','satrancSkin','maden','ahir','tema','profTema','oyunSec'];
 let kumarIzin=false;
 function goster(ad){try{hvDur()}catch(e){}try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
   document.documentElement.classList.toggle('ozel',['kapi','guvenlik','sans','fal'].includes(ad));window.__oz=ad;MZ.guncelle();
@@ -2136,7 +2177,7 @@ $('cek').onclick=()=>{
 
 
 /* market, bahçe, günlük hediye */
-const urunler=[{id:'cilek',ad:'Çilek',em:'🍓',tohum:5,sure:120,sat:10},{id:'havuc',ad:'Havuç',em:'🥕',tohum:10,sure:180,sat:20},{id:'domates',ad:'Domates',em:'🍅',tohum:15,sure:300,sat:30},{id:'misir',ad:'Mısır',em:'🌽',tohum:25,sure:480,sat:50},{id:'kestane',ad:'Kestane',em:'🌰',tohum:40,sure:900,sat:80},{id:'uzum',ad:'Üzüm',em:'🍇',tohum:60,sure:1200,sat:120},{id:'bugday',ad:'Buğday',em:'🌾',tohum:10,sure:240,sat:20}];
+const urunler=[{id:'cilek',ad:'Çilek',em:'🍓',tohum:5,sure:120,sat:10},{id:'havuc',ad:'Havuç',em:'🥕',tohum:10,sure:180,sat:20},{id:'domates',ad:'Domates',em:'🍅',tohum:15,sure:300,sat:30},{id:'misir',ad:'Mısır',em:'🌽',tohum:25,sure:480,sat:50},{id:'kestane',ad:'Kestane',em:'🌰',tohum:40,sure:900,sat:80},{id:'uzum',ad:'Üzüm',em:'🍇',tohum:60,sure:1200,sat:120},{id:'bugday',ad:'Buğday',em:'🌾',tohum:10,sure:240,sat:20},{id:'balkabagi',ad:'Balkabağı',em:'🎃',tohum:300,sure:21600,sat:600},{id:'karpuz',ad:'Karpuz',em:'🍉',tohum:500,sure:28800,sat:1000}];
 const yemler=[{id:'y1',ad:'Sıradan yem',em:'🪱',fiyat:10,oran:[40,60,0,0,0]},{id:'y2',ad:'Destansı yem',em:'🦐',fiyat:30,oran:[0,20,80,0,0]},{id:'y3',ad:'Efsanevi yem',em:'✨',fiyat:100,oran:[0,0,0,80,20]}];
 let secYem='y1';
 const arsaFiyat=[0,125,300,600,1250,2500,5000,10000];
@@ -2170,10 +2211,11 @@ function marketCiz(){
     b.onclick=()=>{kayit.stok['u_'+u.id]=n-1;paraKazan(u.sat,'pazar');sakla();$('marketNot').textContent=`Büyücü ${u.ad.toLowerCase()} için ${u.sat} altın saydı.`;marketCiz()};return b}));
   $('yemRaf').replaceChildren(...yemler.map(y=>{const b=document.createElement('button');b.type='button';
     const yl=YEM_LV[y.id],ok=lvOk(yl);b.className=ok?'':'kilitli';
-    b.innerHTML=`<span class="pe">${y.em}</span><b>${y.ad}</b><small>${ok?`${y.fiyat} 🪙 · elinde ${stok('y_'+y.id)}`:`🔒 Seviye ${yl}`}</small>`;
+    b.innerHTML=`<span class="pe">${y.em}</span><b>${y.ad}</b><small>${ok?`tanesi ${y.fiyat} 🪙 · elinde ${stok('y_'+y.id)}`:`🔒 Seviye ${yl}`}</small>`;
     b.onclick=()=>{if(!ok){$('marketNot').textContent=`${y.ad} ${sv(yl)} açılır.`;return}
-      if(kayit.para<y.fiyat){$('marketNot').textContent='Büyücü kaşını kaldırdı: altının yetmiyor.';return}
-      kayit.para-=y.fiyat;kayit.stok['y_'+y.id]=stok('y_'+y.id)+1;sakla();$('marketNot').textContent=`${y.ad} torbana girdi.`;marketCiz()};return b}));
+      const n=Math.min(9999,Math.max(1,Math.floor(Number($('yemAdet').value)||1))),top=y.fiyat*n;
+      if(kayit.para<top){$('marketNot').textContent=`Büyücü kaşını kaldırdı: ${n} tane ${top} 🪙, altının yetmiyor.`;return}
+      kayit.para-=top;kayit.stok['y_'+y.id]=stok('y_'+y.id)+n;sakla();$('marketNot').textContent=`${n} ${y.ad.toLowerCase()} torbana girdi (${top} 🪙).`;marketCiz()};return b}));
   if(mSekme==='giyim')giyimCiz();
   if(mSekme==='hayvan')hayvanMarketCiz();
 }
@@ -2194,7 +2236,7 @@ function plotTikla(i){
   }else{
     const u=urunler.find(x=>x.id===p.id),kalan=p.t+u.sure*1000-Date.now();
     if(kalan>0&&!kayit.admin){not.textContent=`${u.ad} henüz olgunlaşmadı: ${sureYaz(kalan)}.`;return}
-    kayit.stok['u_'+u.id]=stok('u_'+u.id)+1;kayit.hasat[u.id]=(kayit.hasat[u.id]||0)+1;p.id=null;not.textContent=`${u.ad} toplandı. Pazarda satabilirsin.`;xpEkle([2,4,6,8,9,10,3][urunler.indexOf(u)]||2,'🌱 '+u.ad+' hasadı');
+    kayit.stok['u_'+u.id]=stok('u_'+u.id)+1;kayit.hasat[u.id]=(kayit.hasat[u.id]||0)+1;p.id=null;not.textContent=`${u.ad} toplandı. Pazarda satabilirsin.`;xpEkle([2,4,6,8,9,10,3,25,35][urunler.indexOf(u)]||2,'🌱 '+u.ad+' hasadı');
   }
   sakla();bahceCiz();
 }
@@ -2796,7 +2838,7 @@ const xpGerek=l=>XP_GEREK[l-1];
 function seviyeBilgi(x){let l=1,k=(x===undefined?kayit.xp:Number(x))||0;while(l<MAXLV&&k>=xpGerek(l)){k-=xpGerek(l);l++}return{l,k,g:l<MAXLV?xpGerek(l):0}}
 const kilitler={skin:2,giyim:3,palyaco:3,dolap:4,ev1:4,fal:4,ev2:6,ev3:8,maden:5};
 const kilitAd={skin:'🧑 Karakter satın alma',giyim:'👕 Kıyafet marketi',palyaco:'🎪 Palyaçonun masası',dolap:'🎡 Dönme dolap',ev1:'🐿️ Sincap Kulübesi',fal:'🔮 Falcı',ev2:'🦊 Tilki Evi',ev3:'🐻 Ayı Köşkü'};
-const URUN_LV=[1,2,4,5,7,8,4],YEM_LV={y1:1,y2:3,y3:6},PLOT_LV=[1,1,3,5,6,7,8,8];
+const URUN_LV=[1,2,4,5,7,8,4,10,13],YEM_LV={y1:1,y2:3,y3:6},PLOT_LV=[1,1,3,5,6,7,8,8];
 const sv=n=>`Seviye ${n}'${({6:'da',2:'de',7:'de',8:'de',1:'de',9:'da',10:'da',11:'de',12:'de',13:'te',14:'te'})[n]||'te'}`;
 const lvOk=n=>kayit.admin||seviyeBilgi().l>=n;
 const acik=oz=>lvOk(kilitler[oz]);
@@ -2809,7 +2851,7 @@ const SV=[null,
  {a:'Markette efsanevi yem · Tarlada 5. alan · Tilki Evi',o:{e:5}},
  {a:'Tarlada 6. alan · 5. bitki · Ahırın 2. bölmesi',o:{e:8}},
  {a:'Tarlada 7. ve 8. alan · 6. bitki · Ayı Köşkü · 2. maden',o:{e:10}},
- {a:'Ahırın 3. bölmesi',o:{e:5}},{a:'Yeni özellik yok, sadece elmas ödülü',o:{e:5}},{a:'Ahırın 4. bölmesi',o:{e:5}},{a:'Ahırın 5. bölmesi',o:{e:5}},{a:'Yeni özellik yok, sadece elmas ödülü',o:{e:5}},{a:'Ahırın 6. bölmesi',o:{e:5}}];
+ {a:'Ahırın 3. bölmesi',o:{e:5}},{a:'7. bitki: Balkabağı',o:{e:5}},{a:'Ahırın 4. bölmesi',o:{e:5}},{a:'Ahırın 5. bölmesi',o:{e:5}},{a:'8. bitki: Karpuz',o:{e:5}},{a:'Ahırın 6. bölmesi',o:{e:5}}];
 const odulYaz=o=>o?[o.a?`🪙 ${o.a}`:'',o.e?`💎 ${o.e}`:''].filter(Boolean).join(' · '):'';
 const elmasGor=()=>kayit.admin?'∞':(kayit.elmas||0);
 let toastT=null;
@@ -5493,7 +5535,7 @@ function ahDukkanCiz(){
 })();
 
 /* ---- maden ---- */
-const MB={toprak:{ad:'Toprak',em:'🟫',can:10,sat:30,renk:'#7a5233',nokta:''},tas:{ad:'Taş',em:'🪨',can:30,sat:180,renk:'#80879a',nokta:'#aab1c2'},bakir:{ad:'Bakır',em:'🟠',can:25,sat:150,renk:'#80879a',nokta:'#e0813a'},demir:{ad:'Demir',em:'⚪',can:30,sat:210,renk:'#80879a',nokta:'#efe6d6'},altin:{ad:'Altın',em:'🟡',can:40,sat:300,renk:'#80879a',nokta:'#ffd24a'},elmas:{ad:'Elmas',em:'💎',can:50,sat:0,renk:'#80879a',nokta:'#7ee8ff'}};
+const MB={toprak:{ad:'Toprak',em:'🟫',can:10,sat:38,renk:'#7a5233',nokta:''},tas:{ad:'Taş',em:'🪨',can:30,sat:225,renk:'#80879a',nokta:'#aab1c2'},bakir:{ad:'Bakır',em:'🟠',can:25,sat:188,renk:'#80879a',nokta:'#e0813a'},demir:{ad:'Demir',em:'⚪',can:30,sat:263,renk:'#80879a',nokta:'#efe6d6'},altin:{ad:'Altın',em:'🟡',can:40,sat:375,renk:'#80879a',nokta:'#ffd24a'},elmas:{ad:'Elmas',em:'💎',can:50,sat:0,renk:'#80879a',nokta:'#7ee8ff'}};
 const MK=[{id:'tas',ad:'Taş kazma',em:'🪨',can:30,fiyat:250,renk:'#aab1c2'},{id:'demir',ad:'Demir kazma',em:'⚙️',can:60,fiyat:500,renk:'#e6e9f2'},{id:'altin',ad:'Altın kazma',em:'🥇',can:90,fiyat:750,renk:'#ffd24a'},{id:'elmas',ad:'Elmas kazma',em:'💎',can:120,fiyat:1000,renk:'#7ee8ff'}];
 const MADEN=[null,{c:5,r:8,say:{toprak:20,tas:10,bakir:4,demir:2,altin:2,elmas:2},lv:5,odul:300,xp:10},{c:6,r:10,say:{toprak:27,tas:10,bakir:10,demir:5,altin:5,elmas:3},lv:8,odul:600,xp:15}];
 const MW=300,MH=400,MTOP=100;
@@ -5665,6 +5707,103 @@ modUygula();temaUygula();
 seviyeOdulVer();
 odulGuncelle();
 goster(location.hash.slice(1));
+</script>
+<div id="cvOyun" hidden>
+  <div class="cvEk" id="cvYukle" hidden><h1>🧟 Canavar Avcısı</h1><div class="cvBar"><i id="cvBarI"></i></div><p>Gece çöküyor… yükleniyor</p></div>
+  <div class="cvEk" id="cvMenu" hidden><h1>🧟 Canavar Avcısı</h1><p id="cvMJ"></p><button type="button" class="cvB on" id="cvBaslat">▶ Oyunu Başlat</button><button type="button" class="cvB" id="cvMag">🛒 Mağaza</button><button type="button" class="cvB" id="cvCik">✕ Oyundan çık</button></div>
+  <div class="cvEk" id="cvSeviye" hidden><h2>🌙 Gece seç</h2><div class="cvList" id="cvSL"></div><button type="button" class="cvB" data-don="cvMenu">← Menü</button></div>
+  <div class="cvEk" id="cvMagaza" hidden><h2>🛒 Mağaza <span id="cvMG"></span></h2><div class="cvList" id="cvMListe"></div><button type="button" class="cvB" data-don="cvMenu">← Menü</button></div>
+  <div class="cvEk" id="cvOyna" hidden>
+    <div class="cvHud"><span>🏰</span><span class="cvHp"><i id="cvHpI"></i></span><span id="cvZ">⏳</span><span id="cvK">🧟</span><span id="cvJ">🪙 0</span><button type="button" id="cvBirak">Bırak</button></div>
+    <div class="cvAlan"><canvas id="cvCan" width="800" height="360"></canvas></div>
+    <div id="cvSonuc" hidden><h2 id="cvSB"></h2><p id="cvSM"></p><button type="button" class="cvB on" id="cvTekrar">↻ Tekrar oyna</button><button type="button" class="cvB" id="cvSeviyeBtn">🌙 Geceler</button><button type="button" class="cvB" data-don="cvMenu">Menü</button></div>
+  </div>
+  <div class="cvNotKatman" id="cvNot" hidden><div class="cvNotKutu"><p>⚠️ Oyun beta sürümündedir oynanışın değiştirilmesi ya da kaybettiğiniz oyun ilerlemesi ve jetonlar bizim sorumluluğumuzda değildir. Gerçek sürümü bekleyebilir ya da deneyebilirsiniz!</p><button type="button" id="cvOnay">Onayla</button></div></div>
+</div>
+<script>
+document.getElementById('oyunGrid').addEventListener('click',e=>{const b=e.target.closest('[data-oy]');if(!b)return;if(b.dataset.oy==='canavar'){window.cvAc();return}document.getElementById('oyunNot').textContent='Yakında.'});
+document.getElementById('paraKazanBtn').addEventListener('click',()=>{document.getElementById('oyunNot').textContent=''});
+</script>
+<script>
+(function(){
+const $c=id=>document.getElementById(id),cv=$c('cvOyun'),cx=$c('cvCan').getContext('2d');
+const E={zombi:{e:'🧟',hp:30,d:6,h:26,j:1},iskelet:{e:'💀',hp:22,d:8,h:46,j:2},vampir:{e:'🧛',hp:70,d:14,h:36,j:4},cadi:{e:'🧙‍♀️',hp:50,d:20,h:30,j:6,m:170}};
+const L=[{s:60,n:{zombi:30}},{s:80,n:{zombi:30,iskelet:16}},{s:100,n:{zombi:30,iskelet:20,vampir:10}},{s:120,n:{zombi:30,iskelet:24,vampir:16,cadi:8}},{s:150,n:{zombi:36,iskelet:30,vampir:20,cadi:14}}];
+const UP={d:{ad:'Ok hasarı',em:'🏹'},r:{ad:'Atış hızı',em:'⚡'},h:{ad:'Kule canı',em:'🏰'}};
+const MAXU=10,TX=60,W=800,H=360,EK=['cvYukle','cvMenu','cvSeviye','cvMagaza','cvOyna'];
+const K=()=>{kayit.cvJeton=Number(kayit.cvJeton)||0;kayit.cvSv=Number(kayit.cvSv)||1;if(!kayit.cvUp)kayit.cvUp={d:0,r:0,h:0};return kayit};
+const st=()=>{const u=K().cvUp;return{dmg:12+4*(u.d||0),rate:2+.25*(u.r||0),hp:150+40*(u.h||0)}};
+const maliyet=n=>Math.round(8*Math.pow(n+1,1.7));
+const ekr=a=>{EK.forEach(x=>$c(x).hidden=x!==a);const j='🪙 '+K().cvJeton;$c('cvMJ').textContent='Canavar jetonu: '+j;$c('cvMG').textContent=j;if(a==='cvSeviye')seviyeler();if(a==='cvMagaza')magaza()};
+const yon=()=>cv.classList.toggle('don',innerHeight>innerWidth);
+addEventListener('resize',yon);
+let g=null,raf=0,son=0,yt=0;
+function ac(){
+  K();cv.hidden=false;document.body.style.overflow='hidden';g=null;
+  try{const r=cv.requestFullscreen&&cv.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+  try{const o=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(o&&o.catch)o.catch(()=>{})}catch(e){}
+  yon();setTimeout(yon,400);EK.forEach(x=>$c(x).hidden=true);$c('cvNot').hidden=false;
+}
+function kapat(){
+  g=null;cancelAnimationFrame(raf);clearInterval(yt);cv.hidden=true;document.body.style.overflow='';
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+  try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
+}
+window.cvAc=ac;
+$c('cvOnay').onclick=()=>{
+  $c('cvNot').hidden=true;ekr('cvYukle');let p=0;const b=$c('cvBarI');b.style.width='0';clearInterval(yt);
+  yt=setInterval(()=>{p+=4+Math.random()*6;b.style.width=Math.min(100,p)+'%';if(p>=100){clearInterval(yt);ekr('cvMenu')}},120);
+};
+$c('cvBaslat').onclick=()=>ekr('cvSeviye');$c('cvMag').onclick=()=>ekr('cvMagaza');$c('cvCik').onclick=kapat;
+cv.addEventListener('click',e=>{const b=e.target.closest('[data-don]');if(b){g=null;cancelAnimationFrame(raf);ekr(b.dataset.don)}});
+$c('cvSeviyeBtn').onclick=()=>{g=null;ekr('cvSeviye')};
+function seviyeler(){const k=K();$c('cvSL').innerHTML=L.map((l,i)=>{const kilit=i+1>k.cvSv;return `<button type="button" class="cvB" data-l="${i}" ${kilit?'disabled':''}>${kilit?'🔒':'🌙'} Gece ${i+1}<br><small>${l.s} sn · ${Object.values(l.n).reduce((a,b)=>a+b)} canavar</small></button>`}).join('')}
+$c('cvSL').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!b.disabled)basla(+b.dataset.l)};
+function magaza(){const k=K(),s=st();
+  $c('cvMListe').innerHTML=Object.keys(UP).map(id=>{const n=k.cvUp[id]||0,mx=n>=MAXU,c=maliyet(n),v={d:s.dmg+' hasar',r:s.rate.toFixed(2)+' atış/sn',h:s.hp+' can'}[id];
+    return `<button type="button" class="cvB" data-u="${id}" ${mx||k.cvJeton<c?'disabled':''}>${UP[id].em} ${UP[id].ad}<br><small>Sv ${n}/${MAXU} · ${v} · ${mx?'MAKS':'🪙 '+c}</small></button>`}).join('')}
+$c('cvMListe').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const k=K(),id=b.dataset.u,n=k.cvUp[id]||0,c=maliyet(n);if(n>=MAXU||k.cvJeton<c)return;k.cvJeton-=c;k.cvUp[id]=n+1;sakla();ekr('cvMagaza')};
+function basla(i){
+  const l=L[i],s=st(),q=[];for(const t in l.n)for(let j=0;j<l.n[t];j++)q.push(t);
+  for(let j=q.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[q[j],q[r]]=[q[r],q[j]]}
+  const ar=l.s*.8/q.length;
+  g={i,l,s,m:1+.25*i,t:0,q:q.map((t,j)=>({t,at:j*ar+1})),en:[],hp:s.hp,max:s.hp,cd:0,jeton:0,kills:0,fl:[],bit:false};
+  $c('cvSonuc').hidden=true;ekr('cvOyna');son=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(dongu);
+}
+$c('cvTekrar').onclick=()=>{if(g)basla(g.i)};
+$c('cvBirak').onclick=()=>{if(g&&!g.bit)bitir(false)};
+function dongu(now){if(!g||g.bit)return;const dt=Math.min(.05,(now-son)/1000);son=now;gunc(dt);ciz();raf=requestAnimationFrame(dongu)}
+function gunc(dt){const G=g;G.t+=dt;
+  while(G.q.length&&G.q[0].at<=G.t){const d=E[G.q.shift().t];G.en.push({d,x:W+20,y:245+Math.random()*60,hp:Math.round(d.hp*G.m),mx:Math.round(d.hp*G.m),dm:Math.round(d.d*G.m),cd:0})}
+  for(const e of G.en){const dur=e.d.m?TX+e.d.m:TX+40;if(e.x>dur)e.x-=e.d.h*dt;else{e.cd-=dt;if(e.cd<=0){e.cd=e.d.m?1.5:1;G.hp-=e.dm}}}
+  G.cd-=dt;
+  if(G.cd<=0&&G.en.length){let t=null;for(const e of G.en)if(e.x<W&&(!t||e.x<t.x))t=e;
+    if(t){t.hp-=G.s.dmg;G.fl.push({x:t.x,y:t.y,l:.1});G.cd=1/G.s.rate;if(t.hp<=0){G.jeton+=t.d.j;G.kills++;G.en.splice(G.en.indexOf(t),1)}}}
+  G.fl=G.fl.filter(f=>(f.l-=dt)>0);
+  if(G.hp<=0){G.hp=0;bitir(false)}else if(G.t>=G.l.s)bitir(true);
+}
+function bitir(kazan){const G=g;G.bit=true;const k=K(),bonus=kazan?10*(G.i+1):0;
+  k.cvJeton+=G.jeton+bonus;if(kazan)k.cvSv=Math.max(k.cvSv,Math.min(L.length,G.i+2));sakla();
+  $c('cvSB').textContent=kazan?'☀️ Sabah oldu! Kule ayakta.':'💥 Kule yıkıldı!';
+  $c('cvSM').innerHTML=`Öldürülen: ${G.kills} · Canavar jetonu: 🪙 ${G.jeton}${bonus?' + bonus '+bonus:''}<br>${kazan?(G.i+1<L.length?'Sonraki gece açıldı.':'Tüm geceleri bitirdin!'):'Jetonların senin ama bu geceyi baştan oynamalısın.'}`;
+  $c('cvSonuc').hidden=false;ciz();
+}
+const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
+function ciz(){const G=g,p=Math.min(1,G.t/G.l.s),q=p*p;
+  const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,mix([20,8,40],[255,150,90],q));gr.addColorStop(1,mix([45,16,62],[255,210,140],q));
+  cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+  cx.font='34px serif';cx.globalAlpha=1-p;cx.fillText('🌕',90+p*160,60);cx.globalAlpha=p;cx.fillText('☀️',380,230-p*170);cx.globalAlpha=1;
+  cx.fillStyle='#1d1228';cx.fillRect(0,225,W,H-225);cx.fillStyle='#3a2a3f';cx.fillRect(0,240,W,80);
+  cx.font='28px serif';[50,190,330,470,610].forEach((x,i)=>cx.fillText(i%2?'🪦':'🌲',x,232));
+  cx.font='60px serif';cx.fillText('🏰',TX-30,285);
+  cx.fillStyle='#400';cx.fillRect(TX-30,168,64,7);cx.fillStyle='#4cd37b';cx.fillRect(TX-30,168,64*G.hp/G.max,7);
+  cx.font='30px serif';
+  for(const e of G.en){cx.fillText(e.d.e,e.x-15,e.y);cx.fillStyle='#400';cx.fillRect(e.x-14,e.y-36,28,4);cx.fillStyle='#ff4d6d';cx.fillRect(e.x-14,e.y-36,28*e.hp/e.mx,4)}
+  cx.strokeStyle='#ffd24a';cx.lineWidth=3;for(const f of G.fl){cx.beginPath();cx.moveTo(TX+30,200);cx.lineTo(f.x,f.y-12);cx.stroke()}
+  $c('cvHpI').style.width=(100*G.hp/G.max)+'%';$c('cvZ').textContent='⏳ '+Math.max(0,Math.ceil(G.l.s-G.t))+' sn';
+  $c('cvK').textContent='🧟 '+(G.q.length+G.en.length);$c('cvJ').textContent='🪙 '+G.jeton;
+}
+})();
 </script>
 
 </body></html>
