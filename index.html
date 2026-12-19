@@ -1083,6 +1083,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <div class="ahCiftci"><div class="ahCifFoto"><svg viewBox="-24 -40 72 84" aria-hidden="true"><ellipse cx="0" cy="38" rx="16" ry="3" fill="#0004"/><rect x="-9" y="16" width="7" height="22" rx="3" fill="#3a5f9a"/><rect x="2" y="16" width="7" height="22" rx="3" fill="#3a5f9a"/><rect x="-11" y="35" width="10" height="5" rx="2" fill="#5a3a22"/><rect x="1" y="35" width="10" height="5" rx="2" fill="#5a3a22"/><rect x="-12" y="-6" width="24" height="26" rx="6" fill="#4a73b8"/><rect x="-12" y="-6" width="24" height="9" fill="#c9372c"/><rect x="-6" y="3" width="4" height="10" fill="#4a73b8"/><circle cx="0" cy="-16" r="11" fill="#f0c9a0"/><ellipse cx="0" cy="-24" rx="20" ry="4.5" fill="#e8c97a"/><path d="M-11 -24 Q0 -38 11 -24Z" fill="#e8c97a"/><rect x="-11" y="-26" width="22" height="3" fill="#b8374a"/><circle cx="-4" cy="-14" r="1.5" fill="#222"/><circle cx="4" cy="-14" r="1.5" fill="#222"/><path d="M-4 -8 Q0 -5 4 -8" stroke="#8a4a2a" fill="none" stroke-width="1.5"/><path d="M14 -20 V38" stroke="#7a5230" stroke-width="2.5"/><path d="M9 -22 V-14 M14 -22 V-14 M19 -22 V-14 M9 -14 H19" stroke="#b9c2d0" stroke-width="2" fill="none"/></svg></div><button type="button" id="ahDukkanBtn" class="mDukkanBtn ahDBtn">🧑‍🌾 Çiftçi</button></div>
     <div class="ahBolmeler" id="ahBolmeler"></div>
   </div>
+  <div class="mModal" id="ahSatModal" hidden><div class="panel mModalIc"><h3>🧑‍🌾 Çiftçi</h3><p id="ahSatMetin"></p><button type="button" class="main" id="ahSatEvet">💰 Sat</button><button type="button" id="ahSatHayir">Vazgeç</button></div></div>
   <div class="mModal" id="ahDukkan" hidden><div class="panel mModalIc"><h3>🧑‍🌾 Çiftçi</h3><p class="soft" id="ahSoz">Hoş geldin! Hayvan alabilir, sütleri bana satabilirsin.</p><div class="raf" id="ahAlRaf"></div><ul class="adminListe" id="ahSutListe"></ul><button type="button" id="ahSatBtn">🥛 Sütleri çiftçiye sat</button><button type="button" id="ahDukkanKapat">Kapat</button></div></div>
 </div>
 
@@ -1375,6 +1376,35 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 .gdYildiz{position:absolute;font-size:1.4rem;pointer-events:none;z-index:4;animation:gdUc 1.2s ease-out both}
 @keyframes gdUc{0%{opacity:0;transform:scale(.3) translateY(10px)}30%{opacity:1}100%{opacity:0;transform:scale(1.3) translateY(-34px) rotate(40deg)}}
 @media (prefers-reduced-motion:reduce){.kure,.gdYildiz{animation:none}}
+</style>
+<style id="sdStil">
+#sdOyun{position:fixed;inset:0;z-index:300;background:radial-gradient(#33509f,#0d1638);color:#fff;font-family:var(--body);overflow:hidden}
+.sdEk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;box-sizing:border-box;text-align:center;overflow:auto}
+.sdEk h1{margin:0;font:800 2.4rem var(--head);color:#ffd24a;text-shadow:0 0 14px #1b2a63}.sdEk h2{margin:0}
+.sdSoz{max-width:320px;margin:0;color:#cdd7ff}
+.sdB{min-width:210px;min-height:0;background:#1b2a63;color:#fff;border:2px solid #6f86d6;border-radius:14px;padding:10px 14px}.sdB:disabled{opacity:.45}
+.sdB.on{background:#ffd24a;color:#3a2a00;border-color:#fff1a8}.sdB.k{min-width:0;padding:8px 10px;font-size:.9rem}
+.sdCoin{width:1.1em;height:1.1em;vertical-align:-.2em}
+.sdList{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(360px,100%)}
+.sdList button{min-height:0;padding:8px 0;border-radius:12px;background:#1b2a63;color:#fff;border:2px solid #6f86d6;font-weight:800}
+.sdList button small{display:block;font-size:.62rem;font-weight:600;color:#cdd7ff}
+.sdList button.su{background:#ffd24a;color:#3a2a00;border-color:#fff1a8}.sdList button.su small{color:#3a2a00}
+.sdList button:disabled{opacity:.4}
+.sdUst{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(94vw,420px)}
+.sdTahta{display:grid;grid-template-columns:repeat(9,1fr);width:min(94vw,52dvh,420px);aspect-ratio:1;border:3px solid #fff;background:#fff}
+.sdH{min-height:0;min-width:0;padding:0;border:1px solid #b9b4dc;border-radius:0;background:#f4f1ff;color:#2a4aa8;font:700 clamp(1rem,4.6vw,1.6rem) var(--body);display:grid;place-items:center;position:relative}
+.sdH.sc{border-right:2px solid #1b2a63}.sdH.sr{border-bottom:2px solid #1b2a63}
+.sdH.ver{color:#14122a;background:#e6e1fa}
+.sdH.ilgili{background:#d6dcff}.sdH.ver.ilgili{background:#c9cff5}
+.sdH.ayni{background:#ffe9a6}.sdH.sec{background:#ffd24a;color:#14122a}
+.sdH.hata{color:#d0233f;background:#ffd4da}
+.sdN{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font:600 clamp(.4rem,2vw,.62rem)/1 var(--body);color:#5a63a0}
+.sdN i{font-style:normal;display:grid;place-items:center}
+.sdAraclar{display:flex;gap:8px}
+.sdPad{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;width:min(94vw,420px)}
+.sdPad button{min-height:0;padding:10px 0;border-radius:10px;background:#1b2a63;color:#fff;border:2px solid #6f86d6;font:800 1.2rem var(--head)}
+.sdPad button:disabled{opacity:.3}
+.sdSonuc{position:absolute;inset:0;background:#000c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;z-index:2}
 </style>
 <script>
 /* BAKIM MODU ANAHTARI: true = korku temalı bakım molası kamuflajı, false = normal site. Başka hiçbir şey değişmez, kayıtlara dokunulmaz. */
@@ -5727,9 +5757,9 @@ function ahCiz(){
     if(!lvOk(AH_LV[i]))return `<div class="ahB kilit"><span class="pe">🔒</span><b>Kilitli</b><small>${sv(AH_LV[i])}</small></div>`;
     if(!a)return `<div class="ahB"><span class="pe">🌾</span><b>Boş bölme</b><small>Çiftçiden hayvan al</small></div>`;
     const t=AH[a.tip],buy=kayit.admin?'∞':(kayit.stok['u_bugday']||0);
-    if(!a.fed)return `<div class="ahB"><div class="ahHv">${HVSVG[a.tip](true)}</div><b>${t.ad}</b><small>Aç · buğday: ${buy}</small><button type="button" class="main" data-i="${i}" data-e="besle">🌾 Besle</button></div>`;
-    if(ahHazir(a))return `<div class="ahB"><div class="ahHv">${HVSVG[a.tip](false)}</div><b>${t.ad}</b><small>🥛 Süt hazır!</small><button type="button" class="main" data-i="${i}" data-e="topla">🥛 Sağ (+${t.xp} XP)</button></div>`;
-    return `<div class="ahB"><div class="ahHv">${HVSVG[a.tip](false)}</div><b>${t.ad}</b><small class="ahZ" data-i="${i}"></small></div>`;
+    if(!a.fed)return `<div class="ahB"><div class="ahHv">${HVSVG[a.tip](true)}</div><b>${t.ad}</b><small>Aç · buğday: ${buy}</small><button type="button" class="main" data-i="${i}" data-e="besle">🌾 Besle</button><button type="button" data-i="${i}" data-e="sat">💰 Sat</button></div>`;
+    if(ahHazir(a))return `<div class="ahB"><div class="ahHv">${HVSVG[a.tip](false)}</div><b>${t.ad}</b><small>🥛 Süt hazır!</small><button type="button" class="main" data-i="${i}" data-e="topla">🥛 Sağ (+${t.xp} XP)</button><button type="button" data-i="${i}" data-e="sat">💰 Sat</button></div>`;
+    return `<div class="ahB"><div class="ahHv">${HVSVG[a.tip](false)}</div><b>${t.ad}</b><small class="ahZ" data-i="${i}"></small><button type="button" data-i="${i}" data-e="sat">💰 Sat</button></div>`;
   }).join('');
   if(bol.dataset.s!==html){bol.dataset.s=html;bol.innerHTML=html}
   bol.querySelectorAll('.ahZ').forEach(e=>{const a=b[+e.dataset.i];if(a)e.textContent='Süt: '+sureYaz(a.fed+AH[a.tip].sure*1000-Date.now())});
@@ -5747,12 +5777,26 @@ function ahDukkanCiz(){
   $('ahSutListe').innerHTML=`<li>🐄 İnek sütü: <b>${s.inek}</b> <small>(${AH.inek.sat} 🪙)</small></li><li>🐑 Koyun sütü: <b>${s.koyun}</b> <small>(${AH.koyun.sat} 🪙)</small></li>`;
   $('ahSatBtn').textContent=top?`🥛 Sütleri sat: +${top} 🪙`:'🥛 Satacak süt yok';$('ahSatBtn').disabled=!top;
 }
+let ahSatIdx=-1;
+function ahSatAc(i){
+  const a=kayit.ahir.b[i];if(!a)return;const t=AH[a.tip],f=Math.floor(t.fiyat/2);ahSatIdx=i;
+  $('ahSatMetin').innerHTML=`“Yarı fiyatına alırım!” dedi çiftçi.<br><b>${t.em} ${t.ad}</b> için <b>${f} 🪙</b> verir (aldığın fiyat: ${t.fiyat} 🪙).<br><small>Satarsan hayvan ahırdan çıkar${ahHazir(a)?' ve sağılmamış süt de gider':''}.</small>`;
+  $('ahSatModal').hidden=false;
+}
 (function(){
+  $('ahSatHayir').onclick=()=>{$('ahSatModal').hidden=true;ahSatIdx=-1};
+  $('ahSatModal').onclick=e=>{if(e.target===$('ahSatModal')){$('ahSatModal').hidden=true;ahSatIdx=-1}};
+  $('ahSatEvet').onclick=()=>{
+    const i=ahSatIdx,a=kayit.ahir.b[i];$('ahSatModal').hidden=true;ahSatIdx=-1;if(!a)return;
+    const t=AH[a.tip],f=Math.floor(t.fiyat/2);kayit.ahir.b[i]=null;mPara(f);sakla();paraYaz();
+    bildirim(`🧑‍🌾 Çiftçi ${t.ad} için ${f} altın verdi.`);ahCiz();
+  };
   $('ahDukkanKapat').onclick=()=>{$('ahDukkan').hidden=true};$('ahDukkan').onclick=e=>{if(e.target===$('ahDukkan'))$('ahDukkan').hidden=true};
   $('ahDukkanBtn').onclick=()=>{$('ahDukkan').hidden=!$('ahDukkan').hidden;ahDukkanCiz()};
   $('ahSatBtn').onclick=()=>{const s=kayit.ahir.sut,top=s.inek*AH.inek.sat+s.koyun*AH.koyun.sat;if(!top)return;s.inek=0;s.koyun=0;mPara(top);sakla();paraYaz();$('ahSoz').textContent=`Güzel süt! Al sana ${top} altın.`;bildirim(`🥛 Çiftçi ${top} altın verdi.`);ahCiz()};
   $('ahBolmeler').addEventListener('click',e=>{
     const b=e.target.closest('button[data-e]');if(!b)return;const i=+b.dataset.i,a=kayit.ahir.b[i];if(!a)return;const t=AH[a.tip];
+    if(b.dataset.e==='sat'){ahSatAc(i);return}
     if(b.dataset.e==='besle'){
       if(a.fed)return;
       if(!kayit.admin){if((kayit.stok['u_bugday']||0)<1){bildirim('🌾 Buğdayın yok. Bahçede buğday yetiştir.');return}kayit.stok['u_bugday']--}
@@ -5951,8 +5995,136 @@ goster(location.hash.slice(1));
   </div>
   <div class="cvNotKatman" id="cvNot" hidden><div class="cvNotKutu"><p>Oyun beta sürümündedir oynanışın değiştirilmesi ya da kaybettiğiniz oyun ilerlemesi ve jetonlar bizim sorumluluğumuzda değildir. Gerçek sürümü bekleyebilir ya da deneyebilirsiniz!</p><button type="button" id="cvOnay">Onayla</button></div></div>
 </div>
+<div id="sdOyun" hidden>
+  <div class="sdEk" id="sdYukle" hidden><h1>Sudoku</h1><div class="cvBar"><i id="sdBarI"></i></div><p id="sdYukYaz">Bölümler hazırlanıyor…</p></div>
+  <div class="sdEk" id="sdMenu" hidden><h1>Sudoku</h1><p id="sdMJ"></p><p class="sdSoz">Kolaydan zora 30 bölüm. Her satırda, her sütunda ve her 3×3 kutuda 1-9 birer kez olmalı.</p><button type="button" class="sdB on" id="sdBaslat">Bölümler</button><button type="button" class="sdB" id="sdCik">Oyundan çık</button></div>
+  <div class="sdEk" id="sdSeviye" hidden><h2>Bölüm seç</h2><p id="sdSJ"></p><div class="sdList" id="sdSL"></div><button type="button" class="sdB" id="sdSGeri">← Menü</button></div>
+  <div class="sdEk" id="sdOyna" hidden>
+    <div class="sdUst"><button type="button" class="sdB k" id="sdOGeri">← Bölümler</button><b id="sdOBas"></b><span id="sdOJ"></span></div>
+    <div class="sdTahta" id="sdTahta"></div>
+    <div class="sdAraclar"><button type="button" class="sdB k" id="sdKalem">✏️ Not: kapalı</button><button type="button" class="sdB k" id="sdSil">⌫ Sil</button></div>
+    <div class="sdPad" id="sdPad"></div>
+    <div class="sdSonuc" id="sdSonuc" hidden><h2 id="sdSB"></h2><p id="sdSM"></p><button type="button" class="sdB on" id="sdSonraki">Sonraki bölüm</button><button type="button" class="sdB" id="sdSListe">Bölümler</button></div>
+  </div>
+</div>
 <script>
-document.getElementById('oyunGrid').addEventListener('click',e=>{const b=e.target.closest('[data-oy]');if(!b)return;if(b.dataset.oy==='canavar'){window.cvAc();return}document.getElementById('oyunNot').textContent='Yakında.'});
+(function(){
+const $s=id=>document.getElementById(id),root=$s('sdOyun'),EKS=['sdYukle','sdMenu','sdSeviye','sdOyna'],N=30;
+const COIN='<svg class="sdCoin" viewBox="0 0 32 32" aria-label="sudoku jetonu"><circle cx="16" cy="16" r="14.5" fill="#ffc21a" stroke="#7a4a05" stroke-width="1.5"/><circle cx="12" cy="10" r="6" fill="#fff2a8" opacity=".55"/><rect x="8" y="8" width="16" height="16" rx="2" fill="none" stroke="#2a4aa8" stroke-width="1.4"/><path d="M13.3 8v16M18.7 8v16M8 13.3h16M8 18.7h16" stroke="#2a4aa8" stroke-width="1"/></svg>';
+const K=()=>{kayit.sdJeton=Number(kayit.sdJeton)||0;kayit.sdSv=Math.max(1,Number(kayit.sdSv)||1);return kayit};
+const verilen=l=>Math.round(46-(l-1)*20/29),odul=l=>l<=5?5:10;
+function zorAd(l){return l<=6?'Kolay':l<=14?'Orta':l<=22?'Zor':'Uzman'}
+/* üretici */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function tam(r){
+  const rows=[],cols=[];
+  shuf([0,1,2],r).forEach(g=>shuf([0,1,2],r).forEach(x=>rows.push(g*3+x)));
+  shuf([0,1,2],r).forEach(g=>shuf([0,1,2],r).forEach(x=>cols.push(g*3+x)));
+  const nums=shuf([1,2,3,4,5,6,7,8,9],r),g=[];
+  for(let i=0;i<9;i++)for(let j=0;j<9;j++)g.push(nums[(3*(rows[i]%3)+Math.floor(rows[i]/3)+cols[j])%9]);
+  return g;
+}
+function say(g,lim){
+  const R=Array(9).fill(0),C=Array(9).fill(0),B=Array(9).fill(0),a=g.slice();
+  for(let i=0;i<81;i++)if(a[i]){const m=1<<(a[i]-1),r=(i/9)|0,c=i%9;R[r]|=m;C[c]|=m;B[(r/3|0)*3+(c/3|0)]|=m}
+  let n=0;
+  (function bt(){
+    if(n>=lim)return;
+    let bi=-1,bm=0,bc=10;
+    for(let i=0;i<81;i++)if(!a[i]){const r=(i/9)|0,c=i%9,m=~(R[r]|C[c]|B[(r/3|0)*3+(c/3|0)])&511;let k=0,x=m;while(x){k++;x&=x-1}if(k<bc){bc=k;bi=i;bm=m;if(k<=1)break}}
+    if(bi<0){n++;return}
+    if(!bc)return;
+    const r=(bi/9)|0,c=bi%9,b=(r/3|0)*3+(c/3|0);
+    for(let d=0;d<9;d++){const m=1<<d;if(bm&m){a[bi]=d+1;R[r]|=m;C[c]|=m;B[b]|=m;bt();R[r]&=~m;C[c]&=~m;B[b]&=~m;a[bi]=0;if(n>=lim)return}}
+  })();
+  return n;
+}
+function uret(l){
+  const r=rng(l*7919+1234),sol=tam(r),p=sol.slice(),hedef=verilen(l);let giv=81;
+  for(const i of shuf([...Array(81).keys()],r)){if(giv<=hedef)break;const t=p[i];p[i]=0;if(say(p,2)===1)giv--;else p[i]=t}
+  return{sol,p};
+}
+window.sdUret=uret;window.sdSay=say;
+/* ekranlar */
+const ekr=a=>{EKS.forEach(x=>$s(x).hidden=x!==a);const j=K().sdJeton;$s('sdMJ').innerHTML='Sudoku jetonu: '+COIN+' '+j;$s('sdSJ').innerHTML='Jeton: '+COIN+' '+j;if(a==='sdSeviye')seviyeler()};
+let yt=0,S=null,onbellek={};
+window.sdAc=function(){
+  K();root.hidden=false;document.body.style.overflow='hidden';S=null;
+  ekr('sdYukle');$s('sdYukYaz').textContent='Bölümler hazırlanıyor…';let p=0;const b=$s('sdBarI');b.style.width='0';clearInterval(yt);
+  yt=setInterval(()=>{p+=4;b.style.width=p+'%';if(p>=100){clearInterval(yt);ekr('sdMenu')}},60);
+};
+function kapat(){clearInterval(yt);S=null;root.hidden=true;document.body.style.overflow=''}
+$s('sdCik').onclick=kapat;$s('sdBaslat').onclick=()=>ekr('sdSeviye');$s('sdSGeri').onclick=()=>ekr('sdMenu');
+$s('sdOGeri').onclick=()=>{S=null;ekr('sdSeviye')};$s('sdSListe').onclick=()=>{S=null;ekr('sdSeviye')};
+function seviyeler(){
+  const k=K();
+  $s('sdSL').innerHTML=Array.from({length:N},(_,i)=>{const l=i+1,kilit=l>k.sdSv,bit=l<k.sdSv;
+    return `<button type="button" data-l="${l}" class="${l===k.sdSv?'su':''}" ${kilit?'disabled':''}>${kilit?'🔒':bit?'✓':l}<small>${kilit?l:bit?l:zorAd(l)}</small></button>`}).join('');
+}
+$s('sdSL').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!b.disabled)basla(+b.dataset.l)};
+/* oyun */
+function basla(l){
+  ekr('sdYukle');$s('sdYukYaz').textContent=`Bölüm ${l} hazırlanıyor…`;$s('sdBarI').style.width='60%';
+  setTimeout(()=>{
+    const u=onbellek[l]||(onbellek[l]=uret(l)),k=K(),v=u.p.slice();
+    const sk=k.sdIlerle;
+    if(sk&&sk.lv===l&&typeof sk.v==='string'&&sk.v.length===81)for(let i=0;i<81;i++)if(!u.p[i]){const d=+sk.v[i];if(d>=1&&d<=9)v[i]=d}
+    S={lv:l,sol:u.sol,p:u.p,v,not:Array(81).fill(0),sec:-1,kalem:false,bit:false};
+    $s('sdSonuc').hidden=true;$s('sdOBas').textContent=`Bölüm ${l} · ${zorAd(l)}`;$s('sdOJ').textContent=`İpucu sayı: ${u.p.filter(Boolean).length}`;
+    kur();ciz();ekr('sdOyna');
+  },60);
+}
+function kur(){
+  $s('sdKalem').textContent='✏️ Not: kapalı';
+  $s('sdTahta').innerHTML=Array.from({length:81},(_,i)=>`<button type="button" class="sdH${i%9%3===2&&i%9!==8?' sc':''}${((i/9)|0)%3===2&&i<72?' sr':''}" data-i="${i}" aria-label="Kutu ${(i/9|0)+1}. satır ${i%9+1}. sütun"></button>`).join('');
+  $s('sdPad').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join('');
+}
+function cakisma(i){
+  const v=S.v[i];if(!v)return false;const r=(i/9)|0,c=i%9;
+  for(let j=0;j<81;j++){if(j===i||S.v[j]!==v)continue;const r2=(j/9)|0,c2=j%9;if(r2===r||c2===c||((r2/3|0)===(r/3|0)&&(c2/3|0)===(c/3|0)))return true}
+  return false;
+}
+function ciz(){
+  const H=$s('sdTahta').children,sc=S.sec,sr=sc>=0?(sc/9)|0:-1,scc=sc%9,sv=sc>=0?S.v[sc]:0,cnt=Array(10).fill(0);
+  for(let i=0;i<81;i++){
+    const b=H[i],v=S.v[i],r=(i/9)|0,c=i%9;if(v)cnt[v]++;
+    const il=sc>=0&&(r===sr||c===scc||((r/3|0)===(sr/3|0)&&(c/3|0)===(scc/3|0)));
+    b.className=b.className.split(' ').filter(x=>x==='sdH'||x==='sc'||x==='sr').join(' ')+(S.p[i]?' ver':'')+(i===sc?' sec':il?' ilgili':'')+(sv&&v===sv&&i!==sc?' ayni':'')+(v&&!S.p[i]&&cakisma(i)?' hata':'');
+    b.innerHTML=v?v:S.not[i]?`<span class="sdN">${[1,2,3,4,5,6,7,8,9].map(d=>`<i>${S.not[i]&(1<<(d-1))?d:''}</i>`).join('')}</span>`:'';
+  }
+  document.querySelectorAll('#sdPad button').forEach(b=>b.disabled=cnt[+b.dataset.d]>=9);
+}
+function kaydet(){const k=K();k.sdIlerle={lv:S.lv,v:S.v.map((x,i)=>S.p[i]?0:x).join('')};sakla()}
+$s('sdTahta').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||!S||S.bit)return;S.sec=+b.dataset.i;ciz()};
+function gir(d){
+  if(!S||S.bit||S.sec<0||S.p[S.sec])return;const i=S.sec;
+  if(S.kalem){if(S.v[i])return;S.not[i]^=1<<(d-1)}
+  else{
+    S.v[i]=S.v[i]===d?0:d;S.not[i]=0;
+    if(S.v[i]){const r=(i/9)|0,c=i%9;for(let j=0;j<81;j++){const r2=(j/9)|0,c2=j%9;if(r2===r||c2===c||((r2/3|0)===(r/3|0)&&(c2/3|0)===(c/3|0)))S.not[j]&=~(1<<(d-1))}}
+  }
+  ciz();kaydet();
+  if(!S.kalem&&S.v.every(Boolean)&&S.v.every((x,i)=>x===S.sol[i]))bitti();
+}
+$s('sdPad').onclick=e=>{const b=e.target.closest('[data-d]');if(b&&!b.disabled)gir(+b.dataset.d)};
+$s('sdSil').onclick=()=>{if(!S||S.bit||S.sec<0||S.p[S.sec])return;S.v[S.sec]=0;S.not[S.sec]=0;ciz();kaydet()};
+$s('sdKalem').onclick=()=>{if(!S)return;S.kalem=!S.kalem;$s('sdKalem').textContent='✏️ Not: '+(S.kalem?'açık':'kapalı')};
+addEventListener('keydown',e=>{if(root.hidden||!S||$s('sdOyna').hidden)return;if(e.key>='1'&&e.key<='9')gir(+e.key);else if(e.key==='Backspace'||e.key==='Delete')$s('sdSil').onclick()});
+function bitti(){
+  S.bit=true;const k=K(),l=S.lv;let m;
+  if(l===k.sdSv){const o=odul(l);k.sdJeton+=o;k.sdSv=l+1;m=`+${o} sudoku jetonu kazandın!`}
+  else m='Bu bölümü daha önce bitirmiştin; jeton sadece ilk bitirişte verilir.';
+  k.sdIlerle=null;sakla();
+  $s('sdSB').textContent=`🎉 Bölüm ${l} tamam!`;
+  $s('sdSM').innerHTML=m+(l>=N?'<br>Tüm bölümleri bitirdin, tebrikler!':`<br>Sıradaki: Bölüm ${l+1} (${zorAd(l+1)})`);
+  $s('sdSonraki').hidden=l>=N;$s('sdSonraki').onclick=()=>basla(l+1);
+  $s('sdSonuc').hidden=false;
+}
+})();
+</script>
+<script>
+document.getElementById('oyunGrid').addEventListener('click',e=>{const b=e.target.closest('[data-oy]');if(!b)return;if(b.dataset.oy==='canavar'){window.cvAc();return}if(b.dataset.oy==='sudoku'){window.sdAc();return}document.getElementById('oyunNot').textContent='Yakında.'});
 document.getElementById('paraKazanBtn').addEventListener('click',()=>{document.getElementById('oyunNot').textContent=''});
 </script>
 <script>
