@@ -679,7 +679,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
   <button type="button" id="admBtn" class="adm" aria-label="Yönetici girişi, tehlikeli alan">☢</button>
   <button type="button" id="kapiBtn" class="kapiBtn" aria-label="Kapı deliği"><span></span></button>
   <button type="button" id="arkCik" class="arkCik">🚪 Arkadaş modundan çık</button>
-  <p class="imza">Sitemin tüm hakları <span class="ya">Deniz'in cebinde</span><span class="so">cebimde</span> saklıdır~<br>0.7 Sürüm - 2026</p>
+  <p class="imza">Sitemin tüm hakları <span class="ya">Deniz'in cebinde</span><span class="so">cebimde</span> saklıdır~<br>0.8 Sürüm - 2026</p>
 </div>
 
 <div class="ekran" id="grupDM" hidden>
@@ -1378,6 +1378,7 @@ async function bulutYaz(ka){
   bulutBekle=false;
   if(!oturum||!bulutOk)return;
   if(!await tazele())return;
+  if(!ka&&kazancBekle.size)await Promise.allSettled([...kazancBekle]);
   const t=new Date().toISOString();
   const g={para:kayit.para,elmas:kayit.elmas,xp:kayit.xp};
     try{
@@ -1670,7 +1671,7 @@ function goster(ad){try{hvDur()}catch(e){}try{if(sohbetUst)sohbetKapat()}catch(e
   if(ad==='balik')hazirla();
   if(ad==='skin')skinCiz();if(ad==='profTema')ptCiz();
   if(ad==='sans')sansAc();
-  else if(tur==='sec'){kayit.para+=bahis;sakla();sansDurum('bahis');sahneSifirla()}
+  else if(tur==='sec'){paraKazan(bahis,'sans');sakla();sansDurum('bahis');sahneSifirla()}
   if(ad==='posta')postaCiz();
   if(ad==='arkadaslar')arkAc();
   if(ad==='arkProfil')arkProfCiz();
@@ -1717,7 +1718,7 @@ function oyun(panel,hazirla,sonSoz){
       const b=document.createElement('button');b.type='button';b.textContent=m;
       b.onclick=()=>{
         const bildi=m===q.cevap;bildi?d++:y++;
-        if(bildi){kayit.para+=5;sakla()}
+        if(bildi){paraKazan(5,'bilgi');sakla()}
         kutu.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===q.cevap)x.className='dogru'});
         if(!bildi)b.className='yanlis';
         if(!panel.parentElement.hidden)document.body.className=bildi?'dogru':'yanlis';
@@ -2152,7 +2153,7 @@ function odulGuncelle(){
 $('hediye').onclick=()=>{
   if(kayit.admin)return;
   if(kayit.odul!==0&&Date.now()-kayit.odul<DAY)return;
-  kayit.odul=Date.now();kayit.para+=100;sakla();paraYaz();odulGuncelle();xpEkle(5,'🎁 Günlük hediye');
+  kayit.odul=Date.now();paraKazan(100,'gunluk');sakla();paraYaz();odulGuncelle();xpEkle(5,'🎁 Günlük hediye');
 };
 setInterval(odulGuncelle,1000);
 
@@ -2166,7 +2167,7 @@ function marketCiz(){
       kayit.para-=u.tohum;kayit.stok['s_'+u.id]=stok('s_'+u.id)+1;sakla();$('marketNot').textContent=`${u.ad} tohumu torbana girdi.`;marketCiz()};return b}));
   $('satRaf').replaceChildren(...urunler.map(u=>{const b=document.createElement('button');b.type='button';const n=stok('u_'+u.id);b.disabled=!n;
     b.innerHTML=`<span class="pe">${u.em}</span><b>${u.ad} sat</b><small>${u.sat} 🪙 · elinde ${n}</small>`;
-    b.onclick=()=>{kayit.stok['u_'+u.id]=n-1;kayit.para+=u.sat;sakla();$('marketNot').textContent=`Büyücü ${u.ad.toLowerCase()} için ${u.sat} altın saydı.`;marketCiz()};return b}));
+    b.onclick=()=>{kayit.stok['u_'+u.id]=n-1;paraKazan(u.sat,'pazar');sakla();$('marketNot').textContent=`Büyücü ${u.ad.toLowerCase()} için ${u.sat} altın saydı.`;marketCiz()};return b}));
   $('yemRaf').replaceChildren(...yemler.map(y=>{const b=document.createElement('button');b.type='button';
     const yl=YEM_LV[y.id],ok=lvOk(yl);b.className=ok?'':'kilitli';
     b.innerHTML=`<span class="pe">${y.em}</span><b>${y.ad}</b><small>${ok?`${y.fiyat} 🪙 · elinde ${stok('y_'+y.id)}`:`🔒 Seviye ${yl}`}</small>`;
@@ -2555,7 +2556,6 @@ $('hvAdKaydet').onclick=()=>{
 $('xpTus').onclick=()=>{const k=$('xpKaynak'),ac=k.hidden;k.hidden=!ac;$('xpTus').textContent=ac?'Gizle':'Göster';$('xpTus').setAttribute('aria-expanded',String(ac))};
 
 /* admin, posta, güvenlik */
-const ADMIN_HASH='09fe8b80094bc65e10b1c55ff6b35a516f003c43feb0b346bd7089fca63d0913';
 let ses=null,sesKapali=false;
 function sirenBaslat(){
   try{
@@ -2568,14 +2568,18 @@ function sirenBaslat(){
 function sirenDurdur(){if(!ses)return;clearInterval(ses.iv);try{ses.o.stop();ses.c.close()}catch(e){}ses=null}
 $('sesBtn').onclick=()=>{sesKapali=!sesKapali;if(ses)ses.g.gain.value=sesKapali?0:.04;$('sesBtn').textContent=sesKapali?'🔊 Sesi aç':'🔇 Sesi kapat'};
 $('admBtn').onclick=()=>{$('sifre').value='';$('guvenNot').textContent='';git('guvenlik');sirenBaslat()};
+async function sunucuSifre(alan,v){
+  const r=await sb('/rest/v1/rpc/sifre_dene',{m:'POST',b:{p_alan:alan,p_sifre:String(v),p_norm:String(v).trim().toLowerCase()}});
+  return typeof r==='string'?r:'';
+}
 async function sifreSina(){
-  let hex='';
-  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('sifre').value));hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}
-  if(hex===ADMIN_HASH){
+  let tur='',hata='';
+  try{tur=await sunucuSifre('admin',$('sifre').value)}catch(e){hata=/cok fazla/.test(e.message||'')?'Çok fazla deneme. Biraz bekle.':'Sunucuya ulaşılamadı.'}
+  if(tur==='admin'){
     if(!kayit.admin){kayit.adminOnce=kayit.para;kayit.para=999999999;kayit.admin=true;sakla()}
     $('sifre').value='';git('ana');
   }else{
-    $('guvenNot').textContent='⚠ UYARI: Burası sizin yeriniz değil. Lütfen bu alandan ayrılın.';
+    $('guvenNot').textContent=hata?'⚠ '+hata:'⚠ UYARI: Burası sizin yeriniz değil. Lütfen bu alandan ayrılın.';
     $('sifre').value='';const k=$('guvenKutu');k.classList.remove('titre');void k.offsetWidth;k.classList.add('titre');
   }
 }
@@ -2730,7 +2734,7 @@ function evTikla(e){
   }else{
     const kalan=s.t+DAY-Date.now();
     if(kalan>0&&!kayit.admin)return;
-    if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+e.kira;else kayit.para+=e.kira;
+    if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+e.kira;else paraKazan(e.kira,'kira');
     s.t=Date.now();
     not.textContent=`${tl(e.kira)} 🪙 kira toplandı. ${e.em} teşekkür ediyor.`;xpEkle(e.id==='ev3'?15:e.id==='ev2'?10:5,'🏡 '+e.ad+' kirası');
   }
@@ -2820,7 +2824,7 @@ function seviyeOdulVer(){
   let a=0,e=0;
   for(let l=son+1;l<=cur;l++){const o=SV[l].o||{};a+=o.a||0;e+=o.e||0}
   kayit.odulSv=cur;
-  if(a){if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+a;else kayit.para+=a}
+  if(a){if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+a;else paraKazan(a,'seviye')}
   kayit.elmas=(kayit.elmas||0)+e;
   bildirim(`⭐ Seviye ${cur}! Ödül: ${odulYaz({a,e})}`);
   paraYaz();
@@ -2832,9 +2836,22 @@ function xpEfekt(n,neden){
   document.body.appendChild(e);setTimeout(()=>e.remove(),1900);
   ['anaSeviye','profilSeviye'].forEach(id=>{const b=document.getElementById(id);if(b){b.classList.remove('xpParla');void b.offsetWidth;b.classList.add('xpParla')}});
 }
+const kazancBekle=new Set();
+function kazancGonder(rpc,govde,n,duzelt){
+  if(!oturum||!bulutOk)return;
+  const p=bulutCagri('/rest/v1/rpc/'+rpc,{m:'POST',b:govde}).then(v=>{const ok=Number(v);if(Number.isFinite(ok)&&ok<n)duzelt(n-ok)}).catch(()=>{}).finally(()=>kazancBekle.delete(p));
+  kazancBekle.add(p);
+}
+function paraKazan(n,tur){
+  n=Math.round(Number(n)||0);if(n<=0)return 0;
+  kayit.para=(kayit.para||0)+n;
+  kazancGonder('altin_kazan',{p_tur:tur,p_miktar:n},n,f=>{kayit.para=Math.max(0,kayit.para-f);paraYaz()});
+  return n;
+}
 function xpEkle(n,neden){
   if(!(n>0))return;if(bufAktif('xp'))n*=2;
-  kayit.xp=(kayit.xp||0)+n;xpEfekt(n,neden);seviyeOdulVer();sakla();seviyeCiz();
+  kayit.xp=(kayit.xp||0)+n;
+  {const r=Math.round(n);kazancGonder('xp_kazan',{p_miktar:r},r,f=>{kayit.xp=Math.max(0,kayit.xp-f);seviyeCiz()})}xpEfekt(n,neden);seviyeOdulVer();sakla();seviyeCiz();
 }
 function seviyeCiz(){
   const s=seviyeBilgi(),yuzde=s.g?Math.round(s.k/s.g*100):100;
@@ -2849,7 +2866,6 @@ function seviyeCiz(){
   if(gm){const tx='👕 Kıyafet'+(acik('giyim')?'':' 🔒');if(gm.textContent!==tx)gm.textContent=tx}
 }
 /* ---- mod: sıradan / arkadaş ---- */
-const ARK_HASH='b5126d6e5942af0f164bc37b667e63ea221456484157a1def0eff8b8b749cda2';
 function modUygula(){
   document.documentElement.classList.toggle('arkadas',!!kayit.arkadas);
   document.title=kayit.arkadas?'Arkadaşlık oyun sitesi':'Ana Menü';
@@ -2866,19 +2882,21 @@ function kapiBas(){
 }
 async function kapiDene(){
   if(kapiMesgul)return;
-  let hex='',hex2='';
-  try{const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');const v=$('kapiSifre').value;hex=await sha(v);hex2=await sha(v.trim().toLowerCase())}catch(e){}
-  if(hex===ARK_HASH){
+  let tur='';
+  kapiMesgul=true;
+  try{tur=await sunucuSifre('kapi',$('kapiSifre').value)}catch(e){tur=/cok fazla/.test(e.message||'')?'kilit':'hata'}
+  if(tur==='ark'){
     kapiMesgul=true;$('kapiSifre').disabled=true;$('kapiGonder').disabled=true;
     kapiSoyle('“Doğru şifre! Bekle, açıyorum...”');kapiAc=performance.now();
     kapiZ.push(setTimeout(()=>kapiSoyle('“Gir bakalım, seni bekliyorduk!”'),900));
     kapiZ.push(setTimeout(()=>{kayit.arkadas=true;sakla();modUygula();git('ana')},2300));
-  }else if(hex2===BALO_HASH){
+  }else if(tur==='balo'){
     kapiMesgul=true;$('kapiSifre').disabled=true;$('kapiGonder').disabled=true;
     kapiSoyle('“Bu şifreyi bekliyordum... Bu gece kapı başka bir yere açılıyor.”');kapiAc=performance.now();
     kapiZ.push(setTimeout(baloBaslat,1700));
   }else{
-    kapiSoyle('“Hayır, bu değil. Bu kapıyı açamam.”');kapiKiz=performance.now()+1600;
+    kapiMesgul=false;
+    kapiSoyle(tur==='kilit'?'“Çok denedin. Biraz bekle, sonra tekrar dene.”':tur==='hata'?'“Şu an kapıyı kontrol edemiyorum. İnternetine bak.”':'“Hayır, bu değil. Bu kapıyı açamam.”');kapiKiz=performance.now()+1600;
     const k=$('kapiKatman');k.classList.remove('titre');void k.offsetWidth;k.classList.add('titre');
     $('kapiSifre').value='';
   }
@@ -2886,7 +2904,6 @@ async function kapiDene(){
 $('kapiGonder').onclick=kapiDene;
 $('kapiSifre').addEventListener('keydown',e=>{if(e.key==='Enter')kapiDene()});
 /* ===== Gizli kapı şifresi: bal daveti sahnesi ===== */
-const BALO_HASH='5927ad411fd4d02372c6e1f3bd5dba5e9046633712092d86975093b6a0c41b53';
 let baloK=null;
 function baloSvg(){
   const S=.62,FY=395,Y=FY-S*262,GD={ust:'ceket',alt:'kumas',ayak:'gbot'},GM={elbise:'gelinlik',duvak:'duvak'};
@@ -3262,7 +3279,7 @@ function panayirKur(){
     if(pnSec==='dolap'&&acik('dolap')){
       if(!kayit.admin){if(kayit.para<20){n.textContent='Bilet 20 🪙. Biraz daha biriktir.';return}kayit.para-=20}
       const q=Math.random(),odul=q<.45?0:q<.70?10:q<.85?20:q<.95?25:100;
-      if(odul){if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+odul;else kayit.para+=odul}
+      if(odul){if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+odul;else paraKazan(odul,'etkinlik')}
       dolapSon=performance.now()+3500;
       n.textContent=odul?`🎡 Tepede bir kese altın buldun: +${odul} 🪙`:'🎡 Manzara güzeldi ama bu sefer altın çıkmadı.';
       sakla();paraYaz();if(odul===100)xpEkle(3,'🎡 Dönme dolap');
@@ -3350,8 +3367,23 @@ function postaAdminKur(){
   <label>Ne kadar süre görünsün?<select id="svSure"><option value="1">1 saat</option><option value="6">6 saat</option><option value="12" selected>12 saat</option><option value="24">24 saat</option><option value="72">3 gün</option><option value="168">7 gün</option><option value="ozel">Özel…</option></select></label>
   <label id="svOzelEtiket" hidden>Özel süre (saat)<input id="svOzel" type="number" min="0.1" step="0.1" value="2"></label>
   <div class="svOdul"><label>🪙 Altın<input id="svAltin" type="number" min="0" value="0"></label><label>💎 Elmas<input id="svElmas" type="number" min="0" value="0"></label><label>XP<input id="svXp" type="number" min="0" value="0"></label></div>
-  <button type="button" class="main" id="svGonder">Gönder</button><p class="soft" id="svNot" aria-live="polite"></p></details>`;
+  <p class="soft">🛡️ Silme: onay istemez, direkt silinir, oyuncuya sadece haber gider.</p>
+  <div class="svOdul"><label>🪙 Altın sil<input id="svAltinSil" type="number" min="0" value="0"></label><label>💎 Elmas sil<input id="svElmasSil" type="number" min="0" value="0"></label><label>XP sil<input id="svXpSil" type="number" min="0" value="0"></label></div>
+  <button type="button" class="main" id="svGonder">Gönder</button><p class="soft" id="svNot" aria-live="polite"></p>
+  <hr><b>🔑 Şifre değiştir</b>
+  <label>Hangisi<select id="sfTur"><option value="admin">Admin paneli</option><option value="ark">Arkadaş kapısı</option><option value="balo">Bal kapısı</option></select></label>
+  <label>Yeni şifre (en az 6 karakter)<input id="sfYeni" type="text" autocomplete="off" maxlength="200"></label>
+  <button type="button" class="main" id="sfDegistir">Şifreyi değiştir</button><p class="soft" id="sfNot" aria-live="polite"></p></details>`;
   $('svHedef').onchange=()=>{$('svIdEtiket').hidden=$('svHedef').value!=='id'};
+  $('sfDegistir').onclick=async()=>{
+    const nt=$('sfNot'),yeni=$('sfYeni').value,tur=$('sfTur').value;
+    if(yeni.trim().length<6){nt.textContent='Şifre en az 6 karakter olmalı.';return}
+    if(!confirm('“'+$('sfTur').selectedOptions[0].textContent+'” şifresi değişecek, eskisi çalışmayacak. Onaylıyor musun?'))return;
+    $('sfDegistir').disabled=true;nt.textContent='Değiştiriliyor…';
+    try{await bulutCagri('/rest/v1/rpc/sifre_degistir',{m:'POST',b:{p_tur:tur,p_yeni:yeni,p_norm:yeni.trim().toLowerCase()}});nt.textContent='✅ Şifre değişti.';$('sfYeni').value=''}
+    catch(e){nt.textContent='⚠ '+(e.message||'Değiştirilemedi')}
+    $('sfDegistir').disabled=false;
+  };
   $('svSure').onchange=()=>{$('svOzelEtiket').hidden=$('svSure').value!=='ozel'};
   $('svGonder').onclick=async()=>{
     const nt=$('svNot'),tek=$('svHedef').value==='id',id=parseInt($('svId').value,10),metin=$('svMetin').value.trim();
@@ -3360,11 +3392,13 @@ function postaAdminKur(){
     if(tek&&!(id>0)){nt.textContent='Geçerli bir ID yaz.';return}
     if(!metin){nt.textContent='Mesaj boş olamaz.';return}
     if(!(saat>0)){nt.textContent='Geçerli bir süre yaz.';return}
+    const sil={a:n('svAltinSil'),e:n('svElmasSil'),x:n('svXpSil')};
+    if((sil.a||sil.e||sil.x)&&!confirm((tek?'ID '+id:'TÜM oyuncular')+' hesabından silinecek: '+sil.a+' altın, '+sil.e+' elmas, '+sil.x+' XP. Onaylıyor musun?'))return;
     $('svGonder').disabled=true;nt.textContent='Gönderiliyor…';
     try{
-      await bulutCagri('/rest/v1/rpc/duyuru_gonder',{m:'POST',b:{p_hedef:tek?id:null,p_baslik:$('svBaslik').value.trim(),p_metin:metin,p_saat:saat,p_altin:n('svAltin'),p_elmas:n('svElmas'),p_xp:n('svXp')}});
+      await bulutCagri('/rest/v1/rpc/duyuru_gonder',{m:'POST',b:{p_hedef:tek?id:null,p_baslik:$('svBaslik').value.trim(),p_metin:metin,p_saat:saat,p_altin:n('svAltin'),p_elmas:n('svElmas'),p_xp:n('svXp'),p_altin_sil:sil.a,p_elmas_sil:sil.e,p_xp_sil:sil.x}});
       nt.textContent='✅ Gönderildi'+(tek?' (ID '+id+')':' (herkese)')+'. '+(saat>=1?saat+' saat':Math.round(saat*60)+' dk')+' sonra kendiliğinden silinir.';
-      $('svMetin').value='';$('svBaslik').value='';await svDuyuruCek();postaCiz(1);
+      $('svMetin').value='';$('svBaslik').value='';$('svAltinSil').value=0;$('svElmasSil').value=0;$('svXpSil').value=0;await svDuyuruCek();postaCiz(1);
     }catch(e){nt.textContent='⚠ '+(e.message||'Gönderilemedi')+(/function|schema|404/i.test(e.message||'')?' (SQL dosyası Supabase\'de çalıştırıldı mı?)':'')}
     $('svGonder').disabled=false;
   };
@@ -3385,7 +3419,7 @@ function svMektup(d){
         const x=Array.isArray(r)?r[0]:r;
         if(x){
           const g=Number(x.a_altin)||0,e=Number(x.a_elmas)||0,xp=Number(x.a_xp)||0;
-          if(g){if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+g;else kayit.para+=g}
+          if(g){if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+g;else paraKazan(g,'etkinlik')}
           if(e&&!kayit.admin)kayit.elmas=(kayit.elmas||0)+e;
           if(xp){kayit.xp=(kayit.xp||0)+xp;seviyeOdulVer();seviyeCiz()}
           sakla();paraYaz();bildirim('🎁 Ödül alındı: '+odul);
@@ -3418,7 +3452,7 @@ function postaCiz(yenile){
       al.onclick=()=>{
         kayit.alinan=kayit.alinan||{};if(kayit.alinan[d.id])return;
         kayit.alinan[d.id]=1;
-        if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+d.odul;else kayit.para+=d.odul;
+        if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+d.odul;else paraKazan(d.odul,'etkinlik');
         sakla();paraYaz();anaGuncelle();postaCiz();
       };
       a.append(al);
@@ -3452,7 +3486,7 @@ function sahneSifirla(){
   $('agiz').setAttribute('d','M238 106q12 12 24 0');
 }
 function sansAc(){
-  if(tur==='sec'){kayit.para+=bahis;sakla()}
+  if(tur==='sec'){paraKazan(bahis,'sans');sakla()}
   sahneSifirla();sansDurum('bahis');paraYaz();
   $('sansNot').textContent='Yeşil top bahsini ikiye katlar. Kırmızı top bahsini alır.';
 }
@@ -3474,7 +3508,7 @@ function kolSec(taraf){
   $('sahne').classList.add(taraf==='sol'?'ac-sol':'ac-sag');
   $('sansNot').textContent='Palyaço kolunu uzatıyor...';
   setTimeout(()=>{
-    if(yesil){kayit.para+=bahis*2;{const bx=bahis>300?6:bahis>50?3:0;if(bx)xpEkle(bx,'🟢 Yeşil top, büyük bahis')}$('agiz').setAttribute('d','M238 112q12-10 24 0');$('sansNot').textContent=`🟢 Yeşil top! Bahsin ikiye katlandı: +${bahis*2} 🪙 geri geldi.`}
+    if(yesil){paraKazan(bahis*2,'sans');{const bx=bahis>300?6:bahis>50?3:0;if(bx)xpEkle(bx,'🟢 Yeşil top, büyük bahis')}$('agiz').setAttribute('d','M238 112q12-10 24 0');$('sansNot').textContent=`🟢 Yeşil top! Bahsin ikiye katlandı: +${bahis*2} 🪙 geri geldi.`}
     else{$('agiz').setAttribute('d','M236 104q14 16 28 0');$('sansNot').textContent=`🔴 Kırmızı top. İflas! ${bahis} 🪙 gitti.`}
     sakla();paraYaz();sansDurum('sonuc');
   },900);
@@ -3543,7 +3577,7 @@ function bas(){
 }
 function yakaladi(){
   const n=av.n,ad=rastgele(n.balik);durdur();yuz('mutlu');
-  kayit.para+=n.deger;kayit.balik[ad]=(kayit.balik[ad]||0)+1;sakla();xpEkle([2,3,4,4,6][nadirlik.indexOf(n)]||2,'🎣 '+n.ad+' balık');
+  paraKazan(n.deger,'balik');kayit.balik[ad]=(kayit.balik[ad]||0)+1;sakla();xpEkle([2,3,4,4,6][nadirlik.indexOf(n)]||2,'🎣 '+n.ad+' balık');
   $('balikYazi').textContent='Yakaladın!';
   $('av').innerHTML=`${balikSvg(n.renk)}<h3 style="color:${n.renk}">${ad}</h3><p>${n.ad} · +${n.deger} 🪙</p>`;
 }
@@ -5475,7 +5509,7 @@ function mDur(l){
   return s;
 }
 const mLvAcik=l=>l===1?lvOk(MADEN[1].lv):(lvOk(MADEN[2].lv)&&(kayit.admin||!!kayit.maden.bitti[1]));
-function mPara(n){if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+n;else kayit.para+=n}
+function mPara(n){if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+n;else paraKazan(n,'maden')}
 function madenAc(){
   const m=kayit.maden;
   if(!mLvAcik(m.sec))m.sec=1;
