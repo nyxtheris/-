@@ -1,3 +1,4 @@
+/* sürüm 2 */
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('push',e=>{
@@ -5,7 +6,9 @@ self.addEventListener('push',e=>{
   e.waitUntil((async()=>{
     const cl=await self.clients.matchAll({type:'window',includeUncontrolled:true});
     if(cl.some(c=>c.visibilityState==='visible'&&c.focused))return; /* site açık ve ön plandaysa rahatsız etme */
-    await self.registration.showNotification(d.baslik||'Bildirim',{body:d.metin||'',tag:d.etiket||undefined,renotify:!!d.etiket,data:{u:self.registration.scope}});
+    const o={body:d.metin||'',icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200],silent:false,data:{u:self.registration.scope}};
+    if(d.etiket){o.tag=d.etiket;o.renotify=true}
+    await self.registration.showNotification(d.baslik||'Bildirim',o);
   })());
 });
 self.addEventListener('notificationclick',e=>{
