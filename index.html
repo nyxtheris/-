@@ -383,7 +383,12 @@ input{font:700 1.1rem var(--body);padding:12px;border-radius:12px;border:2px sol
 .raf small,.plot small,.skinSahne small{color:var(--soft)}
 #tohumSec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #tohumSec button[aria-pressed="true"]{outline:3px solid var(--gold)}
-#cifKap{position:relative;height:min(68vh,580px);border-radius:22px;overflow:hidden;border:3px solid #3d5a2f;background:#5f9a3a;touch-action:none;user-select:none;-webkit-user-select:none}
+#bahce.ekran:not([hidden]){position:fixed;inset:0;z-index:60;display:block;padding:0;margin:0;background:#2c4423;overflow:hidden}
+#bahce.dondur #cifKap{inset:auto;top:0;left:0;width:100vh;height:100vw;width:100dvh;height:100dvw;transform-origin:top left;transform:translateX(100vw) rotate(90deg);transform:translateX(100dvw) rotate(90deg)}
+.cifUst{position:absolute;left:8px;top:8px;display:flex;gap:8px;align-items:center}.cifUst .paraYazi{background:#000a;color:#fff;padding:8px 12px;border-radius:14px;font-weight:700}
+#bahce #tohumSec{position:absolute;left:190px;right:8px;top:8px;display:flex;gap:6px;overflow-x:auto}#bahce #tohumSec button{flex:0 0 auto;padding:6px 10px;min-width:64px;background:#000a;color:#fff}
+#bahce #bahceNot{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 76px);margin:0;background:#000b;color:#ffd24a;padding:6px 12px;border-radius:12px}#bahce #bahceNot:empty{display:none}
+#cifKap{position:absolute;inset:0;border-radius:0;overflow:hidden;border:0;background:#5f9a3a;touch-action:none;user-select:none;-webkit-user-select:none}
 #cifSvg{width:100%;height:100%;display:block;cursor:grab}#cifSvg:active{cursor:grabbing}
 .cifBtn{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
 .cifBtn button{width:44px;height:44px;padding:0;border-radius:50%;font-size:1.2rem;background:#2c4423;color:#fff;border:2px solid #fff6}
@@ -1141,14 +1146,12 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 </div>
 
 <div class="ekran" id="bahce" hidden>
-  <button type="button" class="geri" data-git="ana">← Ana menü</button>
-  <h2>Çiftliğim</h2>
-  <p class="paraYazi big2"></p>
-  <div class="panel"><h3>Ekilecek tohum</h3><div id="tohumSec"></div><p class="soft">Tohumu tarlanın köşesindeki çiftçiden alırsın. Sürükleyerek gez, iki parmakla yakınlaştır.</p></div>
   <div id="cifKap"><svg id="cifSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"></svg>
-    <div class="cifBtn"><button type="button" id="cifArti" aria-label="Yakınlaştır">＋</button><button type="button" id="cifEksi" aria-label="Uzaklaştır">－</button><button type="button" id="cifEv" aria-label="Tarlalara dön">🌾</button></div>
-    <div id="dukkan" hidden></div></div>
-  <p id="bahceNot" aria-live="polite"></p>
+    <div class="cifUst ui"><button type="button" class="geri" data-git="ana">← Geri</button><span class="paraYazi"></span></div>
+    <div id="tohumSec" class="ui"></div>
+    <p id="bahceNot" class="ui" aria-live="polite"></p>
+    <div class="cifBtn ui"><button type="button" id="cifArti" aria-label="Yakınlaştır">＋</button><button type="button" id="cifEksi" aria-label="Uzaklaştır">－</button><button type="button" id="cifEv" aria-label="Tarlalara dön">🌾</button></div>
+    <div id="dukkan" class="ui" hidden></div></div>
 </div>
 <div class="ekran" id="skin" hidden>
   <button type="button" class="geri" data-git="profil">← Profil</button>
@@ -1835,7 +1838,7 @@ function govde(kim,hal='normal',selam=true,giyim,sacO){
 /* gezinme */
 const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','skin','posta','guvenlik','arkadaslar','arkProfil','hayvanlarim','grupDM','grupSehir','sohbet','duelloSec','duello','satrancSkin','maden','ahir','tema','profTema','oyunSec','gardrop','ayarlar'];
 let kumarIzin=false;
-function goster(ad){try{hvDur()}catch(e){}try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
+function goster(ad){if(ad!=='bahce'&&window.cifCik)cifCik();try{hvDur()}catch(e){}try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
   document.documentElement.classList.toggle('ozel',['kapi','guvenlik','sans','fal'].includes(ad));window.__oz=ad;MZ.guncelle();
   falTemizle();canliDur();madenDur();ahDur();bdDur();window.__bd=false;
   if(!kayit.arkadas&&['grupDM','kimlik','test','durum','kart'].includes(ad))ad='ana';
@@ -1873,7 +1876,7 @@ function goster(ad){try{hvDur()}catch(e){}try{if(sohbetUst)sohbetKapat()}catch(e
   if(ad==='duello')duAc();if(ad==='satrancSkin')stSkinCiz();
   anaGuncelle();
   if(ad==='market'){$('marketNot').textContent='Hoş geldin gezgin. Tezgâha göz at.';marketCiz()}
-  if(ad==='bahce'){$('bahceNot').textContent='';bahceCiz();tik=setInterval(bahceCiz,1000)}
+  if(ad==='bahce'){$('bahceNot').textContent='';bahceCiz();cifGir();tik=setInterval(bahceCiz,1000)}
   if(ad==='orman'){$('ormanNot').textContent='';ormanKur();ormanCiz();tik=setInterval(ormanCiz,150)}
   if(ad==='kapi'){kapiBas();kapiCiz();tik=setInterval(kapiCiz,150)}
   if(ad==='fal'){falKur();falBaslangic();falCiz();tik=setInterval(falCiz,150)}
@@ -2375,9 +2378,9 @@ function marketCiz(){
 const ARSA=n=>Math.round(200*Math.pow(1.25,n-1));
 const TARLA_LV=[1,1,2,2,4,6,6,8,8,10,11,11,13,13,13,99,99,99,99,99];
 const CW=2000,CH=1400,PX=170,PY=210,PW=150,PH=110,SX=165,SY=130;
-let cv={x:60,y:110,w:1050},cifOk=false,plotG=[],cifPtr=new Map(),cifHareket=0,cifMes=0;
+let cv={x:20,y:100,w:1500},cifOk=false,plotG=[],cifPtr=new Map(),cifHareket=0,cifMes=0;
 const cifTohum=s=>()=>(s=(s*16807)%2147483647)/2147483647;
-function agac(x,y,s,r){const c=['#2f6b2a','#3b7d32','#4c9440'][Math.floor(r()*3)];
+function cifAgac(x,y,s,r){const c=['#2f6b2a','#3b7d32','#4c9440'][Math.floor(r()*3)];
   return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="6" cy="6" rx="42" ry="12" fill="#0003"/><rect x="-6" y="-34" width="12" height="40" rx="3" fill="#6b4526"/><circle cx="0" cy="-62" r="38" fill="${c}"/><circle cx="-22" cy="-44" r="26" fill="${c}"/><circle cx="24" cy="-46" r="27" fill="${c}"/><circle cx="-10" cy="-76" r="18" fill="#fff2" /></g>`}
 function cifDunya(){
   const r=cifTohum(42);let h=`<defs><filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .02" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .32 0 0 0 0 .06 0 0 0 1.1 -.35"/></filter>
@@ -2403,7 +2406,7 @@ function cifDunya(){
   /* ağaçlar */
   const yasak=(x,y)=>(x>90&&x<1060&&y>120&&y<800)||(x>20&&x<300&&y>700&&y<900)||(x>1180&&x<1650&&y>200&&y<560)||(x>1170&&x<1700&&y>840&&y<1180)||(y>700&&y<880&&x<1400);
   const ag=[];for(let i=0;i<70;i++){const x=r()*CW,y=40+r()*(CH-40);if(!yasak(x,y))ag.push([x,y,.8+r()*.7])}
-  ag.sort((a,b)=>a[1]-b[1]).forEach(([x,y,s])=>h+=agac(x|0,y|0,s,r));
+  ag.sort((a,b)=>a[1]-b[1]).forEach(([x,y,s])=>h+=cifAgac(x|0,y|0,s,r));
   /* tarla çiti */
   let fe='';const fx0=PX-36,fy0=PY-36,fx1=PX+5*SX-15+36,fy1=PY+4*SY-20+36;
   h+=`<rect x="${fx0}" y="${fy0}" width="${fx1-fx0}" height="${fy1-fy0}" rx="10" fill="#4f8a2f" opacity=".55"/>`;
@@ -2437,10 +2440,11 @@ function cifYakin(fx,fy,k){const b=$('cifKap'),ar=b.clientHeight/Math.max(1,b.cl
 function cifKur(){
   if(cifOk)return;cifOk=true;cifDunya();
   const kap=$('cifKap'),svg=$('cifSvg');
-  const fr=e=>{const q=kap.getBoundingClientRect();return[(e.clientX-q.left)/q.width,(e.clientY-q.top)/q.height]};
-  kap.addEventListener('pointerdown',e=>{if(e.target.closest('#dukkan,.cifBtn'))return;kap.setPointerCapture(e.pointerId);cifPtr.set(e.pointerId,{x:e.clientX,y:e.clientY});cifHareket=0;cifMes=0});
+  const dik=()=>$('bahce').classList.contains('dondur');
+  const fr=e=>{const q=kap.getBoundingClientRect();return dik()?[(e.clientY-q.top)/q.height,1-(e.clientX-q.left)/q.width]:[(e.clientX-q.left)/q.width,(e.clientY-q.top)/q.height]};
+  kap.addEventListener('pointerdown',e=>{if(e.target.closest('.ui'))return;kap.setPointerCapture(e.pointerId);cifPtr.set(e.pointerId,{x:e.clientX,y:e.clientY});cifHareket=0;cifMes=0});
   kap.addEventListener('pointermove',e=>{const p=cifPtr.get(e.pointerId);if(!p)return;
-    if(cifPtr.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;cifHareket+=Math.abs(dx)+Math.abs(dy);if(cifHareket>8){const k=cv.w/kap.clientWidth;cv.x-=dx*k;cv.y-=dy*k;cifGor()}}
+    if(cifPtr.size===1){let dx=e.clientX-p.x,dy=e.clientY-p.y;if(dik()){const t=dx;dx=dy;dy=-t}cifHareket+=Math.abs(dx)+Math.abs(dy);if(cifHareket>8){const k=cv.w/kap.clientWidth;cv.x-=dx*k;cv.y-=dy*k;cifGor()}}
     else if(cifPtr.size===2){const o=[...cifPtr.entries()].find(([id])=>id!==e.pointerId)[1];const d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);cifHareket=99;
       if(d0>10&&d1>10){const[fx,fy]=fr({clientX:(e.clientX+o.x)/2,clientY:(e.clientY+o.y)/2});cifYakin(fx,fy,d0/d1)}}
     p.x=e.clientX;p.y=e.clientY});
@@ -2450,10 +2454,16 @@ function cifKur(){
   kap.addEventListener('pointerup',bit);kap.addEventListener('pointercancel',bit);
   kap.addEventListener('wheel',e=>{e.preventDefault();const[fx,fy]=fr(e);cifYakin(fx,fy,Math.exp(e.deltaY*.0012))},{passive:false});
   $('cifArti').onclick=()=>cifYakin(.5,.5,.75);$('cifEksi').onclick=()=>cifYakin(.5,.5,1.33);
-  $('cifEv').onclick=()=>{cv={x:60,y:110,w:1050};cifGor()};
+  $('cifEv').onclick=()=>{cv={x:20,y:100,w:1500};cifGor()};
   $('tohumSec').replaceChildren(...urunler.map(u=>{const b=document.createElement('button');b.type='button';b.dataset.id=u.id;b.onclick=()=>{secTohum=u.id;bahceCiz()};return b}));
-  window.addEventListener('resize',()=>{if(!$('bahce').hidden)cifGor()});
+  window.addEventListener('resize',()=>{if(!$('bahce').hidden)cifDon()});window.addEventListener('orientationchange',()=>setTimeout(()=>{if(!$('bahce').hidden)cifDon()},200));
 }
+function cifDon(){const e=$('bahce');e.classList.toggle('dondur',innerHeight>innerWidth);cifGor()}
+function cifGir(){const e=$('bahce');
+  try{const r=e.requestFullscreen&&e.requestFullscreen({navigationUI:'hide'});if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(x){}}).catch(()=>{})}catch(x){}
+  try{screen.orientation.lock('landscape').catch(()=>{})}catch(x){}
+  cv={x:20,y:100,w:1500};cifDon();setTimeout(()=>{if(!e.hidden)cifDon()},400)}
+function cifCik(){try{if(document.fullscreenElement)document.exitFullscreen()}catch(x){}try{screen.orientation.unlock()}catch(x){}$('bahce').classList.remove('dondur')}
 function dukkanCiz(ac){
   const d=$('dukkan');if(ac)d.hidden=false;if(d.hidden)return;
   d.replaceChildren();const ust=document.createElement('div');ust.style.cssText='display:flex;justify-content:space-between;align-items:center';
