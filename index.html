@@ -383,7 +383,19 @@ input{font:700 1.1rem var(--body);padding:12px;border-radius:12px;border:2px sol
 .raf small,.plot small,.skinSahne small{color:var(--soft)}
 #tohumSec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #tohumSec button[aria-pressed="true"]{outline:3px solid var(--gold)}
-.bahce{background:linear-gradient(#3d5a2f,#2c4423)}
+#cifKap{position:relative;height:min(68vh,580px);border-radius:22px;overflow:hidden;border:3px solid #3d5a2f;background:#5f9a3a;touch-action:none;user-select:none;-webkit-user-select:none}
+#cifSvg{width:100%;height:100%;display:block;cursor:grab}#cifSvg:active{cursor:grabbing}
+.cifBtn{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
+.cifBtn button{width:44px;height:44px;padding:0;border-radius:50%;font-size:1.2rem;background:#2c4423;color:#fff;border:2px solid #fff6}
+#dukkan{position:absolute;inset:8px;overflow:auto;background:#3b2a18f2;border:3px solid #c99a4e;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;color:#fff6e0}
+#dukkan[hidden]{display:none}#dukkan .dr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#5a4026;border-radius:12px;padding:8px 10px}
+#dukkan .dr button{padding:8px 12px;background:#7a9a2f}#dukkan .dr button:disabled{opacity:.5}
+.hz{animation:zipla 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes zipla{50%{transform:translateY(-5px) scale(1.06)}}
+.adam{animation:sal 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sal{50%{transform:rotate(1.5deg) translateY(-2px)}}
+.tav{animation:tav 7s ease-in-out infinite alternate}@keyframes tav{to{transform:translateX(70px)}}
+
 #tarlalar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .plot{background:#6b4a32;min-height:104px;justify-content:center;min-width:0}
 .plot.kilit{background:#3a3550;opacity:.85}
@@ -705,7 +717,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 </div>
 <main>
 <div class="ekran" id="ana">
-  <div class="ust"><div class="profKol"><button type="button" class="profil" data-git="profil"><span id="profilFoto"></span><span><b id="profilAd"></b><small id="profilPara"></small></span></button><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="kisa" id="kulubeBtn">🛖 Kulübem</button><button type="button" class="kisa" data-git="ayarlar">⚙️ Ayarlar</button></div></div><div class="kisalar"><button type="button" class="kisa" data-git="bahce">🌱 Bahçem</button><button type="button" class="kisa" data-git="market">🧙 Market</button><button type="button" class="kisa" data-git="arkadaslar">👥 Arkadaşlar<i class="arkRozet" id="arkRozet" hidden></i></button></div></div>
+  <div class="ust"><div class="profKol"><button type="button" class="profil" data-git="profil"><span id="profilFoto"></span><span><b id="profilAd"></b><small id="profilPara"></small></span></button><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="kisa" id="kulubeBtn">🛖 Kulübem</button><button type="button" class="kisa" data-git="ayarlar">⚙️ Ayarlar</button></div></div><div class="kisalar"><button type="button" class="kisa" data-git="bahce">🌱 Çiftliğim</button><button type="button" class="kisa" data-git="market">🧙 Market</button><button type="button" class="kisa" data-git="arkadaslar">👥 Arkadaşlar<i class="arkRozet" id="arkRozet" hidden></i></button></div></div>
   
   <div class="seviye" id="anaSeviye"></div>
   <div class="kafalar ya" id="anaKafa"></div>
@@ -1130,10 +1142,12 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 
 <div class="ekran" id="bahce" hidden>
   <button type="button" class="geri" data-git="ana">← Ana menü</button>
-  <h2>Bahçem</h2>
+  <h2>Çiftliğim</h2>
   <p class="paraYazi big2"></p>
-  <div class="panel"><h3>Ekilecek tohum</h3><div id="tohumSec"></div><p class="soft">Tohumu pazardan alırsın.</p></div>
-  <div class="panel bahce"><div id="tarlalar"></div></div>
+  <div class="panel"><h3>Ekilecek tohum</h3><div id="tohumSec"></div><p class="soft">Tohumu tarlanın köşesindeki çiftçiden alırsın. Sürükleyerek gez, iki parmakla yakınlaştır.</p></div>
+  <div id="cifKap"><svg id="cifSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="cifBtn"><button type="button" id="cifArti" aria-label="Yakınlaştır">＋</button><button type="button" id="cifEksi" aria-label="Uzaklaştır">－</button><button type="button" id="cifEv" aria-label="Tarlalara dön">🌾</button></div>
+    <div id="dukkan" hidden></div></div>
   <p id="bahceNot" aria-live="polite"></p>
 </div>
 <div class="ekran" id="skin" hidden>
@@ -1507,7 +1521,7 @@ const ANAHTAR='dm-kayit';
 let kayit={ad:'',avatar:'golge',para:0,balik:{},enIyi:{},stok:{},odul:0,tarla:[],sahip:[],esya:{},giyim:{},hasat:{},admin:false,adminOnce:0,okunan:0,alinan:{},evler:{},falT:0,falSon:'',arkadas:false,xp:0,silinen:[],elmas:0,odulSv:1};
 try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&typeof k==='object')kayit={...kayit,...k}}catch(e){}
 if(!Array.isArray(kayit.tarla))kayit.tarla=[];
-while(kayit.tarla.length<8)kayit.tarla.push({acik:kayit.tarla.length===0,id:null,t:0});
+while(kayit.tarla.length<20)kayit.tarla.push({acik:kayit.tarla.length===0,id:null,t:0});
 if(!Array.isArray(kayit.sahip))kayit.sahip=[];
 if(!kayit.esya||typeof kayit.esya!=='object')kayit.esya={};
 if(!kayit.giyim||typeof kayit.giyim!=='object')kayit.giyim={};
@@ -2357,40 +2371,134 @@ function marketCiz(){
   if(mSekme==='giyim')giyimCiz();
   if(mSekme==='hayvan')hayvanMarketCiz();
 }
-function bahceKur(){
-  if(plotlar.length)return;
+/* ÇİFTLİK: kaydırılıp yakınlaştırılan dünya */
+const ARSA=n=>Math.round(200*Math.pow(1.25,n-1));
+const TARLA_LV=[1,1,2,2,4,6,6,8,8,10,11,11,13,13,13,99,99,99,99,99];
+const CW=2000,CH=1400,PX=170,PY=210,PW=150,PH=110,SX=165,SY=130;
+let cv={x:60,y:110,w:1050},cifOk=false,plotG=[],cifPtr=new Map(),cifHareket=0,cifMes=0;
+const cifTohum=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+function agac(x,y,s,r){const c=['#2f6b2a','#3b7d32','#4c9440'][Math.floor(r()*3)];
+  return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="6" cy="6" rx="42" ry="12" fill="#0003"/><rect x="-6" y="-34" width="12" height="40" rx="3" fill="#6b4526"/><circle cx="0" cy="-62" r="38" fill="${c}"/><circle cx="-22" cy="-44" r="26" fill="${c}"/><circle cx="24" cy="-46" r="27" fill="${c}"/><circle cx="-10" cy="-76" r="18" fill="#fff2" /></g>`}
+function cifDunya(){
+  const r=cifTohum(42);let h=`<defs><filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .02" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .12 0 0 0 0 .32 0 0 0 0 .06 0 0 0 1.1 -.35"/></filter>
+  <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#76ad45"/><stop offset="1" stop-color="#5a9638"/></linearGradient>
+  <radialGradient id="pg"><stop offset="0" stop-color="#7fd0e8"/><stop offset="1" stop-color="#3b8fb0"/></radialGradient></defs>
+  <rect width="${CW}" height="${CH}" fill="url(#gg)"/><rect width="${CW}" height="${CH}" filter="url(#gr)"/>`;
+  let t1='',t2='',fl='';
+  for(let i=0;i<900;i++){const x=r()*CW,y=r()*CH;t1+=`M${x|0} ${y|0}l-3-9M${x|0} ${y|0}l0-11M${x|0} ${y|0}l3-9`}
+  for(let i=0;i<500;i++){const x=r()*CW,y=r()*CH;t2+=`M${x|0} ${y|0}l-3-8M${x|0} ${y|0}l3-9`}
+  const fc=['#ff6f91','#ffd24a','#fff','#b78cff'];for(let i=0;i<110;i++)fl+=`<circle cx="${r()*CW|0}" cy="${r()*CH|0}" r="${2+r()*2}" fill="${fc[i%4]}"/>`;
+  h+=`<path d="${t1}" stroke="#437a2a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="${t2}" stroke="#93c860" stroke-width="2" fill="none" stroke-linecap="round"/>${fl}`;
+  /* patika */
+  const yol='M190 800C420 850 700 790 1010 760S1250 640 1330 500';
+  h+=`<path d="${yol}" stroke="#a98254" stroke-width="64" fill="none" stroke-linecap="round" opacity=".95"/><path d="${yol}" stroke="#c9a672" stroke-width="52" fill="none" stroke-linecap="round"/><path d="${yol}" stroke="#b08c5c" stroke-width="40" stroke-dasharray="3 16" fill="none"/>`;
+  /* gölet */
+  h+=`<ellipse cx="1440" cy="990" rx="215" ry="125" fill="#8a6b3f"/><ellipse cx="1440" cy="988" rx="200" ry="112" fill="url(#pg)"/><ellipse cx="1390" cy="960" rx="70" ry="22" fill="#fff4" /><circle cx="1500" cy="1030" r="16" fill="#3f9a45"/><circle cx="1330" cy="1020" r="12" fill="#3f9a45"/><circle cx="1500" cy="1030" r="5" fill="#ff8fb1"/>`;
+  for(let i=0;i<9;i++){const x=1250+i*42+r()*10;h+=`<path d="M${x} 1090q-4-40 2-60M${x+8} 1092q2-30 8-50" stroke="#3a7a2a" stroke-width="4" fill="none"/><rect x="${x-3}" y="1030" width="7" height="22" rx="3" fill="#6b4526"/>`}
+  /* ahır */
+  h+=`<g transform="translate(1230,230)"><ellipse cx="150" cy="215" rx="190" ry="26" fill="#0003"/><rect x="20" y="70" width="260" height="140" fill="#b83a30"/><path d="M0 80L150 0L300 80Z" fill="#5b4a43"/><path d="M0 80L150 0L300 80" stroke="#3d312c" stroke-width="6" fill="none"/><rect x="100" y="110" width="100" height="100" fill="#d9c9b0" stroke="#fff" stroke-width="6"/><path d="M100 110L200 210M200 110L100 210" stroke="#fff" stroke-width="6"/><rect x="128" y="36" width="44" height="30" fill="#3d312c"/><circle cx="150" cy="51" r="9" fill="#ffe08a"/>
+  <rect x="300" y="50" width="70" height="160" fill="#cfd5db"/><ellipse cx="335" cy="50" rx="35" ry="22" fill="#aeb6be"/><path d="M300 90h70M300 130h70M300 170h70" stroke="#9aa3ac" stroke-width="3"/></g>`;
+  /* samanlar, kovalar */
+  [[1180,640],[1250,680]].forEach(([x,y])=>h+=`<g transform="translate(${x},${y})"><ellipse cx="0" cy="22" rx="40" ry="10" fill="#0003"/><rect x="-34" y="-20" width="68" height="40" rx="18" fill="#e3bd55"/><path d="M-26-8h52M-26 4h52" stroke="#b98e2c" stroke-width="3"/></g>`);
+  /* ağaçlar */
+  const yasak=(x,y)=>(x>90&&x<1060&&y>120&&y<800)||(x>20&&x<300&&y>700&&y<900)||(x>1180&&x<1650&&y>200&&y<560)||(x>1170&&x<1700&&y>840&&y<1180)||(y>700&&y<880&&x<1400);
+  const ag=[];for(let i=0;i<70;i++){const x=r()*CW,y=40+r()*(CH-40);if(!yasak(x,y))ag.push([x,y,.8+r()*.7])}
+  ag.sort((a,b)=>a[1]-b[1]).forEach(([x,y,s])=>h+=agac(x|0,y|0,s,r));
+  /* tarla çiti */
+  let fe='';const fx0=PX-36,fy0=PY-36,fx1=PX+5*SX-15+36,fy1=PY+4*SY-20+36;
+  h+=`<rect x="${fx0}" y="${fy0}" width="${fx1-fx0}" height="${fy1-fy0}" rx="10" fill="#4f8a2f" opacity=".55"/>`;
+  h+=`<path d="M${fx0} ${fy0}H${fx1}V${fy1}H${fx0}Z" stroke="#e9d3a4" stroke-width="6" fill="none"/><path d="M${fx0} ${fy0+14}H${fx1}V${fy1-14}H${fx0}Z" stroke="#cdb27d" stroke-width="5" fill="none"/>`;
+  for(let x=fx0;x<=fx1;x+=45)fe+=`<rect x="${x-4}" y="${fy0-10}" width="9" height="24" rx="3" fill="#8a6b3f"/><rect x="${x-4}" y="${fy1-14}" width="9" height="24" rx="3" fill="#8a6b3f"/>`;
+  for(let y=fy0;y<=fy1;y+=45)fe+=`<rect x="${fx0-4}" y="${y-4}" width="9" height="20" rx="3" fill="#8a6b3f"/><rect x="${fx1-4}" y="${y-4}" width="9" height="20" rx="3" fill="#8a6b3f"/>`;
+  h+=fe;
+  /* çiftçi tezgâhı (tarlanın sol alt köşesi) */
+  h+=`<g data-adam="1" style="cursor:pointer"><ellipse cx="170" cy="840" rx="130" ry="18" fill="#0003"/>
+  <rect x="50" y="765" width="120" height="14" fill="#8a5a2b"/><rect x="58" y="779" width="8" height="60" fill="#6b4526"/><rect x="154" y="779" width="8" height="60" fill="#6b4526"/>
+  <g><path d="M38 700h144l14 50H24Z" fill="#fff"/><path d="M38 700h24l-6 50H24ZM86 700h24l-2 50H84ZM134 700h24l2 50h-28Z" fill="#c9352f"/><path d="M24 750q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0q16 14 32 0" fill="#c9352f" stroke="#a02722"/></g>
+  <rect x="44" y="700" width="6" height="68" fill="#6b4526"/><rect x="174" y="700" width="6" height="68" fill="#6b4526"/>
+  <g transform="translate(70,750)"><ellipse cx="0" cy="14" rx="20" ry="22" fill="#d8b27a"/><ellipse cx="0" cy="-2" rx="12" ry="5" fill="#c49a5e"/><circle cx="0" cy="8" r="6" fill="#c9352f"/></g>
+  <g transform="translate(124,752)"><ellipse cx="0" cy="12" rx="18" ry="20" fill="#e4c48d"/><ellipse cx="0" cy="-2" rx="11" ry="5" fill="#cfa56b"/><circle cx="0" cy="8" r="5" fill="#3f9a45"/></g>
+  <g class="adam"><g transform="translate(230,810)"><ellipse cx="0" cy="40" rx="26" ry="7" fill="#0004"/><rect x="-14" y="10" width="11" height="30" fill="#2d4f86"/><rect x="3" y="10" width="11" height="30" fill="#2d4f86"/><rect x="-16" y="36" width="14" height="6" rx="3" fill="#4a2f19"/><rect x="2" y="36" width="14" height="6" rx="3" fill="#4a2f19"/>
+  <rect x="-18" y="-24" width="36" height="42" rx="10" fill="#c9352f"/><rect x="-14" y="-2" width="28" height="26" rx="6" fill="#2d4f86"/><rect x="-10" y="-22" width="5" height="22" fill="#2d4f86"/><rect x="5" y="-22" width="5" height="22" fill="#2d4f86"/>
+  <path d="M-18-16l-14 22M18-16l22 8" stroke="#c9352f" stroke-width="9" stroke-linecap="round"/><circle cx="-32" cy="8" r="5" fill="#f0c196"/><circle cx="40" cy="-8" r="5" fill="#f0c196"/>
+  <circle cx="0" cy="-40" r="17" fill="#f0c196"/><circle cx="-6" cy="-42" r="2" fill="#222"/><circle cx="6" cy="-42" r="2" fill="#222"/><path d="M-6-34q6 5 12 0" stroke="#7a3b2a" stroke-width="2" fill="none"/><path d="M-10-34q10 12 20 0v6q-10 8-20 0Z" fill="#6b4526" opacity=".8"/>
+  <ellipse cx="0" cy="-52" rx="30" ry="7" fill="#e3bd55"/><path d="M-16-52q0-22 16-22t16 22Z" fill="#edc965"/><rect x="-16" y="-56" width="32" height="5" fill="#c9352f"/></g></g>
+  <g transform="translate(110,665)"><rect x="-70" y="-26" width="150" height="40" rx="14" fill="#fff" stroke="#6b4526" stroke-width="3"/><path d="M-30 14l8 10 8-10Z" fill="#fff" stroke="#6b4526" stroke-width="3"/><text x="5" y="-1" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#4a2f19">Tohum lazım mı?</text></g></g>`;
+  /* hayvanlar */
+  h+=`<text x="520" y="880" font-size="34">🐔</text><text x="610" y="930" font-size="30" class="tav">🐓</text><text x="900" y="1000" font-size="56">🐄</text><text x="1010" y="1060" font-size="56">🐑</text><text x="300" y="1060" font-size="50">🐑</text>`;
+  h+=`<g id="plotKat">${Array.from({length:20},(_,i)=>`<g class="pl" data-p="${i}" transform="translate(${PX+i%5*SX},${PY+Math.floor(i/5)*SY})"></g>`).join('')}</g>`;
+  $('cifSvg').innerHTML=h;plotG=[...document.querySelectorAll('#plotKat .pl')];
+}
+function cifGor(){const b=$('cifKap'),ar=(b.clientHeight||1)/Math.max(1,b.clientWidth);
+  cv.w=Math.max(320,Math.min(CW,cv.w));if(cv.w*ar>CH)cv.w=CH/ar;
+  cv.x=Math.max(0,Math.min(CW-cv.w,cv.x));cv.y=Math.max(0,Math.min(CH-cv.w*ar,cv.y));
+  $('cifSvg').setAttribute('viewBox',`${cv.x} ${cv.y} ${cv.w} ${cv.w*ar}`)}
+function cifYakin(fx,fy,k){const b=$('cifKap'),ar=b.clientHeight/Math.max(1,b.clientWidth),wx=cv.x+fx*cv.w,wy=cv.y+fy*cv.w*ar;cv.w*=k;cv.x=wx-fx*cv.w;cv.y=wy-fy*cv.w*ar;cifGor()}
+function cifKur(){
+  if(cifOk)return;cifOk=true;cifDunya();
+  const kap=$('cifKap'),svg=$('cifSvg');
+  const fr=e=>{const q=kap.getBoundingClientRect();return[(e.clientX-q.left)/q.width,(e.clientY-q.top)/q.height]};
+  kap.addEventListener('pointerdown',e=>{if(e.target.closest('#dukkan,.cifBtn'))return;kap.setPointerCapture(e.pointerId);cifPtr.set(e.pointerId,{x:e.clientX,y:e.clientY});cifHareket=0;cifMes=0});
+  kap.addEventListener('pointermove',e=>{const p=cifPtr.get(e.pointerId);if(!p)return;
+    if(cifPtr.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;cifHareket+=Math.abs(dx)+Math.abs(dy);if(cifHareket>8){const k=cv.w/kap.clientWidth;cv.x-=dx*k;cv.y-=dy*k;cifGor()}}
+    else if(cifPtr.size===2){const o=[...cifPtr.entries()].find(([id])=>id!==e.pointerId)[1];const d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);cifHareket=99;
+      if(d0>10&&d1>10){const[fx,fy]=fr({clientX:(e.clientX+o.x)/2,clientY:(e.clientY+o.y)/2});cifYakin(fx,fy,d0/d1)}}
+    p.x=e.clientX;p.y=e.clientY});
+  const bit=e=>{const was=cifPtr.size;cifPtr.delete(e.pointerId);
+    if(e.type==='pointerup'&&was===1&&cifHareket<=8){const el=document.elementFromPoint(e.clientX,e.clientY);
+      if(el&&el.closest('#cifSvg')){const pl=el.closest('[data-p]');if(pl)plotTikla(+pl.dataset.p);else if(el.closest('[data-adam]'))dukkanCiz(true)}}};
+  kap.addEventListener('pointerup',bit);kap.addEventListener('pointercancel',bit);
+  kap.addEventListener('wheel',e=>{e.preventDefault();const[fx,fy]=fr(e);cifYakin(fx,fy,Math.exp(e.deltaY*.0012))},{passive:false});
+  $('cifArti').onclick=()=>cifYakin(.5,.5,.75);$('cifEksi').onclick=()=>cifYakin(.5,.5,1.33);
+  $('cifEv').onclick=()=>{cv={x:60,y:110,w:1050};cifGor()};
   $('tohumSec').replaceChildren(...urunler.map(u=>{const b=document.createElement('button');b.type='button';b.dataset.id=u.id;b.onclick=()=>{secTohum=u.id;bahceCiz()};return b}));
-  plotlar=kayit.tarla.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='plot';b.onclick=()=>plotTikla(i);$('tarlalar').appendChild(b);return b});
+  window.addEventListener('resize',()=>{if(!$('bahce').hidden)cifGor()});
+}
+function dukkanCiz(ac){
+  const d=$('dukkan');if(ac)d.hidden=false;if(d.hidden)return;
+  d.replaceChildren();const ust=document.createElement('div');ust.style.cssText='display:flex;justify-content:space-between;align-items:center';
+  ust.innerHTML='<b>👨‍🌾 Çiftçi Hasan: "Taze tohum, taze umut!"</b>';const k=document.createElement('button');k.type='button';k.textContent='✕';k.onclick=()=>{d.hidden=true};ust.appendChild(k);d.appendChild(ust);
+  urunler.forEach((u,i)=>{const ul=URUN_LV[i],ok=lvOk(ul),r=document.createElement('div');r.className='dr';
+    r.innerHTML=`<span>${u.em} <b>${u.ad}</b><br><small>${ok?`${u.tohum} 🪙 · ${sureYaz(u.sure*1000)} · elinde ${stok('s_'+u.id)}`:'🔒 Seviye '+ul}</small></span>`;
+    const b=document.createElement('button');b.type='button';b.textContent='Al';b.disabled=!ok||kayit.para<u.tohum;
+    b.onclick=()=>{if(kayit.para<u.tohum)return;kayit.para-=u.tohum;kayit.stok['s_'+u.id]=stok('s_'+u.id)+1;sakla();$('bahceNot').textContent=`${u.ad} tohumu torbana girdi.`;bahceCiz();dukkanCiz()};r.appendChild(b);d.appendChild(r)});
 }
 function plotTikla(i){
   const p=kayit.tarla[i],not=$('bahceNot');
   if(!p.acik){
-    if(!lvOk(PLOT_LV[i])){not.textContent=`Bu arsa ${sv(PLOT_LV[i])} açılır.`;return}
-    if(kayit.para<arsaFiyat[i]){not.textContent=`Bu arsa ${arsaFiyat[i]} 🪙. Biraz daha biriktir.`;return}
-    kayit.para-=arsaFiyat[i];p.acik=true;not.textContent='Yeni arsa açıldı!';
+    const sira=kayit.tarla.findIndex(x=>!x.acik);
+    if(i!==sira){not.textContent='Tarlalar sırayla açılır. Önce işaretli tarlayı al.';return}
+    if(!lvOk(TARLA_LV[i])){not.textContent=TARLA_LV[i]>50?'Bu tarla henüz açılamaz.':`Bu tarla ${sv(TARLA_LV[i])} açılır.`;return}
+    const f=ARSA(kayit.tarla.filter(x=>x.acik).length);
+    if(kayit.para<f){not.textContent=`Bu tarla ${f} 🪙. Biraz daha biriktir.`;return}
+    kayit.para-=f;p.acik=true;not.textContent='Yeni tarla açıldı!';
   }else if(!p.id){
-    if(!kayit.admin&&!stok('s_'+secTohum)){not.textContent='Bu tohumdan yok. Büyücü pazarına uğra.';return}
+    if(!kayit.admin&&!stok('s_'+secTohum)){not.textContent='Bu tohumdan yok. Köşedeki çiftçiye uğra.';return}
     if(!kayit.admin)kayit.stok['s_'+secTohum]=stok('s_'+secTohum)-1;p.id=secTohum;p.t=Date.now();not.textContent='Ekildi. Şimdi sabır.';
   }else{
     const u=urunler.find(x=>x.id===p.id),kalan=p.t+u.sure*1000-Date.now();
     if(kalan>0&&!kayit.admin){not.textContent=`${u.ad} henüz olgunlaşmadı: ${sureYaz(kalan)}.`;return}
     kayit.stok['u_'+u.id]=stok('u_'+u.id)+1;kayit.hasat[u.id]=(kayit.hasat[u.id]||0)+1;p.id=null;not.textContent=`${u.ad} toplandı. Pazarda satabilirsin.`;xpEkle([2,4,6,8,9,10,3,25,35][urunler.indexOf(u)]||2,'🌱 '+u.ad+' hasadı');
   }
-  sakla();bahceCiz();
+  sakla();bahceCiz();dukkanCiz();
 }
 function yaz(e,html){if(e.dataset.s!==html){e.dataset.s=html;e.innerHTML=html}}
 function bahceCiz(){
-  bahceKur();paraYaz();
+  const ilk=!cifOk;cifKur();paraYaz();if(ilk)cifGor();
   document.querySelectorAll('#tohumSec button').forEach(b=>{const u=urunler.find(x=>x.id===b.dataset.id);
     b.setAttribute('aria-pressed',b.dataset.id===secTohum);yaz(b,`${u.em} ${stok('s_'+u.id)}`)});
+  const sira=kayit.tarla.findIndex(x=>!x.acik),f=ARSA(kayit.tarla.filter(x=>x.acik).length);
+  const xs=[28,75,122],ys=[36,76];
   kayit.tarla.forEach((p,i)=>{
-    const b=plotlar[i];let h,c='plot';
-    if(!p.acik){h=`<span class="pe">🔒</span><b>Kilitli</b><small>${lvOk(PLOT_LV[i])?arsaFiyat[i]+' 🪙':'Seviye '+PLOT_LV[i]}</small>`;c+=' kilit'}
-    else if(!p.id)h=`<span class="pe">🟫</span><b>Boş</b><small>Dokun, ek</small>`;
-    else{const u=urunler.find(x=>x.id===p.id),k=p.t+u.sure*1000-Date.now();
-      if(k>0&&!kayit.admin)h=`<span class="pe">🌱</span><b>${u.ad}</b><small>${sureYaz(k)}</small>`;
-      else{h=`<span class="pe">${u.em}</span><b>Hazır!</b><small>Hasat et</small>`;c+=' hazir'}}
-    b.className=c;yaz(b,h);
+    let h;
+    if(!p.acik){h=`<rect width="${PW}" height="${PH}" rx="10" fill="#2c5a1f" opacity=".25" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="10 8"/>`+
+      (i===sira&&lvOk(TARLA_LV[i])?`<rect x="38" y="30" width="74" height="42" rx="6" fill="#c99a4e" stroke="#6b4526" stroke-width="3"/><rect x="72" y="72" width="6" height="22" fill="#6b4526"/><text x="75" y="52" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#3b2a18">${f} 🪙</text>`:`<text x="75" y="45" text-anchor="middle" dominant-baseline="central" font-size="28">🔒</text><text x="75" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${TARLA_LV[i]>50?'Yakında':'Seviye '+TARLA_LV[i]}</text>`)}
+    else{h=`<rect x="3" y="6" width="${PW}" height="${PH}" rx="10" fill="#0003"/><rect width="${PW}" height="${PH}" rx="10" fill="#6e4727" stroke="#4a2f19" stroke-width="5"/>`+
+        [22,50,78,100].map(y=>`<rect x="8" y="${y-5}" width="${PW-16}" height="9" rx="4" fill="#58381d"/><rect x="8" y="${y-5}" width="${PW-16}" height="3" rx="2" fill="#8a6038"/>`).join('');
+      if(p.id){const u=urunler.find(x=>x.id===p.id),k=p.t+u.sure*1000-Date.now(),hazir=k<=0||kayit.admin,pr=hazir?1:1-k/(u.sure*1000);
+        let s='';xs.forEach(x=>ys.forEach(y=>{s+=hazir?`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="30">${u.em}</text>`:`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${pr<.35?15:22}">${pr<.35?'🌱':'🌿'}</text>`}));
+        h+=hazir?`<g class="hz">${s}</g><text x="${PW-14}" y="14" font-size="18">✨</text>`:s+`<rect x="30" y="${PH-17}" width="90" height="20" rx="10" fill="#000a"/><text x="75" y="${PH-6}" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff">${sureYaz(k)}</text>`}}
+    yaz(plotG[i],h);
   });
 }
 
