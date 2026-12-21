@@ -801,7 +801,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
   <button type="button" id="admBtn" class="adm" aria-label="Yönetici girişi, tehlikeli alan">☢</button>
   <button type="button" id="kapiBtn" class="kapiBtn" aria-label="Kapı deliği"><span></span></button>
   <button type="button" id="arkCik" class="arkCik">🚪 Arkadaş modundan çık</button>
-  <p class="imza">Sitemin tüm hakları <span class="ya">Deniz'in cebinde</span><span class="so">cebimde</span> saklıdır~<br>0.8 Sürüm - 2026</p>
+  <p class="imza">Sitemin tüm hakları <span class="ya">Deniz'in cebinde</span><span class="so">cebimde</span> saklıdır~<br>0.9 Sürüm - 2026</p>
 </div>
 
 <div class="ekran" id="grupDM" hidden>
@@ -2444,7 +2444,7 @@ function marketCiz(){
 }
 /* ÇİFTLİK: kaydırılıp yakınlaştırılan dünya */
 const ARSA=n=>Math.round(200*Math.pow(1.25,n-1));
-const TARLA_LV=[1,1,2,2,4,6,6,8,8,10,11,11,13,13,13,99,99,99,99,99];
+const TARLA_LV=[1,1,2,2,4,6,6,8,8,10,11,11,13,13,13,15,99,99,99,99];
 const PNX=620,PNY=930,PNS=320,PNV=200,PNW=290,PNH=170;let penG=[];
 const CW=2000,CH=1400,PX=170,PY=210,PW=150,PH=110,SX=165,SY=130;
 let cv={x:20,y:100,w:1500},cifOk=false,plotG=[],cifPtr=new Map(),cifHareket=0,cifMes=0;
@@ -3499,14 +3499,14 @@ function ormanCiz(){
 
 
 /* ---- seviye sistemi ---- */
-const MAXLV=14;
-const XP_GEREK=[50,100,200,300,500,700,900,1300,1500,1700,1900,2100,2300];
+const MAXLV=17;
+const XP_GEREK=[50,100,200,300,500,700,900,1300,1500,1700,1900,2100,2300,2500,2720,2920];
 const xpGerek=l=>XP_GEREK[l-1];
 function seviyeBilgi(x){let l=1,k=(x===undefined?kayit.xp:Number(x))||0;while(l<MAXLV&&k>=xpGerek(l)){k-=xpGerek(l);l++}return{l,k,g:l<MAXLV?xpGerek(l):0}}
 const kilitler={skin:2,giyim:3,palyaco:3,dolap:4,ev1:4,fal:4,ev2:6,ev3:8,maden:5};
 const kilitAd={skin:'🧑 Karakter satın alma',giyim:'👕 Kıyafet marketi',palyaco:'🎪 Palyaçonun masası',dolap:'🎡 Dönme dolap',ev1:'🐿️ Sincap Kulübesi',fal:'🔮 Falcı',ev2:'🦊 Tilki Evi',ev3:'🐻 Ayı Köşkü'};
 const URUN_LV=[1,2,4,5,7,8,4,10,13],YEM_LV={y1:1,y2:3,y3:6},PLOT_LV=[1,1,3,5,6,7,8,8];
-const sv=n=>`Seviye ${n}'${({6:'da',2:'de',7:'de',8:'de',1:'de',9:'da',10:'da',11:'de',12:'de',13:'te',14:'te'})[n]||'te'}`;
+const sv=n=>`Seviye ${n}'${({6:'da',2:'de',7:'de',8:'de',1:'de',9:'da',10:'da',11:'de',12:'de',13:'te',14:'te',15:'te',16:'da',17:'de'})[n]||'te'}`;
 const lvOk=n=>kayit.admin||seviyeBilgi().l>=n;
 const acik=oz=>lvOk(kilitler[oz]);
 const SV=[null,
@@ -3518,7 +3518,8 @@ const SV=[null,
  {a:'Markette efsanevi yem · Tarlada 5. alan · Tilki Evi',o:{e:5}},
  {a:'Tarlada 6. alan · 5. bitki · Ahırın 2. bölmesi',o:{e:8}},
  {a:'Tarlada 7. ve 8. alan · 6. bitki · Ayı Köşkü · 2. maden',o:{e:10}},
- {a:'Ahırın 3. bölmesi',o:{e:5}},{a:'7. bitki: Balkabağı',o:{e:5}},{a:'Ahırın 4. bölmesi',o:{e:5}},{a:'Ahırın 5. bölmesi',o:{e:5}},{a:'8. bitki: Karpuz',o:{e:5}},{a:'Ahırın 6. bölmesi',o:{e:5}}];
+ {a:'Ahırın 3. bölmesi',o:{e:5}},{a:'7. bitki: Balkabağı',o:{e:5}},{a:'Ahırın 4. bölmesi',o:{e:5}},{a:'Ahırın 5. bölmesi',o:{e:5}},{a:'8. bitki: Karpuz',o:{e:5}},{a:'Ahırın 6. bölmesi',o:{e:5}},
+  {a:'Tarlada 16. alan',o:{e:5}},{a:'Elmas ödülü',o:{e:5}},{a:'Elmas ödülü',o:{e:5}}];
 const odulYaz=o=>o?[o.a?`🪙 ${o.a}`:'',o.e?`💎 ${o.e}`:''].filter(Boolean).join(' · '):'';
 const elmasGor=()=>kayit.admin?'∞':(kayit.elmas||0);
 let toastT=null;
