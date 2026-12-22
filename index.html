@@ -7693,4 +7693,63 @@ $('ykKapat').onclick=()=>{if(g&&!g.bit&&!confirm('Gün yarıda kalırsa bugünk�
 </script>
 <!-- ===== /YEMEK KAMYONU ===== -->
 
+<!-- ===== OYUN HİSSİ ===== -->
+<style>
+html body #ana .menu.ana4{display:flex!important;flex-direction:column;gap:18px;position:relative;padding:28px 10px 34px;border-radius:32px;isolation:isolate;
+ background:radial-gradient(circle at 18% 22%,#8fd36a 0 46px,transparent 47px),radial-gradient(circle at 85% 58%,#8fd36a 0 60px,transparent 61px),radial-gradient(circle at 12% 84%,#4fb3d9 0 38px,#e8d59a 39px 46px,transparent 47px),linear-gradient(#6fbd57,#4e9a46);
+ box-shadow:inset 0 0 0 4px #3c7a37,0 10px 0 #2d5c2b}
+html body #ana .menu.ana4 .kutu{width:66%;align-self:flex-start;min-height:0!important;padding:4px;background:none!important;border:0;box-shadow:none;color:#fff;position:relative;z-index:1;overflow:visible}
+html body #ana .menu.ana4 .kutu.sagda{align-self:flex-end}
+#ana .menu.ana4 .kutu .resim{display:block;font-size:4.6rem!important;line-height:1.15;filter:drop-shadow(0 10px 4px #0006);transition:transform .15s}
+#ana .menu.ana4 .kutu .kapak svg{width:100%;border-radius:18px;border:4px solid #7a4a24}
+#ana .menu.ana4 .kutu strong{display:inline-block;background:#8a5429;border:3px solid #5c3418;border-radius:10px;padding:5px 12px;box-shadow:0 5px 0 #3d210f;text-shadow:0 2px 0 #0007;color:#fff}
+#ana .menu.ana4 .kutu small{display:none}
+#ana .menu.ana4 .kutu:active .resim{transform:scale(1.12,.86)}
+#ohYol{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#ohGezgin{position:absolute;left:0;top:0;width:52px;height:52px;z-index:3;pointer-events:none;transition:transform .55s ease-in-out}
+#ohGezgin>div{width:100%;height:100%;filter:drop-shadow(0 7px 3px #0007)}
+#ohGezgin svg{width:100%;height:100%}
+#ohGezgin.yuru>div{animation:ohZip .18s ease-in-out infinite alternate}
+@keyframes ohZip{to{transform:translateY(-12px) rotate(7deg)}}
+.ohP{position:fixed;width:9px;height:9px;border-radius:2px;background:#ffe09a;pointer-events:none;z-index:100000}
+</style>
+<script>
+(()=>{
+let ac,gecis=false,son='',konum=null;
+function ses(f,s=.09){try{if(typeof kayit!=='undefined'&&kayit.muzik===false)return;
+ ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';
+ o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.8,t+s);
+ g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+s);
+ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+s)}catch(e){}}
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('button'))return;ses(330);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ for(let i=0;i<6;i++){const p=document.createElement('i');p.className='ohP';p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';document.body.appendChild(p);
+  const a=i*1.05;p.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*34}px,${Math.sin(a)*34}px) rotate(180deg) scale(.2)`,opacity:0}],420).onfinish=()=>p.remove()}
+},true);
+const nav=document.querySelector('#ana .menu.ana4');if(!nav)return;
+nav.insertAdjacentHTML('afterbegin','<svg id="ohYol"><path fill="none" stroke="#e8c98a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="ohGezgin"><div></div></div>');
+const yol=nav.querySelector('#ohYol path'),gez=nav.querySelector('#ohGezgin');
+try{gez.firstChild.innerHTML=kafa('Deniz')}catch(e){gez.firstChild.textContent='🧍'}
+const git=(x,y)=>{konum=[x,y];gez.style.transform=`translate(${x-26}px,${y-26}px)`};
+const nokta=b=>[b.offsetLeft+(b.classList.contains('sagda')?14:b.offsetWidth-14),b.offsetTop+b.offsetHeight/2];
+function ciz(){
+ if(!nav.offsetWidth)return;
+ const l=[...nav.querySelectorAll('.kutu')].filter(b=>b.offsetHeight).sort((a,b)=>a.offsetTop-b.offsetTop);
+ const imza=nav.offsetWidth+l.map(b=>(b.dataset.git||b.id)+b.offsetTop+'-'+b.offsetHeight).join();
+ if(imza===son||!l.length)return;son=imza;
+ l.forEach((b,i)=>b.classList.toggle('sagda',i%2==1));
+ yol.setAttribute('d',l.map((b,i)=>(i?'L':'M')+(b.offsetLeft+b.offsetWidth/2)+' '+(b.offsetTop+b.offsetHeight/2)).join(' '));
+ git(...nokta(l[0]));
+}
+setInterval(ciz,300);
+nav.addEventListener('click',e=>{
+ const b=e.target.closest('.kutu');if(!b||b.dataset.ohHazir){return}
+ e.preventDefault();e.stopImmediatePropagation();if(gecis)return;gecis=true;
+ gez.classList.add('yuru');git(...nokta(b));ses(440,.2);
+ setTimeout(()=>{gez.classList.remove('yuru');ses(660,.18);gecis=false;b.dataset.ohHazir=1;b.click();delete b.dataset.ohHazir},600);
+},true);
+})();
+</script>
 </body></html>
