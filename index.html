@@ -8099,9 +8099,11 @@ async function ziyaret(id){
  const o=el('div','');o.id='zyO';const tz=el('div','');
  const bolum=(b,L)=>{o.append(el('h3',b));const g=el('div','',null,'tzG');(L.length?L:['—']).forEach(t=>g.append(el('div',t)));o.append(g)};
  o.append(el('button','← Geri',()=>{o.remove();kim=null;kutu=null}),el('h2',`🌾 ${v.ad||arkAdi(id)} · çiftliği (izleme)`));
+ if(yonetici()){
  bolum('Tarla',(v.tarla||[]).map(p=>{if(!p.acik)return'🔒';const u=urunler.find(x=>x.id===p.id);return u?(Date.now()-p.t>=u.sure*1000?u.em+' hazır':'🌱 '+u.ad):'Boş'}));
  bolum('Çiftlik hayvanları',(v.cift||[]).filter(c=>HAY[c.tur]).map(c=>`${HAY[c.tur].em} ×${(c.h||[]).length}`));
  bolum('Ahır',((v.ahir||{}).b||[]).filter(a=>AH[a.tip]).map(a=>AH[a.tip].em+' '+AH[a.tip].ad));
+ }
  o.append(tz);document.body.append(o);kim=id;kutu=tz;sec=null;msj='';liste=[];ciz();
  yukle();
 }
@@ -8114,6 +8116,62 @@ window.gazeteAc=async(sayfa=0)=>{if(!oturum){bildirim('Gazete için giriş yapma
  if(!L.length)p.append(el('p',yanlis||'Bu sayfada ilan yok.'));
  if(sayfa>0)p.append(el('button','← Önceki sayfa',()=>gazeteAc(sayfa-1),'tzU'));
  if(L.length>6)p.append(el('button','Sonraki sayfa →',()=>gazeteAc(sayfa+1),'tzU'));
+};
+const yonetici=()=>!!(kayit.admin&&oturum&&oturum.no===1);
+const cantaAdi=k=>{const i=k.slice(2),t=k[0];if(t==='u'||t==='s'){const u=urunler.find(x=>x.id===i);if(u)return u.em+' '+u.ad+(t==='s'?' tohumu':'')}if(t==='y'){const y=yemler.find(x=>x.id===i);if(y)return y.em+' '+y.ad}if(U[k])return U[k].em+' '+U[k].ad;return k};
+function canta(kutu,v){
+ const L=Object.entries(v.stok||{}).filter(([k,n])=>n>0).map(([k,n])=>`${cantaAdi(k)} ×${n}`);
+ Object.entries((v.ahir||{}).sut||{}).forEach(([k,n])=>{if(n>0)L.push(`${cantaAdi('m_'+k)} ×${n}`)});
+ kutu.append(el('h3','🎒 Çantası'));(L.length?L:['Çanta boş.']).forEach(t=>kutu.append(el('div',t)));
+}
+async function adminBak(arg,kutu){
+ kutu.replaceChildren(el('p','Aranıyor…'));
+ try{const r=await rpc('admin_profil',arg);
+  if(!r){kutu.replaceChildren(el('p','Oyuncu bulunamadı.'));return}
+  const v=r.kayit||{};
+  kutu.replaceChildren(el('h3',`${v.ad||r.kullanici} #${r.no}`),el('p',`Kullanıcı adı: ${r.kullanici} · Seviye ${seviyeBilgi(v.xp).l} · ${v.para||0} 🪙 · ${v.elmas||0} 💎`));
+  if(arg.p_no)kutu.append(el('button','🌾 Çiftliğini gör',()=>ziyaret(r.id),'tzU'));
+  kutu.append(el('button','👤 Profiline gir',()=>{
+    arkListe=arkListe.filter(x=>x.k_id!==r.id||x.s_durum!=='admin');
+    if(!arkListe.some(x=>x.k_id===r.id))arkListe.push({k_id:r.id,k_no:r.no,k_ad:r.kullanici,s_durum:'admin'});
+    arkProf[r.id]=v;arkProfKim=r.id;git('arkProfil')},'main'));
+  canta(kutu,v);
+ }catch(e){kutu.replaceChildren(el('p',hata(e)))}
+}
+function banPaneli(p){
+ const d=el('div','',null,'panel'),id=el('input','',null,'ayarGiris'),se=el('input','',null,'ayarGiris'),sa=el('input','',null,'ayarGiris'),nt=el('p',''),L=el('div','');
+ id.type=sa.type='number';id.placeholder='Oyuncu ID';se.placeholder='Ban sebebi';se.maxLength=300;sa.placeholder='Süre (saat) · boş = süresiz';
+ const liste=async()=>{try{const r=await rpc('admin_banlilar')||[];L.replaceChildren(...r.map(x=>{const q=el('div',`#${x.no} ${x.kullanici} · ${x.sebep||'sebep yok'} · ${x.bitis?new Date(x.bitis).toLocaleString('tr-TR'):'süresiz'} `);q.append(el('button','Banı kaldır',async()=>{try{await rpc('admin_ban_kaldir',{p_no:x.no});liste()}catch(e){nt.textContent=hata(e)}},'tzU'));return q}))}catch(e){nt.textContent=hata(e)}};
+ d.append(el('h3','⛔ Oyuncu banla'),id,se,sa,el('button','Banla',async()=>{
+  const n=Math.floor(+id.value),h=+sa.value;if(!(n>1)){nt.textContent='Geçerli bir oyuncu ID yaz.';return}
+  if(sa.value&&!(h>0)){nt.textContent='Süre 0’dan büyük olmalı.';return}
+  try{const ok=await rpc('admin_banla',{p_no:n,p_sebep:se.value,p_saat:sa.value?h:null});nt.textContent=ok?'Oyuncu banlandı.':'Oyuncu bulunamadı.';liste()}catch(e){nt.textContent=hata(e)}},'main'),nt,L);
+ p.append(d);liste();
+}
+async function banBak(){
+ let b=null;const eski=document.getElementById('banO');
+ if(oturum){try{b=await rpc('ban_durum')}catch(e){return}}
+ if(!b){eski?.remove();return}
+ const o=eski||el('div','');o.id='banO';o.style.cssText='position:fixed;inset:0;z-index:99999;background:#171233;color:#fff;padding:30% 20px;text-align:center';
+ o.replaceChildren(el('h2','⛔ Hesabın engellendi'),el('p','Sebep: '+(b.sebep||'belirtilmedi')),el('p',b.bitis?'Bitiş: '+new Date(b.bitis).toLocaleString('tr-TR'):'Süre: süresiz'),el('button','Çıkış yap',cikisYap,'main'));
+ if(!eski)document.body.append(o);
+}
+setTimeout(banBak,1500);setInterval(()=>{if(!document.hidden)banBak()},30000);
+const _prof=arkProfCiz;
+arkProfCiz=function(){
+ _prof.apply(this,arguments);
+ let b=document.getElementById('adCanta');
+ if(!b){b=el('div','');b.id='adCanta';document.getElementById('arkPAdmin').before(b)}
+ b.replaceChildren();
+ if(yonetici()){const k=el('div',''),id=arkProfKim;b.append(el('button','🎒 Çantasına bak (admin)',()=>adminBak({p_id:id},k),'tzU'),k)}
+};
+const _posta=postaAdminKur;
+postaAdminKur=function(){
+ _posta.apply(this,arguments);
+ const p=document.getElementById('postaAdmin');
+ if(!yonetici()||p.querySelector('#adAra'))return;
+ const d=el('div','',null,'panel'),g=el('input','',null,'ayarGiris'),k=el('div','');d.id='adAra';g.type='number';g.min=1;g.placeholder='Oyuncu ID';banPaneli(p);
+ d.append(el('h3','🔎 Profil ara (ID)'),g,el('button','Ara',()=>{const n=Math.floor(+g.value);if(n>0)adminBak({p_no:n},k)},'main'),k);p.prepend(d);
 };
 const h=document.getElementById('arkHvBtn'),z=el('button','🌾 Çiftliği Ziyaret Et',()=>ziyaret(arkProfKim),'main');z.id='arkCifBtn';h.before(z);
 setInterval(()=>{if(!document.hidden&&!mesgul)tahsil()},60000);setTimeout(tahsil,5000);
