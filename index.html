@@ -7076,19 +7076,36 @@ async function senk(){
   }catch(e){}
 }
 const kayitli=()=>dsk&&Notification.permission==='granted'&&!!ls(SK);
-const dur=()=>{if(kayitli()){bil.textContent='Bildirimler açık ✓';bil.disabled=true;bil.classList.add('sakin')}};dur();
-if(dsk&&Notification.permission==='granted'&&!ls(SK))abone().then(()=>{dur();senk()}).catch(()=>{});
-setInterval(senk,6000);senk();
+const dur=()=>{const k=kayitli();bil.textContent=k?'Bildirimler açık ✓ (yenilemek için dokun)':'Bildirimleri Aç';bil.classList.toggle('sakin',k)};dur();
+/* her açılışta aboneliği tazele ve sunucuya yeniden gönder */
+ls(SY,'');
+if(dsk&&Notification.permission==='granted')abone().then(()=>{dur();senk()}).catch(()=>{});
+setInterval(senk,6000);
+let mesgulB=false;
 bil.onclick=async()=>{
   const yaz=t=>{const n=document.getElementById('ayarNot');n.textContent=t;n.hidden=false};
-  yaz('Kontrol ediliyor…');
   if(!dsk){const e=[];if(!('Notification' in window))e.push('Notification yok');if(!('serviceWorker' in navigator))e.push('serviceWorker yok');if(!('PushManager' in window))e.push('PushManager yok');
-    yaz((IOS?'iPhone/iPad: bildirim için siteyi Safari\'den "Ana Ekrana Ekle" ile ekleyip oradaki uygulamadan aç (iOS 16.4 veya üstü gerekir). Eski ana ekran simgesi varsa sil ve yeniden ekle. ':'Bu tarayıcıda bildirim desteklenmiyor. ')+'['+e.join(', ')+']');return}
+    yaz((IOS?'iPhone/iPad: bildirim için siteyi Safari\'den "Ana Ekrana Ekle" ile ekleyip oradaki uygulamadan aç (iOS 16.4 veya üstü gerekir). Eski ana ekran simgesi varsa sil ve yeniden ekle. ':'Bu tarayıcıda bildirim desteklenmiyor. Instagram/WhatsApp içinden açtıysan Chrome\'da aç. ')+'['+e.join(', ')+']');return}
+  if(mesgulB)return;mesgulB=true;
   try{
+    /* izin penceresi için istek doğrudan dokunuşta yapılmalı */
     const iz=await new Promise(r=>{const p=Notification.requestPermission(ok=>r(ok));if(p&&p.then)p.then(r)});
-    if(iz!=='granted'){yaz('Bildirim izni verilmedi ('+iz+'). Telefon ayarlarından bu uygulamaya bildirim izni verebilirsin.');return}
-    yaz('İzin alındı, kaydediliyor…');await abone();dur();yaz('Bildirimler açıldı! Giriş yapınca mesaj, düello, arkadaşlık isteği ve duyuru bildirimleri gelecek.');senk();
-  }catch(e){yaz('Bildirim kurulamadı: '+(e&&e.name?e.name+' - ':'')+(e&&e.message?e.message:'')+' (sw.js ve manifest.webmanifest dosyaları index.html ile aynı klasörde olmalı)')}
+    if(iz==='denied'){yaz('Bildirimler bu telefonda engellenmiş, site tekrar soramaz. Elle aç: Android: adres çubuğundaki simge > İzinler > Bildirimler (ya da Ayarlar > Uygulamalar > Chrome/site > Bildirimler). iPhone: Ayarlar > Bildirimler > uygulama adı. Sonra bu butona tekrar dokun.');return}
+    if(iz!=='granted'){yaz('İzin penceresi kapatıldı. Butona tekrar dokunup "İzin ver"i seç.');return}
+    yaz('İzin alındı, kayıt yenileniyor…');
+    const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+    const eski=await reg.pushManager.getSubscription();
+    if(eski)await eski.unsubscribe();
+    ls(SK,'');ls(SY,'');
+    const sub=await abone(),s=sub.toJSON();
+    try{await reg.showNotification('Deneme bildirimi',{body:'Bu telefonda bildirim görünüyor.'})}catch(e){}
+    dur();
+    if(!oturum||!oturum.id){yaz('İzin açıldı ama giriş yapılmamış. Giriş yapıp bu butona tekrar dokun.');return}
+    if(!await tazele()){yaz('Oturum yenilenemedi. Çıkış yapıp tekrar gir, sonra butona dokun.');return}
+    await sb('/rest/v1/rpc/push_kaydet',{m:'POST',auth:true,b:{p_endpoint:s.endpoint,p_p256dh:s.keys.p256dh,p_auth:s.keys.auth}});ls(SY,oturum.id+'|'+s.endpoint);
+    yaz('Kayıt tamam ✓ Deneme bildirimi gönderildi. Görmediysen telefonun bildirim ayarlarını, Rahatsız Etme modunu ve pil tasarrufunu kontrol et.');
+  }catch(e){yaz('Bildirim kurulamadı: '+(e&&e.name?e.name+' - ':'')+(e&&e.message?e.message:JSON.stringify(e)))}
+  finally{mesgulB=false;dur()}
 };
 /* fon müziği: herhangi bir dokunuşta ses kilidini aç */
 const mz=()=>{try{if(!MZ.ac())return;const r=MZ.ctx().c.resume();(r&&r.then?r:Promise.resolve()).then(()=>MZ.guncelle()).catch(()=>{})}catch(e){}};
