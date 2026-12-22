@@ -37,7 +37,7 @@ body{background:var(--sky) linear-gradient(var(--sky),var(--sky2)) fixed;color:v
 .arkLv{color:var(--gold)!important}
 .baslikSatir{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .baslikSatir button{padding:6px 14px;font-size:.85rem;background:var(--sky)}
-#marketSekme{grid-template-columns:repeat(2,1fr)}
+#marketSekme{grid-template-columns:repeat(2,1fr)}#marketSekme [data-s="hayvan"]{grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}
 .raf .kilitli,.esyalar .kilitli{opacity:.55}
 .hayvanRaf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hayvanKart{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--sky);padding:12px 8px;min-width:0}
@@ -474,8 +474,8 @@ body.alarm::before{content:"";position:fixed;inset:0;background:radial-gradient(
 @keyframes titre{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .sekme{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sekme button[aria-pressed="true"]{background:var(--gold);color:var(--dark)}
-#mTarim,#mYem,#mGiyim{display:flex;flex-direction:column;gap:14px}
-#mTarim[hidden],#mYem[hidden],#mGiyim[hidden]{display:none}
+#mTarim,#mYem,#mGiyim,#mUrun{display:flex;flex-direction:column;gap:14px}
+#mTarim[hidden],#mYem[hidden],#mGiyim[hidden],#mUrun[hidden]{display:none}
 .podyum{display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 0,#ffe09a55,transparent 65%),#2b2a68;border-radius:20px;padding:26px 0 0;overflow:hidden}
 .podyum .govde{width:150px;position:relative;z-index:1}
 .podyum .platform{width:82%;height:30px;margin-top:-14px;border-radius:14px 14px 0 0;background:linear-gradient(#c3a3da,#6a4a8c);box-shadow:inset 0 3px 0 #ffffff55}
@@ -986,19 +986,12 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 </div>
 <div class="ekran" id="market" hidden>
   <button type="button" class="geri" data-git="ana">← Ana menü</button>
-  <h2>Büyücü pazarı</h2>
-  <div class="tezgah">
-    <svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#2a1f55"/><path d="M0 0h320v38q-40 22-80 0t-80 0-80 0-80 0z" fill="#6a3f9e"/>
-    <path d="M0 38q40 22 80 0t80 0 80 0 80 0" stroke="#ffe09a" stroke-width="3" fill="none"/>
-    <g class="kor"><circle cx="40" cy="70" r="5" fill="#ffe09a"/><circle cx="288" cy="82" r="4" fill="#9ee6df"/><circle cx="262" cy="60" r="3" fill="#ff9ab4"/></g>
-    <path d="M118 108l42-80 42 80z" fill="#4a2f86"/><path d="M110 108h100" stroke="#ffe09a" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="62" r="5" fill="#ffe09a"/>
-    <circle cx="160" cy="124" r="22" fill="#ffd5b0"/><path d="M140 128q20 46 40 0z" fill="#e9e4f5"/><circle cx="152" cy="120" r="2.6" fill="#221d45"/><circle cx="168" cy="120" r="2.6" fill="#221d45"/><path d="M154 130q6 4 12 0" stroke="#8c3440" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <rect y="146" width="320" height="24" fill="#6b4a32"/><rect y="146" width="320" height="5" fill="#8d6a4a"/>
-    <circle cx="60" cy="140" r="14" fill="#9ee6df" opacity=".85"/><circle cx="60" cy="140" r="6" fill="#fff" opacity=".6"/><rect x="250" y="126" width="22" height="20" rx="4" fill="#ff9ab4"/><rect x="254" y="118" width="14" height="8" fill="#cdb4ff"/></svg>
-  </div>
+  <h2 id="mBaslik">Market</h2>
+  <div class="tezgah" id="mSahne"></div>
   <p class="paraYazi big2"></p>
   <p id="marketNot" aria-live="polite"></p>
-  <div class="sekme" id="marketSekme"><button type="button" data-s="tarim" aria-pressed="true">🌾 Tarım</button><button type="button" data-s="yem" aria-pressed="false">🪱 Yem</button><button type="button" data-s="giyim" aria-pressed="false">👕 Kıyafet</button><button type="button" data-s="hayvan" aria-pressed="false">🐾 Evcil</button></div>
+  <div class="sekme" id="marketSekme"><button type="button" data-s="tarim" aria-pressed="true">🌾 Çiftçinin Dükkanı</button><button type="button" data-s="yem" aria-pressed="false">🎣 Balıkçının Dükkanı</button><button type="button" data-s="giyim" aria-pressed="false">🧙 Büyücünün Dükkanı</button><button type="button" data-s="urun" aria-pressed="false">🥚 Hayvan Ürünleri Dükkanı</button><button type="button" data-s="hayvan" aria-pressed="false">🐾 Evcil Hayvan Dükkanı</button></div>
+  <div id="mUrun" hidden><div class="panel"><h3>Ürün al</h3><div class="raf" id="urunAlRaf"></div></div><div class="panel"><h3>Ürün sat</h3><div class="raf" id="urunSatRaf"></div></div></div>
   <div id="mTarim">
     <div class="panel"><h3>Tohum al</h3><div class="raf" id="alRaf"></div></div>
     <div class="panel"><h3>Ürün sat</h3><div class="raf" id="satRaf"></div></div>
@@ -1164,7 +1157,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <div class="ahBolmeler" id="ahBolmeler"></div>
   </div>
   <div class="mModal" id="ahSatModal" hidden><div class="panel mModalIc"><h3>🧑‍🌾 Çiftçi</h3><p id="ahSatMetin"></p><button type="button" class="main" id="ahSatEvet">💰 Sat</button><button type="button" id="ahSatHayir">Vazgeç</button></div></div>
-  <div class="mModal" id="ahDukkan" hidden><div class="panel mModalIc"><h3>🧑‍🌾 Çiftçi</h3><p class="soft" id="ahSoz">Hoş geldin! Hayvan alabilir, sütleri bana satabilirsin.</p><div class="raf" id="ahAlRaf"></div><ul class="adminListe" id="ahSutListe"></ul><button type="button" id="ahSatBtn">🥛 Sütleri çiftçiye sat</button><button type="button" id="ahDukkanKapat">Kapat</button></div></div>
+  <div class="mModal" id="ahDukkan" hidden><div class="panel mModalIc"><h3>🧑‍🌾 Çiftçi</h3><p class="soft" id="ahSoz">Hoş geldin! Hayvan alabilir, sütleri bana satabilirsin.</p><div class="raf" id="ahAlRaf"></div><ul class="adminListe" id="ahSutListe"></ul><button type="button" id="ahDukkanKapat">Kapat</button></div></div>
 </div>
 
 <div class="ekran" id="orman" hidden>
@@ -2425,23 +2418,59 @@ $('hediye').onclick=()=>{
 };
 setInterval(odulGuncelle,1000);
 
+/* DÜKKANLAR: tabela ve satıcılar */
+const DUKKAN={tarim:['ÇİFTÇİNİN DÜKKANI','#8fd0f0','#c9352f','#2d4f86'],yem:['BALIKÇININ DÜKKANI','#7fc7d9','#1f6f8b','#e8a92a'],giyim:['BÜYÜCÜNÜN DÜKKANI','#2a1f55','#6a3f9e','#4a2f86'],urun:['HAYVAN ÜRÜNLERİ','#ffe3b8','#3f9a45','#e86f8a'],hayvan:['EVCİL HAYVAN DÜKKANI','#ffd6e4','#d9577f','#4aa8a0']};
+function dukkanSahne(k){const[ad,gok,tente,giysi]=DUKKAN[k],yz=(x,y,b,t)=>`<text x="${x}" y="${y}" font-size="${b}" text-anchor="middle">${t}</text>`;
+  const sapka={tarim:'<ellipse cx="160" cy="80" rx="40" ry="8" fill="#e3bd55"/><path d="M138 80q0-30 22-30t22 30Z" fill="#edc965"/><rect x="138" y="72" width="44" height="6" fill="#c9352f"/>',
+    yem:'<path d="M130 86q6-6 12-6q0-28 18-28t18 28q6 0 12 6Z" fill="#f2c230" stroke="#b98a12" stroke-width="2"/><path d="M143 102q17 40 34 0q-6 10-17 8t-17-8Z" fill="#e9e4f5"/>',
+    giyim:'<path d="M126 84l40-48 28 48Z" fill="#4a2f86"/><path d="M122 84h76" stroke="#ffe09a" stroke-width="6" stroke-linecap="round"/><circle cx="162" cy="64" r="5" fill="#ffe09a"/><path d="M140 101q20 52 40 0q-20 14-40 0Z" fill="#e9e4f5"/>',
+    urun:'<path d="M136 96q-4-36 24-36t24 36q-24-22-48 0Z" fill="#c9352f"/><circle cx="148" cy="70" r="2.5" fill="#fff"/><circle cx="168" cy="68" r="2.5" fill="#fff"/><path d="M182 90l14 8-12 6Z" fill="#c9352f"/>',
+    hayvan:'<path d="M138 92q0-28 22-28t22 28q-10-16-22-14t-22 14Z" fill="#7a4a2a"/><path d="M140 72l-2-20 18 10ZM180 72l2-20-18 10Z" fill="#7a4a2a"/><path d="M142 66l-1-8 8 5ZM178 66l1-8-8 5Z" fill="#ff9ab4"/>'}[k];
+  const el={tarim:yz(60,142,30,'🥕')+yz(100,142,28,'🌽')+yz(235,142,30,'🎃')+yz(278,142,28,'🌾'),
+    yem:'<path d="M196 138L276 56" stroke="#6b4526" stroke-width="4" stroke-linecap="round"/><path d="M276 56v50" stroke="#fff" stroke-width="1.5"/>'+yz(276,122,22,'🐟')+yz(60,142,30,'🪣')+yz(100,142,24,'🪱')+yz(240,142,28,'🦐'),
+    giyim:yz(60,142,30,'🔮')+yz(100,142,26,'🧪')+yz(230,142,28,'👗')+yz(274,142,28,'🎩'),
+    urun:yz(55,142,28,'🥚')+yz(95,142,30,'🥛')+yz(230,142,30,'🧶')+yz(275,142,28,'🧺'),
+    hayvan:yz(60,142,32,'🐶')+yz(100,142,28,'🐱')+yz(230,142,28,'🐰')+yz(274,142,28,'🐹')}[k];
+  const tt=Array.from({length:8},(_,i)=>`<path d="M${i*40} 0h40v18q-20 20-40 0Z" fill="${i%2?'#fff':tente}"/>`).join('');
+  return `<svg viewBox="0 0 320 170" role="img" aria-label="${ad}"><rect width="320" height="170" fill="${gok}"/>${tt}
+  <path d="M118 148q4-36 42-36t42 36Z" fill="${giysi}"/><circle cx="160" cy="96" r="23" fill="#ffd5b0"/>
+  <g fill="#221d45"><circle cx="152" cy="94" r="2.6"/><circle cx="168" cy="94" r="2.6"/></g><g fill="#ff8fa3" opacity=".6"><circle cx="145" cy="102" r="4"/><circle cx="175" cy="102" r="4"/></g>
+  ${sapka}<path d="M153 103q7 7 14 0" stroke="#8c3440" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <rect y="146" width="320" height="24" fill="#6b4a32"/><rect y="146" width="320" height="5" fill="#8d6a4a"/>${el}
+  <path d="M70 18v14M250 18v14" stroke="#6b4526" stroke-width="2"/><rect x="52" y="29" width="216" height="26" rx="8" fill="#c99a4e" stroke="#6b4526" stroke-width="3"/><text x="160" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#3b2a18">${ad}</text></svg>`}
+const HURUN=[['p_yumurta','Yumurta','🥚',100,30],['p_tuy','Tavşan tüyü','🧶',180,140],['m_inek','İnek sütü','🥛',200,140],['m_koyun','Koyun sütü','🥛',250,185]];
+const hurunStok=k=>k[0]==='m'?Number(kayit.ahir.sut[k.slice(2)])||0:stok(k);
+const hurunEkle=(k,n)=>{if(k[0]==='m')kayit.ahir.sut[k.slice(2)]=hurunStok(k)+n;else kayit.stok[k]=hurunStok(k)+n};
+let hurunMesgul=false;
+async function hurunAl(k,ad,f){if(hurunMesgul)return;if(kayit.para<f){$('marketNot').textContent='Altının yetmiyor.';return}
+  hurunMesgul=true;
+  try{if(oturum&&!kayit.admin){await bulutYaz();await bulutCagri('/rest/v1/rpc/dukkan_al',{m:'POST',b:{p_urun:k,p_adet:1}})}
+    kayit.para-=f;hurunEkle(k,1);sakla();paraYaz();$('marketNot').textContent=`${ad} çantana girdi (${f} 🪙).`}
+  catch(e){$('marketNot').textContent='Şu an alınamadı, biraz sonra tekrar dene.'}
+  hurunMesgul=false;marketCiz()}
+function hurunCiz(){
+  const kart=(em,ad,alt,kapali,on)=>{const b=document.createElement('button');b.type='button';b.disabled=kapali;b.innerHTML=`<span class="pe">${em}</span><b>${ad}</b><small>${alt}</small>`;b.onclick=on;return b};
+  $('urunAlRaf').replaceChildren(...HURUN.map(([k,ad,em,al])=>kart(em,ad+' al',`${al} 🪙 · elinde ${hurunStok(k)}`,false,()=>hurunAl(k,ad,al))));
+  $('urunSatRaf').replaceChildren(...HURUN.map(([k,ad,em,,sat])=>kart(em,ad+' sat',`${sat} 🪙 · elinde ${hurunStok(k)}`,!hurunStok(k),()=>{if(hurunMesgul||!hurunStok(k))return;hurunEkle(k,-1);paraKazan(sat,'pazar');gunlukOlay('sat',1);sakla();paraYaz();$('marketNot').textContent=`${ad} satıldı: +${sat} 🪙.`;marketCiz()})))}
 function marketCiz(){
   paraYaz();
+  $('mSahne').innerHTML=dukkanSahne(mSekme);$('mBaslik').textContent=$('marketSekme').querySelector(`[data-s="${mSekme}"]`).textContent;
+  if(mSekme==='urun')hurunCiz();
   $('alRaf').replaceChildren(...urunler.map(u=>{const b=document.createElement('button');b.type='button';
     const ul=URUN_LV[urunler.indexOf(u)],ok=lvOk(ul);b.className=ok?'':'kilitli';
     b.innerHTML=`<span class="pe">${u.em}</span><b>${u.ad} tohumu</b><small>${ok?`${u.tohum} 🪙 · ${sureYaz(u.sure*1000)} · elinde ${stok('s_'+u.id)}`:`🔒 Seviye ${ul}`}</small>`;
     b.onclick=()=>{if(!ok){$('marketNot').textContent=`${u.ad} tohumu ${sv(ul)} açılır.`;return}
-      if(kayit.para<u.tohum){$('marketNot').textContent='Büyücü kaşını kaldırdı: altının yetmiyor.';return}
+      if(kayit.para<u.tohum){$('marketNot').textContent='Çiftçi başını salladı: altının yetmiyor.';return}
       kayit.para-=u.tohum;kayit.stok['s_'+u.id]=stok('s_'+u.id)+1;sakla();$('marketNot').textContent=`${u.ad} tohumu torbana girdi.`;marketCiz()};return b}));
   $('satRaf').replaceChildren(...urunler.map(u=>{const b=document.createElement('button');b.type='button';const n=stok('u_'+u.id);b.disabled=!n;
     b.innerHTML=`<span class="pe">${u.em}</span><b>${u.ad} sat</b><small>${u.sat} 🪙 · elinde ${n}</small>`;
-    b.onclick=()=>{kayit.stok['u_'+u.id]=n-1;paraKazan(u.sat,'pazar');gunlukOlay('sat',1);sakla();$('marketNot').textContent=`Büyücü ${u.ad.toLowerCase()} için ${u.sat} altın saydı.`;marketCiz()};return b}));
+    b.onclick=()=>{kayit.stok['u_'+u.id]=n-1;paraKazan(u.sat,'pazar');gunlukOlay('sat',1);sakla();$('marketNot').textContent=`Çiftçi ${u.ad.toLowerCase()} için ${u.sat} altın saydı.`;marketCiz()};return b}));
   $('yemRaf').replaceChildren(...yemler.map(y=>{const b=document.createElement('button');b.type='button';
     const yl=YEM_LV[y.id],ok=lvOk(yl);b.className=ok?'':'kilitli';
     b.innerHTML=`<span class="pe">${y.em}</span><b>${y.ad}</b><small>${ok?`tanesi ${y.fiyat} 🪙 · elinde ${stok('y_'+y.id)}`:`🔒 Seviye ${yl}`}</small>`;
     b.onclick=()=>{if(!ok){$('marketNot').textContent=`${y.ad} ${sv(yl)} açılır.`;return}
       const n=Math.min(9999,Math.max(1,Math.floor(Number($('yemAdet').value)||1))),top=y.fiyat*n;
-      if(kayit.para<top){$('marketNot').textContent=`Büyücü kaşını kaldırdı: ${n} tane ${top} 🪙, altının yetmiyor.`;return}
+      if(kayit.para<top){$('marketNot').textContent=`Balıkçı başını salladı: ${n} tane ${top} 🪙, altının yetmiyor.`;return}
       kayit.para-=top;kayit.stok['y_'+y.id]=stok('y_'+y.id)+n;sakla();$('marketNot').textContent=`${n} ${y.ad.toLowerCase()} torbana girdi (${top} 🪙).`;marketCiz()};return b}));
   if(mSekme==='giyim')giyimCiz();
   if(mSekme==='hayvan')hayvanMarketCiz();
@@ -2500,7 +2529,7 @@ function cifDunya(){
     return `<g transform="translate(${x},${y})"><ellipse cx="90" cy="122" rx="112" ry="14" fill="#0003"/><rect x="8" y="34" width="6" height="86" fill="#6b4526"/><rect x="166" y="34" width="6" height="86" fill="#6b4526"/><rect x="14" y="40" width="152" height="46" fill="#ead7ab"/><rect x="0" y="86" width="180" height="36" rx="4" fill="#9b6a38"/><rect x="0" y="86" width="180" height="8" fill="#bd8a4e"/><path d="M0 104h180" stroke="#7d532b" stroke-width="2"/><text x="90" y="84" text-anchor="middle" font-size="25" letter-spacing="6">${em}</text>${a}${sc}<rect x="40" y="-24" width="100" height="26" rx="6" fill="#c99a4e" stroke="#6b4526" stroke-width="3"/><text x="90" y="-10" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" fill="#3b2a18">${ad}</text></g>`};
   h+=`<g data-tezgah="1" style="cursor:pointer">`+tz(1240,350,'#2f9a4a','PAZAR','🥕🥛🥚🧶')+`</g><g data-posta="1" style="cursor:pointer" transform="translate(1690,300)"><rect x="34" y="50" width="12" height="74" fill="#6b4526"/><rect width="80" height="58" rx="22" fill="#d8362f" stroke="#7d1f1a" stroke-width="4"/><rect x="14" y="24" width="52" height="7" rx="3" fill="#3b1010"/><text x="40" y="52" text-anchor="middle" font-size="24">📰</text></g>`;
   h+=`<g transform="translate(-230,30)"><path d="M1250 215Q1480 250 1720 215" stroke="#6b4526" stroke-width="3" fill="none"/>`+[0,1,2,3,4,5,6,7].map(i=>{const x=1280+i*57,t=(x-1250)/470;return `<path d="M${x} ${215+70*t*(1-t)}l14 0l-7 18Z" fill="${['#ff6f91','#ffd24a','#7ad7ff','#b78cff'][i%4]}"/>`}).join('')+`<text x="1425" y="425" font-size="34">📦</text></g><text x="1195" y="462" font-size="34">🧺</text>`;
-  h+=`<g data-firin="1" style="cursor:pointer" transform="translate(1455,300)"><g id="firinG"></g></g>`;
+  h+=`<g data-firin="1" style="cursor:pointer" transform="translate(1455,385)"><g id="firinG"></g></g>`;
   /* samanlar, kovalar */
   [[1180,640],[1250,680]].forEach(([x,y])=>h+=`<g transform="translate(${x},${y})"><ellipse cx="0" cy="22" rx="40" ry="10" fill="#0003"/><rect x="-34" y="-20" width="68" height="40" rx="18" fill="#e3bd55"/><path d="M-26-8h52M-26 4h52" stroke="#b98e2c" stroke-width="3"/></g>`);
   /* ağaçlar */
@@ -2719,9 +2748,9 @@ function hayDukCiz(i){if(!lvOk(PEN_LV[i])){cifPanel('');$('bahceNot').textConten
 let cantaSec=null;
 function cantaOgeler(){
   const L=[],ek=(kat,o)=>{if(o.n>0)L.push({kat,...o})};
-  urunler.forEach(u=>ek('🥕 Ürünler',{id:'u_'+u.id,em:u.em,ad:u.ad,n:stok('u_'+u.id),sat:u.sat,key:'u_'+u.id,bilgi:`Tarlada yetişir. Büyücü'de tanesi ${u.sat} 🪙'a satılır, görev panosunda da istenebilir.`}));
-  Object.values(HAY).forEach(t=>ek('🥚 Çiftlik ürünleri',{id:'p_'+t.urun,em:t.uem,ad:t.uad,n:stok('p_'+t.urun),bilgi:`${t.ad} alanında ${t.sn} 1 tane üretilir. Büyücü'de satılmaz, görev panosunda istenir.`}));
-  [['inek','İnek sütü','ineklerden'],['koyun','Koyun sütü','koyunlardan']].forEach(([k,ad,kim])=>ek('🥛 Sütler',{id:'m_'+k,em:'🥛',ad,n:kayit.ahir.sut[k]||0,bilgi:`Ahırdaki ${kim} toplanır. Ahırda tanesi ${AH[k].sat} 🪙'a satılır ya da görev panosunda kullanılır.`}));
+  urunler.forEach(u=>ek('🥕 Ürünler',{id:'u_'+u.id,em:u.em,ad:u.ad,n:stok('u_'+u.id),sat:u.sat,key:'u_'+u.id,bilgi:`Tarlada yetişir. Çiftçinin Dükkanı'nda tanesi ${u.sat} 🪙'a satılır, görev panosunda da istenebilir.`}));
+  Object.values(HAY).forEach(t=>ek('🥚 Çiftlik ürünleri',{id:'p_'+t.urun,em:t.uem,ad:t.uad,n:stok('p_'+t.urun),bilgi:`${t.ad} alanında ${t.sn} 1 tane üretilir. Hayvan Ürünleri Dükkanı'nda satılır, görev panosunda da istenir.`}));
+  [['inek','İnek sütü','ineklerden'],['koyun','Koyun sütü','koyunlardan']].forEach(([k,ad,kim])=>ek('🥛 Sütler',{id:'m_'+k,em:'🥛',ad,n:kayit.ahir.sut[k]||0,bilgi:`Ahırdaki ${kim} toplanır. Hayvan Ürünleri Dükkanı'nda satılır ya da görev panosunda kullanılır.`}));
   urunler.forEach(u=>ek('🌱 Tohumlar',{id:'s_'+u.id,em:u.em,rozet:'🌱',ad:u.ad+' tohumu',n:stok('s_'+u.id),bilgi:`Tarlaya ekilir, ${sureYaz(u.sure*1000)} sürede olgunlaşır. Tohumcu çiftçiden ${u.tohum} 🪙'a alınır.`}));
   Object.entries(FIRIN).forEach(([k,f])=>ek('🍞 Fırın ürünleri',{id:k,em:f.em,ad:f.ad,n:stok(k),bilgi:'Taş fırında pişer. Pazar tezgahında satılır, görev panosunda da istenir.'}));
   Object.entries(HYEM).forEach(([k,y])=>ek('🌾 Hayvan yemleri',{id:'f_'+k,em:y.em,ad:y.ad,n:stok('f_'+k),bilgi:'Yem makinesinde yapılır. Aç hayvana dokununca 1 tane yer.'}));
@@ -2755,7 +2784,7 @@ const GUN_HAVUZ=[
  {e:'urun',em:'🥚',h:r=>2+r(3),m:h=>`Hayvanlarından ${h} ürün topla`,ok:()=>lvOk(PEN_LV[0])},
  {e:'sut',em:'🥛',h:r=>2+r(3),m:h=>`Ahırdan ${h} süt topla`,ok:()=>lvOk(AH_LV[0])},
  {e:'balik',em:'🎣',h:r=>2+r(4),m:h=>`${h} balık tut`},
- {e:'sat',em:'🧙',h:r=>4+r(7),m:h=>`Büyücü'de ${h} ürün sat`}
+ {e:'sat',em:'🧙',h:r=>4+r(7),m:h=>`Markette ${h} ürün sat`}
 ];
 const gunAnahtar=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function gunlukUret(){
@@ -2953,7 +2982,7 @@ document.querySelectorAll('#marketSekme button').forEach(b=>b.onclick=()=>{
   if(b.dataset.s==='giyim'&&!acik('giyim')){$('marketNot').textContent=`Kıyafet marketi ${sv(kilitler.giyim)} açılır.`;return}
   mSekme=b.dataset.s;
   document.querySelectorAll('#marketSekme button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  $('mTarim').hidden=mSekme!=='tarim';$('mYem').hidden=mSekme!=='yem';$('mGiyim').hidden=mSekme!=='giyim';$('mHayvan').hidden=mSekme!=='hayvan';
+  $('mTarim').hidden=mSekme!=='tarim';$('mYem').hidden=mSekme!=='yem';$('mGiyim').hidden=mSekme!=='giyim';$('mHayvan').hidden=mSekme!=='hayvan';$('mUrun').hidden=mSekme!=='urun';
   marketCiz();
 });
 const esyaTip=e=>e.tip||e.id;
@@ -6254,15 +6283,14 @@ function ahCiz(){
 }
 function ahDukkanCiz(){
   const s=kayit.ahir.sut,top=s.inek*AH.inek.sat+s.koyun*AH.koyun.sat;
-  $('ahAlRaf').replaceChildren(...Object.keys(AH).map(k=>{const t=AH[k],b=document.createElement('button');b.type='button';b.innerHTML=`<span class="pe">${t.em}</span><b>${t.ad}</b><small>${t.fiyat} 🪙 · ${t.sure/3600} saatte 1 süt (${t.sat} 🪙)</small>`;
+  $('ahAlRaf').replaceChildren(...Object.keys(AH).map(k=>{const t=AH[k],b=document.createElement('button');b.type='button';b.innerHTML=`<span class="pe">${t.em}</span><b>${t.ad}</b><small>${t.fiyat} 🪙 · ${t.sure/3600} saatte 1 süt</small>`;
     b.onclick=()=>{
       const yer=kayit.ahir.b.findIndex((a,i)=>!a&&lvOk(AH_LV[i]));
       if(!lvOk(AH_LV[0])){$('ahSoz').textContent=`Ahırın ilk bölmesi ${sv(AH_LV[0])} açılır.`;return}
       if(yer<0){$('ahSoz').textContent='Boş bölmen yok. Yeni bölme için seviye atlamalısın.';return}
       if(!kayit.admin&&kayit.para<t.fiyat){$('ahSoz').textContent='Altının yetmiyor evlat.';return}
       if(!kayit.admin)kayit.para-=t.fiyat;kayit.ahir.b[yer]={tip:k,fed:0};sakla();paraYaz();$('ahSoz').textContent=`${t.ad} ${yer+1}. bölmeye yerleşti!`;ahCiz()};return b}));
-  $('ahSutListe').innerHTML=`<li>🐄 İnek sütü: <b>${s.inek}</b> <small>(${AH.inek.sat} 🪙)</small></li><li>🐑 Koyun sütü: <b>${s.koyun}</b> <small>(${AH.koyun.sat} 🪙)</small></li>`;
-  $('ahSatBtn').textContent=top?`🥛 Sütleri sat: +${top} 🪙`:'🥛 Satacak süt yok';$('ahSatBtn').disabled=!top;
+  $('ahSutListe').innerHTML=`<li>🐄 İnek sütü: <b>${s.inek}</b></li><li>🐑 Koyun sütü: <b>${s.koyun}</b></li>`;
 }
 let ahSatIdx=-1;
 function ahSatAc(i){
@@ -6280,7 +6308,6 @@ function ahSatAc(i){
   };
   $('ahDukkanKapat').onclick=()=>{$('ahDukkan').hidden=true};$('ahDukkan').onclick=e=>{if(e.target===$('ahDukkan'))$('ahDukkan').hidden=true};
   $('ahDukkanBtn').onclick=()=>{$('ahDukkan').hidden=!$('ahDukkan').hidden;ahDukkanCiz()};
-  $('ahSatBtn').onclick=()=>{const s=kayit.ahir.sut,top=s.inek*AH.inek.sat+s.koyun*AH.koyun.sat;if(!top)return;s.inek=0;s.koyun=0;mPara(top);sakla();paraYaz();$('ahSoz').textContent=`Güzel süt! Al sana ${top} altın.`;bildirim(`🥛 Çiftçi ${top} altın verdi.`);ahCiz()};
   $('ahBolmeler').addEventListener('click',e=>{
     const b=e.target.closest('button[data-e]');if(!b)return;const i=+b.dataset.i,a=kayit.ahir.b[i];if(!a)return;const t=AH[a.tip];
     if(b.dataset.e==='sat'){ahSatAc(i);return}
@@ -6494,7 +6521,7 @@ goster(location.hash.slice(1));
     <div class="sdOgret" id="sdOgret" hidden><p id="sdOgretYaz"></p><button type="button" class="sdB on k" id="sdOgretIleri">Devam →</button></div>
     <div class="sdTahta" id="sdTahta"></div>
     <p class="sdLej"><span><i style="background:#bcd9ff"></i> Satır</span><span><i style="background:#bfeab8"></i> Sütun</span><span><i style="background:#ffd9a3"></i> 3×3 bölge</span><b>Her renkli alanda 1-9 birer kez</b></p>
-    <div class="sdAraclar"><button type="button" class="sdB k" id="sdKalem">✏️ Not: kapalı</button><button type="button" class="sdB k" id="sdSil">⌫ Sil</button></div>
+    <div class="sdAraclar"><button type="button" class="sdB k" id="sdKalem">✏️ Not: kapalı</button><button type="button" class="sdB k" id="sdSil">⌫ Sil</button><button type="button" class="sdB k" id="sdSifirla">↺ Bölümü sıfırla</button></div>
     <div class="sdPad" id="sdPad"></div>
     <div class="sdSonuc" id="sdSonuc" hidden><h2 id="sdSB"></h2><p id="sdSM"></p><button type="button" class="sdB on" id="sdSonraki">Sonraki bölüm</button><button type="button" class="sdB" id="sdSListe">Bölümler</button></div>
   </div>
@@ -6644,6 +6671,9 @@ function gir(d){
 }
 $s('sdPad').onclick=e=>{const b=e.target.closest('[data-d]');if(b&&!b.disabled)gir(+b.dataset.d)};
 $s('sdSil').onclick=()=>{if(!S||S.bit||S.sec<0||S.p[S.sec]||(S.tut&&S.tut.adim<8))return;S.v[S.sec]=0;S.not[S.sec]=0;ciz();kaydet()};
+let sifirT=0;$s('sdSifirla').onclick=()=>{if(!S||S.bit||S.tut)return;const b=$s('sdSifirla');
+  if(Date.now()-sifirT>3000){sifirT=Date.now();b.textContent='Emin misin? Tekrar dokun';setTimeout(()=>b.textContent='↺ Bölümü sıfırla',3000);return}
+  sifirT=0;b.textContent='↺ Bölümü sıfırla';S.v=S.p.slice();S.not=Array(81).fill(0);S.sec=-1;kaydet();ciz()};
 $s('sdKalem').onclick=()=>{if(!S)return;S.kalem=!S.kalem;$s('sdKalem').textContent='✏️ Not: '+(S.kalem?'açık':'kapalı')};
 addEventListener('keydown',e=>{if(root.hidden||!S||$s('sdOyna').hidden)return;if(e.key>='1'&&e.key<='9')gir(+e.key);else if(e.key==='Backspace'||e.key==='Delete')$s('sdSil').onclick()});
 function bitti(){
