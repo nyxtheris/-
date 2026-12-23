@@ -2815,7 +2815,10 @@ let gYolda=false;
 function gGonder(i){
   const g=kayit.gorev[i];if(gYolda||!g||g.bek||!gHazir(g))return;
   const bulutlu=!kayit.admin&&oturum&&bulutOk,not=$('bahceNot');
+  const bekle=Math.ceil(((kayit.arabaT||0)+12000-Date.now())/1000);
+  if(bekle>0&&bekle<=12){not.textContent=`At dinleniyor, ${bekle} sn sonra tekrar yolla.`;$('gorevD').hidden=true;return}
   const bitir=ver=>{
+    kayit.arabaT=Date.now();
     const em=g.ist.map(r=>gTanim(r.k).em);g.ist.forEach(r=>gTanim(r.k).al(r.n));
     if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+g.para;else if(bulutlu)kayit.para=(kayit.para||0)+ver;else paraKazan(g.para,'gorev');
     const kalan=bulutlu?g.para-ver:0;if(kalan>0)kayit.gorevBorc=(kayit.gorevBorc||0)+kalan;
@@ -2832,7 +2835,7 @@ function gGonder(i){
       bitir(ver);
       const borc=kayit.gorevBorc||0;
       if(borc&&ver===g.para){const ek=await iste(borc);if(ek){kayit.para+=ek;kayit.gorevBorc=borc-ek;sakla();paraYaz();bildirim('🐴 Bekleyen '+ek+' 🪙 hesabına geçti.')}}
-    }catch(e){if(kayit.gorev[i]===g){not.textContent='Sunucuya ulaşılamadı. Araba gitmedi, malların duruyor; tekrar dene.';$('gorevD').hidden=true}}
+    }catch(e){if(kayit.gorev[i]===g){not.textContent='Araba gitmedi, malların duruyor. Sunucu hatası: '+((e&&e.kod)||'')+' '+((e&&e.message)||e);bildirim(not.textContent);$('gorevD').hidden=true}}
   })().finally(()=>{gYolda=false;kazancBekle.delete(p)});
   kazancBekle.add(p);
 }
@@ -9808,6 +9811,60 @@ function etiketle(){
 }
 $('fAc').onclick=liste;
 cek();setInterval(cek,60000);setInterval(etiketle,700);
+})();
+</script>
+<style>
+#ana .kisalar{align-self:stretch}
+#ana .kisalar .kisa{flex:1 1 0;min-height:0;padding:0 14px;position:relative}
+#habNok{position:absolute;top:2px;right:4px;width:9px;height:9px;border-radius:50%;background:#ff4d5e}
+#habNok[hidden]{display:none}
+#habDlg{width:min(360px,92vw);max-height:85vh;border:2px solid #7fd0ff;border-radius:14px;background:#211a3d;color:#fff;padding:14px}
+#habDlg button,#habDlg input,#habDlg textarea,#habDlg select{font:inherit;padding:8px;border-radius:8px;margin:3px 0;box-sizing:border-box}
+#habDlg input,#habDlg textarea,#habDlg select{width:100%}
+#habDlg button[aria-pressed=true]{background:#7fd0ff;color:#10203a}
+#habDlg article{border-top:1px solid #fff3;padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<dialog id="habDlg"></dialog>
+<script>
+(function(){
+const TUR={ekonomi:'💰 Ekonomi Haberleri',guncelleme:'🛠️ Güncelleme Haberleri'},ANAH='dm-haber';
+let liste=[],sekme='ekonomi',hata=false,yaziyor=false;
+const D=$('habDlg'),el=(t,o)=>Object.assign(document.createElement(t),o);
+const dugme=(t,on)=>el('button',{type:'button',textContent:t,onclick:on});
+const yetkili=()=>!!(kayit.admin&&oturum&&oturum.no===1);
+const btn=el('button',{type:'button',className:'kisa',textContent:'📰 Haberler'}),nok=el('i',{id:'habNok',hidden:true});
+btn.appendChild(nok);document.querySelector('#ana .kisalar').appendChild(btn);
+const sonId=()=>liste.length?liste[0].id:0;
+const gorulen=()=>{try{return Number(localStorage.getItem(ANAH))||0}catch(e){return 0}};
+const okundu=()=>{try{localStorage.setItem(ANAH,sonId())}catch(e){}nok.hidden=true};
+async function cek(){
+  try{liste=await sb('/rest/v1/haberler?select=*&order=id.desc&limit=50');hata=false}catch(e){hata=true}
+  nok.hidden=!(sonId()>gorulen());
+  if(D.open&&!yaziyor){ciz();okundu()}
+}
+function ciz(){
+  yaziyor=false;
+  const sek=Object.entries(TUR).map(([k,ad])=>{const b=dugme(ad,()=>{sekme=k;ciz()});b.setAttribute('aria-pressed',k===sekme);return b});
+  const haber=liste.filter(h=>h.tur===sekme).map(h=>{const a=el('article');a.append(el('b',{textContent:h.baslik}),el('div',{textContent:h.metin}),el('small',{textContent:new Date(h.tarih).toLocaleString('tr')}));
+    if(yetkili()){let sor=false;const x=dugme('🗑 Sil',async()=>{if(!sor){sor=true;x.textContent='Emin misin?';return}try{await bulutCagri('/rest/v1/haberler?id=eq.'+h.id,{m:'DELETE'});await cek()}catch(e){x.textContent='Silinemedi'}});a.append(el('br'),x)}
+    return a});
+  if(!haber.length)haber.push(el('p',{textContent:hata?'Haberler yüklenemedi. İnternetini kontrol et.':'Henüz haber yok.'}));
+  D.replaceChildren(dugme('Kapat',()=>D.close()),el('div'),...sek,...(yetkili()?[dugme('📢 Haber paylaş',paylas)]:[]),...haber);
+}
+function paylas(){
+  yaziyor=true;
+  const tur=el('select');Object.entries(TUR).forEach(([k,ad])=>tur.add(new Option(ad,k)));tur.value=sekme;
+  const bas=el('input',{placeholder:'Başlık',maxLength:80}),met=el('textarea',{placeholder:'Mesajın (ör. indirim haberi)',rows:5,maxLength:1000}),not=el('p');
+  const g=dugme('Gönder',async()=>{
+    const baslik=bas.value.trim(),metin=met.value.trim();if(!yetkili())return;
+    if(!baslik||!metin){not.textContent='Başlık ve mesaj yaz.';return}
+    g.disabled=true;
+    try{await bulutCagri('/rest/v1/haberler',{m:'POST',h:{Prefer:'return=minimal'},b:{tur:tur.value,baslik,metin}});sekme=tur.value;yaziyor=false;await cek()}
+    catch(e){g.disabled=false;not.textContent='Gönderilemedi. SQL kodunu çalıştırdın mı? ('+e.message+')'}});
+  D.replaceChildren(tur,bas,met,g,dugme('Vazgeç',ciz),not);
+}
+btn.onclick=()=>{ciz();D.showModal();okundu();cek()};
+cek();setInterval(cek,60000);
 })();
 </script>
 </body></html>
