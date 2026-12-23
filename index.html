@@ -1808,7 +1808,7 @@ async function kadDegis(){
   }catch(e){}
 })();
 const avatarlar=['Deniz','Melis','Ada','Can','Mira','Kaan','Zeynep','Bora','g1','g2','g3','g4','e1','e2','e3','e4'];
-const SKIN_FIYAT=500;
+let SKIN_FIYAT=500;
 let secSkin=null;
 const paraGor=()=>kayit.admin?'∞':Math.floor(Number(kayit.para)||0);
 function profilCiz(){
@@ -2811,12 +2811,31 @@ function gorevAc(i){
   const c=document.createElement('button');c.type='button';c.textContent='🗑 Çöpe at';c.style.background='#8a3a2a';let sor=false;
   c.onclick=()=>{if(!sor){sor=true;c.textContent='Emin misin?';return}kayit.gorev[i]={bek:Date.now()+GOREV_BEKLE};sakla();d.hidden=true;$('bahceNot').textContent='Görev çöpe atıldı. Yenisi yarım saat sonra gelecek.';bahceCiz()};
   bt.appendChild(y);bt.appendChild(c);d.appendChild(bt)}
+let gYolda=false;
 function gGonder(i){
-  const g=kayit.gorev[i];if(!g||g.bek||!gHazir(g))return;
-  const em=g.ist.map(r=>gTanim(r.k).em);g.ist.forEach(r=>gTanim(r.k).al(r.n));
-  if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+g.para;else paraKazan(g.para,'gorev');
-  xpEkle(g.xp,'📜 Görev');gunlukOlay('araba',1);kayit.gorev[i]=gUret();sakla();paraYaz();arabaGit(em);$('gorevD').hidden=true;
-  $('bahceNot').textContent=`Araba yola çıktı: +${g.para} 🪙, +${g.xp} XP. Yeni görev panoda.`;bahceCiz()}
+  const g=kayit.gorev[i];if(gYolda||!g||g.bek||!gHazir(g))return;
+  const bulutlu=!kayit.admin&&oturum&&bulutOk,not=$('bahceNot');
+  const bitir=ver=>{
+    const em=g.ist.map(r=>gTanim(r.k).em);g.ist.forEach(r=>gTanim(r.k).al(r.n));
+    if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+g.para;else if(bulutlu)kayit.para=(kayit.para||0)+ver;else paraKazan(g.para,'gorev');
+    const kalan=bulutlu?g.para-ver:0;if(kalan>0)kayit.gorevBorc=(kayit.gorevBorc||0)+kalan;
+    xpEkle(g.xp,'📜 Görev');gunlukOlay('araba',1);kayit.gorev[i]=gUret();sakla();paraYaz();arabaGit(em);$('gorevD').hidden=true;
+    not.textContent=kalan>0?`Araba yola çıktı: +${ver} 🪙, +${g.xp} XP. Kalan ${kalan} 🪙 kaybolmadı, sonraki arabalarda tekrar denenecek.`:`Araba yola çıktı: +${g.para} 🪙, +${g.xp} XP. Yeni görev panoda.`;bahceCiz()};
+  if(!bulutlu){bitir(g.para);return}
+  gYolda=true;not.textContent='Araba hazırlanıyor…';
+  const iste=n=>bulutCagri('/rest/v1/rpc/altin_kazan',{m:'POST',b:{p_tur:'gorev',p_miktar:n}}).then(v=>{const ok=Number(v);return Number.isFinite(ok)?Math.max(0,Math.min(ok,n)):n});
+  const p=(async()=>{
+    try{
+      const ver=await iste(g.para);
+      if(kayit.gorev[i]!==g||!gHazir(g)){kayit.para+=ver;sakla();paraYaz();return}
+      if(!ver){not.textContent='Sunucu şu an görev altını vermiyor. Araba gitmedi, malların duruyor; sonra tekrar dene.';$('gorevD').hidden=true;return}
+      bitir(ver);
+      const borc=kayit.gorevBorc||0;
+      if(borc&&ver===g.para){const ek=await iste(borc);if(ek){kayit.para+=ek;kayit.gorevBorc=borc-ek;sakla();paraYaz();bildirim('🐴 Bekleyen '+ek+' 🪙 hesabına geçti.')}}
+    }catch(e){if(kayit.gorev[i]===g){not.textContent='Sunucuya ulaşılamadı. Araba gitmedi, malların duruyor; tekrar dene.';$('gorevD').hidden=true}}
+  })().finally(()=>{gYolda=false;kazancBekle.delete(p)});
+  kazancBekle.add(p);
+}
 
 function cifPanel(id){['dukkan','hayDuk','cantaF','gorevD','firinD'].forEach(x=>{if(x!==id&&$(x))$(x).hidden=true})}
 function penHtml(i){
@@ -3114,6 +3133,14 @@ const EMV={sapka:'🧢',gozluk:'🕶️',ust:'👕',alt:'👖',elbise:'👗',aya
 ['gelin','duvak','duvak','duvak6','Lila duvak',5000,'#e3d4ff',{lv:5}],
 ['gelin','ayak','bot','gayak4','Beyaz gelin botu',1200,'#fbfaff']
 ].forEach(([kat,slot,tip,id,ad,fiyat,renk,ek])=>esyalar.push({id,kat,slot,tip,ad,em:EMV[slot],...(fiyat?{fiyat}:{}),renk,...ek}));
+/* fiyat zammı */
+esyalar.forEach(e=>{const t=e.tip||e.id,g=e.kat==='gotik';
+  let f={bere:500,kep:500,kovboy:2000,tisort:450,hirka:1000,hoodie:1000,askili:1500,pantolon:800,kargo:800,etek:900,mini:2000,yazlik:1500,spor:1000,bot:g?2000:1000,topuklu:1800,korse:1500,tutu:2000,kedi:2000}[t],d;
+  if(t==='gotik'){f=8000;d=25}
+  if(e.id==='prenses1'){f=6500;d=25}
+  if(e.id==='kok4')f=5000;
+  if(f)e.fiyat=f;if(d)e.elmas=d});
+
 const slotAd={sapka:'Şapkalar',duvak:'Duvaklar',gozluk:'Gözlükler',boyun:'Takılar',ust:'Üst giyim',alt:'Pantolon, şort ve etek',elbise:'Elbiseler',ayak:'Ayakkabılar'};
 let secEsya=null,mSekme='tarim',deneme={};
 window.denemeSil=()=>{deneme={};secEsya=null;if($('giyimBar'))$('giyimBar').hidden=true};
@@ -9712,5 +9739,75 @@ function akvAc(kim){
   akv.forEach((a,i)=>satir(a,[satTus(a,()=>{rz.akv.splice(i,1);akvSat(a);akvAc()})]));
   if(!akv.length)L.textContent='Akvaryumun boş. Efsanevi ya da Star balık tut!';
 }
+</script>
+<style>
+.fEtk{display:inline-block;margin:2px;padding:2px 6px;border-radius:6px;background:#ffd24a;color:#2b1a00;font-size:11px;font-weight:800;cursor:pointer}
+#fDlg{width:min(340px,92vw);max-height:85vh;border:2px solid #ffd24a;border-radius:14px;background:#211a3d;color:#fff;padding:14px}
+#fDlg input,#fDlg button{font:inherit;padding:8px;border-radius:8px;margin:3px 0;box-sizing:border-box}
+#fDlg input,#fDlg .gen{width:100%}
+#fAc{position:fixed;left:8px;bottom:8px;z-index:9999;padding:8px 12px;border-radius:20px;border:0;font-weight:800;background:#ffd24a;color:#2b1a00}
+</style>
+<dialog id="fDlg"></dialog><button id="fAc" type="button" hidden>🏷️ Fiyatlar</button>
+<script>
+(function(){
+const U=new Map(),ek=(k,ad,o,adlar,alan='fiyat')=>U.set(k,{k,ad,o,alan,adlar:adlar||[ad],f:o[alan]||0,e:o.elmas||0});
+const skin={fiyat:SKIN_FIYAT};
+ek('skin','Karakter satın alma',skin);
+esyalar.forEach(x=>ek('g:'+x.id,x.ad,x));
+urunler.forEach(x=>ek('t:'+x.id,x.ad+' tohumu',x,null,'tohum'));
+yemler.forEach(x=>ek('y:'+x.id,x.ad,x));
+[['h',HAY],['a',AH]].forEach(([p,l])=>Object.entries(l).forEach(([k,x])=>ek(p+':'+k,x.ad,x)));
+MK.forEach(x=>ek('k:'+x.id,x.ad,x));
+TEMALAR.forEach(x=>{if(x.id)ek('m:'+x.id,x.ad,x)});
+let kay={},imza='';
+const aktif=r=>r&&r.indirim>0&&Date.parse(r.bitis)>Date.now();
+const yetkili=()=>!!(kayit.admin&&oturum&&oturum.no===1);
+function uygula(){
+  U.forEach(u=>{const r=kay[u.k],c=aktif(r)?1-r.indirim/100:1,f=r&&r.fiyat!=null?r.fiyat:u.f,e=r&&r.elmas!=null?r.elmas:u.e;
+    u.o[u.alan]=Math.round(f*c);if(e||u.o.elmas!==undefined)u.o.elmas=Math.round(e*c)});
+  SKIN_FIYAT=skin.fiyat;
+  const yeni=JSON.stringify([...U.values()].map(u=>[u.o[u.alan],u.o.elmas]));
+  if(yeni!==imza){const ilk=!imza;imza=yeni;if(!ilk)try{if($('giyimListe').offsetParent)giyimCiz();else if($('alRaf').offsetParent)marketCiz()}catch(e){}}
+}
+async function cek(){
+  try{const l=await sb('/rest/v1/fiyatlar?select=*');kay=Object.fromEntries(l.map(r=>[r.anahtar,r]))}catch(e){}
+  uygula();
+}
+const D=$('fDlg'),el=(t,o)=>Object.assign(document.createElement(t),o);
+const dugme=(t,on,c='gen')=>el('button',{type:'button',textContent:t,onclick:on,className:c});
+function liste(){
+  const ara=el('input',{placeholder:'Ürün ara'}),kutu=el('div');
+  const ciz=()=>kutu.replaceChildren(...[...U.values()].filter(u=>u.ad.toLocaleLowerCase('tr').includes(ara.value.toLocaleLowerCase('tr'))).map(u=>dugme(`${u.ad}: ${u.o[u.alan]} 🪙${u.o.elmas?' + '+u.o.elmas+' 💎':''}${aktif(kay[u.k])?' 🔥':''}`,()=>duzenle(u))));
+  ara.oninput=ciz;ciz();D.replaceChildren(dugme('Kapat',()=>D.close()),ara,kutu);if(!D.open)D.showModal();
+}
+function duzenle(u){
+  const r=kay[u.k]||{},kutu=(ad,v)=>{const i=el('input',{type:'number',min:0,value:v}),l=el('label',{textContent:ad});l.appendChild(i);return[l,i]};
+  const [l1,f]=kutu('Fiyat (altın)',r.fiyat??u.f),[l2,e]=kutu('Fiyat (elmas)',r.elmas??u.e),[l3,y]=kutu('İndirim yüzdesi (1-90)',''),[l4,s]=kutu('İndirim süresi (saat)',24);
+  const not=el('p',{textContent:aktif(r)?`%${r.indirim} indirim, bitiş: ${new Date(r.bitis).toLocaleString('tr')}`:''});
+  const yaz=async d=>{
+    if(!yetkili())return;not.textContent='Kaydediliyor…';
+    try{await bulutCagri('/rest/v1/fiyatlar',{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{anahtar:u.k,fiyat:r.fiyat??null,elmas:r.elmas??null,indirim:r.indirim||0,bitis:r.bitis||null,...d}});await cek();D.close();bildirim('🏷️ '+u.ad+' güncellendi.')}
+    catch(x){not.textContent='Kaydedilemedi. SQL kodunu çalıştırdın mı? ('+x.message+')'}};
+  const sayi=i=>Math.max(0,Math.round(Number(i.value)||0));
+  D.replaceChildren(el('b',{textContent:u.ad}),l1,l2,dugme('Fiyatı kaydet',()=>{if(f.value==='')return;yaz({fiyat:sayi(f),elmas:sayi(e)})}),
+    l3,l4,dugme('İndirimi başlat',()=>{const p=sayi(y),h=Number(s.value);if(p<1||p>90||!(h>0)){not.textContent='Yüzde 1-90 olmalı, süre 0’dan büyük olmalı.';return}yaz({indirim:p,bitis:new Date(Date.now()+h*36e5).toISOString()})}),
+    dugme('İndirimi bitir',()=>yaz({indirim:0,bitis:null})),dugme('Varsayılan fiyata dön',()=>yaz({fiyat:null,elmas:null,indirim:0,bitis:null})),not,dugme('Tüm ürünler',liste),dugme('Kapat',()=>D.close()));
+  if(!D.open)D.showModal();
+}
+function etiketle(){
+  $('fAc').hidden=!yetkili();
+  const ad=new Map();U.forEach(u=>u.adlar.forEach(a=>ad.has(a)||ad.set(a,u)));
+  document.querySelectorAll('button b').forEach(b=>{
+    if(D.contains(b))return;const u=ad.get(b.textContent),p=b.parentElement;let t=p.querySelector('.fEtk');
+    const r=u&&kay[u.k],yazi=!u?'':(aktif(r)?`🔥 %${r.indirim} indirim `:'')+(yetkili()?'🏷️ Etiket değiştir':'');
+    if(!yazi){if(t)t.remove();return}
+    if(!t){t=el('span',{className:'fEtk'});p.appendChild(t)}
+    if(t.textContent!==yazi)t.textContent=yazi;
+    t.onclick=ev=>{if(!yetkili())return;ev.stopPropagation();ev.preventDefault();duzenle(u)};
+  });
+}
+$('fAc').onclick=liste;
+cek();setInterval(cek,60000);setInterval(etiketle,700);
+})();
 </script>
 </body></html>
