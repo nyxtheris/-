@@ -8206,12 +8206,12 @@ async function secim(kime,uclu){
  try{(await rpc('arkadas_profilleri')).forEach(x=>{if(x&&x.k_id&&x.veri)arkProf[x.k_id]=x.veri})}catch(e){}
  const kafalar=i=>{const l=kimle.filter(x=>x.b===i);return l.slice(0,3).map(x=>{let k='🙂';try{k=kafa(arkProf[x.k].avatar)}catch(e){}return `<i class="asK">${k}<em>${String(arkAdi(x.k)).replace(/[<&>]/g,'')}</em></i>`}).join('')+(l.length>3?`<em>+${l.length-3}</em>`:'')};
  h+=`<div><button data-tab="2" ${uclu?'':'disabled'}>👥 2 kişilik</button><button data-tab="3" ${uclu?'disabled':''}>🌪️ 3 kişilik</button></div>`;
- for(let i=uclu?101:1;i<=(uclu?120:70);i++)h+=`<button data-b="${i}" ${(uclu?i-100>(p.acik3||1):i>p.acik)?'disabled':''}>${uclu?i-100:i}${p.odul.includes(i)?' ✓':''}<span>${kafalar(i)}</span></button>`;
+ for(let i=uclu?101:1;i<=(uclu?130:70);i++)h+=`<button data-b="${i}" ${(uclu?i-100>(p.acik3||1):i>p.acik)?'disabled':''}>${uclu?i-100:i}${p.odul.includes(i)?' ✓':''}<span>${kafalar(i)}</span></button>`;
  ac(h+'<br><button data-k="1">Kapat</button>');
   kok.onclick=async e=>{const d=e.target.dataset;
   if(d.k)return kapat();
   if(d.tab)return secim(kime,d.tab==='3');
-  if(d.b){try{const id=await rpc('as_davet',{p_kime:kime,p_bolum:+d.b,p_el:'ates'});oyun(id,true,+d.b,kime)}catch(x){hata(x)}}};
+  if(d.b){try{const id=await rpc('as_davet',{p_kime:kime,p_bolum:+d.b,p_el:'ates'});oyun(id,true,+d.b,kime)}catch(x){if(+d.b>120)return hata(new Error('Bu bölüm sunucuda henüz açılamıyor. Supabase tarafındaki bölüm sınırı 130 yapılmalı.'));hata(x)}}};
 }
 
 const ADLAR='Giriş Kapısı,Zindan,Mahzen,Eski Kütüphane,Saat Kulesi,Gizli Geçit,Kral Salonu,Kuyu,Ejder Merdiveni,Aynalar,Sisli Avlu,Demir Kafes,Kayıp Hazine,Gölge Koridoru,Büyücü Odası,Çan Kulesi,Lav Damarı,Buz Sarnıcı,Testere Atölyesi,Kara Taht,Yankı Mağarası,Üç Mühür,Uçurum,Lanetli Galeri,Fırtına Burcu,Kemik Yolu,Sonsuz Sarmal,Kristal Kalbi,Son Muhafız,Kalenin Zirvesi,Zehir Çukuru,Rüzgâr Kulesi,Gizli Anahtar,Yeşil Nehir,Sandık Deposu,Havalandırma,Kilitli Kanat,Cadı Kazanı,Yüksek Avlu,Saklı Kasa,Zehirli Sarnıç,Fırtına Bacası,Demirci Ocağı,Sonsuz Mahzen,Kral Hazinesi,Gölge Kulesi,Ejder İni,Son Kilit,Yeşil Cehennem,Taç Odası'.split(',');
@@ -8251,7 +8251,7 @@ function yeniBolum(n){
 /* ==== 20-50: elle tasarlanmış haritalar. Komut: harf x,yükseklik[,uzunluk[,miktar]] ==== */
 const YW=22;
 function yeniHarita(ad,ipucu,kod,ek){
- const L={yeni:1,ad,ipucu,W:YW,zemin:[],havuz:[],diken:[],testere:[],dugme:[],kapi:[],asansor:[],kristal:[],tahta:[],hava:[],kutu:[],yay:[],portal:[],fis:[],sarkit:[],cikis2:{},yuksel:(ek&&ek.yuksel)||0,bx:1,enUst:0};
+ const L={yeni:1,ad,ipucu,W:YW,zemin:[],havuz:[],diken:[],testere:[],dugme:[],kapi:[],asansor:[],kristal:[],tahta:[],hava:[],kutu:[],yay:[],portal:[],fis:[],sarkit:[],gizli:[],tohum:[],mesale:[],kollar:[],alev:[],cikis2:{},yuksel:(ek&&ek.yuksel)||0,bx:1,enUst:0};
  const tas=new Map(),grup={},koy=(x,h,n,t)=>{for(let i=0;i<n;i++)tas.set((x+i)+','+h,t)},Y=h=>20-h;
  koy(0,0,YW,'#');
  const kimlik=c=>grup[c]||(grup[c]={kapi:[],dugme:[]});
@@ -8259,7 +8259,13 @@ function yeniHarita(ad,ipucu,kod,ek){
   const c=s[0],[x,h,n,m]=s.slice(1).split(',').map(Number),u=n===undefined?1:n;
   L.enUst=Math.max(L.enUst,h||0);
   if(c==='P')L.bx=x;
-  else if('#%<>iFWR'.includes(c))koy(x,h,u,c);
+  else if('#%<>iFWRBJ'.includes(c))koy(x,h,u,c);
+  else if(c==='H'||c==='='||c==='&'){for(let j=0;j<u;j++)L.gizli.push({x:x+j,y:Y(h),w:1,h:1,t:c,g:'n'+m})}
+  else if(c==='p')L.tohum.push({x:x+.5,y:Y(h)+1,g:'n'+m});
+  else if(c==='u')L.mesale.push({x:x+.5,y:Y(h)+.5,g:'n'+m});
+  else if(c==='/')L.kollar.push({x:x+.5,y:Y(h)+1,g:'n'+m});
+  else if(c==='U')L.kapi.push({x:x+.25,y:Y(h+u-1),w:.5,h:u,g:'n'+m,harf:'U',act:1});
+  else if(c==='*'){for(let j=0;j<u;j++)L.alev.push({x:x+.15,y:Y(h+j),w:.7,h:1,sondu:0})}
   else if(c==='|'){for(let j=0;j<u;j++)tas.set(x+','+(h+j),'#')}
   else if(c==='_'){for(let i=0;i<u;i++)tas.delete((x+i)+','+h)}
   else if('fwx'.includes(c)){koy(x,h,u,'#');L.havuz.push({x,y:Y(h),w:u,el:c==='f'?'ates':c==='w'?'su':'yesil'})}
@@ -8289,29 +8295,38 @@ function yeniHarita(ad,ipucu,kod,ek){
 /* fizik: oyun ve denetleyici aynı kuralları kullanır */
 const portalda=(p,a)=>Math.abs(p.x-a.x)<.4&&Math.abs(p.y+1-a.y)<.6;
 const yCarp=(a,b)=>a.x+.3>b.x&&a.x-.3<b.x+b.w&&a.y+1>b.y&&a.y<b.y+b.h;
-const UCLU=[
-['Kor Kapı','Ateş ✨ ile tahta duvarı yakar',`P1 R3,1,11 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['Buz Nefesi','Su ✨ ile zehri dondurur',`P1 x3,0,8 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['İlk Uçuş','Hava zıplamaya basılı tutup yukarıdaki kola uçar',`P1 #3,5,3 l4,6 L7,1,11 C3,6 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['Ateş ve Buz','Güçlerinizi sırayla kullanın',`P1 R3,1,11 x7,0,8 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['Donuk Yükseliş','Güçlerinizi sırayla kullanın',`P1 x3,0,8 #12,5,3 l13,6 L16,1,11 C12,6 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['Rüzgâr Kilidi','Güçlerinizi sırayla kullanın',`P1 #3,5,3 l4,6 L7,1,11 C3,6 R12,1,11 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['Üçlü Yemin','Güçlerinizi sırayla kullanın',`P1 R3,1,11 x4,0,8 #12,5,3 l13,6 L16,1,11 C12,6 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['Ters Sıra','Güçlerinizi sırayla kullanın',`P1 #3,5,3 l4,6 L7,1,11 C3,6 x8,0,8 R16,1,11 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['Kızıl Göl','Güçlerinizi sırayla kullanın',`P1 x3,0,8 R14,1,11 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['Gök Anahtarı','Güçlerinizi sırayla kullanın',`P1 R3,1,11 #4,5,3 l5,6 L8,1,11 C4,6 x9,0,8 A18,1 S18,3 a19,1 s20,1 h21,1`],
-['Rüzgâr Asansörü','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 R3,1,6 x3,7,8 A17,8 S17,10 a0,8 s1,8 h2,8`],
-['İki Kat Buz','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 x3,0,8 #5,11,3 l6,12 L3,8,11 C5,12 A17,8 S17,10 a0,8 s1,8 h2,8`],
-['Uçan Nöbetçi','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 #3,4,3 l4,5 L7,1,6 C3,5 R3,8,11 A17,8 S17,10 a0,8 s1,8 h2,8`],
-['Yanık Köprü','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 R3,1,6 x7,0,8 #5,11,3 l6,12 L3,8,11 C5,12 A17,8 S17,10 a0,8 s1,8 h2,8`],
-['Bulut Merdiveni','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 #3,4,3 l4,5 L7,1,6 C3,5 R3,8,11 x6,7,8 A17,8 S17,10 a0,8 s1,8 h2,8`],
-['Donmuş Zindan','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 x3,0,8 #12,4,3 l13,5 L16,1,6 C12,5 R3,8,11 A17,8 S17,10 a0,8 s1,8 h2,8`],
-['Fırtına Galerisi','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 R3,1,6 #8,4,3 l9,5 L12,1,6 C8,5 x3,7,8 A17,8 S17,10 a0,8 s1,8 h2,8`],
-['Üç Element','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 #3,4,3 l4,5 L7,1,6 C3,5 x9,0,8 #5,11,3 n6,12 N3,8,11 C5,12 R12,8,11 A17,8 S17,10 a0,8 s1,8 h2,8`],
-['Ejder Geçidi','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 x3,0,8 R14,1,6 x3,7,8 #13,11,3 l14,12 L11,8,11 C13,12 A17,8 S17,10 a0,8 s1,8 h2,8`],
-['Element Tahtı','Güçlerinizi sırayla kullanın',`P1 #0,7,18 ~19,1,9 #3,4,3 l4,5 L7,1,6 C3,5 x8,0,8 R16,1,6 x3,7,8 R13,8,11 A17,8 S17,10 a0,8 s1,8 h2,8`]
-];
-function yeniKati(L,el,acik){return [...L.zemin.filter(b=>!(b.t==='F'&&el==='su')&&!(b.t==='W'&&el==='ates')&&!b.kirik&&!b.yandi),...L.asansor,...L.tahta,...L.kapi.filter(k=>!acik(k))]}
+/* 3 kişilik: 30 bölüm */
+const UCLU=[["Kor Kapı","Ateş ✨ ile ateş topu atar: tahta yanar","P1 R5,1 R5,2 R5,3 A4,1 #8,1,2 A9,2 R12,1 R12,2 R12,3 A11,1 #20,1,2 #20,2,2 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 ^15,5,2 C16,7 R12,5 R12,6 R12,7 A13,5 a2,5 s1,5 h0,5 #0,8,22"],
+["Buz Nefesi","Su ✨ ile zehri dondurur ve alevi söndürür","P20 x11,0,7 S14,2 C12,2 *7,1 *7,2 *7,3 S9,1 #0,1,2 #0,2,2 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 #5,5,2 A6,6 *10,5 *10,6 *10,7 S8,5 a19,5 s20,5 h21,5 #0,8,22"],
+["Uzun Atlayış","Hava zıplayıp basılı tutarsa 2 sn süzülür","P1 &4,1,6,1 C7,2 /10,1,1,1 #11,1,1 #14,1,1 ^12,1,2 C12,3 #20,1,2 #20,2,2 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 &12,5,6,2 C14,6 /11,5,1,2 ^8,5,2 C9,7 a2,5 s1,5 h0,5 #0,8,22"],
+["Tohum","Su ✨ ile tohumu sular: sarmaşık basamak olur","P20 R16,1 R16,2 R16,3 A17,1 ^12,1,2 C13,3 H0,1,2,1 H0,2,2,1 p3,1,1,1 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 &4,5,6,2 C7,6 /10,5,1,2 a19,5 s20,5 h21,5 #0,8,22"],
+["Meşale","Ateş zıplayıp ✨ ile meşaleyi yakar, kapı açılır","P1 u5,2,1,1 U7,1,3,1 A5,1 #10,1,2 A11,2 #20,1,2 #20,2,2 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 &12,5,6,2 C14,6 /11,5,1,2 *8,5 *8,6 *8,7 S10,5 a2,5 s1,5 h0,5 #0,8,22"],
+["Nöbet Taşı","Biri plakada beklesin, sonra o da geçsin","P20 d17,1 D15,1,3 d13,1 R11,1 R11,2 R11,3 A12,1 Y1,0 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 *6,5 *6,6 *6,7 S4,5 &8,5,6,1 C11,6 /14,5,1,1 a19,5 s20,5 h21,5 #0,8,22"],
+["Dikenli Sarmaşık","Sarmaşığı yalnız ateş yakabilir","P1 J5,1 J5,2 J5,3 J6,1 J6,2 J6,3 S4,2 !8,1,2,0 !10,1,2,1.5 C9,2 #20,1,2 #20,2,2 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 x11,4,7 S14,6 C12,6 #7,5,2 A7,6 H0,5,2,1 H0,6,2,1 p3,5,1,1 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 &4,9,6,2 C7,10 /10,9,1,2 a19,9 s20,9 h21,9 #0,12,22"],
+["Köprü Kolu","Hava karşıya süzülsün, kol köprüyü kurar","P20 ^11,1,6 =11,1,6,1 /10,1,1,1 C13,3 R8,1 R8,2 R8,3 A9,1 H0,1,2,2 H0,2,2,2 p3,1,1,2 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 d4,5 D6,5,3 d8,5 ^10,5,2 C10,7 #20,5,2 #20,6,2 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 *15,9 *15,10 *15,11 S17,9 #11,9,2 A11,10 a2,9 s1,9 h0,9 #0,12,22"],
+["Sarkıt Mahzeni","Sarkıtların altında durma","P1 v4,3 v6,3 C5,1 B9,1 B9,2 B9,3 A8,1 ^12,1,2 C12,3 Y20,0 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 v17,7 v15,7 C16,5 x7,4,7 S10,6 C8,6 #0,5,2 #0,6,2 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 &4,9,6,1 C7,10 /10,9,1,1 v11,11 v13,11 C12,9 a19,9 s20,9 h21,9 #0,12,22"],
+["Portal Kulesi","Halkalar seni üst kata taşır","P20 R16,1 R16,2 R16,3 A17,1 &9,1,6,1 C11,2 /8,1,1,1 o1,1,1 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 o1,5,1 *5,5 *5,6 *5,7 *8,5 *8,6 *8,7 C6,5 S4,5 ^11,5,2 C11,7 o20,5,2 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 o19,9,2 d17,9 D15,9,3 d13,9 #10,9,2 A10,10 a2,9 s1,9 h0,9 #0,12,22"],
+["Uzak Ateş","Dikenin ötesindeki meşaleyi uzaktan yak","P1 ^4,1,2 u6,1,1,1 U8,1,3,1 C6,2 ^11,1,2 C11,3 H20,1,2,2 H20,2,2,2 p18,1,1,2 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 x11,4,7 S14,6 C12,6 R8,5 R8,6 R8,7 A9,5 Y1,4 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 &4,9,6,3 C7,10 /10,9,1,3 #11,9,1 #14,9,1 ^12,9,2 C12,11 a19,9 s20,9 h21,9 #0,12,22"],
+["Çöken Geçit","Çatlak taşlarda oyalanma ya da zehri dondur","P20 x12,0,6 %16,1,1 %13,1,1 S15,3 B9,1 B9,2 B9,3 A10,1 #0,1,2 #0,2,2 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 x4,4,6 %5,5,1 %8,5,1 S6,7 ^12,5,2 C12,7 H20,5,2,1 H20,6,2,1 p18,5,1,1 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 J16,9 J16,10 J16,11 J15,9 J15,10 J15,11 S17,10 &8,9,6,2 C10,10 /7,9,1,2 a2,9 s1,9 h0,9 #0,12,22"],
+["Saat Odası","Kola bas ve koş: kapı 6 saniye açık","P1 t4,1 T9,1,3 ^6,1,2 R11,1 R11,2 R11,3 A10,1 Y20,0 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 t17,5 T10,5,3 ^14,5,2 #9,5,2 A9,6 #0,5,2 #0,6,2 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 *6,9 *6,10 *6,11 S4,9 &8,9,6,1 C11,10 /14,9,1,1 a19,9 s20,9 h21,9 #0,12,22"],
+["Kayıp Anahtar","Kilit için bütün anahtarları topla","P20 R15,1 R15,2 R15,3 K17,2 A16,1 ^11,1,2 C12,3 #0,1,2 #0,2,2 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 *5,5 *5,6 *5,7 K7,6 #10,5,2 A11,6 H20,5,2,1 H20,6,2,1 p18,5,1,1 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 Q14,9,3 &9,9,6,2 C11,10 /8,9,1,2 a2,9 s1,9 h0,9 #0,12,22"],
+["Testere Atölyesi","Testere uzaklaşınca zıpla","P1 z5,1,1 A5,3 R9,1 R9,2 R9,3 A8,1 z12,1,1 A12,3 #20,1,2 #20,2,2 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 z16,5,1 A16,7 x7,4,7 S10,6 C8,6 Y1,4 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 u5,10,1,1 U7,9,3,1 A5,9 z10,9,1 A10,11 H20,9,2,2 H20,10,2,2 p18,9,1,2 #0,12 #1,12 #2,12 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 ^11,13,6 =11,13,6,3 /10,13,1,3 C13,15 a2,13 s1,13 h0,13 #0,16,22"],
+["Kızıl Bant","Bant seni geri iter","P20 >13,0,5 ^17,1,1 A14,2 R10,1 R10,2 R10,3 A11,1 H0,1,2,1 H0,2,2,1 p3,1,1,1 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 <4,4,5 ^4,5,1 A7,6 *12,5 *12,6 *12,7 S10,5 #20,5,2 #20,6,2 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 &12,9,6,2 C14,10 /11,9,1,2 !9,9,2,0 !7,9,2,1.5 C9,10 a2,9 s1,9 h0,9 #0,12,22"],
+["Buz Sarayı","Buzda kayarsın, erken dur","P1 i4,0,6 ^8,1,1 A6,1 B12,1 B12,2 B12,3 A11,1 Y20,0 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 i12,4,6 ^13,5,1 A15,5 *8,5 *8,6 *8,7 S10,5 H0,5,2,1 H0,6,2,1 u3,6,1,1 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 x4,8,7 S7,10 C9,10 B13,9 B13,10 B13,11 A12,9 #20,9,2 #20,10,2 #0,12 #1,12 #2,12 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 &12,13,6,2 C14,14 /11,13,1,2 a2,13 s1,13 h0,13 #0,16,22"],
+["İki Taş","Kırmızı taş ateşin, mavi taş suyun","P20 F17,1,1 W15,1,1 A17,2 S15,2 d13,1 D11,1,3 d9,1 #6,1,2 A6,2 #0,1,2 #0,2,2 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 F4,5,1 W6,5,1 A4,6 S6,6 J9,5 J9,6 J9,7 J10,5 J10,6 J10,7 S8,6 F12,5,1 W14,5,1 A12,6 S14,6 H20,5,2,1 H20,6,2,1 p18,5,1,1 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 ^11,9,6 =11,9,6,2 /10,9,1,2 C13,11 F9,9,1 W7,9,1 A9,10 S7,10 a2,9 s1,9 h0,9 #0,12,22"],
+["Üç Mühür","Üç kahraman, üç mühür","P1 u5,2,1,1 U7,1,3,1 A5,1 #10,3,3 S11,2 #20,1,2 #20,2,2 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 ^11,5,6 =11,5,6,2 /10,5,1,2 C13,7 ^7,5,2 C8,7 H0,5,2,3 H0,6,2,3 p3,5,1,3 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 ^4,9,2 u6,9,1,4 U8,9,3,4 C6,10 R11,9 R11,10 R11,11 A10,9 Y20,8 #0,12 #1,12 #2,12 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 *16,13 *16,14 *16,15 *13,13 *13,14 *13,15 C15,13 S17,13 #11,13,1 #8,13,1 ^9,13,2 C10,15 a2,13 s1,13 h0,13 #0,16,22"],
+["Zindan Kaçışı","Her katta başka biri öncü","P20 d17,1 D15,1,3 d13,1 J11,1 J11,2 J11,3 J10,1 J10,2 J10,3 S12,2 o1,1,1 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 o1,5,1 &4,5,6,1 C7,6 /10,5,1,1 *13,5 *13,6 *13,7 S11,5 #20,5,2 #20,6,2 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 x11,8,7 S14,10 C12,10 u8,10,1,2 U6,9,3,2 A8,9 H0,9,2,3 H0,10,2,3 p3,9,1,3 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 #19,12 #20,12 #21,12 e4,13 E6,13,3 e8,13 !9,13,2,0 !11,13,2,1.5 C10,14 a19,13 s20,13 h21,13 #0,16,22"],
+["Kuyu Dibi","Yaylarla yukarı, tuzaklara dikkat","P1 ^5,1,2 C5,3 B9,1 B9,2 B9,3 A8,1 ^12,1,2 C12,3 Y20,0 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 !16,5,2,0 !14,5,2,1.5 C16,6 &8,5,6,1 C10,6 /7,5,1,1 Y1,4 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 *6,9 *6,10 *6,11 S4,9 v8,11 v10,11 C9,9 R13,9 R13,10 R13,11 A12,9 Y20,8 #0,12 #1,12 #2,12 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 ^11,13,6 =11,13,6,2 /10,13,1,2 C13,15 #7,13,2 A7,14 a2,13 s1,13 h0,13 #0,16,22"],
+["Demir Kafes","Anahtarlar kafeslerin ardında","P20 R15,1 R15,2 R15,3 K17,2 A16,1 z12,1,1 A12,3 #0,1,2 #0,2,2 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 &4,5,6,1 K6,6 /10,5,1,1 ^12,5,2 C12,7 H20,5,2,2 H20,6,2,2 p18,5,1,2 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 *16,9 *16,10 *16,11 K14,10 #12,9,1 #9,9,1 ^10,9,2 C11,11 H0,9,2,3 H0,10,2,3 u3,10,1,3 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 #19,12 #20,12 #21,12 Q5,13,3 x7,12,7 S10,14 C12,14 a19,13 s20,13 h21,13 #0,16,22"],
+["Ejder Merdiveni","Ateş yakmadan merdiven açılmaz","P1 R5,1 R5,2 R5,3 A4,1 J8,1 J8,2 J8,3 J9,1 J9,2 J9,3 S7,2 H20,1,2,1 H20,2,2,1 u18,2,1,1 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 B16,5 B16,6 B16,7 A17,5 !13,5,2,0 !11,5,2,1.5 C13,6 R9,5 R9,6 R9,7 A10,5 H0,5,2,2 H0,6,2,2 u3,6,1,2 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 &4,9,6,3 C7,10 /10,9,1,3 u12,10,1,4 U14,9,3,4 A12,9 H20,9,2,5 H20,10,2,5 u18,10,1,5 #0,12 #1,12 #2,12 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 J16,13 J16,14 J16,15 J15,13 J15,14 J15,15 S17,14 x7,12,7 S10,14 C8,14 a2,13 s1,13 h0,13 #0,16,22"],
+["Zehir Bahçesi","Sık sık dondur, birlikte geç","P20 x11,0,7 S14,2 C12,2 ^7,1,2 C8,3 H0,1,2,1 H0,2,2,1 p3,1,1,1 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 x4,4,6 %5,5,1 %8,5,1 S6,7 *13,5 *13,6 *13,7 S11,5 #20,5,2 #20,6,2 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 ^11,9,6 =11,9,6,2 /10,9,1,2 C13,11 R8,9 R8,10 R8,11 A9,9 H0,9,2,3 H0,10,2,3 p3,9,1,3 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 #19,12 #20,12 #21,12 x4,12,7 S7,14 C9,14 &12,13,6,4 C15,14 /18,13,1,4 a19,13 s20,13 h21,13 #0,16,22"],
+["Aynalar","Portaldan sonra yön değişir","P1 ^4,1,2 u6,1,1,1 U8,1,3,1 C6,2 F10,1,1 W12,1,1 A10,2 S12,2 o20,1,1 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 o20,5,1 t17,5 T10,5,3 ^14,5,2 ^9,5,2 C10,7 o0,5,2 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 o1,9,2 &4,9,6,2 C7,10 /10,9,1,2 B12,9 B12,10 B12,11 A11,9 v14,11 v16,11 C15,9 o20,9,3 #0,12 #1,12 #2,12 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 #19,12 #20,12 #21,12 o18,13,3 d17,13 D15,13,3 d13,13 *11,13 *11,14 *11,15 *8,13 *8,14 *8,15 C10,13 S12,13 a2,13 s1,13 h0,13 #0,16,22"],
+["Lanetli Galeri","Sarkıt, testere, fıskiye bir arada","P20 v17,3 v15,3 C16,1 z12,1,1 A12,3 R8,1 R8,2 R8,3 A9,1 #0,1,2 #0,2,2 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 !4,5,2,0 !6,5,2,1.5 C5,6 <8,4,5 ^8,5,1 A11,6 H20,5,2,1 H20,6,2,1 p18,5,1,1 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 &12,9,6,2 K15,10 /11,9,1,2 B9,9 B9,10 B9,11 A10,9 Y1,8 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 #19,12 #20,12 #21,12 *5,13 *5,14 *5,15 K7,14 z10,13,1 A10,15 #20,13,2 #20,14,2 #0,16 #1,16 #2,16 #3,16 #4,16 #5,16 #6,16 #7,16 #8,16 #9,16 #10,16 #11,16 #12,16 #13,16 #14,16 #15,16 #16,16 #17,16 #18,16 Q14,17,3 x8,16,7 S11,18 C9,18 a2,17 s1,17 h0,17 #0,20,22"],
+["Fırtına Burcu","Zamanlama her şey","P1 t4,1 T9,1,3 ^6,1,2 !10,1,2,0 !12,1,2,1.5 C11,2 Y20,0 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 ^11,5,6 =11,5,6,1 /10,5,1,1 C13,7 v9,7 v7,7 C8,5 #0,5,2 #0,6,2 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 i4,8,6 ^8,9,1 A6,9 J12,9 J12,10 J12,11 J13,9 J13,10 J13,11 S11,10 H20,9,2,2 H20,10,2,2 u18,10,1,2 #0,12 #1,12 #2,12 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 *16,13 *16,14 *16,15 *13,13 *13,14 *13,15 C15,13 S17,13 x5,12,7 S8,14 C6,14 H0,13,2,3 H0,14,2,3 p3,13,1,3 #3,16 #4,16 #5,16 #6,16 #7,16 #8,16 #9,16 #10,16 #11,16 #12,16 #13,16 #14,16 #15,16 #16,16 #17,16 #18,16 #19,16 #20,16 #21,16 d4,17 D6,17,3 d8,17 &9,17,6,4 C12,18 /15,17,1,4 a19,17 s20,17 h21,17 #0,20,22"],
+["Büyücü Odası","Meşaleler ve kollar","P20 u16,2,1,1 U14,1,3,1 A16,1 ^11,1,2 u10,1,1,2 U8,1,3,2 C10,2 H0,1,2,3 H0,2,2,3 u3,2,1,3 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 &4,5,6,4 K6,6 /10,5,1,4 R12,5 R12,6 R12,7 A11,5 H20,5,2,5 H20,6,2,5 p18,5,1,5 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 d17,9 D15,9,3 d13,9 t12,9 T5,9,3 ^9,9,2 #0,9,2 #0,10,2 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 #19,12 #20,12 #21,12 R6,13 R6,14 R6,15 K4,14 A5,13 &8,13,6,6 C11,14 /14,13,1,6 Y20,12 #0,16 #1,16 #2,16 #3,16 #4,16 #5,16 #6,16 #7,16 #8,16 #9,16 #10,16 #11,16 #12,16 #13,16 #14,16 #15,16 #16,16 #17,16 #18,16 Q14,17,3 *12,17 *12,18 *12,19 S14,17 ^8,17,2 C9,19 a2,17 s1,17 h0,17 #0,20,22"],
+["Son Muhafız","Güçlerin hepsini kullan","P1 J5,1 J5,2 J5,3 J6,1 J6,2 J6,3 S4,2 d8,1 D10,1,3 d12,1 #14,1,2 A15,2 H20,1,2,1 H20,2,2,1 p18,1,1,1 #0,4 #1,4 #2,4 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 x11,4,7 S14,6 C12,6 u8,6,1,2 U6,5,3,2 A8,5 Y1,4 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 #19,8 #20,8 #21,8 x4,8,6 %5,9,1 %8,9,1 S6,11 &11,9,6,3 C14,10 /17,9,1,3 H20,9,2,4 H20,10,2,4 u18,10,1,4 #0,12 #1,12 #2,12 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 t17,13 T10,13,3 ^14,13,2 *10,13 *10,14 *10,15 *7,13 *7,14 *7,15 C9,13 S11,13 #0,13,2 #0,14,2 #3,16 #4,16 #5,16 #6,16 #7,16 #8,16 #9,16 #10,16 #11,16 #12,16 #13,16 #14,16 #15,16 #16,16 #17,16 #18,16 #19,16 #20,16 #21,16 ^5,17,6 =5,17,6,5 /11,17,1,5 C8,19 z13,17,1 A13,19 a19,17 s20,17 h21,17 #0,20,22"],
+["Kalenin Tacı","Son sınav: üç anahtar, bütün tuzaklar","P20 R15,1 R15,2 R15,3 K17,2 A16,1 J12,1 J12,2 J12,3 J11,1 J11,2 J11,3 S13,2 !8,1,2,0 !6,1,2,1.5 C8,2 H0,1,2,1 H0,2,2,1 p3,1,1,1 #3,4 #4,4 #5,4 #6,4 #7,4 #8,4 #9,4 #10,4 #11,4 #12,4 #13,4 #14,4 #15,4 #16,4 #17,4 #18,4 #19,4 #20,4 #21,4 &4,5,6,2 K6,6 /10,5,1,2 J12,5 J12,6 J12,7 J13,5 J13,6 J13,7 S11,6 H20,5,2,3 H20,6,2,3 u18,6,1,3 #0,8 #1,8 #2,8 #3,8 #4,8 #5,8 #6,8 #7,8 #8,8 #9,8 #10,8 #11,8 #12,8 #13,8 #14,8 #15,8 #16,8 #17,8 #18,8 *16,9 *16,10 *16,11 K14,10 d12,9 D10,9,3 d8,9 ^5,9,2 C6,11 Y1,8 #3,12 #4,12 #5,12 #6,12 #7,12 #8,12 #9,12 #10,12 #11,12 #12,12 #13,12 #14,12 #15,12 #16,12 #17,12 #18,12 #19,12 #20,12 #21,12 u5,14,1,4 U7,13,3,4 A5,13 ^10,13,6 =10,13,6,5 /16,13,1,5 C13,15 #20,13,2 #20,14,2 #0,16 #1,16 #2,16 #3,16 #4,16 #5,16 #6,16 #7,16 #8,16 #9,16 #10,16 #11,16 #12,16 #13,16 #14,16 #15,16 #16,16 #17,16 #18,16 ^16,17,2 u15,17,1,6 U13,17,3,6 C15,18 &6,17,6,7 C8,18 /5,17,1,7 H0,17,2,8 H0,18,2,8 p3,17,1,8 #3,20 #4,20 #5,20 #6,20 #7,20 #8,20 #9,20 #10,20 #11,20 #12,20 #13,20 #14,20 #15,20 #16,20 #17,20 #18,20 #19,20 #20,20 #21,20 Q5,21,3 F7,21,1 W9,21,1 A7,22 S9,22 v11,23 v13,23 C12,21 a19,21 s20,21 h21,21 #0,24,22"]];
+function yeniKati(L,el,acik){return [...L.zemin.filter(b=>!(b.t==='F'&&el==='su')&&!(b.t==='W'&&el==='ates')&&!b.kirik&&!b.yandi),...L.gizli.filter(b=>b.t!=='&'&&L.kol.has(b.g)),...L.asansor,...L.tahta,...L.kapi.filter(k=>!acik(k))]}
 function yeniHareket(L,p,T,dt,kati){
  let alt=null;
  if(p.yerde)alt=kati.find(b=>p.x+.3>b.x&&p.x-.3<b.x+b.w&&Math.abs(p.y+1-b.y)<.06);
@@ -8329,7 +8344,32 @@ function yeniHareket(L,p,T,dt,kati){
  const giris=L.portal.find(a=>portalda(p,a));
  if(!giris)p.portalda=0;else if(!p.portalda){const b=L.portal.find(q=>q!==giris&&q.no===giris.no);if(b){p.x=b.x;p.y=b.y-1;p.portalda=1;p.isinlandi=1}}
 }
-const yUst=(L,el,p)=>L.havuz.some(h=>h.el!==el&&(el!=='hava'||h.el==='yesil')&&!(h.el==='yesil'&&L.buz>Date.now())&&p.x>h.x&&p.x<h.x+h.w&&Math.abs(p.y+1-h.y)<.12)||L.diken.some(d=>p.x+.2>d.x&&p.x-.2<d.x+d.w&&p.y+1>d.y-.4&&p.y<d.y);
+const yUst=(L,el,p)=>L.havuz.some(h=>h.el!==el&&(el!=='hava'||h.el==='yesil')&&!(h.el==='yesil'&&h.buz>Date.now())&&p.x>h.x&&p.x<h.x+h.w&&Math.abs(p.y+1-h.y)<.12)||L.diken.some(d=>p.x+.2>d.x&&p.x-.2<d.x+d.w&&p.y+1>d.y-.4&&p.y<d.y)
+ ||L.gizli.some(d=>d.t==='&'&&!L.kol.has(d.g)&&p.x+.2>d.x&&p.x-.2<d.x+1&&p.y+1>d.y+.6&&p.y<d.y+1)
+ ||L.alev.some(a=>!(a.sondu>Date.now())&&p.x+.2>a.x&&p.x-.2<a.x+a.w&&p.y+1>a.y+.05&&p.y<a.y+a.h);
+/* ✨ güçleri: ateş topu ve buz dalgası. Oyun, diğer oyuncular ve denetleyici aynı kuralı kullanır */
+function gucEtki(L,e,x,y,d,simdi,kati){
+ const o={yanan:[],mesale:[],havuz:[],alev:[],tohum:[],son:x};
+ const sira=b=>{const l=[b],gor=new Set([b]);for(let i=0;i<l.length;i++)for(const q of L.zemin)if(!gor.has(q)&&!q.yandi&&q.t===b.t&&q.x===l[i].x&&Math.abs(q.y-l[i].y)===1){gor.add(q);l.push(q)}return l};
+ for(let m=.2;m<=9;m+=.2){
+  const px=x+d*m,my=y+.5;if(px<0||px>L.W)break;o.son=px;
+  if(e==='ates'){for(const t of L.mesale)if(Math.abs(t.x-px)<.3&&Math.abs(t.y-my)<.8&&!o.mesale.includes(t))o.mesale.push(t)}
+  else{for(const t of L.tohum)if(Math.abs(t.x-px)<.4&&Math.abs(t.y-y-1)<1.6&&!o.tohum.includes(t))o.tohum.push(t);
+   for(const a of L.alev)if(px>a.x&&px<a.x+a.w&&Math.abs(a.y-y)<2.6)for(const q of L.alev)if(q.x===a.x&&Math.abs(q.y-a.y)<3&&!o.alev.includes(q))o.alev.push(q);
+   for(const f of L.fis)if(px>f.x&&px<f.x+f.w&&my>f.y-f.boy-1&&my<f.y+.5&&!o.alev.includes(f))o.alev.push(f);
+   for(const v of L.havuz)if(v.el==='yesil'&&px>v.x-.3&&px<v.x+v.w+.3&&v.y-y>.4&&v.y-y<3.6&&!o.havuz.includes(v))o.havuz.push(v)}
+  const b=kati.find(b=>px>b.x&&px<b.x+b.w&&my>b.y&&my<b.y+b.h);
+  if(b){if(e==='ates'&&(b.t==='R'||b.t==='B'||b.t==='J'))o.yanan=sira(b);break}
+ }
+ return o;
+}
+function gucUygula(L,o,d,simdi){
+ o.yanan.forEach((b,i)=>{b.yandi=true;b.yanis=simdi+i*90});
+ o.mesale.forEach(t=>{if(!L.kol.has(t.g)){L.kol.add(t.g);t.an=simdi}});
+ o.tohum.forEach(t=>{if(!L.kol.has(t.g)){L.kol.add(t.g);t.an=simdi}});
+ o.havuz.forEach(v=>{v.buzBas=v.buz>simdi?v.buzBas:simdi;v.buz=simdi+8000;v.yon=d});
+ o.alev.forEach(a=>a.sondu=simdi+8000);
+}
 const YB={
 20:['Yaylı Kuyu','Turuncu yaylar seni çok yukarı fırlatır',`P1 Y9,0 #3,5,5 #13,5,5 A5,6 S15,6 Y3,5 Y17,5 #0,10,3 #19,10,3 #6,10,10 f8,10,2 w12,10,2 C1,11 C20,11 ^10,11,2 Y6,10 Y15,10 #8,15,6 C11,16 a9,16 s12,16`],
 21:['Çürük Köprü','Çatlak taşlar basınca dökülür, durma!',`P1 x4,0,15 %5,1,2 %9,2,2 %13,1,2 #18,2,4 A10,3 #19,4,3 #16,6,2 %12,6,3 %8,7,2 %4,6,2 #0,7,3 S6,7 A9,8 #4,9,2 #0,11,3 %5,12,2 %9,11,3 %14,12,2 #17,13,5 S10,12 C20,14 a18,14 s21,14`],
@@ -8384,10 +8424,10 @@ const YB={
 70:['Büyük Final','Üç anahtar, bütün tuzaklar: efsane ol',`P1 Y3,0 #5,5,4 A6,6 S8,6 o8,6,1 o1,9,1 #0,8,4 #6,10,3 %11,11,3 #16,11,4 K18,12 ~20,12,5 #16,16,3 K17,17 M9,16,3,3 #4,17,3 K5,18 S7,11 A12,12 C10,18 #9,19,4 Q8,20,3 Q13,20,3 a10,20 s11,20`]
 };
 /* yeni bölümlerin canlı mekanikleri */
-function yDurum(L){Object.assign(L,{kol:new Set(),son:L.son,basT:Date.now(),sureT:{}});L.zemin.forEach(b=>{b.kirik=false;b.t0=0;b.yandi=false});L.buz=0;L.sarkit.forEach(s=>{s.t=0;s.y=s.y0});L.asit=30}
-const fisAcik=(f,t)=>(t+f.faz*.75)%3<1.3;
+function yDurum(L){Object.assign(L,{kol:new Set(),son:L.son,basT:Date.now(),sureT:{}});L.zemin.forEach(b=>{b.kirik=false;b.t0=0;b.yandi=false;b.yanis=0});L.havuz.forEach(v=>v.buz=0);L.alev.forEach(a=>a.sondu=0);L.fis.forEach(f=>f.sondu=0);L.mesale.forEach(t=>t.an=0);L.tohum.forEach(t=>t.an=0);L.sarkit.forEach(s=>{s.t=0;s.y=s.y0});L.asit=30}
+const fisAcik=(f,t)=>!(f.sondu>Date.now())&&(t+f.faz*.75)%3<1.3;
 function bolumKur(n){
- if(n>100)return yeniHarita(...UCLU[n-101]);
+ if(n>100)return yeniHarita(...(UCLU[n-101]||UCLU[0]));
  if(n>=20&&YB[n])return yeniHarita(...YB[n]);
  if(n>10)return yeniBolum(n);
  let r=n*7919+13;const R=k=>(r=(r*48271)%2147483647)%k;
@@ -8430,25 +8470,24 @@ function muzik(benim,n){
 
 function oyun(id,kurucu,n,kime,rol){
  rol=rol||(kurucu?'a':'b');
+ const KT=n>100?[['#262233','#2d283c','#6d6580','#aaa1c2'],['#1c2b33','#22353e','#4f7480','#9cc7d1'],['#33221f','#3d2925','#8a5a4c','#d49a86'],['#1f2e22','#26382a','#5a7a55','#a6c79a'],['#2f2a1b','#393321','#8a7648','#d6c083'],['#2d1f35','#382741','#75508a','#c39ad8']][(n-101)%6]:['#262233','#2d283c','#6d6580','#aaa1c2'];
  const L=bolumKur(n),k=ac('<canvas></canvas><div class="asUst"><button data-k="soh">💬</button><button data-k="ses">🔊</button><button data-k="bastan" aria-label="Bölümü baştan başlat">↺</button><button data-k="cik">✕</button></div><button class="tus" data-t="sol" style="left:8px">◀</button><button class="tus" data-t="sag" style="left:96px">▶</button><button class="tus" data-t="zip" style="right:8px">⬆</button><button class="tus" data-t="guc" style="right:96px" hidden>✨</button><div id="asSoh" hidden><div></div><button id="asKapat" aria-label="Paneli kapat">▲ Kapat</button><span></span><input maxlength="60" placeholder="Mesaj yaz"><button>Gönder</button></div><div id="asSec"></div>');
  const c=k.querySelector('canvas'),g=c.getContext('2d'),benim=tur,T={},sec=k.querySelector('#asSec'),soh=k.querySelector('#asSoh'),muz=muzik(benim,n);
  const bas=()=>({x:L.yeni?L.bx+(kurucu?.35:.65):kurucu?1:2.2,y:19});
  if(L.yeni)yDurum(L);
  const ben={...bas(),vx:0,vy:0,yerde:false,cikis:false,yon:1},es={...bas(),x:L.yeni?L.bx+(kurucu?.65:.35):bas().x,cikis:false,yon:1};
  const alinan=new Set();
- const es2={...es};const U=n>100,gorulen={};let dn=0,uc=false,ucBekle=false,es2El=null,es2H=false,es2Mesaj=null,hostBasladi=false;
+ const es2={...es};const U=n>100,gorulen={};let gc=null,gcN=0,uc=false,ucBekle=false,es2El=null,es2H=false,es2Mesaj=null,hostBasladi=false;
  const hep=()=>uc?[ben,es,es2]:[ben,es];
  let el=rol==='c'?'hava':null,esEl=null,basladi=false,bitti=false,hazir=false,cik=false,cp=ben.x,cpY=19,uyari=0,mesaj=null,esMesaj=null,onceki=performance.now();
  const AD={ates:'🔥 Ateş',su:'💧 Su',hava:'🌪️ Hava'};
- sec.innerHTML=`<h2>${U?n-100:n}. ${L.ad}</h2><p></p><button data-el="ates">🔥 Ateş</button><button data-el="su">💧 Su</button>`;
- if(rol==='c')sec.innerHTML=`<h2>${U?n-100:n}. ${L.ad}</h2><p></p><button disabled>🌪️ Hava sensin</button>`;
- if(rol==='a'&&U)sec.insertAdjacentHTML('beforeend','<br><button data-u="1">➕ 3. kişiyi davet et (🌪️ Hava)</button><div id="asUc"></div>');
- function ciz2(){sec.querySelectorAll('[data-el]').forEach(b=>{b.style.opacity=b.dataset.el===el?1:.45;const dolu=b.dataset.el===esEl||(rol==='c'&&b.dataset.el===es2El);b.disabled=dolu&&el!==b.dataset.el});
-  const p=sec.querySelector('p');if(p)p.textContent=ucBekle?'3. kişinin kabul etmesi bekleniyor…':uc&&rol!=='c'&&!es2El?'3. kişi katıldı, ekrana gelmesi bekleniyor…':rol==='c'?'Diğerleri karakter seçiyor…':esEl&&el===esEl?'Aynı karakteri seçtiniz, biriniz değiştirsin':el?'Arkadaşın bekleniyor…':'Karakterini seç';
-  const u=sec.querySelector('[data-u]');if(u){u.hidden=uc;u.textContent=ucBekle?'✖ 3. kişi davetini geri çek':'➕ 3. kişiyi davet et (🌪️ Hava)'}}
+ sec.innerHTML=`<h2>${U?n-100:n}. ${L.ad}</h2>${rol==='a'&&U?'<button data-u="1">➕ 3. kişiyi davet et</button><div id="asUc"></div>':''}<p></p><button data-el="ates">🔥 Ateş</button><button data-el="su">💧 Su</button>${U?'<button data-el="hava">🌪️ Hava</button>':''}`;
+ function ciz2(){sec.querySelectorAll('[data-el]').forEach(b=>{b.style.opacity=b.dataset.el===el?1:.45;const dolu=b.dataset.el===esEl||b.dataset.el===es2El;b.disabled=dolu&&el!==b.dataset.el});
+  const p=sec.querySelector('p');if(p)p.textContent=ucBekle?'3. kişinin kabul etmesi bekleniyor…':el&&(el===esEl||el===es2El)?'Aynı karakteri seçtiniz, biriniz değiştirsin':!el?'Karakterini seç':U&&rol==='a'&&!uc?'3. kişiyi davet et':U?'Diğerleri bekleniyor…':'Arkadaşın bekleniyor…';
+  const u=sec.querySelector('[data-u]');if(u){u.hidden=uc;u.textContent=ucBekle?'✖ 3. kişi davetini geri çek':'➕ 3. kişiyi davet et'}}
  ciz2();
  sec.onclick=e=>{const d=e.target.dataset;
-  if(d.el&&d.el!==esEl){el=d.el;ciz2()}
+  if(d.el&&d.el!==esEl&&d.el!==es2El){el=d.el;ciz2()}
   if(d.u){const K=sec.querySelector('#asUc');
    if(ucBekle){rpc('as_ucuncu',{p_id:id,p_kime:null}).then(()=>{ucBekle=false;ciz2()}).catch(hata);return}
    const doldur=()=>{K.replaceChildren(...arkListe.filter(a=>a.s_durum==='kabul'&&a.k_id!==kime).map(a=>{const b=document.createElement('button');b.textContent=arkAdi(a.k_id);b.onclick=ev=>{ev.stopPropagation();if(basladi)return;ucBekle=true;K.replaceChildren();ciz2();rpc('as_ucuncu',{p_id:id,p_kime:a.k_id}).catch(hata)};return b}));if(!K.children.length)K.textContent='Çağırılacak başka arkadaşın yok.'};
@@ -8472,13 +8511,13 @@ function oyun(id,kurucu,n,kime,rol){
  const acik=()=>alinan.size>=L.kristal.length;
  const tozlar=[],toz=(x,y,renk,adet)=>{for(let i=0;i<adet;i++)tozlar.push({x,y,vx:(Math.random()-.5)*4,vy:-Math.random()*3,o:1,renk})};
  function bitisEkrani(yeni){
-  sec.innerHTML=`<h2>Bölüm ${U?n-100:n} tamam!</h2><p>${yeni?'+100 🪙':'Bu bölümün altını daha önce alındı.'}</p><p></p>${n<70||U&&n<120?'<button data-h="1">Sonraki bölüme hazırım</button>':''}<button data-c="1">Çık</button>`;
+  sec.innerHTML=`<h2>Bölüm ${U?n-100:n} tamam!</h2><p>${yeni?'+100 🪙':'Bu bölümün altını daha önce alındı.'}</p><p></p>${(U?n<130:n<70)?'<button data-h="1">Sonraki bölüme hazırım</button>':''}<button data-c="1">Çık</button>`;
   k.appendChild(sec);
  }
  // canlı bağlantı (Supabase Realtime); veritabanı yalnız yedek
  let sira=0,esH=false,wsSon=0,ws=null,ref=1,nabiz=0;
  const konu='realtime:as-'+id;
- const veri=()=>({dn,yk:U?L.zemin.filter(b=>b.yandi).map(b=>b.x+','+b.y):undefined,rol,g:basladi,uc,x:ben.x,y:ben.y,vx:ben.vx,c:ben.cikis,e:el,d:ben.yon,m:mesaj,h:hazir,q:cik,r:sira,k:[...alinan],b:L.kutu.map(q=>q.p),l:L.yeni?[...L.kol]:undefined});
+ const veri=()=>({gc,yk:U?L.zemin.filter(b=>b.yandi).map(b=>b.x+','+b.y):undefined,rol,g:basladi,uc,x:ben.x,y:ben.y,vx:ben.vx,c:ben.cikis,e:el,d:ben.yon,m:mesaj,h:hazir,q:cik,r:sira,k:[...alinan],b:L.kutu.map(q=>q.p),l:L.yeni?[...L.kol]:undefined});
  const yolla=(event,payload,topic=konu)=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref:String(ref++)}))};
  function baglan(){
   ws=new WebSocket(SB.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+SBK+'&vsn=1.0.0');
@@ -8497,7 +8536,7 @@ function oyun(id,kurucu,n,kime,rol){
   const iki=v.rol===(rol==='c'?'b':'c'),q=iki?es2:es;
   if(v.rol==='a'&&v.g){hostBasladi=true;if(v.uc)uc=true}
   if(!bitti&&v.r>sira){sira=v.r;sifirla();muz.ef(90,.4)}
-  if((v.r||0)===sira){q.hx=v.x;q.hy=v.y;q.vx=v.vx||0;q.t=Date.now();q.cikis=v.c;q.yon=v.d;(v.k||[]).forEach(i=>alinan.add(i));if(U){(v.yk||[]).forEach(a=>L.zemin.forEach(b=>{if(b.t==='R'&&b.x+','+b.y===a)b.yandi=true}));if(v.dn>(gorulen[v.rol]||0)){gorulen[v.rol]=v.dn;L.buz=Date.now()+5000}}if(L.yeni)(v.l||[]).forEach(g=>L.kol.add(g));(v.b||[]).forEach((p,i)=>{const k=L.kutu[i];if(k&&p>k.p)kay(k,p)})}
+  if((v.r||0)===sira){q.hx=v.x;q.hy=v.y;q.vx=v.vx||0;q.t=Date.now();q.cikis=v.c;q.yon=v.d;(v.k||[]).forEach(i=>alinan.add(i));if(U){if(v.gc&&v.gc.n>(gorulen[v.rol]||0)){gorulen[v.rol]=v.gc.n;if(Date.now()-v.gc.n<4000)guc(v.gc)}(v.yk||[]).forEach(a=>L.zemin.forEach(b=>{if((b.t==='R'||b.t==='B'||b.t==='J')&&!b.yandi&&b.x+','+b.y===a){b.yandi=true;b.yanis=Date.now()}}))}if(L.yeni)(v.l||[]).forEach(g=>L.kol.add(g));(v.b||[]).forEach((p,i)=>{const k=L.kutu[i];if(k&&p>k.p)kay(k,p)})}
   if(iki)es2H=v.h;else esH=v.h;
   const eski=iki?es2Mesaj:esMesaj;
   if(v.m&&(!eski||v.m.i!==eski.i)){const y={...v.m,al:Date.now()};if(iki)es2Mesaj=y;else esMesaj=y;satir(AD[v.e]||'Arkadaşın',v.m.t);if(soh.hidden)k.querySelector('[data-k=soh]').textContent='💬❗'}
@@ -8514,10 +8553,13 @@ function oyun(id,kurucu,n,kime,rol){
      if(!basladi){const u=oda.c_durum==='oyun',w=oda.c_durum==='bekliyor';if(u!==uc||w!==ucBekle){uc=u;ucBekle=w;ciz2()}}
      if(Date.now()-wsSon>1500)[oda.a_v,oda.b_v,oda.c_v].forEach(al)}
     if(benim!==tur)return;
-    const hazirMi=rol==='a'?el&&esEl&&el!==esEl&&!ucBekle&&(!U||uc&&es2El==='hava'):hostBasladi&&el&&esEl;
+    const hazirMi=rol==='a'?el&&esEl&&el!==esEl&&!ucBekle&&(!U||uc&&es2El&&new Set([el,esEl,es2El]).size===3):hostBasladi&&el&&esEl&&el!==esEl&&(!U||es2El&&new Set([el,esEl,es2El]).size===3);
     if(!basladi&&oda.durum==='oyun'&&hazirMi){basladi=true;if(L.yeni)yDurum(L);sec.remove();
-     if(U){k.querySelector('[data-t=guc]').hidden=el==='hava';const d=document.createElement('div');d.id='asNot';d.style.cssText='position:absolute;left:12px;right:12px;top:64px;margin:auto;max-width:360px;padding:10px 14px;background:#211c4af2;color:#fff;border:2px solid #ffd34d;border-radius:14px;z-index:5';
-      d.innerHTML=`<b>${AD[el]} gücün</b><p>${{ates:'✨ ile ileri atılırsın ve önündeki tahta duvarı yakarsın.',su:'✨ ile yeşil zehri 5 saniye dondurursun; herkes üstünden geçebilir.',hava:'Zıplama tuşunu basılı tut: 2 saniye yükselerek uçarsın, sonra düşersin.'}[el]}</p><button type="button">Kapat</button>`;d.querySelector('button').onclick=()=>d.remove();k.appendChild(d)}}
+     if(U){k.querySelector('[data-t=guc]').hidden=el==='hava';
+      let gordu=!!kayit.asGuc;try{gordu=gordu||localStorage.getItem('as-guc')==='1'}catch(e){}
+      if(!gordu){kayit.asGuc=true;sakla();try{localStorage.setItem('as-guc','1')}catch(e){}
+      const d=document.createElement('div');d.id='asNot';d.style.cssText='position:absolute;left:12px;right:12px;top:64px;margin:auto;max-width:360px;padding:10px 14px;background:#211c4af2;color:#fff;border:2px solid #ffd34d;border-radius:14px;z-index:5;text-align:left';
+      d.innerHTML='<b>Karakter güçleri</b><p>🔥 <b>Ateş:</b> ✨ ateş topu atar. Tahtayı, buzu, sarmaşığı yakar; meşaleleri uzaktan tutuşturur.</p><p>💧 <b>Su:</b> ✨ buz dalgası yollar. Zehri dondurur, alevi söndürür, tohumu büyütür.</p><p>🌪️ <b>Hava:</b> Zıplama tuşunu basılı tut: 2 saniye havada süzülür, uzağa atlar (daha yükseğe çıkmaz).</p><button type="button">Kapat</button>';d.querySelector('button').onclick=()=>d.remove();k.appendChild(d)}}}
     if(basladi&&!bitti&&ben.cikis&&es.cikis&&(!uc||es2.cikis)){const yeni=await rpc('as_bitir',{p_id:id});bitti=true;
      if(yeni){kayit.para+=100;sakla();paraYaz()}bitisEkrani(yeni)}
     if(bitti&&hazir&&esH&&(!uc||es2H)){await rpc('as_esle',{p_id:id,p_v:veri()});const yeniId=await rpc('as_sonraki',{p_id:id});if(benim===tur)oyun(yeniId,kurucu,n+1,kime,rol);return}
@@ -8526,9 +8568,11 @@ function oyun(id,kurucu,n,kime,rol){
   }
  })();
  const olum=()=>{toz(ben.x,ben.y+.5,el==='ates'?'#ff7a1f':el==='su'?'#2fb4ff':'#bff5ea',24);muz.ef(90,.4);sira++;sifirla()};
- const kapiAcik=k=>{if(k.g==='q')return L.kristal.every((q,i)=>!q.anahtar||alinan.has(i));const d=L.dugme.find(d=>d.g===k.g);
+ const kapiAcik=k=>{if(k.act)return L.kol.has(k.g);if(k.g==='q')return L.kristal.every((q,i)=>!q.anahtar||alinan.has(i));const d=L.dugme.find(d=>d.g===k.g);
   if(d.tur==='kol')return L.kol.has(k.g);if(d.tur==='sure')return Date.now()-(L.sureT[k.g]||0)<6000;return L.dugme.some(d=>d.g===k.g&&hep().some(p=>dugmede(p,d)))};
  const dugmede=(p,d)=>Math.abs(p.x-d.x)<.6&&Math.abs(p.y+1-d.y)<.25;
+ const efekt=[];
+ function guc(q){const simdi=Date.now(),o=gucEtki(L,q.e,q.x,q.y,q.d,simdi,yeniKati(L,q.e,kapiAcik));gucUygula(L,o,q.d,simdi);efekt.push({e:q.e,x:q.x,y:q.y+.5,d:q.d,son:o.son,t:simdi});muz.ef(q.e==='ates'?220:990,.4);o.yanan.forEach(b=>toz(b.x+.5,b.y+.5,b.t==='B'?'#bfefff':'#ff9a2a',10));o.tohum.forEach(t=>toz(t.x,t.y-.5,'#7ee35a',16))}
  function yeniAdim(dt){
   const simdi=Date.now(),t=simdi/1000,oyuncu=hep();
   [...L.asansor,...L.tahta].forEach((m,i)=>{const v=.5-.5*Math.cos(t*(1+(i%3)*.23)+m.f),x=m.x0+m.dx*v,y=m.y0+m.dy*v;
@@ -8543,15 +8587,13 @@ function oyun(id,kurucu,n,kime,rol){
    if(!q.t){if(oyuncu.some(p=>Math.abs(p.x-q.x)<.9&&p.y>q.y0&&p.y-q.y0<6))q.t=simdi}
    else{const g=(simdi-q.t)/1000-.35;if(g>0)q.y=q.y0+Math.min(11,11*g*g);if(g>2.6){q.t=0;q.y=q.y0}
     else if(g>0&&L.zemin.some(b=>!b.kirik&&q.x>b.x&&q.x<b.x+b.w&&q.y+.9>b.y&&b.y>q.y0+.9&&q.y<b.y+b.h))q.y=99}}
+  for(const q of L.kollar)if(!L.kol.has(q.g)&&oyuncu.some(p=>dugmede(p,q))){L.kol.add(q.g);muz.ef(520,.3)}
   if(L.yuksel)L.asit=21.4-Math.max(0,(simdi-L.basT)/1000-5)*L.yuksel;
   if(T.zip&&ben.yerde){muz.ef(330,.1);toz(ben.x,ben.y+1,'#cfc6e8',6)}
   if(T.sag||T.sol)ben.yon=T.sag?1:-1;
   let yon=(T.sag||0)-(T.sol||0);
-  if(U&&el==='hava'){if(ben.yerde)ben.ucus=2;else if(T.zip&&ben.ucus>0&&ben.vy>-3.5){ben.ucus-=dt;ben.vy=-3.5-30*dt}}
-  if(U&&T.guc&&el!=='hava'&&simdi>(ben.bekle||0)){
-   if(el==='ates'){ben.bekle=simdi+1500;ben.atil=.25;muz.ef(220,.3)}else{ben.bekle=simdi+7000;dn++;L.buz=simdi+5000;muz.ef(990,.4)}}
-  if(ben.atil>0){ben.atil-=dt;yon=ben.yon*2.7;ben.vy=-30*dt;toz(ben.x,ben.y+.5,'#ff7a1f',2);
-   for(const b of L.zemin){const d=(b.x+.5-ben.x)*ben.yon;if(b.t==='R'&&!b.yandi&&d>0&&d<1.4&&Math.abs(b.y-ben.y)<.9){const sut=L.zemin.filter(q=>q.t==='R'&&q.x===b.x);const yak=y=>{const q=sut.find(q=>q.y===y&&!q.yandi);if(q){q.yandi=true;yak(y-1);yak(y+1)}};yak(b.y)}}}
+  if(U&&el==='hava'){if(ben.yerde){ben.ucus=2;ben.suzul=0}else if(T.zip&&ben.ucus>0&&ben.vy>=-1){ben.ucus-=dt;ben.vy=-30*dt;ben.suzul=1;if(Math.random()<.4)toz(ben.x-ben.yon*.3,ben.y+1,'#bff5ea',1)}else ben.suzul=0}
+  if(U&&T.guc&&el!=='hava'&&simdi>(ben.bekle||0)){ben.bekle=simdi+(el==='ates'?900:2500);gcN=Math.max(simdi,gcN+1);gc={n:gcN,e:el,x:+ben.x.toFixed(2),y:+ben.y.toFixed(2),d:ben.yon};guc(gc)}
   yeniHareket(L,ben,{yon,zip:T.zip},dt,yeniKati(L,el,kapiAcik));
   if(ben.firladi){ben.firladi=0;muz.ef(660,.25);toz(ben.x,ben.y+1,'#ffb52e',10)}
   if(ben.isinlandi){ben.isinlandi=0;muz.ef(990,.3);toz(ben.x,ben.y+.5,'#cdb4ff',18)}
@@ -8590,16 +8632,31 @@ function oyun(id,kurucu,n,kime,rol){
   const t=Date.now()/1000;
   for(const b of L.zemin){
    if(b.yandi)continue;
+   if(b.t==='B'){kare(b.x,b.y,1,1,'#a9e4fa');kare(b.x+.1,b.y+.1,.8,.8,'#d6f6ff');kare(b.x+.2,b.y+.15,.12,.5,'#fff');kare(b.x+.55,b.y+.55,.25,.08,'#7cc4e8');continue}
+   if(b.t==='J'){kare(b.x,b.y,1,1,'#24461f');for(let i=0;i<4;i++){daire(ox+(b.x+.2+i*.2)*s,oy+(b.y+.25+(i%2)*.45)*s,s*.2,i%2?'#3f7d2c':'#56993a');kare(b.x+.15+i*.22,b.y+.6-(i%2)*.4,.06,.18,'#e8d9a0')}continue}
    if(b.t==='R'){kare(b.x,b.y,1,1,'#8a5a2b');kare(b.x+.12,b.y,.1,1,'#5e3a18');kare(b.x+.55,b.y,.1,1,'#5e3a18');kare(b.x,b.y+.45,1,.1,'#a8743c');continue}
    if(b.kirik){g.globalAlpha=.18;kare(b.x+.1,b.y+.1,.8,.8,'#c9a27a');g.globalAlpha=1;continue}
-   const sallan=b.t0?Math.sin(Date.now()/25)*.05:0,x=b.x+sallan,f={'%':'#a9805a',i:'#9fdcf5',F:'#b8432c',W:'#2766b8','>':'#4a4a58','<':'#4a4a58'}[b.t]||'#6d6580';
-   kare(x,b.y,1.02,1.02,f);kare(x,b.y,1.02,.12,{i:'#eefaff',F:'#ff8a5c',W:'#7cc4ff','%':'#d9b48c'}[b.t]||'#aaa1c2');kare(x,b.y,.05,1,'#0004');
+   const sallan=b.t0?Math.sin(Date.now()/25)*.05:0,x=b.x+sallan,f={'%':'#a9805a',i:'#9fdcf5',F:'#b8432c',W:'#2766b8','>':'#4a4a58','<':'#4a4a58'}[b.t]||KT[2];
+   kare(x,b.y,1.02,1.02,f);kare(x,b.y,1.02,.12,{i:'#eefaff',F:'#ff8a5c',W:'#7cc4ff','%':'#d9b48c'}[b.t]||KT[3]);kare(x,b.y,.05,1,'#0004');
    if(b.t==='%'){kare(x+.3,b.y+.2,.08,.35,'#5a3f28');kare(x+.36,b.y+.5,.35,.07,'#5a3f28');kare(x+.68,b.y+.55,.07,.35,'#5a3f28')}
    if(b.t==='F'||b.t==='W'){g.font=`${s*.5}px sans-serif`;g.textAlign='center';g.fillText(b.t==='F'?'🔥':'💧',ox+(x+.5)*s,oy+(b.y+.75)*s)}
    if(b.t==='>'||b.t==='<'){const y=b.t==='>'?1:-1,k=((t*2*y)%1+1)%1;g.strokeStyle='#ffd23f';g.lineWidth=2;g.beginPath();const px=ox+(x+.15+k*.55)*s,py=oy+(b.y+.35)*s;g.moveTo(px,py-s*.15);g.lineTo(px+y*s*.18,py);g.lineTo(px,py+s*.15);g.stroke()}
   }
+  for(const b of L.zemin)if(b.yandi&&b.yanis){const g2=Date.now()-b.yanis;if(g2<800){const o=1-Math.max(0,g2)/800;g.globalAlpha=Math.min(1,o+.2);kare(b.x,b.y+1-o,1,o,b.t==='B'?'#cdefff':'#3a2418');
+    for(let i=0;i<5;i++){const k=(Date.now()/300+i*.2)%1;daire(ox+(b.x+.1+i*.2)*s,oy+(b.y+1-k*(b.t==='B'?-.2:1.1))*s,s*(.2*(1-k)+.05),b.t==='B'?'#7fd0f0':i%2?'#ff8a2a':'#ffd23f')}g.globalAlpha=1}}
+  for(const q of L.gizli){const acikMi=L.kol.has(q.g);
+   if(q.t==='&'){if(!acikMi)for(let i=0;i<3;i++)sekil('#ff8d8d',()=>{g.moveTo(ox+(q.x+i/3)*s,oy+(q.y+1)*s);g.lineTo(ox+(q.x+i/3+.17)*s,oy+(q.y+.6)*s);g.lineTo(ox+(q.x+i/3+.33)*s,oy+(q.y+1)*s)});else kare(q.x,q.y+.92,1,.08,'#887')}
+   else if(!acikMi){g.globalAlpha=.3;g.strokeStyle=q.t==='H'?'#7ee35a':'#ffd23f';g.setLineDash([4,4]);g.strokeRect(ox+q.x*s+2,oy+q.y*s+2,s-4,s-4);g.setLineDash([]);g.globalAlpha=1}
+   else if(q.t==='H'){kare(q.x,q.y,1,1,'#2f6b2a');kare(q.x,q.y,1,.18,'#6fc34a');for(let i=0;i<3;i++)daire(ox+(q.x+.2+i*.3)*s,oy+(q.y+.45+(i%2)*.25)*s,s*.13,'#4f9a36')}
+   else{kare(q.x,q.y,1,1,'#b08a55');kare(q.x,q.y,1,.14,'#e8c88a');kare(q.x+.46,q.y,.08,1,'#7a5a30')}}
+  for(const q of L.tohum){if(L.kol.has(q.g))continue;kare(q.x-.3,q.y-.2,.6,.2,'#7a5030');daire(ox+q.x*s,oy+(q.y-.3)*s,s*.16,'#8fe05a');g.font=`${s*.35}px sans-serif`;g.textAlign='center';g.fillText('💧',ox+q.x*s,oy+(q.y-.6+Math.sin(Date.now()/250)*.08)*s)}
+  for(const q of L.mesale){const yanik=L.kol.has(q.g);kare(q.x-.08,q.y,.16,.5,'#6b4328');kare(q.x-.2,q.y-.05,.4,.14,'#999');
+   if(yanik){daire(ox+q.x*s,oy+(q.y-.3)*s,s*.8,'#ff9a2a22');for(let i=0;i<3;i++)daire(ox+(q.x+Math.sin(Date.now()/90+i*2)*.07)*s,oy+(q.y-.2-i*.14)*s,s*(.2-.05*i),['#ff5a1f','#ff9a2a','#ffe27a'][i])}
+   else{daire(ox+q.x*s,oy+(q.y-.15)*s,s*.14,'#333');g.font=`${s*.3}px sans-serif`;g.textAlign='center';g.fillText('🔥',ox+q.x*s,oy+(q.y-.4)*s)}}
+  for(const q of L.kollar){const a=L.kol.has(q.g);kare(q.x-.3,q.y-.15,.6,.15,'#555');g.strokeStyle='#bff5ea';g.lineWidth=s*.12;g.beginPath();g.moveTo(ox+q.x*s,oy+(q.y-.1)*s);g.lineTo(ox+(q.x+(a?.32:-.32))*s,oy+(q.y-.65)*s);g.stroke();daire(ox+(q.x+(a?.32:-.32))*s,oy+(q.y-.65)*s,s*.14,'#4fb8a8')}
+  for(const a of L.alev){if(a.sondu>Date.now()){kare(a.x,a.y+a.h-.1,a.w,.1,'#9fe0ff');continue}for(let i=0;i<6;i++){const k=(Date.now()/500+i/6+a.y*.3)%1;daire(ox+(a.x+a.w/2+Math.sin(i*5+Date.now()/120)*.2)*s,oy+(a.y+a.h-k*a.h)*s,s*(.32-.18*k),k<.35?'#ffe27a':k<.7?'#ff8a2a':'#e8432a')}}
   for(const y of L.yay){kare(y.x+.1,y.y-.12,.8,.14,'#ff8c1a');for(let i=0;i<3;i++)kare(y.x+.2,y.y+.1+i*.22,.6,.09,'#ffd23f')}
-  for(const k of L.kapi){const r=KR[k.g];if(kapiAcik(k)){g.globalAlpha=.22;kare(k.x,k.y,k.w,k.h,r);g.globalAlpha=1}
+  for(const k of L.kapi){const r=KR[k.g]||'#ffb347';if(kapiAcik(k)){g.globalAlpha=.22;kare(k.x,k.y,k.w,k.h,r);g.globalAlpha=1}
    else{for(let x=0;x<.5;x+=.17)kare(k.x+x,k.y,.09,k.h,r);kare(k.x,k.y,.5,.12,r);if(k.g==='q'){g.font=`${s*.55}px sans-serif`;g.textAlign='center';g.fillText('🔒',ox+(k.x+.25)*s,oy+(k.y+k.h*.6)*s)}}}
   for(const d of L.dugme){const r=KR[d.g];
    if(d.tur==='bas')kare(d.x-.45,d.y-(hep().some(p=>dugmede(p,d))?.08:.22),.9,.22,r);
@@ -8657,7 +8714,7 @@ function oyun(id,kurucu,n,kime,rol){
   const s=Math.min(H/11,W/(L.yeni?12:11)),ox=W/2-ben.x*s,oy=H*.55-ben.y*s;
   g.fillStyle='#14121c';g.fillRect(0,0,W,H);
   const tas=s*1.6,kx=ox*.6%tas,ky=oy*.6%(tas*2);
-  for(let j=-2,y=ky-tas*2;y<H;y+=tas/2,j++)for(let x=kx-tas*2+(j&1)*tas/2;x<W;x+=tas){g.fillStyle=(Math.round((x-kx)/tas*2)+j)%3?'#262233':'#2d283c';g.fillRect(x+1,y+1,tas-2,tas/2-2)}
+  for(let j=-2,y=ky-tas*2;y<H;y+=tas/2,j++)for(let x=kx-tas*2+(j&1)*tas/2;x<W;x+=tas){g.fillStyle=(Math.round((x-kx)/tas*2)+j)%3?KT[0]:KT[1];g.fillRect(x+1,y+1,tas-2,tas/2-2)}
   const ara=s*8;for(let x=(ox*.8%ara)-ara;x<W+ara;x+=ara){
    sekil('#0c0a14',()=>{g.moveTo(x,H*.62);g.lineTo(x,H*.3);g.arc(x+s,H*.3,s,Math.PI,0);g.lineTo(x+s*2,H*.62)});
    daire(x+s,H*.3-s*.3,s*.3,'#d9d4ff55');
@@ -8669,7 +8726,14 @@ function oyun(id,kurucu,n,kime,rol){
   L.asansor.forEach(a=>{kare(a.x,a.y,a.w,a.h,'#c98b4a');kare(a.x+.15,-8,.07,a.y+8,'#8886');kare(a.x+a.w-.2,-8,.07,a.y+8,'#8886')});
   L.hava.forEach(h=>{kare(h.x,h.y,h.w,h.h,'#bfe8ff1c');for(let i=0;i<9;i++)kare(h.x+(i*.37)%h.w,h.y+h.h-((Date.now()/400+i*.7)%h.h),.05,.3,'#dff4ffaa');kare(h.x,h.y+h.h-.15,h.w,.15,'#9aa6c0')});
   L.tahta.forEach(a=>kare(a.x,a.y,a.w,a.h,'#c98b4a'));L.kutu.forEach(q=>{kare(q.x,q.y,1,1,'#8a5429');kare(q.x+.1,q.y+.1,.8,.8,'#c98b4a');kare(q.x+.1,q.y+.45,.8,.1,'#8a5429')});
-  L.havuz.forEach(h=>{if(h.el==='yesil'&&L.buz>Date.now()){kare(h.x,h.y-.08,h.w,.44,'#d8f6ff');for(let i=.3;i<h.w;i+=.9)kare(h.x+i,h.y,.35,.07,'#7fd0f0');return}const r=h.el==='ates'?'#ff5a1f':h.el==='su'?'#1fa8ff':'#4be03a';kare(h.x-.06,h.y-.1,h.w+.12,.46,r+'55');kare(h.x,h.y-.02,h.w,.34,r);for(let i=.2;i<h.w;i+=.45)daire(ox+(h.x+i)*s,oy+(h.y+Math.sin(Date.now()/250+i*5)*.06)*s,s*.15,r)});
+  L.havuz.forEach(h=>{const buzlu=h.el==='yesil'&&h.buz>Date.now();const r=h.el==='ates'?'#ff5a1f':h.el==='su'?'#1fa8ff':'#4be03a';kare(h.x-.06,h.y-.1,h.w+.12,.46,r+'55');kare(h.x,h.y-.02,h.w,.34,r);for(let i=.2;i<h.w;i+=.45)daire(ox+(h.x+i)*s,oy+(h.y+Math.sin(Date.now()/250+i*5)*.06)*s,s*.15,r);
+   if(buzlu){const gecen=(Date.now()-h.buzBas)/700,o=Math.min(1,gecen),kalan=h.buz-Date.now(),gen=h.w*o,bx=h.yon<0?h.x+h.w-gen:h.x;
+    g.globalAlpha=kalan<2000&&Math.floor(kalan/150)%2?.55:1;kare(bx,h.y-.12,gen,.5,'#c9f1ff');kare(bx,h.y-.12,gen,.1,'#fff');
+    for(let i=.35;i<gen;i+=.8){kare(bx+i,h.y+.08,.3,.05,'#7fd0f0');kare(bx+i+.12,h.y-.02,.05,.28,'#7fd0f0');sekil('#e8fbff',()=>{const x=ox+(bx+i)*s,y=oy+(h.y-.1)*s,z=s*.22*Math.min(1,Math.max(0,gecen*1.6-i/h.w));g.moveTo(x-z*.4,y);g.lineTo(x,y-z);g.lineTo(x+z*.4,y)})}
+    if(o<1)for(let i=0;i<6;i++)daire(ox+(h.yon<0?bx:bx+gen)*s+(Math.random()-.5)*s*.5,oy+(h.y-Math.random()*.7)*s,s*.07,'#fff');
+    else{const p2=(Date.now()/900)%1;kare(h.x+p2*(h.w-.3),h.y-.12,.3,.1,'#fff')}
+    if(kalan<2000){g.strokeStyle='#3a8fb8';g.lineWidth=1.5;for(let i=.5;i<h.w;i+=1.3){g.beginPath();g.moveTo(ox+(h.x+i)*s,oy+(h.y-.1)*s);g.lineTo(ox+(h.x+i+.2)*s,oy+(h.y+.1)*s);g.lineTo(ox+(h.x+i+.05)*s,oy+(h.y+.34)*s);g.stroke()}}
+    g.globalAlpha=1}});
   L.diken.forEach(d=>{for(let x=d.x;x<d.x+d.w-.1;x+=.35)sekil('#d8d8e8',()=>{g.moveTo(ox+x*s,oy+d.y*s);g.lineTo(ox+(x+.17)*s,oy+(d.y-.4)*s);g.lineTo(ox+(x+.35)*s,oy+d.y*s)})});
   L.testere.forEach(z=>{g.save();g.translate(ox+z.x*s,oy+z.y*s);g.rotate(Date.now()/90);for(let i=0;i<4;i++){g.rotate(Math.PI/4);g.fillStyle='#cfd0dc';g.fillRect(-s*.3,-s*.3,s*.6,s*.6)}daire(0,0,s*.12,'#444');g.restore()});
   const R=['#ffe09a','#ff9ab4','#9ee6df','#bdecb0','#cdb4ff'];
@@ -8677,6 +8741,12 @@ function oyun(id,kurucu,n,kime,rol){
   if(!L.yeni)L.dugme.forEach(d=>kare(d.x-.45,d.y-(basili(d.k)?.08:.22),.9,.22,R[d.k%5]));
   L.kristal.forEach((q,i)=>{if(alinan.has(i))return;if(q.anahtar||(!q.el&&!L.yeni)){g.font=`${s*.7}px sans-serif`;g.textAlign='center';g.fillText('🗝️',ox+q.x*s,oy+q.y*s);return}const x=ox+q.x*s,y=oy+(q.y+Math.sin(Date.now()/300+i)*.1)*s;sekil(q.el==='ates'?'#ff5a3c':q.el==='su'?'#4fd0ff':'#f4f0ff',()=>{g.moveTo(x,y-s*.3);g.lineTo(x+s*.2,y);g.lineTo(x,y+s*.3);g.lineTo(x-s*.2,y)})});
   if(L.yeni)yCizUst(kare,s,ox,oy,W,H);else{kare(L.son-.8,L.sonY-2,1.6,2,acik()?'#fff1b8':'#555064');kare(L.son-.6,L.sonY-1.8,1.2,1.8,acik()?'#8a5429':'#2b2735')}
+  for(let i=efekt.length-1;i>=0;i--){const f=efekt[i],yol=Math.abs(f.son-f.x),gec=(Date.now()-f.t)/1000,m=Math.min(yol,gec*22);if(gec>yol/22+.35){efekt.splice(i,1);continue}
+   const sol=Math.max(0,1-Math.max(0,gec-yol/22)/.35),uc_=f.x+f.d*m;g.globalAlpha=sol;
+   if(f.e==='ates'){for(let j=7;j>=0;j--){const k=Math.max(0,m-j*.28);daire(ox+(f.x+f.d*k)*s,oy+(f.y+Math.sin(Date.now()/40+j)*.07)*s,s*(.32-.03*j),j<1?'#fff3b0':j<3?'#ffc83a':j<6?'#ff7a1f':'#e8432a')}daire(ox+uc_*s,oy+f.y*s,s*.7,'#ff8a2a33')}
+   else{g.strokeStyle='#d8f6ff';g.lineWidth=s*.09;for(let j=0;j<4;j++){const k=m-j*.55;if(k<0)break;g.beginPath();g.arc(ox+(f.x+f.d*(k-.5))*s,oy+f.y*s,s*(.55-.07*j),f.d>0?-1.1:Math.PI-1.1,f.d>0?1.1:Math.PI+1.1);g.stroke()}
+    for(let j=0;j<10;j++){const k=m*((j*.37)%1);daire(ox+(f.x+f.d*k)*s,oy+(f.y+Math.sin(j*9+gec*9)*.45)*s,s*.06,'#fff')}}
+   g.globalAlpha=1}
   for(let i=tozlar.length-1;i>=0;i--){const p=tozlar[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=9*dt;p.o-=dt*1.6;if(p.o<=0){tozlar.splice(i,1);continue}g.globalAlpha=p.o;daire(ox+p.x*s,oy+p.y*s,s*.08,p.renk)}g.globalAlpha=1;
   const isik=g.createRadialGradient(W/2,H*.55,s*2.5,W/2,H*.55,Math.max(W,H)*.75);isik.addColorStop(0,'#0000');isik.addColorStop(1,'#000c');g.fillStyle=isik;g.fillRect(0,0,W,H);
   if(uc&&es2El)kisi(es2,es2El,s,ox,oy,AD[es2El],es2Mesaj&&Date.now()-es2Mesaj.al<5000&&es2Mesaj);
@@ -8705,7 +8775,7 @@ setInterval(async()=>{
  let o;try{o=await rpc('as_gelen')}catch(e){return}
  if(!o||o.id===son||document.getElementById('asD'))return;son=o.id;
  const d=document.createElement('div');d.id='asD';
- d.innerHTML=`<b></b><br>Ateş ve Su · ${o.bolum>100?'3 kişilik · Bölüm '+(o.bolum-100):'Bölüm '+(+o.bolum)}${o.rol==='c'?' · sen 🌪️ Hava olacaksın':''}<br><button data-c="1">Kabul et</button> <button data-c="0">Reddet</button>`;
+ d.innerHTML=`<b></b><br>Ateş ve Su · ${o.bolum>100?'3 kişilik · Bölüm '+(o.bolum-100):'Bölüm '+(+o.bolum)}${o.rol==='c'?' · karakterini sen seçeceksin':''}<br><button data-c="1">Kabul et</button> <button data-c="0">Reddet</button>`;
  d.querySelector('b').textContent=arkAdi(o.a)+' seni oyuna çağırıyor';
  document.body.appendChild(d);
  d.onclick=async e=>{const v=e.target.dataset.c;if(v===undefined)return;d.remove();
