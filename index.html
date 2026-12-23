@@ -9062,6 +9062,30 @@ function adEtiket(g,ad,x,y,ben,gen){
 const benim=()=>oturum&&oturum.id;
 const adim=()=>String((kayit.ad||(oturum&&oturum.u)||'Sen')).slice(0,16);
 const rec=()=>{const z=kayit.pz;return z&&z.sahip===benim()&&PZ[z.p]?z:null};
+/* 3 kişilik ekip (150+ parça) */
+const uyeler=z=>[{id:z.es,ad:z.ead},...(z.es2?[{id:z.es2,ad:z.ead2}]:[])];
+const uyeMi=(z,id)=>uyeler(z).some(u=>u.id===id);
+const uyeAd=(z,id)=>(uyeler(z).find(u=>u.id===id)||{}).ad||'Arkadaş';
+const ekipAd=z=>uyeler(z).map(u=>u.ad).join(' ve ');
+function uyeEkle(z,u){if(!u||!u.id||u.id===benim()||z.es2||uyeMi(z,u.id)||PZ[z.p].n<150)return;z.es2=u.id;z.ead2=String(u.ad||'Arkadaş').slice(0,16);sakla()}
+const davetMsj=(z,id)=>({t:'davet',gid:z.gid,p:z.p,ad:adim(),yer:z.yer,uye:uyeler(z).filter(u=>u.id!==id)});
+let ucuncu=null;
+function ucuncuBitir(not){if(!ucuncu)return;clearInterval(ucuncu.iv);ucuncu=null;if(not)bildirim(not)}
+function ucuncuSec(){
+  const z=rec();if(!z||!O||z.es2)return;
+  let e=$('pzSec');if(e){e.remove();return}
+  e=document.createElement('div');e.id='pzSec';
+  e.style.cssText='position:absolute;top:56px;right:8px;z-index:20;max-height:60%;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:10px;background:#211c4a;color:#fff;border:2px solid #cdb4ff;border-radius:14px';
+  const ciz_=()=>{const l=arkListe.filter(a=>a.s_durum==='kabul'&&!uyeMi(z,a.k_id));e.innerHTML='<b>Kimi çağıralım?</b>';
+    if(!l.length)e.append('Çağırılacak başka arkadaş yok.');
+    l.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=arkAdi(a.k_id);b.onclick=()=>{
+      e.remove();ucuncuBitir();ucuncu={gid:z.gid,id:a.k_id,ad:arkAdi(a.k_id),son:Date.now()+120000};
+      const at=()=>{if(!ucuncu)return;if(Date.now()>ucuncu.son||rec()?.gid!==ucuncu.gid){ucuncuBitir();return}kisiyeGonder(ucuncu.id,davetMsj(z,ucuncu.id))};
+      at();ucuncu.iv=setInterval(at,3000);bildirim(ucuncu.ad+' çağrıldı.');
+      bulutCagri('/rest/v1/rpc/mesaj_gonder',{m:'POST',b:{p_kime:a.k_id,p_metin:`🧩 Seni "${PZ[z.p].ad}" takım puzzle'ına çağırdım! Siteyi aç, davet ekrana gelecek.`}}).catch(()=>{});
+    };e.append(b)})};
+  $('pzEkran').append(e);ciz_();if(!arkListe.length)arkYukle().then(ciz_).catch(()=>{});
+}
 const liste=k=>Array.isArray(kayit[k])?kayit[k]:(kayit[k]=[]);
 const gonderRec=z=>({gid:z.gid,p:z.p,yer:z.yer});
 
@@ -9124,7 +9148,7 @@ function davetGoster(m){
     if(a==='r'){reddedilen.add(m.gid);kisiyeGonder(m.from,{t:'ret',gid:m.gid});return}
     let z=rec();
     if(!z){z=kayit.pz={gid:m.gid,p:m.p,sahip:benim(),es:m.from,ead:String(m.ad).slice(0,16),yer:[]};}
-    birlestir(z,m.yer);sakla();kisiyeGonder(m.from,{t:'kabul',gid:z.gid,p:z.p,ad:adim(),yer:z.yer});ac();
+    birlestir(z,m.yer);(m.uye||[]).forEach(u=>uyeEkle(z,u));sakla();kisiyeGonder(m.from,{t:'kabul',gid:z.gid,p:z.p,ad:adim(),yer:z.yer});ac();
   };
 }
 function birlestir(z,yer){
@@ -9149,21 +9173,23 @@ function geldi(topic,m){
       if(arkListe.some(a=>a.k_id===m.from&&a.s_durum==='kabul'))davetGoster(m);
     }else if(m.t==='iptal'){const e=davetKutu();if(e.dataset.gid===m.gid)e.hidden=true}
     else if(m.t==='kabul'){
+      if(ucuncu&&z&&m.gid===ucuncu.gid&&m.from===ucuncu.id){const ad=ucuncu.ad;ucuncuBitir();uyeEkle(z,{id:m.from,ad});if(!uyeMi(z,m.from)){kisiyeGonder(m.from,{t:'boz',gid:z.gid});return}birlestir(z,m.yer);sakla();bildirim(ad+' ekibe katıldı!');merhaba();ciz();return}
       if(bekleyen&&bekleyen.gid===m.gid&&m.from===bekleyen.es){
         clearInterval(bekleyen.iv);kayit.pz={gid:bekleyen.gid,p:bekleyen.p,sahip:benim(),es:bekleyen.es,ead:bekleyen.ead,yer:[]};bekleyen=null;birlestir(kayit.pz,m.yer);sakla();panel();ac();
-      }else if(z&&z.gid===m.gid&&m.from===z.es){if(birlestir(z,m.yer)){sakla();ciz()}}
+      }else if(z&&z.gid===m.gid&&uyeMi(z,m.from)){if(birlestir(z,m.yer)){sakla();ciz()}}
     }else if(m.t==='ret'||m.t==='mesgul'){
+      if(ucuncu&&m.gid===ucuncu.gid&&m.from===ucuncu.id){ucuncuBitir(ucuncu.ad+(m.t==='ret'?' daveti reddetti.':' başka bir puzzle oynuyor.'));return}
       if(bekleyen&&bekleyen.gid===m.gid){clearInterval(bekleyen.iv);bekleyen=null;panel();bildirim(m.t==='ret'?'Arkadaşın daveti reddetti.':'Arkadaşının bitmemiş başka bir puzzle\'ı var. Önce onu bitirmeli ya da bozmalı.')}
     }else if(m.t==='boz'){bozuldu(m.gid,m.from)}
-    else if(m.t==='bitti'){if(z&&z.gid===m.gid&&m.from===z.es){bildirim('Bu puzzle zaten tamamlanmış 🎉');z.yer=[...Array(PZ[z.p].n).keys()];sakla();if(O)O.kontrol();else bitir(z)}}
+    else if(m.t==='bitti'){if(z&&z.gid===m.gid&&uyeMi(z,m.from)){bildirim('Bu puzzle zaten tamamlanmış 🎉');z.yer=[...Array(PZ[z.p].n).keys()];sakla();if(O)O.kontrol();else bitir(z)}}
     return;
   }
   /* oyun kanalı */
-  if(!z||topic!=='realtime:pz-'+z.gid||m.from!==z.es)return;
+  if(!z||topic!=='realtime:pz-'+z.gid||!uyeMi(z,m.from))return;
   if(m.t==='boz'){bozuldu(z.gid,m.from);return}
-  if(O)O.son=Date.now();
+  if(O){O.son=Date.now();O.sonlar[m.from]=Date.now()}
   if(m.t==='merhaba'||m.t==='ping'){
-    if(m.ad)z.ead=String(m.ad).slice(0,16);
+    if(m.ad){const a=String(m.ad).slice(0,16);if(m.from===z.es)z.ead=a;else z.ead2=a}(m.uye||[]).forEach(u=>uyeEkle(z,u));
     const yeni=birlestir(z,m.yer);if(yeni)sakla();
     if(O){
       if(m.t==='merhaba'){Object.entries(m.bos||{}).forEach(([i,v])=>{if(!z.yer.includes(+i)&&!(O.tut&&O.tut.i===+i))O.bos[+i]=v});if(!m.cevap)merhaba(true)}
@@ -9172,26 +9198,26 @@ function geldi(topic,m){
     }
     return;
   }
-  if(m.t==='sohbet'){sohbetGeldi(z,m.m);return}
+  if(m.t==='sohbet'){sohbetGeldi(z,z.es2?uyeAd(z,m.from)+': '+m.m:m.m);return}
   if(!O||!Number.isInteger(m.i)||m.i<0||m.i>=PZ[z.p].n)return;
   if(m.t==='pick'||m.t==='move'){
     if(z.yer.includes(m.i))return;
     if(O.tut&&O.tut.i===m.i){if(String(m.from)<String(benim())){O.tut=null}else return}
-    delete O.bos[m.i];O.es={i:m.i,x:+m.x,y:+m.y,t:Date.now()};
+    delete O.bos[m.i];O.esler[m.from]={i:m.i,x:+m.x,y:+m.y,t:Date.now(),ad:uyeAd(z,m.from)};
   }else if(m.t==='drop'){
-    if(O.es&&O.es.i===m.i)O.es=null;
+    delete O.esler[m.from];
     if(m.yerinde){if(birlestir(z,[m.i])){sakla();O.parla(m.i)}delete O.bos[m.i];if(O.tut&&O.tut.i===m.i)O.tut=null;O.kontrol()}
     else if(!z.yer.includes(m.i)){if(m.tepsi)delete O.bos[m.i];else O.bos[m.i]=[+m.x,+m.y]}
   }
   ciz();
 }
 function bozuldu(gid,kim){
-  const z=rec();if(!z||z.gid!==gid||kim!==z.es)return;
-  liste('pzSil').push(gid);const ad=z.ead;delete kayit.pz;sakla();kapat();panel();devamCiz();bildirim(ad+' puzzle\'ı bozdu. Yeni bir puzzle seçebilirsiniz.');
+  const z=rec();if(!z||z.gid!==gid||!uyeMi(z,kim))return;
+  liste('pzSil').push(gid);const ad=uyeAd(z,kim);delete kayit.pz;sakla();kapat();panel();devamCiz();bildirim(ad+' puzzle\'ı bozdu. Yeni bir puzzle seçebilirsiniz.');
 }
 function boz(){
   const z=rec();if(!z||!confirm('Puzzle bozulsun mu? Yerleştirdiğiniz tüm parçalar silinir.'))return;
-  baglan();katilKanal('pz-'+z.gid);yayin('pz-'+z.gid,{t:'boz'});kisiyeGonder(z.es,{t:'boz',gid:z.gid});
+  baglan();katilKanal('pz-'+z.gid);yayin('pz-'+z.gid,{t:'boz'});uyeler(z).forEach(u=>kisiyeGonder(u.id,{t:'boz',gid:z.gid}));ucuncuBitir();
   liste('pzSil').push(z.gid);delete kayit.pz;sakla();kapat();panel();devamCiz();
 }
 function bitir(z){
@@ -9203,28 +9229,29 @@ function bitir(z){
 let O=null,kare=0;
 const TEPSI=150,HUCRE=68;
 function ciz(){if(O&&!kare)kare=requestAnimationFrame(boya)}
-function merhaba(cevap){if(O)yayin('pz-'+O.z.gid,{t:'merhaba',ad:adim(),yer:O.z.yer,bos:O.bos,cevap:!!cevap})}
+function merhaba(cevap){if(O)yayin('pz-'+O.z.gid,{t:'merhaba',ad:adim(),yer:O.z.yer,uye:uyeler(O.z),bos:O.bos,cevap:!!cevap})}
 function ac(){
   const z=rec();if(!z||O)return;
   baglan();
   let e=$('pzEkran');
   if(!e){e=document.createElement('div');e.id='pzEkran';document.body.appendChild(e)}
   e.hidden=false;
-  e.innerHTML=`<div id="pzUst"><button type="button" id="pzCik">← Çık</button><div id="pzBilgi"></div><button type="button" id="pzSohbetBtn">💬<i id="pzRozet" hidden></i></button><button type="button" id="pzCagir" aria-label="Arkadaşını çağır">📣</button><button type="button" id="pzBoz" aria-label="Puzzle'ı boz">🗑</button></div><div id="pzAlan"><canvas id="pzTuval"></canvas><div id="pzKucuk" role="button" aria-label="Resmin son halini büyüt"></div><div id="pzBalon" hidden></div><div id="pzSohbet" hidden><div id="pzMsj"></div><form id="pzForm"><input id="pzYazi" maxlength="200" autocomplete="off" placeholder="Mesaj yaz"><button type="submit" class="main">Gönder</button></form></div><div id="pzBuyuk" hidden></div><div id="pzKutlama" hidden></div></div><div id="pzAlt"><button type="button" id="pzUzak" aria-label="Uzaklaştır">−</button><button type="button" id="pzSigdir">⤢ Sığdır</button><button type="button" id="pzYakin" aria-label="Yakınlaştır">+</button></div>`;
+  e.innerHTML=`<div id="pzUst"><button type="button" id="pzCik">← Çık</button><div id="pzBilgi"></div><button type="button" id="pzSohbetBtn">💬<i id="pzRozet" hidden></i></button><button type="button" id="pzEkle" aria-label="Üçüncü kişiyi ekle" hidden>👥+</button><button type="button" id="pzCagir" aria-label="Arkadaşını çağır">📣</button><button type="button" id="pzBoz" aria-label="Puzzle'ı boz">🗑</button></div><div id="pzAlan"><canvas id="pzTuval"></canvas><div id="pzKucuk" role="button" aria-label="Resmin son halini büyüt"></div><div id="pzBalon" hidden></div><div id="pzSohbet" hidden><div id="pzMsj"></div><form id="pzForm"><input id="pzYazi" maxlength="200" autocomplete="off" placeholder="Mesaj yaz"><button type="submit" class="main">Gönder</button></form></div><div id="pzBuyuk" hidden></div><div id="pzKutlama" hidden></div></div><div id="pzAlt"><button type="button" id="pzUzak" aria-label="Uzaklaştır">−</button><button type="button" id="pzSigdir">⤢ Sığdır</button><button type="button" id="pzYakin" aria-label="Yakınlaştır">+</button></div>`;
   const P=PZ[z.p],img=resim(z.p),E=kenarlar(P,z.gid),parca=Array.from({length:P.n},(_,i)=>parcaYap(P,z.gid,img,E,i));
   const sira=[...Array(P.n).keys()],R=tane(tohumla(z.gid+benim()));for(let k=sira.length-1;k>0;k--){const j=Math.floor(R()*(k+1));[sira[k],sira[j]]=[sira[j],sira[k]]}
   const tv=$('pzTuval'),g=tv.getContext('2d');
-  O={z,P,img,golge:golgeYap(P,E),parca,sira,tv,g,cam:{s:1,x:0,y:0},w:0,h:0,bos:{},tut:null,es:null,kay:0,okunmadi:0,son:0,par:{},el:new Map(),jest:null,gonderT:0,bitti:false};
+  O={z,P,img,golge:golgeYap(P,E),parca,sira,tv,g,cam:{s:1,x:0,y:0},w:0,h:0,bos:{},tut:null,esler:{},sonlar:{},kay:0,okunmadi:0,son:0,par:{},el:new Map(),jest:null,gonderT:0,bitti:false};
   O.parla=i=>{O.par[i]=Date.now();try{MZ.su(.3)}catch(x){}setTimeout(ciz,750)};
   O.kontrol=()=>{
     if(O.bitti||O.z.yer.length<P.n){ciz();return}
-    O.bitti=true;O.tut=O.es=null;yayin('pz-'+z.gid,{t:'merhaba',ad:adim(),yer:z.yer,cevap:true});bitir(z);try{MZ.kazan()}catch(x){}
-    const k=$('pzKutlama');k.hidden=false;k.innerHTML=`<h2>🎉 Tebrikler!</h2><p><b>${esc(adim())}</b> ve <b>${esc(z.ead)}</b> "${P.ad}" puzzle'ını (${P.n} parça) tamamladı!</p><button type="button" class="main" id="pzTamam">Harika</button>`;
-    $('pzBoz').hidden=$('pzCagir').hidden=true;$('pzTamam').onclick=kapat;ciz();
+    O.bitti=true;O.tut=null;O.esler={};yayin('pz-'+z.gid,{t:'merhaba',ad:adim(),yer:z.yer,cevap:true});bitir(z);try{MZ.kazan()}catch(x){}
+    const k=$('pzKutlama');k.hidden=false;k.innerHTML=`<h2>🎉 Tebrikler!</h2><p><b>${esc(adim())}</b> ve <b>${esc(ekipAd(z))}</b> "${P.ad}" puzzle'ını (${P.n} parça) tamamladı!</p><button type="button" class="main" id="pzTamam">Harika</button>`;
+    $('pzBoz').hidden=$('pzCagir').hidden=$('pzEkle').hidden=true;$('pzTamam').onclick=kapat;ciz();
   };
   $('pzCik').onclick=()=>{kapat();bildirim('Puzzle kaydedildi. Kaldığın yerden devam edebilirsin.')};
   $('pzBoz').onclick=boz;
-  $('pzCagir').onclick=()=>{kisiyeGonder(z.es,{t:'davet',gid:z.gid,p:z.p,ad:adim(),yer:z.yer});reddedilen.delete(z.gid);bildirim(z.ead+' çağrıldı. Sitesi açıksa davet ekranına düşer.')};
+  $('pzEkle').onclick=ucuncuSec;
+  $('pzCagir').onclick=()=>{uyeler(z).forEach(u=>kisiyeGonder(u.id,davetMsj(z,u.id)));reddedilen.delete(z.gid);bildirim(ekipAd(z)+' çağrıldı. Sitesi açıksa davet ekranına düşer.')};
   $('pzSigdir').onclick=()=>{sigdir();ciz()};
   $('pzYakin').onclick=()=>{yakin(1.35,O.w/2,(O.h-TEPSI)/2);ciz()};
   $('pzUzak').onclick=()=>{yakin(1/1.35,O.w/2,(O.h-TEPSI)/2);ciz()};
@@ -9235,9 +9262,9 @@ function ac(){
   katilKanal('pz-'+z.gid);merhaba();
   O.iv=setInterval(()=>{
     if(!O)return;baglan();
-    if(O.es&&Date.now()-O.es.t>5000){O.es=null;ciz()}
+    Object.entries(O.esler).forEach(([k,v])=>{if(Date.now()-v.t>5000){delete O.esler[k];ciz()}});
     if(O.tut)gonderHareket('move',true);
-    yayin('pz-'+z.gid,{t:'ping',ad:adim(),say:z.yer.length,yer:(++O.sayac%4===0)?z.yer:undefined});bilgi();
+    yayin('pz-'+z.gid,{t:'ping',ad:adim(),say:z.yer.length,uye:uyeler(z),yer:(++O.sayac%4===0)?z.yer:undefined});bilgi();
   },2500);O.sayac=0;
   if(z.yer.length>=P.n)O.kontrol();ciz();
 }
@@ -9254,7 +9281,7 @@ addEventListener('hashchange',()=>{if(O)kapat()});
 function sigdir(){const {P,w,h,cam}=O,y=h-TEPSI;cam.s=Math.min((w-20)/P.w,(y-20)/P.h);cam.x=(w-P.w*cam.s)/2;cam.y=(y-P.h*cam.s)/2;cam.y=Math.max(cam.y,Math.min(92,y-P.h*cam.s-12))} /* boş yer varsa küçük resmin altına in */
 function yakin(k,x,y){const c=O.cam,min=Math.min((O.w-20)/O.P.w,(O.h-TEPSI-20)/O.P.h)*.6,s=Math.max(min,Math.min(2,c.s*k));c.x=x-(x-c.x)*s/c.s;c.y=y-(y-c.y)*s/c.s;c.s=s}
 const nokta=ev=>{const b=O.tv.getBoundingClientRect();return{x:ev.clientX-b.left,y:ev.clientY-b.top}};
-function tepsiListe(){const z=new Set(O.z.yer);return O.sira.filter(i=>!z.has(i)&&O.bos[i]===undefined&&!(O.tut&&O.tut.i===i)&&!(O.es&&O.es.i===i))}
+function tepsiListe(){const z=new Set(O.z.yer);return O.sira.filter(i=>!z.has(i)&&O.bos[i]===undefined&&!(O.tut&&O.tut.i===i)&&!Object.values(O.esler).some(v=>v.i===i))}
 function tepsiHangi(p){
   const l=tepsiListe(),sat=p.y-(O.h-TEPSI)>TEPSI/2?1:0,sut=Math.floor((p.x+O.kay)/HUCRE);return l[sut*2+sat];
 }
@@ -9311,8 +9338,8 @@ function birak(tepsi){
   if(yerinde)O.kontrol();bilgi();
 }
 function bilgi(){
-  if(!O)return;const {z,P}=O,var_=Date.now()-O.son<8000;
-  yaz2($('pzBilgi'),`${P.ad} · ${z.yer.length}/${P.n}<small>${var_?'🟢 '+esc(z.ead)+' oyunda':wsAcik?'⚪ '+esc(z.ead)+' oyunda değil':'🔴 bağlanıyor…'}</small>`);
+  if(!O)return;const {z,P}=O;$('pzEkle').hidden=P.n<150||!!z.es2||O.bitti;
+  yaz2($('pzBilgi'),`${P.ad} · ${z.yer.length}/${P.n}<small>${wsAcik?uyeler(z).map(u=>(Date.now()-(O.sonlar[u.id]||0)<8000?'🟢 ':'⚪ ')+esc(u.ad)).join(' · '):'🔴 bağlanıyor…'}</small>`);
 }
 const yaz2=(e,h)=>{if(e&&e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}};
 function parcaCiz(i,x,y,s){const q=O.parca[i];O.g.drawImage(q.cv,x-q.pad*s,y-q.pad*s,q.cv.width*s,q.cv.height*s)}
@@ -9342,9 +9369,9 @@ function boya(){
     elCiz(g,hx,hy,ben,0);
     g.save();g.shadowColor='#000a';g.shadowBlur=12;g.shadowOffsetY=8;parcaCiz(t.i,x-P.pw*ks2/2,y-P.ph*ks2/2,ks2);g.restore();
     elCiz(g,hx,hy,ben,1);
-    adEtiket(g,ben?adim():z.ead,x+14,y-P.ph*ks2/2-24,ben,w);
+    adEtiket(g,ben?adim():t.ad,x+14,y-P.ph*ks2/2-24,ben,w);
   };
-  if(O.es)elle(O.es,false);
+  Object.values(O.esler).forEach(t=>elle(t,false));
   if(O.tut)elle(O.tut,true);
   bilgi();if(Object.keys(O.par).length)ciz();
 }
@@ -9394,16 +9421,16 @@ function sohbetKur(){
   $('pzSohbetBtn').onclick=()=>sohbetGoster($('pzSohbet').hidden);
   $('pzForm').onsubmit=ev=>{
     ev.preventDefault();const i=$('pzYazi'),t=i.value.trim().slice(0,200);if(!t||!O)return;i.value='';
-    const m={ben:true,m:t};msjEkle(m);msjSakla(z,m);yayin('pz-'+z.gid,{t:'sohbet',m:t});
+    const m={ben:true,m:t};msjEkle(m);msjSakla(z,m);yayin('pz-'+z.gid,{t:'sohbet',m:t,ad:adim()});
     /* arkadaş oyunda değilse normal sohbete de düşsün */
-    if(Date.now()-O.son>8000)bulutCagri('/rest/v1/rpc/mesaj_gonder',{m:'POST',b:{p_kime:z.es,p_metin:('🧩 '+t).slice(0,300)}}).catch(()=>{});
+    uyeler(z).forEach(u=>{if(Date.now()-(O.sonlar[u.id]||0)>8000)bulutCagri('/rest/v1/rpc/mesaj_gonder',{m:'POST',b:{p_kime:u.id,p_metin:('🧩 '+t).slice(0,300)}}).catch(()=>{})});
   };
 }
 function sohbetGeldi(z,metin){
   const m={ben:false,m:String(metin||'').slice(0,200)};if(!m.m)return;msjSakla(z,m);
   if(!O)return;msjEkle(m);
   if($('pzSohbet').hidden){
-    O.okunmadi++;rozet();const b=$('pzBalon');b.textContent=z.ead+': '+m.m;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},4500);
+    O.okunmadi++;rozet();const b=$('pzBalon');b.textContent=(z.es2?'':z.ead+': ')+m.m;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},4500);
     b.onclick=()=>sohbetGoster(true);
   }
   try{MZ.su(.3)}catch(x){}
@@ -9416,8 +9443,8 @@ $('dsMatPanel').insertAdjacentHTML('beforebegin','<div class="panel" id="dsPzPan
 $('arkDuelB').insertAdjacentHTML('beforebegin','<div class="panel" id="pzDevam" hidden></div>');
 let secili=-1;
 function kucuk(i){const P=PZ[i],c=document.createElement('canvas');c.width=200;c.height=200*P.h/P.w;c.getContext('2d').drawImage(resim(i),0,0,c.width,c.height);return c}
-function devamHtml(z){const P=PZ[z.p],y=Math.floor(z.yer.length/P.n*100);return `<h3>🧩 Yarım kalan puzzle</h3><p><b>${P.ad}</b> · ${esc(z.ead)} ile · ${z.yer.length}/${P.n} parça (%${y})</p><div class="pzCubuk"><i style="width:${y}%"></i></div><button type="button" class="main" data-pz="devam">▶ Devam et</button><button type="button" data-pz="boz">🗑 Puzzle'ı boz</button><p class="soft">Bu puzzle bitmeden ya da bozulmadan yeni puzzle açılamaz.</p>`}
-function devamBagla(e){e.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{if(b.dataset.pz==='boz'){boz();return}const z=rec();if(!z)return;ac();setTimeout(()=>kisiyeGonder(z.es,{t:'davet',gid:z.gid,p:z.p,ad:adim(),yer:z.yer}),300)})}
+function devamHtml(z){const P=PZ[z.p],y=Math.floor(z.yer.length/P.n*100);return `<h3>🧩 Yarım kalan puzzle</h3><p><b>${P.ad}</b> · ${esc(ekipAd(z))} ile · ${z.yer.length}/${P.n} parça (%${y})</p><div class="pzCubuk"><i style="width:${y}%"></i></div><button type="button" class="main" data-pz="devam">▶ Devam et</button><button type="button" data-pz="boz">🗑 Puzzle'ı boz</button><p class="soft">Bu puzzle bitmeden ya da bozulmadan yeni puzzle açılamaz.</p>`}
+function devamBagla(e){e.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{if(b.dataset.pz==='boz'){boz();return}const z=rec();if(!z)return;ac();setTimeout(()=>uyeler(z).forEach(u=>kisiyeGonder(u.id,davetMsj(z,u.id))),300)})}
 function panel(){
   const e=$('dsPzPanel');if(!e)return;e.hidden=dsOyun!=='puzzle';$('dsOyunPz').setAttribute('aria-pressed',String(dsOyun==='puzzle'));
   if(e.hidden)return;
