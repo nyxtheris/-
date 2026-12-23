@@ -488,6 +488,12 @@ body.alarm::before{content:"";position:fixed;inset:0;background:radial-gradient(
 @keyframes titre{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .sekme{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sekme button[aria-pressed="true"]{background:var(--gold);color:var(--dark)}
+#giyimBar{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:900;max-width:460px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#1d1c4ef2;color:#fff;border:2px solid var(--gold);border-radius:16px}
+#giyimBar[hidden],#yukariBtn[hidden]{display:none}
+#giyimSec{flex:1 1 100%;text-align:center;font-weight:800}
+#giyimBar button{flex:1;margin:0}#giyimBar button[hidden]{display:none}
+#yukariBtn{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 130px);z-index:901;width:48px;height:48px;padding:0;border-radius:50%;font-size:1.4rem;background:var(--gold);color:var(--dark)}
+#giyimListe{padding-bottom:120px}
 #mTarim,#mYem,#mGiyim,#mUrun{display:flex;flex-direction:column;gap:14px}
 #mTarim[hidden],#mYem[hidden],#mGiyim[hidden],#mUrun[hidden]{display:none}
 .podyum{display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 0,#ffe09a55,transparent 65%),#2b2a68;border-radius:20px;padding:26px 0 0;overflow:hidden}
@@ -1028,10 +1034,12 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
   <div id="mGiyim" hidden>
     <div class="podyum" id="podyum"></div>
     <p id="giyimNot" aria-live="polite"></p>
-    <button type="button" class="main" id="giyimBtn" hidden></button>
+    
     <div class="kareSatir"><button type="button" class="kareTus" id="sahipKare" aria-pressed="false" aria-label="Sadece satın aldıklarımı göster"></button><span class="kareYazi">Sadece satın aldıklarım</span></div>
     <div class="sekme" id="giyimKat"><button type="button" data-k="gunluk" aria-pressed="true">Günlük</button><button type="button" data-k="gotik" aria-pressed="false">🖤 Gotik</button><button type="button" data-k="gelin" aria-pressed="false">👰 Gelin</button></div>
     <div id="giyimListe"></div>
+    <button type="button" id="yukariBtn" aria-label="En yukarı çık" hidden>⬆</button>
+    <div id="giyimBar" hidden><span id="giyimSec"></span><button type="button" class="main" id="giyimDene">👗 Dene</button><button type="button" class="main" id="giyimBtn"></button></div>
   </div>
   <div id="mHayvan" hidden>
     <div class="panel"><h3>🐾 Evcil hayvanlar</h3><p class="soft" id="hayvanNot" aria-live="polite">Evcil hayvan almak için önce Evcil Hayvan Evi gerekir. Evi yükseltince daha fazla hayvan alabilirsin.</p><div class="hayvanRaf" id="hayvanRaf"></div><button type="button" class="main" id="hayvanBtn" hidden></button></div>
@@ -1997,7 +2005,7 @@ function govde(kim,hal='normal',selam=true,giyim,sacO){
 const ekranlar=['ana','barGiris','barmen','denizBar','kimlik','test','durum','kart','sans','profil','balik','orman','panayir','fal','kapi','market','bahce','cantam','skin','posta','guvenlik','arkadaslar','arkProfil','hayvanlarim','grupDM','grupSehir','sohbet','duelloSec','duello','satrancSkin','maden','ahir','tema','profTema','oyunSec','gardrop','ayarlar'];
 let kumarIzin=false;
 let ahirDon='';
-function goster(ad){if(ad!=='ahir')ahirDon='';if(ad!=='bahce'&&window.cifCik)cifCik();try{hvDur()}catch(e){}try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
+function goster(ad){if(ad!=='market'&&window.denemeSil)denemeSil();if(ad!=='ahir')ahirDon='';if(ad!=='bahce'&&window.cifCik)cifCik();try{hvDur()}catch(e){}try{if(sohbetUst)sohbetKapat()}catch(e){}try{kwDur()}catch(e){}try{zrDur()}catch(e){}
   document.documentElement.classList.toggle('ozel',['kapi','guvenlik','sans','fal'].includes(ad));window.__oz=ad;MZ.guncelle();
   falTemizle();canliDur();madenDur();ahDur();bdDur();window.__bd=false;
   if(!kayit.arkadas&&['grupDM','kimlik','test','durum','kart'].includes(ad))ad='ana';
@@ -3107,10 +3115,11 @@ const EMV={sapka:'🧢',gozluk:'🕶️',ust:'👕',alt:'👖',elbise:'👗',aya
 ['gelin','ayak','bot','gayak4','Beyaz gelin botu',1200,'#fbfaff']
 ].forEach(([kat,slot,tip,id,ad,fiyat,renk,ek])=>esyalar.push({id,kat,slot,tip,ad,em:EMV[slot],...(fiyat?{fiyat}:{}),renk,...ek}));
 const slotAd={sapka:'Şapkalar',duvak:'Duvaklar',gozluk:'Gözlükler',boyun:'Takılar',ust:'Üst giyim',alt:'Pantolon, şort ve etek',elbise:'Elbiseler',ayak:'Ayakkabılar'};
-let secEsya=null,mSekme='tarim';
+let secEsya=null,mSekme='tarim',deneme={};
+window.denemeSil=()=>{deneme={};secEsya=null;if($('giyimBar'))$('giyimBar').hidden=true};
 document.querySelectorAll('#marketSekme button').forEach(b=>b.onclick=()=>{
   if(b.dataset.s==='giyim'&&!acik('giyim')){$('marketNot').textContent=`Kıyafet marketi ${sv(kilitler.giyim)} açılır.`;return}
-  mSekme=b.dataset.s;
+  mSekme=b.dataset.s;if(mSekme!=='giyim')denemeSil();
   document.querySelectorAll('#marketSekme button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('mTarim').hidden=mSekme!=='tarim';$('mYem').hidden=mSekme!=='yem';$('mGiyim').hidden=mSekme!=='giyim';$('mHayvan').hidden=mSekme!=='hayvan';$('mUrun').hidden=mSekme!=='urun';
   marketCiz();
@@ -3151,15 +3160,18 @@ function giyimCiz(){
   const a=kayit.avatar,L=$('giyimListe');
   if(a==='golge'){$('podyum').innerHTML=golgeSvg(true)+'<div class="platform"></div>';$('giyimNot').textContent='Önce bir karakter almalısın. Profil bölümünden bir fotoğrafa dokun.';$('giyimBtn').hidden=true;L.replaceChildren();return}
   const giyili=kayit.giyim[a]||{},gy={...giyili},sec=esyalar.find(x=>x.id===secEsya);
-  if(sec&&!esyaKilit(sec))gy[sec.slot]=sec.id;
+  Object.assign(gy,deneme);if((deneme.ust||deneme.alt)&&!deneme.elbise)delete gy.elbise;
+  $('giyimBar').hidden=!sec||a==='golge';
   $('podyum').innerHTML=govde(a,'normal',true,gy,sacOf(a))+'<div class="platform"></div>';
   const btn=$('giyimBtn');
-  if(!sec){btn.hidden=true;$('giyimNot').textContent='Bir eşyaya dokun, podyumda dene.'}
+  const dn=$('giyimDene');dn.hidden=!sec||esyaKilit(sec)||giyili[sec.slot]===sec.id;
+  if(sec){dn.textContent=deneme[sec.slot]===sec.id?'↩ Denemeyi çıkar':'👗 Dene';$('giyimSec').textContent=esyaKilit(sec)?`🔒 ${sec.ad} ${sv(sec.lv)} açılır.`:sec.ad}
+  if(!sec){btn.hidden=true;$('giyimNot').textContent='Bir eşyaya dokun; alttan dene ya da satın al.'}
   else if(esyaKilit(sec)){btn.hidden=true;$('giyimNot').textContent=`🔒 ${sec.ad} ${sv(sec.lv)} açılır.`}
   else{
     const sahip=!!kayit.esya[sec.id],giyildi=giyili[sec.slot]===sec.id;
     btn.hidden=false;btn.textContent=!sahip?`Satın al · ${esyaFiyat(sec)}`:giyildi?'Çıkar':'Giydir';
-    $('giyimNot').textContent=sec.ad+(sahip?'':' · deneme modunda');
+    $('giyimNot').textContent=Object.keys(deneme).length?'Deneme modunda. Mağazadan çıkınca denediklerin kaybolur.':sec.ad;
   }
   const _bos=document.createElement('p');_bos.className='soft';_bos.textContent='Bu bölümde satın aldığın eşya yok.';
   const _ek=sadeceSahip&&!esyalar.some(e=>(e.kat||'gunluk')===gKat&&kayit.esya[e.id])?[_bos]:[];
@@ -3176,13 +3188,21 @@ function giyimCiz(){
       ls.forEach(e=>{
         const b=document.createElement('button'),sahip=!!kayit.esya[e.id],giyildi=giyili[e.slot]===e.id,kil=esyaKilit(e);
         b.type='button';b.className=kil?'kilitli':'';b.setAttribute('aria-pressed',e.id===secEsya);
-        b.innerHTML=`<span class="pe">${esyaIkon(e)}</span><b>${e.ad}</b><small>${kil?'🔒 Seviye '+e.lv:giyildi?'Giyili ✓':sahip?'Sahipsin':esyaFiyat(e)}</small>`;
+        b.innerHTML=`<span class="pe">${esyaIkon(e)}</span><b>${e.ad}</b><small>${kil?'🔒 Seviye '+e.lv:giyildi?'Giyili ✓':deneme[e.slot]===e.id?'Deneniyor 👗':sahip?'Sahipsin':esyaFiyat(e)}</small>`;
         b.onclick=()=>{secEsya=e.id;giyimCiz()};g.appendChild(b)});
       cikti.push(g);
     });
     return cikti;
   }));
 }
+$('giyimDene').onclick=()=>{
+  const sec=esyalar.find(x=>x.id===secEsya);if(!sec||esyaKilit(sec))return;
+  if(deneme[sec.slot]===sec.id)delete deneme[sec.slot];
+  else{deneme[sec.slot]=sec.id;if(sec.slot==='elbise'){delete deneme.ust;delete deneme.alt}else if(sec.slot==='ust'||sec.slot==='alt')delete deneme.elbise}
+  giyimCiz();
+};
+addEventListener('scroll',()=>{const m=$('mGiyim');$('yukariBtn').hidden=!m.offsetParent||$('podyum').getBoundingClientRect().bottom>0},true);
+$('yukariBtn').onclick=()=>$('market').scrollIntoView({behavior:'smooth'});
 $('giyimBtn').onclick=()=>{
   const sec=esyalar.find(x=>x.id===secEsya),a=kayit.avatar;if(!sec||a==='golge'||esyaKilit(sec))return;
   const g=kayit.giyim[a]=kayit.giyim[a]||{};let m;
@@ -3192,7 +3212,7 @@ $('giyimBtn').onclick=()=>{
     kayit.para-=sec.fiyat||0;if(!kayit.admin)kayit.elmas=(kayit.elmas||0)-(sec.elmas||0);kayit.esya[sec.id]=true;m=sec.ad+' senin! Şimdi giydir.'}
   else if(g[sec.slot]===sec.id){delete g[sec.slot];m='Çıkarıldı.'}
   else{g[sec.slot]=sec.id;m='Giydirildi. Profilinde görünür.'}
-  sakla();paraYaz();giyimCiz();$('giyimNot').textContent=m;
+  delete deneme[sec.slot];sakla();paraYaz();giyimCiz();$('giyimNot').textContent=m;
 };
 
 
