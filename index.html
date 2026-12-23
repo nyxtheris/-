@@ -1897,9 +1897,11 @@ function altYol(a){
   if(t==='sort')return F('M40 184H80L81 214H63L60 202L57 214H39Z');
   return F('M40 184H80L78.500 249H62L60.500 203H59.500L58 249H41.500Z')+(t==='kargo'?F('M40 208h11v13H41Z')+F('M80 208H69v13h10Z'):'');
 }
-const KORSAJ='M36.500 137Q48 147 60 140Q72 147 83.500 137L79 150Q77 163 78.500 174L80 188H40L41.500 174Q43 163 41 150Z';
-const TORSO='M52 121Q45 123 39 126Q33 130 36 139L41 150Q43 163 41.500 174L40 188H80L78.500 174Q77 163 79 150L84 139Q87 130 81 126Q75 123 68 121Q60 129 52 121Z';
-const KOL={l:'M52 122Q39 123 35.500 133Q32 142 30.500 155L24.800 181L32.400 182.500L38.500 158Q42 148 47 142Z',r:'M68 122Q80 123 88 123.500Q95 123 98 116L101.500 99L110 101L106.500 121Q104 132 94 133.500Q84 135 75 143Z',lk:'M52 122Q39 123 35.500 133Q33 141 31.500 148L42 151.500Q43 146 47 142Z',rk:'M68 122Q80 123 90 123.500L94 122L96.500 133.200L94 133.500Q84 135 75 143Z'};
+const KORSAJ='M38.500 137Q49 147 60 140Q71 147 81.500 137Q80 149 77 160Q77 168 78.500 174L80 188H40L41.500 174Q43 168 43 160Q40 149 38.500 137Z';
+const TORSO='M52 121Q47 124 42 126Q38 128 38 134Q40 149 43 160Q43 168 41.500 174L40 188H80L78.500 174Q77 168 77 160Q80 149 82 134Q82 128 78 126Q73 124 68 121Q60 129 52 121Z';
+const KOL={l:'M46 124.500Q37 126 35.500 135Q33 147 29.500 158L24.8 179.6L32.4 181.4L36.500 160Q39 150 43 142Q46 136 46 124.500Z',r:'M74 124.500Q82 123.500 89 123.500Q95 123 98 116L101.7 100.0L109.2 102.0L106.500 121Q104 132 94 133.500Q85 135 77 143Z',
+le:'M46 124.500Q37 126 35.500 135Q33 147 29.500 158L24.8 179.6L23.2 185.4L18.9 189.4Q18.3 192.3 20.7 191.4L23.3 189.5L22.1 196.3Q22.6 199.5 24.2 196.8L25.1 191.9L24.0 198.8Q24.6 202.0 26.3 199.4L27.5 192.5L26.7 198.5Q27.4 201.2 28.8 198.5L30.0 192.1L29.7 196.1Q31.1 198.5 31.7 195.1L32.8 186.7L32.4 181.4L36.500 160Q39 150 43 142Q46 136 46 124.500Z',re:'M74 124.500Q82 123.500 89 123.500Q95 123 98 116L101.7 100.0L101.3 94.8L102.5 86.4Q103.2 82.9 104.5 85.3L104.2 89.4L105.5 83.0Q106.9 80.3 107.6 83.1L106.7 89.0L108.1 82.2Q109.8 79.5 110.3 82.8L109.1 89.6L110.1 84.7Q111.8 82.1 112.2 85.3L110.8 92.1L113.4 90.3Q115.9 89.4 115.3 92.3L110.9 96.3L109.2 102.0L106.500 121Q104 132 94 133.500Q85 135 77 143Z',
+lk:'M46 124.500Q37 125 34.500 135L31.500 149L41 151.500L43 142Q46 136 46 124.500Z',rk:'M74 124.500Q82 123 90 122.800L93 121.500L97.500 133L94 134Q85 135 77 143Z'};
 const kol=(d,r)=>`<path d="${d}" fill="${r}"/>`;
 const uzunKol=r=>[kol(KOL.l,r),kol(KOL.r,r)];
 /* elbise: [gövde+sol kol, sağ kol] */
@@ -1924,12 +1926,11 @@ function govde(kim,hal='normal',selam=true,giyim,sacO){
   /* şapka takılınca üstteki saç şapkanın içinde kalır */
   if(sapka&&['bere','kep','hasir','buyucu','silindir'].includes(esyaTip(sapka)))bas=bas.replace('y="0" width="120" height="120" viewBox="0 0 120 120"','y="39" width="120" height="81" viewBox="0 39 120 81"');
   const cz=`stroke="#0002" stroke-width=".8" stroke-linejoin="round"`;
-  const el=(x,y,d)=>`<g transform="translate(${x} ${y}) rotate(${d})"><path d="M-4.300 -6L-4.400 -1L-5 5L-9 10Q-9 13 -6.500 11.500L-4 9L-4 16Q-2.800 19 -1.500 16V11V18Q0 21 1.300 18V11L1.600 17Q3 19.500 4 16.500V10L4.500 14Q6.500 16 6.500 12.500L6 4L4.400 -1L4.300 -6Z" fill="${ten}"/><path d="M-5 5L-9 10Q-9 13 -6.500 11.500L-4 9L-4 16Q-2.800 19 -1.500 16V11V18Q0 21 1.300 18V11L1.600 17Q3 19.500 4 16.500V10L4.500 14Q6.500 16 6.500 12.500L6 4" fill="none" ${cz}/></g>`;
   const W=x=>`<g transform="translate(60 0) scale(1.14 1) translate(-60 0)">${x}</g>`;
   const bacak=ikiz(`<path d="M41 186H59.500Q60 204 56 220Q57 234 53 250H45Q42 234 43 220Q39 200 41 186Z" fill="${ten}" ${cz}/><path d="M45 248Q42 255 42 259Q42 263.500 49 263.500Q56 263.500 56 259Q56 255 53 248Z" fill="${ten}" ${cz}/><path d="M46 260v3M49 260v3.500M52 260v3" stroke="#0003" stroke-width=".7"/>`);
   const altS=!alt?`<path d="M40 184H80L77 193Q66 195 60 204Q54 195 43 193Z" fill="#fff" stroke="#d6d2e4"/>`:altYol(alt);
   const ayakS=ayakYol(ayak);
-  let ustS=`<path d="${TORSO}" fill="#fff" stroke="#d6d2e4" stroke-width="1.5"/>`,kolS='';
+  let ustS=`<path d="${TORSO}" fill="#fff"/>`,kolS='';
   if(ust){
     const r=ust.renk,t=ust.tip;
     ustS=`<path d="${TORSO}" fill="${r}"/>`;
@@ -1952,7 +1953,7 @@ function govde(kim,hal='normal',selam=true,giyim,sacO){
   const gozS=gozYol(goz);
   const paca=alt&&['pantolon','kargo'].includes(alt.tip);
   const altlar=elb?'':paca?ayakS+altS:altS+ayakS;
-  return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="38" ry="5" fill="#000" opacity=".25"/>${W(bacak+altlar+(elb?ayakS:''))}${el(24,181.500,12)}<g class="${selam?'selam':''}">${el(112,100,193)}${W(kol(KOL.r,ten)+(elb||ust?kolS:''))}</g>${W(kol(KOL.l,ten))}${W(`<path d="M52 104H68L69 122Q60 130 51 122Z" fill="${ten}"/>`+ustS)}<g transform="translate(0 10)">${duvArka}${bas}${boyunS}${sapkaS}${duvOn}${gozS}</g></svg>`;
+  return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="38" ry="5" fill="#000" opacity=".25"/>${W(bacak+altlar+(elb?ayakS:''))}<g class="${selam?'selam':''}">${W(kol(KOL.re,ten)+(elb||ust?kolS:''))}</g>${W(kol(KOL.le,ten))}${W(`<path d="M52 104H68L69 122Q60 130 51 122Z" fill="${ten}"/>`+ustS)}<g transform="translate(0 10)">${duvArka}${bas}${boyunS}${sapkaS}${duvOn}${gozS}</g></svg>`;
 }
 
 /* gezinme */
