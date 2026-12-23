@@ -1621,7 +1621,7 @@ const ANAHTAR='dm-kayit';
 let kayit={ad:'',avatar:'golge',para:0,balik:{},enIyi:{},stok:{},odul:0,tarla:[],sahip:[],esya:{},giyim:{},hasat:{},admin:false,adminOnce:0,okunan:0,alinan:{},evler:{},falT:0,falSon:'',arkadas:false,xp:0,silinen:[],elmas:0,odulSv:1};
 try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&typeof k==='object')kayit={...kayit,...k}}catch(e){}
 if(!Array.isArray(kayit.tarla))kayit.tarla=[];
-while(kayit.tarla.length<20)kayit.tarla.push({acik:kayit.tarla.length===0,id:null,t:0});
+while(kayit.tarla.length<25)kayit.tarla.push({acik:kayit.tarla.length===0,id:null,t:0});
 if(!Array.isArray(kayit.cift))kayit.cift=[];while(kayit.cift.length<4)kayit.cift.push({tur:null,h:[]});
 if(!Array.isArray(kayit.sahip))kayit.sahip=[];
 if(!kayit.esya||typeof kayit.esya!=='object')kayit.esya={};
@@ -2581,10 +2581,10 @@ function marketCiz(){
 }
 /* ÇİFTLİK: kaydırılıp yakınlaştırılan dünya */
 const ARSA=n=>Math.round(200*Math.pow(1.25,n-1));
-const TARLA_LV=[1,1,2,2,4,6,6,8,8,10,11,11,13,13,13,15,99,99,99,99];
+const TARLA_LV=[1,1,2,2,4,6,6,8,8,10,11,11,13,13,13,15,16,17,17,18,18,19,20,20,99];
 const PNX=620,PNY=930,PNS=320,PNV=200,PNW=290,PNH=170;let penG=[];
-const CW=2000,CH=1400,PX=170,PY=210,PW=150,PH=110,SX=165,SY=130;
-let cv={x:20,y:100,w:1500},cifOk=false,plotG=[],cifPtr=new Map(),cifHareket=0,cifMes=0;
+const CW=2000,CH=1400,PX=170,PY=80,PW=150,PH=110,SX=165,SY=130;
+let cv={x:20,y:30,w:1500},cifOk=false,plotG=[],cifPtr=new Map(),cifHareket=0,cifMes=0;
 const cifTohum=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 function cifAgac(x,y,s,r){const c=['#2f6b2a','#3b7d32','#4c9440'][Math.floor(r()*3)];
   return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="6" cy="6" rx="42" ry="12" fill="#0003"/><rect x="-6" y="-34" width="12" height="40" rx="3" fill="#6b4526"/><circle cx="0" cy="-62" r="38" fill="${c}"/><circle cx="-22" cy="-44" r="26" fill="${c}"/><circle cx="24" cy="-46" r="27" fill="${c}"/><circle cx="-10" cy="-76" r="18" fill="#fff2" /></g>`}
@@ -2641,7 +2641,7 @@ function cifDunya(){
   const ag=[];for(let i=0;i<70;i++){const x=r()*CW,y=40+r()*(CH-40);if(!yasak(x,y))ag.push([x,y,.8+r()*.7])}
   ag.sort((a,b)=>a[1]-b[1]).forEach(([x,y,s])=>h+=cifAgac(x|0,y|0,s,r));
   /* tarla çiti */
-  let fe='';const fx0=PX-36,fy0=PY-36,fx1=PX+5*SX-15+36,fy1=PY+4*SY-20+36;
+  let fe='';const fx0=PX-36,fy0=PY-36,fx1=PX+5*SX-15+36,fy1=PY+5*SY-20+36;
   h+=`<rect x="${fx0}" y="${fy0}" width="${fx1-fx0}" height="${fy1-fy0}" rx="10" fill="#4f8a2f" opacity=".55"/>`;
   h+=`<path d="M${fx0} ${fy0}H${fx1}V${fy1}H${fx0}Z" stroke="#e9d3a4" stroke-width="6" fill="none"/><path d="M${fx0} ${fy0+14}H${fx1}V${fy1-14}H${fx0}Z" stroke="#cdb27d" stroke-width="5" fill="none"/>`;
   for(let x=fx0;x<=fx1;x+=45)fe+=`<rect x="${x-4}" y="${fy0-10}" width="9" height="24" rx="3" fill="#8a6b3f"/><rect x="${x-4}" y="${fy1-14}" width="9" height="24" rx="3" fill="#8a6b3f"/>`;
@@ -2669,7 +2669,7 @@ function cifDunya(){
   <g id="yemLamba"></g><rect x="-2" y="124" width="134" height="26" rx="6" fill="#c99a4e" stroke="#6b4526" stroke-width="3"/><text x="65" y="138" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="#3b2a18">YEM MAKİNESİ</text></g>`;
   /* hayvanlar */
   h+=`<text x="1310" y="1260" font-size="56">🐄</text><text x="1500" y="1335" font-size="50">🐑</text>`;
-  h+=`<g id="penKat">${[0,1,2,3].map(i=>`<g class="pn" transform="translate(${PNX+i%2*PNS},${PNY+Math.floor(i/2)*PNV})"></g>`).join('')}</g><g id="plotKat">${Array.from({length:20},(_,i)=>`<g class="pl" data-p="${i}" transform="translate(${PX+i%5*SX},${PY+Math.floor(i/5)*SY})"></g>`).join('')}</g><g id="tohumPik"></g>`;
+  h+=`<g id="penKat">${[0,1,2,3].map(i=>`<g class="pn" transform="translate(${PNX+i%2*PNS},${PNY+Math.floor(i/2)*PNV})"></g>`).join('')}</g><g id="plotKat">${Array.from({length:25},(_,i)=>`<g class="pl" data-p="${i}" transform="translate(${PX+i%5*SX},${PY+Math.floor(i/5)*SY})"></g>`).join('')}</g><g id="tohumPik"></g>`;
   $('cifSvg').innerHTML=h;plotG=[...document.querySelectorAll('#plotKat .pl')];penG=[...document.querySelectorAll('#penKat .pn')];firinSon='';firinCiz();
 }
 function cifGor(){const b=$('cifKap'),ar=(b.clientHeight||1)/Math.max(1,b.clientWidth);
@@ -3772,14 +3772,14 @@ function ormanCiz(){
 
 
 /* ---- seviye sistemi ---- */
-const MAXLV=17;
-const XP_GEREK=[50,100,200,300,500,700,900,1300,1500,1700,1900,2100,2300,2500,2720,2920];
+const MAXLV=20;
+const XP_GEREK=[50,100,200,300,500,700,900,1300,1500,1700,1900,2100,2300,2500,2720,2920,3300,3800,4200];
 const xpGerek=l=>XP_GEREK[l-1];
 function seviyeBilgi(x){let l=1,k=(x===undefined?kayit.xp:Number(x))||0;while(l<MAXLV&&k>=xpGerek(l)){k-=xpGerek(l);l++}return{l,k,g:l<MAXLV?xpGerek(l):0}}
 const kilitler={skin:2,giyim:3,palyaco:3,dolap:4,ev1:4,fal:4,ev2:6,ev3:8,maden:5};
 const kilitAd={skin:'🧑 Karakter satın alma',giyim:'👕 Kıyafet marketi',palyaco:'🎪 Palyaçonun masası',dolap:'🎡 Dönme dolap',ev1:'🐿️ Sincap Kulübesi',fal:'🔮 Falcı',ev2:'🦊 Tilki Evi',ev3:'🐻 Ayı Köşkü'};
 const URUN_LV=[1,2,4,5,7,8,4,10,13],YEM_LV={y1:1,y2:3,y3:6},PLOT_LV=[1,1,3,5,6,7,8,8];
-const sv=n=>`Seviye ${n}'${({6:'da',2:'de',7:'de',8:'de',1:'de',9:'da',10:'da',11:'de',12:'de',13:'te',14:'te',15:'te',16:'da',17:'de'})[n]||'te'}`;
+const sv=n=>`Seviye ${n}'${({6:'da',2:'de',7:'de',8:'de',1:'de',9:'da',10:'da',11:'de',12:'de',13:'te',14:'te',15:'te',16:'da',17:'de',18:'de',19:'da',20:'de'})[n]||'te'}`;
 const lvOk=n=>kayit.admin||seviyeBilgi().l>=n;
 const acik=oz=>lvOk(kilitler[oz]);
 const SV=[null,
@@ -3792,7 +3792,7 @@ const SV=[null,
  {a:'Tarlada 6. alan · 5. bitki · Ahırın 2. bölmesi',o:{e:8}},
  {a:'Tarlada 7. ve 8. alan · 6. bitki · Ayı Köşkü · 2. maden',o:{e:10}},
  {a:'Ahırın 3. bölmesi',o:{e:5}},{a:'7. bitki: Balkabağı',o:{e:5}},{a:'Ahırın 4. bölmesi',o:{e:5}},{a:'Ahırın 5. bölmesi',o:{e:5}},{a:'8. bitki: Karpuz',o:{e:5}},{a:'Ahırın 6. bölmesi',o:{e:5}},
-  {a:'Tarlada 16. alan',o:{e:5}},{a:'Elmas ödülü',o:{e:5}},{a:'Elmas ödülü',o:{e:5}}];
+  {a:'Tarlada 1 yeni alan',o:{e:5}},{a:'Tarlada 2 yeni alan',o:{e:5}},{a:'Tarlada 2 yeni alan',o:{e:5}},{a:'Tarlada 1 yeni alan',o:{e:5}},{a:'Tarlada 2 yeni alan',o:{e:5}}];
 const odulYaz=o=>o?[o.a?`🪙 ${o.a}`:'',o.e?`💎 ${o.e}`:''].filter(Boolean).join(' · '):'';
 const elmasGor=()=>kayit.admin?'∞':(kayit.elmas||0);
 let toastT=null;
@@ -9797,12 +9797,17 @@ function duzenle(u){
     dugme('İndirimi bitir',()=>yaz({indirim:0,bitis:null})),dugme('Varsayılan fiyata dön',()=>yaz({fiyat:null,elmas:null,indirim:0,bitis:null})),not,dugme('Tüm ürünler',liste),dugme('Kapat',()=>D.close()));
   if(!D.open)D.showModal();
 }
+function kalan(t){
+  const n=Math.max(0,Math.ceil((Date.parse(t)-Date.now())/1000)),g=n/86400|0,h=(n%86400)/3600|0,m=(n%3600)/60|0;
+  return g?`${g} gün ${h} sa`:h?`${h} sa ${m} dk`:m?`${m} dk ${n%60} sn`:`${n} sn`;
+}
 function etiketle(){
+  uygula();
   $('fAc').hidden=!yetkili();
   const ad=new Map();U.forEach(u=>u.adlar.forEach(a=>ad.has(a)||ad.set(a,u)));
   document.querySelectorAll('button b').forEach(b=>{
     if(D.contains(b))return;const u=ad.get(b.textContent),p=b.parentElement;let t=p.querySelector('.fEtk');
-    const r=u&&kay[u.k],yazi=!u?'':(aktif(r)?`🔥 %${r.indirim} indirim `:'')+(yetkili()?'🏷️ Etiket değiştir':'');
+    const r=u&&kay[u.k],yazi=!u?'':(aktif(r)?`🔥 %${r.indirim} indirim ⏳ ${kalan(r.bitis)} `:'')+(yetkili()?'🏷️ Etiket değiştir':'');
     if(!yazi){if(t)t.remove();return}
     if(!t){t=el('span',{className:'fEtk'});p.appendChild(t)}
     if(t.textContent!==yazi)t.textContent=yazi;
