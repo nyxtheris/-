@@ -2820,13 +2820,13 @@ function gGonder(i){
   const bitir=ver=>{
     kayit.arabaT=Date.now();
     const em=g.ist.map(r=>gTanim(r.k).em);g.ist.forEach(r=>gTanim(r.k).al(r.n));
-    if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+g.para;else if(bulutlu)kayit.para=(kayit.para||0)+ver;else paraKazan(g.para,'gorev');
+    if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+g.para;else if(bulutlu)kayit.para=(kayit.para||0)+ver;else paraKazan(g.para,'pazar');
     const kalan=bulutlu?g.para-ver:0;if(kalan>0)kayit.gorevBorc=(kayit.gorevBorc||0)+kalan;
     xpEkle(g.xp,'📜 Görev');gunlukOlay('araba',1);kayit.gorev[i]=gUret();sakla();paraYaz();arabaGit(em);$('gorevD').hidden=true;
     not.textContent=kalan>0?`Araba yola çıktı: +${ver} 🪙, +${g.xp} XP. Kalan ${kalan} 🪙 kaybolmadı, sonraki arabalarda tekrar denenecek.`:`Araba yola çıktı: +${g.para} 🪙, +${g.xp} XP. Yeni görev panoda.`;bahceCiz()};
   if(!bulutlu){bitir(g.para);return}
   gYolda=true;not.textContent='Araba hazırlanıyor…';
-  const iste=n=>bulutCagri('/rest/v1/rpc/altin_kazan',{m:'POST',b:{p_tur:'gorev',p_miktar:n}}).then(v=>{const ok=Number(v);return Number.isFinite(ok)?Math.max(0,Math.min(ok,n)):n});
+  const iste=n=>bulutCagri('/rest/v1/rpc/altin_kazan',{m:'POST',b:{p_tur:'pazar',p_miktar:n}}).then(v=>{const ok=Number(v);return Number.isFinite(ok)?Math.max(0,Math.min(ok,n)):n});
   const p=(async()=>{
     try{
       const ver=await iste(g.para);
