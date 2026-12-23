@@ -2502,7 +2502,7 @@ $('cek').onclick=()=>{
 
 /* market, bahçe, günlük hediye */
 const urunler=[{id:'cilek',ad:'Çilek',em:'🍓',tohum:5,sure:120,sat:10},{id:'havuc',ad:'Havuç',em:'🥕',tohum:10,sure:180,sat:20},{id:'domates',ad:'Domates',em:'🍅',tohum:15,sure:300,sat:30},{id:'misir',ad:'Mısır',em:'🌽',tohum:25,sure:480,sat:50},{id:'kestane',ad:'Kestane',em:'🌰',tohum:40,sure:900,sat:80},{id:'uzum',ad:'Üzüm',em:'🍇',tohum:60,sure:1200,sat:120},{id:'bugday',ad:'Buğday',em:'🌾',tohum:10,sure:240,sat:20},{id:'balkabagi',ad:'Balkabağı',em:'🎃',tohum:300,sure:21600,sat:600},{id:'karpuz',ad:'Karpuz',em:'🍉',tohum:500,sure:28800,sat:1000}];
-const yemler=[{id:'y1',ad:'Sıradan yem',em:'🪱',fiyat:10,oran:[40,60,0,0,0]},{id:'y2',ad:'Destansı yem',em:'🦐',fiyat:30,oran:[0,20,80,0,0]},{id:'y3',ad:'Efsanevi yem',em:'✨',fiyat:100,oran:[0,0,0,80,20]}];
+const yemler=[{id:'y1',ad:'Sıradan yem',em:'🪱',fiyat:10,oran:[40,60,0,0,0]},{id:'y2',ad:'Destansı yem',em:'🦐',fiyat:30,oran:[0,20,80,0,0]},{id:'y3',ad:'Efsanevi yem',em:'✨',fiyat:100,oran:[0,0,0,79.5,20]}];
 let secYem='y1';
 const arsaFiyat=[0,125,300,600,1250,2500,5000,10000];
 const DAY=86400000;
@@ -4566,7 +4566,7 @@ function oyna(t){
   kare=requestAnimationFrame(oyna);
 }
 function vurdu(){
-  const od=yemler.find(y=>y.id===secYem).oran;let r=Math.random()*100;const oi=od.findIndex(o=>(r-=o)<0),n=secYem==='y3'&&Math.random()<.005?STAR:nadirlik[oi<0?0:oi];
+  const od=yemler.find(y=>y.id===secYem).oran;let r=Math.random()*od.reduce((a,b)=>a+b,0);const oi=od.findIndex(o=>(r-=o)<0),n=secYem==='y3'&&Math.random()<.005?STAR:nadirlik[oi<0?0:oi];
   av={n,iyi:0,kotu:0,x:-50,p:0,t0:null};bekleme=null;
   if(n!==STAR&&bufKullan('balik')){av.iyi=n.vurus;$('balikYazi').textContent='🍸 Olta Tılsımı!';return yakaladi()}
   $('cubuk').hidden=false;$('goller').classList.add('vurdu');
