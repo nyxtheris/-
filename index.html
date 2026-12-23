@@ -4482,21 +4482,22 @@ $('yeniTur').onclick=sansAc;
 
 /* balık tutma */
 const nadirlik=[
- {ad:'Sıradan',oran:55,renk:'#cfd6e6',deger:10,vurus:2,alan:22,hiz:.6,balik:['Çamur Sazanı','Minik Kefal','Uykucu Hamsi','Yosunlu Kaya Balığı','Gümüş Kanat Kolyoz']},
- {ad:'Ender',oran:27,renk:'#9ee6df',deger:30,vurus:3,alan:19,hiz:.75,balik:['Gümüş Alabalık','Çizgili Levrek','Mercan Yanak','Bakır Sazan','Benekli Yılan Balığı']},
- {ad:'Destansı',oran:12,renk:'#cdb4ff',deger:55,vurus:4,alan:16,hiz:.9,balik:['Mor Turna','Fırtına Yayını','Kristal Sudak','Safir Mersin','Alev Yüzgeçli Tirsi']},
- {ad:'Gizemli',oran:4.5,renk:'#ff9ab4',deger:130,vurus:5,alan:13,hiz:1.05,balik:['Hayalet Balığı','Ay Işığı Yılanı','Fısıldayan Fener','Sisli Ayna Balığı','Gölge Vatozu']},
- {ad:'Efsanevi',oran:1.5,renk:'#ffe09a',deger:150,vurus:6,alan:11,hiz:1.2,balik:['Altın Kestane Balığı','Göl Ejderi','Yıldız Koi','Zümrüt Arowana','İnci Kraliçesi']}];
-const STAR={ad:'Star',renk:'#8ff6ff',vurus:9,alan:7,hiz:1.6,balik:['Kutup Işığı Perisi','Nebula Meleği','Kuyruklu Yıldız Betası','Güneş Tacı','Galaksi Ejderi']};
+ {ad:'Sıradan',oran:55,renk:'#cfd6e6',deger:10,vurus:2,alan:22,hiz:.6,balik:['Çamur Sazanı','Minik Kefal','Uykucu Hamsi','Yosunlu Kaya Balığı','Gümüş Kanat Kolyoz','Tombul Dere Kayası']},
+ {ad:'Ender',oran:27,renk:'#9ee6df',deger:30,vurus:3,alan:19,hiz:.75,balik:['Gümüş Alabalık','Çizgili Levrek','Mercan Yanak','Bakır Sazan','Benekli Yılan Balığı','Turkuaz Kefal']},
+ {ad:'Destansı',oran:12,renk:'#cdb4ff',deger:55,vurus:4,alan:16,hiz:.9,balik:['Mor Turna','Fırtına Yayını','Kristal Sudak','Safir Mersin','Alev Yüzgeçli Tirsi','Ametist Levrek']},
+ {ad:'Gizemli',oran:4.5,renk:'#ff9ab4',deger:130,vurus:5,alan:13,hiz:1.05,balik:['Hayalet Balığı','Ay Işığı Yılanı','Fısıldayan Fener','Sisli Ayna Balığı','Gölge Vatozu','Kayıp Ruh Sazanı']},
+ {ad:'Efsanevi',oran:1.5,renk:'#ffe09a',deger:150,vurus:6,alan:11,hiz:1.2,balik:['Altın Kestane Balığı','Göl Ejderi','Yıldız Koi','Zümrüt Arowana','İnci Kraliçesi','Anka Balığı']}];
+const STAR={ad:'Star',renk:'#8ff6ff',vurus:9,alan:7,hiz:1.6,balik:['Kutup Işığı Perisi','Nebula Meleği','Kuyruklu Yıldız Betası','Güneş Tacı','Galaksi Ejderi','Samanyolu Balinası']};
 let starNo=0;
 function starSvg(ad){
-  const i=Math.max(0,STAR.balik.indexOf(ad)),[a,b,c]=[['#7dffcf','#4aa8ff','#c58bff'],['#ff9be8','#8a5cff','#41e0ff'],['#fff3a0','#ff6fb1','#7a4dff'],['#fff6b0','#ffb020','#ff4d5e'],['#5ef2ff','#5b4bff','#ff5ad1']][i],g='sg'+(++starNo);
+  const i=Math.max(0,STAR.balik.indexOf(ad)),[a,b,c]=[['#7dffcf','#4aa8ff','#c58bff'],['#ff9be8','#8a5cff','#41e0ff'],['#fff3a0','#ff6fb1','#7a4dff'],['#fff6b0','#ffb020','#ff4d5e'],['#5ef2ff','#5b4bff','#ff5ad1'],['#c9f7ff','#3b6cff','#2a1466']][i],g='sg'+(++starNo);
   const [kuyruk,govde,yuzgec]=[
    ['M54 26C70 4 84 2 94 6C82 18 82 34 94 48C80 50 66 40 54 30Z','M8 28C18 10 46 12 58 26C46 42 18 44 8 28Z','M26 16Q42-4 60 8L48 20ZM30 39Q40 56 56 48L46 35Z'],
    ['M60 28L92 12L82 28L92 44Z','M10 28L40 8L64 28L40 48Z','M34 14Q58-8 74 2Q58 10 52 20ZM34 42Q58 64 74 54Q58 46 52 36Z'],
    ['M50 28C62-2 90 0 96 10C84 14 92 22 84 28C94 34 86 44 96 48C80 62 60 48 50 30Z','M8 29C14 16 40 16 54 28C40 40 14 42 8 29Z','M22 21Q40-6 66 4Q50 12 46 23ZM24 37Q32 60 58 54Q44 46 42 35Z'],
    ['M58 28L94 8Q84 28 94 48Z','M8 28C8 8 56 6 62 28C56 50 8 48 8 28Z','M16 14L20 1L28 10L34-1L40 10L50 2L50 16ZM26 42L36 55L46 41Z'],
-   ['M50 28Q66 16 74 28T96 22Q90 44 74 38T50 34Z','M6 26Q18 10 36 18Q50 24 56 30Q40 46 18 40Q8 36 6 26Z','M22 16L20 2L30 14L40 4L38 19ZM28 40L34 54L44 37Z']][i];
+   ['M50 28Q66 16 74 28T96 22Q90 44 74 38T50 34Z','M6 26Q18 10 36 18Q50 24 56 30Q40 46 18 40Q8 36 6 26Z','M22 16L20 2L30 14L40 4L38 19ZM28 40L34 54L44 37Z'],
+   ['M62 28Q74 24 80 14Q84 4 96 6Q88 16 90 26Q94 36 96 46Q82 46 76 36Q70 32 62 32Z','M6 30C6 6 48 4 66 28C54 46 14 52 6 30Z','M20 12Q16 0 8 2M20 12Q24 0 32 2M28 40Q32 58 46 52L40 41Z']][i];
   const yildiz=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-5L1.3-1.3L5 0L1.3 1.3L0 5L-1.3 1.3L-5 0L-1.3-1.3Z" fill="#fff"/>`;
   return `<svg viewBox="0 -6 100 68" width="90" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><g fill="url(#${g})" stroke="#fff" stroke-width=".8"><path d="${kuyruk}" opacity=".8"/><path d="${yuzgec}" opacity=".75"/><path d="${govde}"/></g><circle cx="19" cy="25" r="4.5" fill="#fff"/><circle cx="18" cy="25" r="2.6" fill="#171233"/>${yildiz(34,27,1.2)}${yildiz(45,31,.7)}${yildiz(76,20,.8)}${yildiz(70,40,.5)}</svg>`;
 }
@@ -4507,6 +4508,7 @@ function efsaneSvg(ad){
   'Göl Ejderi':g('M62 30Q80 8 96 10Q84 24 96 30Q82 34 80 48Q72 36 60 36Z','#e8b23a')+g('M8 26Q22 8 40 20Q52 30 66 26L66 38Q48 46 34 36Q22 32 10 36Z','#1f8a5b')+g('M24 17L30 3L36 18L44 10L47 24L56 16L60 27Z','#e8b23a')+g('M14 20L8 2L22 15ZM22 16L26 0L30 17Z','#f4e3b0')+cz('M10 30Q-2 36 4 48M14 33Q10 46 20 52','#f4e3b0')+cz('M30 30q5 6 10 1m4 4q5 5 10 0','#8fe0b0')+goz(20,24),
   'Yıldız Koi':g('M60 28Q76 4 94 6Q82 28 96 50Q76 52 60 30Z','#ffe1cc','opacity=".9"')+g('M26 16Q40-2 56 12ZM30 40Q34 56 50 52L44 40Z','#ffb99a')+g('M6 28Q20 8 46 14L66 28L46 42Q20 48 6 28Z','#fffaf2')+g('M24 15Q36 8 42 18Q36 28 26 24ZM44 30Q56 22 62 29L48 40Q40 38 44 30Z','#ff6a2b')+c(34,33,4,'#222')+g('M50 14l2 5 5 1-4 3 1 6-4-3-5 3 2-6-4-3h5Z','#ffd23f')+goz(18,26)+cz('M8 31q-6 3-6 10','#ff6a2b'),
   'Zümrüt Arowana':g('M74 28Q96 8 96 28Q96 48 74 30Z','#0b6b52')+g('M46 18Q68 2 80 24ZM40 38Q62 56 80 32Z','#12a579')+g('M4 22Q30 10 78 25L78 32Q44 48 14 36Z','#0f8f6a')+cz('M28 22q6 6 0 12m11-12q6 6 0 12m11-11q6 5 0 11m11-9q5 4 0 8','#8dffd0',2)+cz('M5 23L1 14M9 23L9 13','#8dffd0')+goz(17,25)+cz('M6 24L18 33','#063b2c'),
+  'Anka Balığı':g('M56 28Q70 0 96 0Q82 12 92 16Q78 20 96 28Q78 36 92 42Q82 44 96 56Q68 56 56 30Z','#ff5a1f')+g('M62 28Q76 14 86 14Q76 26 86 42Q74 40 62 30Z','#ffc21f')+g('M24 17Q34-6 56 0Q44 8 50 18ZM30 40Q38 58 56 54Q44 46 46 38Z','#ff8a1f')+g('M6 28Q22 8 46 16L64 28L46 40Q22 48 6 28Z','#d9263f')+g('M28 34Q42 40 56 30Q46 46 28 34Z','#ffd34d')+g('M16 18Q10 2 22 6Q20 10 26 16Z','#ffd34d')+goz(19,26),
   'İnci Kraliçesi':g('M52 28C66-4 94 2 96 12C82 18 92 26 80 30C94 38 84 48 94 56C72 60 58 46 52 32Z','#f7c6ee','opacity=".85"')+g('M28 16Q46-6 68 6L50 20ZM30 40Q34 60 62 56L46 40Z','#c9b6ff','opacity=".9"')+g('M8 29C14 10 48 10 60 28C48 46 16 46 8 29Z','#fff0f8','stroke="#e59ad0" stroke-width="1.5"')+g('M18 14L16 0L24 7L29-3L34 7L42 1L39 15Z','#ffd34d')+[[34,24],[43,29],[35,34],[51,28]].map(q=>c(q[0],q[1],2.8,'#d9c7ff')+c(q[0]-.8,q[1]-.8,1,'#fff')).join('')+goz(20,27)};
   return `<svg viewBox="0 -6 100 68" width="90" aria-hidden="true">${t[ad]||''}</svg>`;
 }
@@ -4516,7 +4518,7 @@ const akvSvg=a=>efsaneMi(a)?efsaneSvg(a):starSvg(a);
 const akvFiyat=a=>efsaneMi(a)?nadirlik[4].deger:5000;
 const tumBalik=()=>[...nadirlik,STAR].flatMap(n=>n.balik);
 const starVeri=v=>{const r=v.rz||(v.rz={});r.star=r.star||{};r.akv=Array.isArray(r.akv)?r.akv:[];return r};
-const koleksiyonHtml=b=>[...nadirlik,STAR].flatMap(n=>n.balik.map(ad=>{const c=Number(b[ad])||0,st=n===STAR;return `<li class="${st&&c?'starKart':''}" style="border-color:${n.renk}">${st&&c?starSvg(ad):''}<b>${c?ad:'???'}</b><span>${st?'🌟 ':''}${n.ad}${c?' ×'+c:''}</span></li>`})).join('');
+const koleksiyonHtml=b=>[...nadirlik,STAR].map(n=>{const st=n===STAR;return `<li class="kolTur" style="color:${n.renk}">${st?'🌟 ':''}${n.ad} ${n.balik.filter(a=>Number(b[a])>0).length}/6</li>`+n.balik.map(ad=>{const c=Number(b[ad])||0,res=!c?'<i>?</i>':st?starSvg(ad):n===nadirlik[4]?efsaneSvg(ad):balikSvg(n.renk);return `<li class="${st&&c?'starKart':''}" style="border-color:${n.renk}" title="${c?ad:'???'}">${res}<b>${c?ad:'???'}</b><span>${c?'×'+c:''}</span></li>`}).join('')}).join('');
 const balikSvg=r=>`<svg viewBox="0 0 80 48" width="90" aria-hidden="true"><path d="M58 24L78 8v32z" fill="${r}"/><ellipse cx="36" cy="24" rx="30" ry="18" fill="${r}"/><circle cx="20" cy="19" r="4" fill="#221d45"/><path d="M38 12q10 12 0 24" stroke="#221d45" stroke-width="2" fill="none" opacity=".4"/></svg>`;
 let av=null,bekleme=null,kare=null;
 const yuz=h=>$('balikYuz').innerHTML=kafa(kayit.avatar==='golge'?'Deniz':kayit.avatar,h,kayit.avatar==='golge'?undefined:sacOf(kayit.avatar));
@@ -9458,7 +9460,7 @@ const RZ=[
  ['yapboz','Parça Sihirbazı','🧩',[300,600,1000],'yapboz parçası yerleştir'],
  ['balik','Denizlerin Reisi','🎣',[400,800,1200],'balık tut'],
  ['fal','Falcının Mirası','🔮',[10,20,50],'kez fal baktır'],
- ['koleksiyoncu','Balık Koleksiyoncusu','🐠',[15,28,tumBalik().length],'çeşit balık tut (Elmas: tüm koleksiyon)']];
+ ['koleksiyoncu','Balık Koleksiyoncusu','🐠',[20,30,tumBalik().length],'çeşit balık tut (Elmas: tüm koleksiyon)']];
 const TUR=['','Gümüş','Altın','Elmas'];
 const veri=v=>{if(!v.rz||typeof v.rz!=='object')v.rz={};const r=v.rz;r.c=r.c||{};r.gor=r.gor||{};r.bil=r.bil||{};r.tak=Array.isArray(r.tak)?r.tak:[];r.kw=r.kw||{};r.kz=r.kz||[];return r};
 function deger(id,v){
@@ -9549,11 +9551,17 @@ benimVitrin();noktalar();
 <style>
 .kolBas{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .kolBas button{padding:6px 10px;font-size:.8rem}
+.kolBas button[onclick^="akvAc"]{padding:8px 14px;font-size:.9rem;font-weight:800;color:#fff;background:linear-gradient(#2aa3d9,#0d4f8c);border:3px solid #ffd34d;border-radius:14px;box-shadow:0 0 0 2px #0d4f8c,0 0 12px #6fe0ffaa}
 .starKart svg{display:block;margin:auto;max-width:100%}
 #koleksiyon li.starKart,#arkKoleksiyon li.starKart{background:#1b1540;color:#fff;animation:starRenk 3s linear infinite}
 @keyframes starRenk{0%{filter:hue-rotate(0deg);box-shadow:0 0 6px #8ff6ff}50%{box-shadow:0 0 18px #ff8be6}100%{filter:hue-rotate(360deg);box-shadow:0 0 6px #8ff6ff}}
 #akvPencere,#sorPencere{position:fixed;inset:0;z-index:10000;background:#000c;display:flex;align-items:center;justify-content:center;padding:12px}
 #akvPencere[hidden],#sorPencere[hidden]{display:none}
+#koleksiyon,#arkKoleksiyon{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#koleksiyon li,#arkKoleksiyon li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;padding:4px 1px;border-radius:10px;font-size:.72rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+#koleksiyon li svg,#arkKoleksiyon li svg{width:100%;height:46px}
+#koleksiyon li i,#arkKoleksiyon li i{font:800 1.5rem/46px var(--body);opacity:.4}
+#koleksiyon li.kolTur,#arkKoleksiyon li.kolTur{grid-column:1/-1;border:0;font-size:.85rem;font-weight:800;padding:8px 0 0;text-shadow:0 1px 2px #000a}
 .akvKutu{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:#14213d;color:#fff;border-radius:20px;padding:12px;text-align:center}
 .akvSu{position:relative;height:320px;overflow:hidden;border:5px solid #9fb8d6;border-radius:14px;background:linear-gradient(#1f7fb8,#0b2f63 80%,#c9a66b 92%,#a8854f)}
 .akvBalik{position:absolute;width:84px;animation:akvYuz linear infinite}
