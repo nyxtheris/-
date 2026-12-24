@@ -488,6 +488,10 @@ body.alarm::before{content:"";position:fixed;inset:0;background:radial-gradient(
 @keyframes titre{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .sekme{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sekme button[aria-pressed="true"]{background:var(--gold);color:var(--dark)}
+.sekme.rozetler{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.sekme.rozetler button{width:46px;height:46px;min-height:0;min-width:0;flex:none;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;opacity:.6;transition:transform .15s,opacity .15s}
+.sekme.rozetler button svg{display:block;width:100%;height:100%}
+.sekme.rozetler button[aria-pressed="true"]{background:none;opacity:1;transform:scale(1.1);box-shadow:0 0 0 3px var(--gold)}
 #giyimBar{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:900;max-width:460px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#1d1c4ef2;color:#fff;border:2px solid var(--gold);border-radius:16px}
 #giyimBar[hidden],#yukariBtn[hidden]{display:none}
 #giyimSec{flex:1 1 100%;text-align:center;font-weight:800}
@@ -1039,7 +1043,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <p id="giyimNot" aria-live="polite"></p>
     
     <div class="kareSatir"><button type="button" class="kareTus" id="sahipKare" aria-pressed="false" aria-label="Sadece satın aldıklarımı göster"></button><span class="kareYazi">Sadece satın aldıklarım</span></div>
-    <div class="sekme" id="giyimKat"><button type="button" data-k="gunluk" aria-pressed="true">Günlük</button><button type="button" data-k="gotik" aria-pressed="false">🖤 Gotik</button><button type="button" data-k="gelin" aria-pressed="false">👰 Gelin</button><button type="button" data-k="efsane" aria-pressed="false">✨ Efsane</button></div>
+    <div class="sekme rozetler" id="giyimKat"><button type="button" data-k="gunluk" aria-pressed="true" aria-label="Günlük" title="Günlük"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#2e86de"/><circle cx="24" cy="24" r="19" fill="none" stroke="#bfe0ff" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M18 13L9 18l4 8 4-2v12h14V24l4 2 4-8-9-5q-2 4-6 4t-6-4z" fill="#fff"/><circle cx="24" cy="27" r="3.5" fill="#ffd23f"/></svg></button><button type="button" data-k="gotik" aria-pressed="false" aria-label="Gotik" title="Gotik"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#2a1a44"/><circle cx="24" cy="24" r="19" fill="none" stroke="#8a5bd8" stroke-width="1.5"/><circle cx="24" cy="21" r="11" fill="#e9ddff" opacity=".25"/><path d="M24 19l-2.500-4-.8 5q-3 0-4.500 2Q12 15 5 17q5 4 4 11 4-3 7 1 4-2 5 2l3 5 3-5q1-4 5-2 3-4 7-1-1-7 4-11-7-2-11.700 5-1.500-2-4.500-2l-.8-5z" fill="#0d0814" stroke="#b58cff" stroke-width="1" stroke-linejoin="round"/><circle cx="22" cy="24" r="1.2" fill="#ff3b4e"/><circle cx="26" cy="24" r="1.2" fill="#ff3b4e"/></svg></button><button type="button" data-k="gelin" aria-pressed="false" aria-label="Gelin" title="Gelin"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#f08bb0"/><circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="24" cy="29" r="10" fill="none" stroke="#ffd76a" stroke-width="4"/><path d="M17 15l3-5h8l3 5-7 8z" fill="#dff6ff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M17 15h14M20 10l4 13 4-13" stroke="#7cc8ee" stroke-width=".8" fill="none"/></svg></button><button type="button" data-k="efsane" aria-pressed="false" aria-label="Efsane" title="Efsane"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#8f1428"/><circle cx="24" cy="24" r="19" fill="none" stroke="#ffd966" stroke-width="2"/><path d="M11 33L9 16l9 7 6-12 6 12 9-7-2 17z" fill="#ffd23f" stroke="#7a4a10" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 35h26v4H11z" fill="#ffb300"/><path d="M24 23l3.500 5-3.500 5-3.500-5z" fill="#43d9ff" stroke="#fff" stroke-width=".8"/></svg></button></div>
     <div id="giyimListe"></div>
     <button type="button" id="yukariBtn" aria-label="En yukarı çık" hidden>⬆</button>
     <div id="giyimBar" hidden><span id="giyimSec"></span><button type="button" class="main" id="giyimDene">👗 Dene</button><button type="button" class="main" id="giyimBtn"></button></div>
@@ -1068,7 +1072,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
       <label class="sacOzel">Özel renk <input type="color" id="gdSacOzel" value="#8e5bd0"></label>
       <div class="iki"><button type="button" class="main" id="gdSacYap">✨ Büyüyü yap</button><button type="button" id="gdSacSifirla">↩ Orijinal renk</button></div>
     </div>
-    <div class="sekme" id="gdKat"><button type="button" data-k="gunluk" aria-pressed="true">Günlük</button><button type="button" data-k="gotik" aria-pressed="false">🖤 Gotik</button><button type="button" data-k="gelin" aria-pressed="false">👰 Gelin</button><button type="button" data-k="efsane" aria-pressed="false">✨ Efsane</button></div>
+    <div class="sekme rozetler" id="gdKat"><button type="button" data-k="gunluk" aria-pressed="true" aria-label="Günlük" title="Günlük"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#2e86de"/><circle cx="24" cy="24" r="19" fill="none" stroke="#bfe0ff" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M18 13L9 18l4 8 4-2v12h14V24l4 2 4-8-9-5q-2 4-6 4t-6-4z" fill="#fff"/><circle cx="24" cy="27" r="3.5" fill="#ffd23f"/></svg></button><button type="button" data-k="gotik" aria-pressed="false" aria-label="Gotik" title="Gotik"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#2a1a44"/><circle cx="24" cy="24" r="19" fill="none" stroke="#8a5bd8" stroke-width="1.5"/><circle cx="24" cy="21" r="11" fill="#e9ddff" opacity=".25"/><path d="M24 19l-2.500-4-.8 5q-3 0-4.500 2Q12 15 5 17q5 4 4 11 4-3 7 1 4-2 5 2l3 5 3-5q1-4 5-2 3-4 7-1-1-7 4-11-7-2-11.700 5-1.500-2-4.500-2l-.8-5z" fill="#0d0814" stroke="#b58cff" stroke-width="1" stroke-linejoin="round"/><circle cx="22" cy="24" r="1.2" fill="#ff3b4e"/><circle cx="26" cy="24" r="1.2" fill="#ff3b4e"/></svg></button><button type="button" data-k="gelin" aria-pressed="false" aria-label="Gelin" title="Gelin"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#f08bb0"/><circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="24" cy="29" r="10" fill="none" stroke="#ffd76a" stroke-width="4"/><path d="M17 15l3-5h8l3 5-7 8z" fill="#dff6ff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M17 15h14M20 10l4 13 4-13" stroke="#7cc8ee" stroke-width=".8" fill="none"/></svg></button><button type="button" data-k="efsane" aria-pressed="false" aria-label="Efsane" title="Efsane"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#8f1428"/><circle cx="24" cy="24" r="19" fill="none" stroke="#ffd966" stroke-width="2"/><path d="M11 33L9 16l9 7 6-12 6 12 9-7-2 17z" fill="#ffd23f" stroke="#7a4a10" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 35h26v4H11z" fill="#ffb300"/><path d="M24 23l3.500 5-3.500 5-3.500-5z" fill="#43d9ff" stroke="#fff" stroke-width=".8"/></svg></button></div>
     <div id="gdListe" class="gdListe"></div>
   </div>
   <div class="panel">
@@ -1959,6 +1963,52 @@ function efsaneCiz(e,ten){
     const bileklik=C('M24 176L34 179',3)+N(29,178,2.500,ek),bileklik2=C('M99 108L111 111',3)+N(105,110,2.500,ek);
     return[yaprak(230,6,2.1,ic)+yaprak(216,5,1.7,r)+korsaj+bant+isilti+bileklik,bileklik2,kanat()];
   }
+  if(t==='astronot'){
+    const tank=ikiz(F('M20 132Q20 122 29 122Q38 122 38 132V190H20Z',ic,sus)+F('M22 190H36L39 200H19Z','#4a4f63','#222')+F('M20 201Q22 222 29 240Q36 222 38 201Q29 208 20 201Z','#ff8a2a','none')+F('M24 202Q26 214 29 224Q33 214 34 202Z','#ffe66a','none')+C('M20 146H38M20 176H38',2,'#0004'));
+    const bacak=F('M40 182H80L79 222H62L60.500 202H59.500L58 222H41Z',r,'#8a90a8')+cizme(r,ic)+ikiz(F('M42 210H59L58 220H43Z',ic,sus)+C('M44 232H56M44 240H56',1.400,'#8a90a8'));
+    const yaka=F('M42 122Q60 140 78 122L82 132Q60 152 38 132Z',sus,'#667',1.600)+[46,53,60,67,74].map(x=>N(x,x===60?142:x===53||x===67?140:136,1.400,ek)).join('');
+    const panel=F('M47 149H73L71 171H49Z','#1b2038',sus)+N(53,156,2.800,'#ff4d6d')+N(61,156,2.800,'#ffd23f')+N(69,156,2.800,'#3ddc84')+C('M52 164H68M52 167.500H62',1.400,ek)+C('M47 160Q34 168 40 182M73 160Q86 168 80 182',2.600,ic);
+    const bel=F('M41 176Q60 183 79 176L80 186Q60 193 40 186Z',ic,sus)+tas(60,183,5);
+    const yildiz=(x,y)=>`<path d="M${x} ${y-4}L${x+1.200} ${y-1.200}L${x+4} ${y}L${x+1.200} ${y+1.200}L${x} ${y+4}L${x-1.200} ${y+1.200}L${x-4} ${y}L${x-1.200} ${y-1.200}Z" fill="${ek}"/>`;
+    return[bacak+k[0]+govde+panel+yaka+bel+F('M28 165L40 168L36 180L24 177Z',ic),k[1]+F('M97 104L111 107L109 118L95 115Z',ic),tank+yildiz(12,168)+yildiz(108,192)+yildiz(10,225)+yildiz(104,140)];
+  }
+  if(t==='samuray'){
+    const kilic=(x1,y1,x2,y2)=>C(`M${x1} ${y1}L${x2} ${y2}`,5,'#14121a')+C(`M${x1} ${y1}L${x1+(x2-x1)*.22} ${y1+(y2-y1)*.22}`,6,ic)+C(`M${x1+(x2-x1)*.22-5} ${y1+(y2-y1)*.22+5}l10 -10`,3.500);
+    const sancak=C('M94 225V102',2.500,'#3a2418')+F('M94 104H113V176L103.500 168L94 176Z',ic)+N(103.500,130,6.500,ek)+C('M99 146H109M99 153H109',1.600);
+    const hakama=F('M43 180H77L92 252H64L60 208L56 252H28Z',ic)+C('M50 186L38 248M56 188L50 248M70 186L82 248M64 188L70 248',1.300,'#0006')+cizme('#1a1720',r);
+    const gogus=F('M43 132H77L76 178H44Z',r)+[142,152,162,172].map(y=>C(`M44 ${y}H76`,1.200)+[50,60,70].map(x=>N(x,y-5,1.100)).join('')).join('')+C('M50 122L60 136L70 122',4,'#f7f1e8')+tas(60,140,5);
+    const etek=[0,1,2].map(i=>F(`M${41+i*13} 182H${53+i*13}L${54+i*14} 212H${38+i*14}Z`,r)+C(`M${40+i*13.700} 192h13M${39.500+i*14} 202h14`,1)).join('')+F('M40 176H80V185H40Z','#f7f1e8','#999')+C('M60 180l-7 14M60 180l7 14',2.600,ek);
+    const sode=(x,y)=>[0,1,2].map(i=>F(`M${x-12-i} ${y+i*7}Q${x} ${y-6+i*7} ${x+12+i} ${y+i*7}L${x+13+i} ${y+8+i*7}Q${x} ${y+2+i*7} ${x-13-i} ${y+8+i*7}Z`,r)).join('');
+    return[hakama+k[0]+govde+gogus+etek+kilic(30,170,96,222)+sode(40,126),k[1]+sode(81,126),sancak];
+  }
+  if(t==='firavun'){
+    const kanat=ikiz([0,1,2,3,4,5].map(i=>F(`M46 ${134+i*4}Q${26-i} ${128+i*12} ${8+i*4} ${108+i*26}Q${14+i*5} ${146+i*19} 46 ${146+i*6}Z`,i%2?ek:r,sus)).join(''));
+    const etek=F('M43 178H77L86 226Q60 234 34 226Z','#fdf6e3',sus)+C('M50 184L44 228M57 186L55 231M63 186L65 231M70 184L76 228',.8,'#cdbb8a')+F('M53 182H67L71 232L60 242L49 232Z',r)+[194,206,218].map(y=>C(`M52 ${y}H68`,2.200,ek)).join('')+tas(60,230,4);
+    const ust=F(TORSO,ten,'none')+F(KORSAJ,'#fdf6e3',sus)+F('M42 176Q60 184 78 176L80 188Q60 196 40 188Z',sus,'#7a5a10')+tas(60,184,5)+tas(49,183,2.500)+tas(71,183,2.500);
+    const yakalik=F('M46 121Q60 133 74 121L84 133Q60 166 36 133Z',sus,'#7a5a10')+C('M43 128Q60 148 77 128',3.500,r)+C('M39 133Q60 158 81 133',3,ek)+[46,53,60,67,74].map(x=>N(x,x===60?154:x===53||x===67?151:145,2,'#fff6d0')).join('')+tas(60,139,4.500);
+    const kol1=F('M31 148L42 151L40 158L30 155Z',sus,'#7a5a10')+F('M25 172L36 175L34 182L23 179Z',sus,'#7a5a10')+tas(30,177,2.500),kol2=F('M97 104L110 107L109 115L96 112Z',sus,'#7a5a10')+tas(103,110,2.500);
+    return[etek+ust+yakalik+kol1,kol2,kanat];
+  }
+  if(t==='denizkizi'){
+    const kuyruk=F('M42 176H78Q86 200 72 220Q62 234 68 246Q82 236 108 240Q98 262 70 260Q58 260 52 248Q42 232 46 220Q34 200 42 176Z',r,sus,1.800);
+    const pul=[[190,45,5],[199,49,4],[208,46,4],[217,50,3],[226,52,2],[235,54,1]].map(([y,x,n])=>C(`M${x} ${y}`+'q3.500 6 7 0'.repeat(n),1,'#ffffff99')).join('');
+    const yuzgec=F('M68 249Q84 238 108 240Q96 246 88 250Q98 254 94 262Q80 262 66 254Z',ic)+C('M70 250L104 242M72 252L90 259',1)+F('M44 200Q24 206 16 228Q34 222 48 218Z',ic)+F('M76 200Q96 206 104 228Q86 222 72 218Z',ic);
+    const kabuk=x=>F(`M${x} 160Q${x-13} 148 ${x-9} 140Q${x-6} 136 ${x-3} 139Q${x} 134 ${x+3} 139Q${x+6} 136 ${x+9} 140Q${x+13} 148 ${x} 160Z`,ic)+C([-7,0,7].map(d=>`M${x} 158L${x+d} 141`).join(''),.9);
+    const inci=Array.from({length:11},(_,i)=>N(43+i*3.400,(178+Math.sin(i/10*Math.PI)*7).toFixed(1),2.200,'#fff6fb')).join('')+tas(60,188,4.500);
+    const kolye=Array.from({length:9},(_,i)=>N(48+i*3,(125+Math.sin(i/8*Math.PI)*10).toFixed(1),1.700,'#fff6fb')).join('')+tas(60,139,3.500);
+    const kabarcik=[[18,150,5],[12,178,3],[102,160,4],[108,188,2.500],[22,250,3.500],[100,120,3]].map(([x,y,s])=>`<circle cx="${x}" cy="${y}" r="${s}" fill="#ffffff33" stroke="#cdefff" stroke-width="1"/>`).join('');
+    return[F(TORSO,ten,'none')+kuyruk+pul+yuzgec+kabuk(51)+kabuk(69)+C('M42 152H45M75 152H78',2)+inci+kolye+C('M24 176L34 179',3)+N(29,178,2.500,ek),C('M99 108L111 111',3)+N(105,110,2.500,ek),kabarcik];
+  }
+  if(t==='anka'){
+    const tuy=(f,o,dy)=>F(`M52 ${144+dy}Q30 ${92+dy} ${8+o} ${100+dy}Q${20+o} ${116+dy} ${16+o} ${124+dy}Q${8+o} ${132+dy} ${8+o} ${146+dy}Q${20+o} ${146+dy} ${22+o} ${156+dy}Q${10+o} ${168+dy} ${14+o} ${186+dy}Q${26+o} ${176+dy} ${32+o} ${182+dy}Q${24+o} ${198+dy} ${28+o} ${212+dy}Q${48} ${188+dy} 56 ${160+dy}Z`,f,'none');
+    const kanat=ikiz(tuy(r,0,0)+tuy(ic,7,6)+tuy(ek,15,12));
+    const kuyruk=F('M46 190Q30 230 14 250Q34 246 36 258Q50 240 52 232Q52 256 60 266Q68 256 68 232Q70 240 84 258Q86 246 106 250Q90 230 74 190Z',r,sus)+F('M52 190Q42 228 36 244Q52 234 54 222Q56 244 60 252Q64 244 66 222Q68 234 84 244Q78 228 68 190Z',ek,'none');
+    const zirh=F(TORSO,ten,'none')+F(KORSAJ,ic,sus,1.800)+F('M60 142Q70 152 66 164Q76 160 74 150Q82 166 72 178Q66 186 60 188Q54 186 48 178Q38 166 46 150Q44 160 54 164Q50 152 60 142Z',ek,sus,.9)+tas(60,170,6,'#ff3b30');
+    const pul=[0,1,2,3,4].map(i=>F(`M${38+i*9} 180Q${36+i*9} 200 ${44+i*9} 210Q${52+i*9} 200 ${48+i*9} 180Z`,i%2?ic:r)).join('')+F('M40 176Q60 183 80 176V185Q60 192 40 185Z',sus,'#7a4a10')+tas(60,183,3.500,'#ff3b30');
+    const omuz=(x,y,d)=>F(`M${x-9} ${y+6}Q${x+d*12} ${y-20} ${x+d*16} ${y-14}Q${x+d*6} ${y-8} ${x+d*12} ${y-3}Q${x+d*4} ${y} ${x+9} ${y+6}Z`,sus,'#a0300c');
+    const kolluk=F('M27 164L40 167L36 181L23 178Z',sus,'#7a4a10')+tas(31,172,3,'#ff3b30'),kolluk2=F('M97 103L111 106L108 119L95 116Z',sus,'#7a4a10')+tas(103,111,3,'#ff3b30');
+    return[kuyruk+zirh+pul+omuz(42,128,-1)+kolluk,omuz(79,128,1)+kolluk2,kanat];
+  }
   /* mucit */
   const disli=(x,y,s,f=sus)=>`<circle cx="${x}" cy="${y}" r="${s}" fill="none" stroke="${f}" stroke-width="${s*.55}" stroke-dasharray="${s*.45} ${s*.34}"/><circle cx="${x}" cy="${y}" r="${s*.75}" fill="${f}" stroke="#0006" stroke-width=".7"/><circle cx="${x}" cy="${y}" r="${s*.28}" fill="#2a1a10"/>`;
   const arka=disli(26,128,15,'#8a6a3a')+disli(96,152,11,'#8a6a3a')+F('M43 184Q22 204 14 246Q30 236 40 250Q48 236 60 244Q72 236 80 250Q90 236 106 246Q98 204 77 184Z',ic)+C('M30 214L22 240M90 214L98 240M60 206V240',2.500,'#0004');
@@ -2050,7 +2100,7 @@ function govde(kim,hal='normal',selam=true,giyim,sacO){
   const gozS=gozYol(goz);
   const paca=alt&&['pantolon','kargo'].includes(alt.tip);
   const altlar=elb?'':paca?ayakS+altS:altS+ayakS;
-  return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="38" ry="5" fill="#000" opacity=".25"/>${W(elbArka)}${W(bacak+altlar+(elb?ayakS:''))}<g class="${selam?'selam':''}">${W(kol(KOL.re,ten)+(elb||ust?kolS:''))}</g>${W(kol(KOL.le,ten))}${W(`<path d="M52 104H68L69 122Q60 130 51 122Z" fill="${ten}"/>`+ustS)}<g transform="translate(0 10)">${duvArka}${bas}${boyunS}${sapkaS}${duvOn}${gozS}</g></svg>`;
+  return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="38" ry="5" fill="#000" opacity=".25"/>${W(elbArka)}${W(elb&&elb.tip==='denizkizi'?'':bacak+altlar+(elb?ayakS:''))}<g class="${selam?'selam':''}">${W(kol(KOL.re,ten)+(elb||ust?kolS:''))}</g>${W(kol(KOL.le,ten))}${W(`<path d="M52 104H68L69 122Q60 130 51 122Z" fill="${ten}"/>`+ustS)}<g transform="translate(0 10)">${duvArka}${bas}${boyunS}${sapkaS}${duvOn}${gozS}</g></svg>`;
 }
 
 /* gezinme */
@@ -3192,8 +3242,15 @@ const EMV={sapka:'🧢',gozluk:'🕶️',ust:'👕',alt:'👖',elbise:'👗',aya
 [['korsan','kor1','Korsan kraliçesi takımı','🏴‍☠️',8500,25,'#8f1428',['#e8bd62','#1a1620','#2ee6c8']],['korsan','kor2','Okyanus kaptanı takımı','⚓',8500,25,'#14466b',['#e8bd62','#0c2236','#ff5a6e']],
 ['sovalye','sov1','Ejder şövalyesi zırhı','🐉',10000,30,'#2b2d3a',['#e8bd62','#7a1020','#ff3b4e']],['sovalye','sov2','Buz muhafızı zırhı','❄️',10000,30,'#b9d4e8',['#ffffff','#1f4f8a','#43d9ff']],
 ['peri','peri1','Zümrüt kelebek perisi','🦋',8000,25,'#0f8a66',['#ffe28a','#07513f','#5ff0c0b0']],['peri','peri2','Gün batımı kelebek perisi','🧚',8000,25,'#e8567a',['#ffe28a','#8a2a6a','#ffb257b0']],
-['mucit','muc1','Buharlı mucit takımı','⚙️',7500,20,'#6b3f24',['#d9a441','#3f2a3a','#43d9ff']]
+['mucit','muc1','Buharlı mucit takımı','⚙️',7500,20,'#6b3f24',['#d9a441','#3f2a3a','#43d9ff']],
+['astronot','ast1','Galaksi kaşifi kıyafeti','🚀',9000,28,'#e9ecf5',['#ff8a3d','#3b4a8c','#43d9ff']],
+['samuray','sam1','Ay ışığı samurayı zırhı','⚔️',10000,30,'#8f1428',['#e8bd62','#1d1a2b','#f7f1e8']],
+['firavun','fir1','Nil kraliçesi takımı','🏺',9500,30,'#1f5fbf',['#f2c14e','#0c2e66','#2ec4a8']],
+['denizkizi','den1','İnci deniz kızı kostümü','🧜',9000,28,'#1fae9e',['#d8fff6','#a46ad9','#ff6fae']],
+['anka','ank1','Anka kuşu savaşçısı','🔥',11000,35,'#d9311a',['#ffd966','#ff7a1a','#ffc233']]
 ].forEach(([tip,id,ad,em,fiyat,elmas,renk,ton])=>esyalar.push({id,kat:'efsane',slot:'elbise',tip,ad,em,fiyat,elmas,renk,ton}));
+/* uzun gotik ve vampir elbiseleri Efsane sekmesinde */
+esyalar.forEach(e=>{if(e.tip==='gotik'||e.tip==='vampir')e.kat='efsane'});
 /* fiyat zammı */
 esyalar.forEach(e=>{const t=e.tip||e.id,g=e.kat==='gotik';
   let f={bere:500,kep:500,kovboy:2000,tisort:450,hirka:1000,hoodie:1000,askili:1500,pantolon:800,kargo:800,etek:900,mini:2000,yazlik:1500,spor:1000,bot:g?2000:1000,topuklu:1800,korse:1500,tutu:2000,kedi:2000}[t],d;
@@ -3217,7 +3274,7 @@ const GRUP={sapka:{bere:'Bereler',kep:'Kasketler',hasir:'Hasır şapkalar',buyuc
 duvak:{duvak:'Duvaklar'},gozluk:{gyuvarlak:'Yuvarlak gözlükler',gunes:'Güneş gözlükleri',gkalp:'Kalp gözlükler',gkedi:'Kedi gözlükler',gyildiz:'Yıldız gözlükler',gkare:'Kare gözlükler'},
 boyun:{elmas:'Elmaslı takılar',inci:'İnci kolyeler',hac:'Haç kolyeler',zincir:'Zincirler',fular:'Fularlar',papyon:'Papyonlar',choker:'Chokerlar',kalpk:'Kalp kolyeler',yildizk:'Yıldız kolyeler'},
 ust:{tisort:'Tişörtler',hirka:'Hırkalar',hoodie:'Kapüşonlular',ceket:'Ceketler',kazak:'Kazaklar',korse:'Korseler',askili:'Askılı üstler'},alt:{pantolon:'Pantolonlar',sort:'Şortlar',etek:'Etekler',kargo:'Kargo pantolonlar',tutu:'Tütü etekler',mini:'Mini etekler'},
-elbise:{yazlik:'Yazlık elbiseler',gotik:'Gotik elbiseler',gelinlik:'Gelinlikler',prenses:'Prenses gelinlikler',balik:'Balık gelinlikler',abiye:'Abiyeler',vampir:'Vampir elbiseleri',korsan:'Korsan takımları',sovalye:'Şövalye zırhları',peri:'Kelebek perileri',mucit:'Mucit takımları',kokteyl:'Mini parti elbiseleri'},ayak:{spor:'Spor ayakkabılar',bot:'Botlar',topuklu:'Topuklu ayakkabılar',cizme:'Çizmeler',sandalet:'Sandaletler',babet:'Babetler'}};
+elbise:{yazlik:'Yazlık elbiseler',gotik:'Gotik elbiseler',gelinlik:'Gelinlikler',prenses:'Prenses gelinlikler',balik:'Balık gelinlikler',abiye:'Abiyeler',vampir:'Vampir elbiseleri',korsan:'Korsan takımları',sovalye:'Şövalye zırhları',peri:'Kelebek perileri',mucit:'Mucit takımları',astronot:'Uzay kıyafetleri',samuray:'Samuray zırhları',firavun:'Mısır takımları',denizkizi:'Deniz kızı kostümleri',anka:'Anka takımları',kokteyl:'Mini parti elbiseleri'},ayak:{spor:'Spor ayakkabılar',bot:'Botlar',topuklu:'Topuklu ayakkabılar',cizme:'Çizmeler',sandalet:'Sandaletler',babet:'Babetler'}};
 function esyaIkon(e){
   const c=e.renk||(e.slot==='duvak'?'#ffffff':'#9aa0b5'),t=esyaTip(e),G='stroke="#0002" stroke-width="1"';
   const S=(vb,ic)=>`<svg viewBox="${vb}" aria-hidden="true" focusable="false">${ic}</svg>`;
