@@ -10521,6 +10521,19 @@ cek();setInterval(cek,60000);
 #egKutu .egTus{display:flex;gap:8px;flex:none}#egKutu .egTus button{flex:1}
 #egKutu .egTus button:not(.ileri){flex:0 0 auto;background:#8a452222;color:#35200f}
 #eg.ilk .egUst{flex-direction:column;text-align:center}#eg.ilk .egUst .krn{width:210px;animation:egGel .7s cubic-bezier(.3,1.5,.5,1)}#eg.ilk p{text-align:center}
+#krMenu,#krSohbet{position:fixed;inset:0;z-index:100000}
+#krMenu{background:#0d0620cc;display:grid;place-items:center;padding:16px}
+#krMenu>div{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;text-align:center;background:#fbeac4;color:#35200f;border:3px solid #8a4522;border-radius:22px;padding:16px}
+#krMenu .krn{width:130px;margin:auto}
+#krSohbet{display:flex;flex-direction:column;background:#fbeac4;color:#35200f;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#krSohbet header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#8a4522;color:#fff}#krSohbet header b{flex:1;text-align:left}#krSohbet header .krn{width:54px}
+.krAkis{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.krAkis p{margin:0;max-width:85%;white-space:pre-line;text-align:left;line-height:1.5;padding:10px 12px;border-radius:16px;font-weight:600;flex:none}
+.krAkis .o{background:#fff;align-self:flex-start}.krAkis .ben{background:#ff9ab4;align-self:flex-end}
+.krKat{display:flex;gap:6px;overflow-x:auto;padding:8px;flex:none;border-top:2px solid #8a452244}
+.krKat button{flex:none;font-size:.85rem;padding:6px 12px;background:#8a452222;color:#35200f}.krKat button[aria-pressed="true"]{background:#f0bc3a}
+.krSor{display:flex;flex-direction:column;gap:6px;padding:0 8px 8px;height:28vh;overflow:auto;flex:none}
+.krSor button{flex:none;background:#fff;color:#35200f;border:2px solid #8a452255;text-align:left}
 .krn .govde{animation:egSoluk 2.2s ease-in-out infinite}
 .krn .anten,.krn .kol,.krn .goz,.krn .agiz,.krn .isil{transform-box:fill-box}
 .krn .anten{transform-origin:50% 100%;animation:egSalla 2.6s ease-in-out infinite}
@@ -10536,7 +10549,7 @@ cek();setInterval(cek,60000);
 @keyframes egIsil{to{opacity:.45}}
 @keyframes egNabiz{50%{border-color:#fff3b0}}
 @keyframes egGel{from{transform:translateY(120px) scale(.4);opacity:0}}
-@media(prefers-reduced-motion:reduce){#eg *,#karBtn *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#eg *,#karBtn *,#krMenu *,#krSohbet *{animation:none!important;transition:none!important}}
 </style>
 <button type="button" id="karBtn" aria-label="Bilge Karınca" hidden></button>
 <script>
@@ -10621,7 +10634,65 @@ function baslat(yine){
   if(yine)K.querySelector('.kapat').onclick=bitir;
   ciz();
 }
-$('karBtn').onclick=()=>baslat(true);
+const F=n=>n.toLocaleString('tr-TR'),u=id=>urunler.find(x=>x.id===id);
+const SORU={
+'🌾 Çiftlik':[
+['Ahır ne işe yarar?',()=>`İnek ve koyun alıp süt üretmeni sağlar. 🐄🐑\n\nİnekler ve koyunlar süt vermek için buğday ister: her beslemede 1 buğday.\n\nİnek: ${F(AH.inek.fiyat)} 🪙, süt 1 saatte hazır, ${AH.inek.sat} 🪙 eder.\nKoyun: ${F(AH.koyun.fiyat)} 🪙, süt 2 saatte hazır, ${AH.koyun.sat} 🪙 eder.\n\nİlk bölme Seviye 5, ikinci bölme Seviye 7'de açılır.`],
+['Buğdayı nasıl bulurum?',()=>`Tarlana buğday ek. 🌾\nTohumu ${u('bugday').tohum} 🪙, 4 dakikada büyür.\nSeviye 3'te açılır. Ahır ve hayvan yemi için hep elinde bulunsun!`],
+['Ekin nasıl ekerim?','Markette Çiftçinin Dükkanı’ndan tohum al.\nSonra Çiftliğim’de boş bir tarlaya ek.\nSüre dolunca hasat et; hem para hem XP kazanırsın. 🌱'],
+['Hangi bitki ne kadar sürer?',()=>['cilek','havuc','domates','bugday','misir','kestane','uzum','balkabagi'].map(k=>{const x=u(k);return `${x.em} ${x.ad}: ${x.sure<3600?x.sure/60+' dk':x.sure/3600+' saat'}, tohum ${x.tohum} → satış ${x.sat} 🪙`}).join('\n')],
+['Tavuk ve tavşan ne verir?',()=>`🐔 Tavuk (${HAY.tavuk.fiyat} 🪙): 25 dakikada yumurta, ${HAY.tavuk.sat} 🪙.\n🐇 Tavşan (${F(HAY.tavsan.fiyat)} 🪙): 1 saatte tüy, ${HAY.tavsan.sat} 🪙.`],
+['Hayvan yemi nasıl yapılır?','🌽 Tavuk yemi: 2 buğday + 2 domates.\n🥕 Tavşan yemi: 3 buğday + 2 domates.\n\nBir üretim 3 yem verir ve 4 dakika sürer.']],
+'🎣 Balık':[
+['Nasıl balık tutarım?','Şehir Haritası → Orman → göl.\nYemini seç, oltayı at ve balık vurunca ibre yeşildeyken çek. 🎣'],
+['Hangi yemi almalıyım?',()=>`🪱 Sıradan (${yemler[0].fiyat} 🪙): sıradan ve ender balık.\n🦐 Destansı (${yemler[1].fiyat} 🪙, Seviye 3): çoğunlukla destansı.\n✨ Efsanevi (${yemler[2].fiyat} 🪙, Seviye 6): gizemli ve efsanevi.\n\nBalık ne kadar nadirse çekmesi o kadar zor!`],
+['Balıklar kaç para eder?',()=>nadirlik.map(n=>`${n.ad}: ${n.deger} 🪙`).join('\n')],
+['Akvaryum ne işe yarar?','Efsanevi ya da Star balık tutunca satabilir veya akvaryumuna koyabilirsin. 🐠\nAkvaryum en fazla 5 balık alır.'],
+['Koleksiyonu nereden görürüm?','Profilinin altındaki Balık koleksiyonu bölümünden.\nTutmadığın balıklar "?" görünür.']],
+'💰 Para ve seviye':[
+['Nasıl para kazanırım?','🌾 Ekin ve hayvan ürünü sat.\n🎣 Balık tut.\n🏡 Kulübe alıp kira topla.\n⛏️ Madende topladıklarını sat.\n🎮 Oyun - Para Kazan bölümünü dene.\n🎁 Günlük hediyeni unutma!'],
+['Nasıl XP kazanırım?','🎣 Balık tut: nadir balık daha çok XP.\n🌱 Hasat yap.\n🎡 Dönme dolapta 100 🪙 çıkar.\n🏡 Kira topla.\n\nTam tablo profilinde "Seviye ve XP" altında.'],
+['Elmas ne işe yarar?','💎 Bazı özel kıyafetler, evcil hayvanlar ve saç büyüsü elmas ister.\nSeviye atlayınca ödül olarak elmas kazanabilirsin.'],
+['Görevler ne işe yarar?','📜 Her gün yeni görevler gelir.\nTamamlayıp ödülünü alırsın, o yüzden her gün bir göz at!'],
+['Rozetler nasıl kazanılır?','🏅 Oynadıkça başarıların sayılır: hasat, günlük hediye serisi ve dahası.\nGümüş, altın ve elmas basamakları var.']],
+'🛍️ Market':[
+['Kuaförde ne yapılır?','💈 Yüzünü, makyajını ve saçını değiştirirsin.\nSeçtiklerin sepete eklenir; ödemeden çıkarsan kaydolmaz.\n"Varsayılan" seçenekleri ücretsizdir.'],
+['Saçımı nasıl boyarım?','Kuaför → Saç → 🔮 küre.\nİlk büyün ücretsiz, sonrakiler 10 💎.'],
+['Kıyafet nasıl alırım?','Büyücünün Dükkanı Seviye 3’te açılır.\nParçayı podyumda dene, beğenirsen al.\nAldıkların Gardırop’ta durur. 👕'],
+['Yeni karakter alabilir miyim?','Evet! Seviye 2’den sonra profilindeki karakter fotoğraflarına dokun. 🧑'],
+['Evcil hayvan nasıl alırım?',()=>`Önce Evcil Hayvan Evi al (${F(EV[1].fiyat)} 🪙 + ${EV[1].elmas} 💎).\nSonra hayvanını seç (${F(HAYVAN_FIYAT.fiyat)} 🪙 + ${HAYVAN_FIYAT.elmas} 💎).\nEvi büyüttükçe daha çok hayvan sığar. 🐾`]],
+'🗺️ Şehir':[
+['Kulübeler ne işe yarar?',()=>`🏡 Satın aldığın kulübe her gün kira getirir.\n\n`+evler.map((e,n)=>`${e.em} ${e.ad} (Seviye ${kilitler[e.id]}): ${F(e.fiyat)} 🪙, kira ${F(e.kira)} 🪙`).join('\n')],
+['Maden nasıl çalışır?','⛏️ Seviye 5’te açılır.\nKazma ile kaz, topladıkların çantana girer, sonra madenciye sat.\nMaden dükkanından ekipmana da bak.'],
+['Panayırda ne var?','🎪 Palyaçonun masası (Seviye 3)\n🎡 Dönme dolap (Seviye 4)\n🔮 Falcı Madam Zehra (Seviye 4)']],
+'👥 Arkadaşlar':[
+['Arkadaş nasıl eklerim?','Hesabınla giriş yap, Arkadaşlar bölümüne gir ve arkadaşını ekle.\nProfilini görebilir, sohbet edebilirsin. 💬'],
+['Düello nasıl yapılır?','Arkadaş listende ⚔️ Düello’ya bas, oyunu seç.\n\n🧮 Matematik\n🎣 Balık düellosu\n🏁 Balık yarışı\n📝 Kelime savaşı\n🍺 Zar ve Bira\n🃏 Hafıza\n♟️ Satranç'],
+['Arkadaşıma altın gönderebilir miyim?','Evet! Sohbet ekranındaki 💰 Altın gönder butonunu kullan.']]};
+function sor(){
+  const c=document.createElement('div');c.id='krSohbet';
+  c.innerHTML=`<header>${karinca('ch')}<b>Bilge Karınca</b><button type="button">✕</button></header><div class="krAkis" aria-live="polite"></div><nav class="krKat"></nav><div class="krSor"></div>`;
+  document.body.append(c);
+  const q=x=>c.querySelector(x),L=q('.krAkis');let mesgul=false;
+  const balon=(t,k)=>{const p=document.createElement('p');p.className=k;p.textContent=t;L.append(p);L.scrollTop=L.scrollHeight;return p};
+  const dugme=(t,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b};
+  const kat=k=>{
+    [...q('.krKat').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+    q('.krSor').replaceChildren(...SORU[k].map(([s,a])=>dugme(s,()=>{
+      if(mesgul)return;mesgul=true;balon(s,'ben');const p=balon('Karınca yazıyor…','o');c.classList.add('konus');
+      setTimeout(()=>{p.textContent=typeof a==='function'?a():a;c.classList.remove('konus');mesgul=false;L.scrollTop+=p.getBoundingClientRect().top-L.getBoundingClientRect().top-8},700);
+    })));q('.krSor').scrollTop=0;
+  };
+  q('.krKat').append(...Object.keys(SORU).map(k=>dugme(k,()=>kat(k))));
+  q('header button').onclick=()=>c.remove();
+  balon('Merhaba evlat! 🐜 Aşağıdan bir konu ve soru seç, bildiğim her şeyi anlatayım.','o');kat(Object.keys(SORU)[0]);
+}
+$('karBtn').onclick=()=>{
+  const m=document.createElement('div');m.id='krMenu';
+  m.innerHTML=`<div>${karinca('mn')}<b>Sana nasıl yardım edeyim?</b><button type="button" class="main">🎓 Eğitimi tekrar et</button><button type="button" class="main">💬 Karıncaya soru sor</button><button type="button">Vazgeç</button></div>`;
+  document.body.append(m);
+  m.querySelectorAll('button').forEach((b,n)=>b.onclick=()=>{m.remove();if(n===0)baslat(true);if(n===1)sor()});
+};
 /* herkes (eski ve yeni) bir kez görmek zorunda */
 setInterval(()=>{
   if(K){if(!tekrar&&!$('giris').hidden){K.remove();K=null}return}
