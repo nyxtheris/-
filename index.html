@@ -1603,6 +1603,33 @@ g('sacs','saç',[
 ['Topuz',[C(60,13,14),P(kisa)]],['Çift topuz',[C(29,22,14)+C(91,22,14),P(kahkul)]],
 ['Örgü',[[72,84,96].map((y,i)=>C(18+i*2,y,9-i)+C(102-i*2,y,9-i)).join(''),P(ayrik)]],
 ['Uzun yan',[uzun,P(yan)]]]);
+const E=(k,son,l)=>{const n=KF_G[k].length,y=l.map(([ad,v],i)=>({id:k+(n+i),g:k,ad:ad+' '+son,v,fiyat:10000}));KF_G[k].push(...y);KF_URUN.push(...y)};
+const Z=(a,l)=>a.split(',').map((x,i)=>[x,l[i]]);
+E('yuz','yüz',Z('Yumuşak kare,İnce,Geniş,Badem,V,Bebek,Altıgen',['M24 52C24 18 96 18 96 52v22q0 28-36 28T24 74z','M31 56C31 14 89 14 89 56q0 30-29 48-29-18-29-48z','M19 62C19 14 101 14 101 62q-3 38-41 38T19 62z','M27 52C34 12 86 12 93 52q2 34-33 52-35-18-33-52z','M24 50C24 15 96 15 96 50L76 96q-16 14-32 0z','M22 66C18 16 102 16 98 66q-2 32-38 32T22 66z','M40 23h40l15 30v24L76 100H44L25 77V53z']));
+E('goz','göz',Z('Zümrüt,Gece mavisi,Kehribar,Turkuaz,Pembe,Kızıl,Gümüş,Altın',['#047857','#1e3a8a','#e0791a','#14b8b0','#e0559a','#b3261e','#aab6c4','#e8c11c']));
+E('dudak','dudak',Z('Büyük,Yay,Büzük,Üstü dolgun,Altı dolgun,Yarım ay,Öpücük',['M45 85q7-8 15-3 8-5 15 3-15 18-30 0z','M47 86q5-9 13-2 8-7 13 2-13 9-26 0z','M54 84q6-5 12 0 3 5-6 9-9-4-6-9z','M47 85q6-9 13-4 7-5 13 4-13 6-26 0z','M48 85q12 2 24 0-3 14-12 14t-12-14z','M46 84q14 3 28 0-6 14-14 13t-14-13z','M53 82q10-4 9 4 8 2 3 8-6 6-13-1 5-5 1-11z']));
+E('burun','burun',Z('Uzun,Minik,Yuvarlak,Keskin,Basık,Kıvrık,Zarif',['M59 60q2 12 1 18h-3','M59 74h3','M57 72q-6 8 3 7 9 1 3-7','M60 62l5 14-7 2','M53 76q3-3 4 1 3 3 6 0 1-4 4-1','M58 65q9 8 0 13-4 1-4-3','M61 66q-1 8-3 10l4 1']));
+E('kas','kaş',Z('Yay,İnce uçlu,Şaşkın,Kararlı,Yuvarlak,Dalgalı,Uzun',['M37 52q9-9 16 0M67 52q7-9 16 0','M36 52q9-5 18-2l-1 1M84 52q-9-5-18-2l1 1','M38 46q7-7 14 0M68 46q7-7 14 0','M37 47l16 6M83 47l-16 6','M39 52q1-7 7-7t7 7M67 52q1-7 7-7t7 7','M36 51q5-5 9 0t9-2M84 51q-5-5-9 0t-9-2','M34 53q11-8 21-2M86 53q-11-8-21-2']));
+E('ruj','ruj',Z('Vişne,Gül kurusu,Fuşya,Turuncu,Kahve,Erik,Parlak pembe,Mavi',['#9b0f3a','#b5646e','#d6187a','#ee6a1f','#8a4b3a','#5e2750','#ff86c0','#3558c9']));
+E('allik','allık',Z('Kiraz,Kayısı,Toz pembe,Kiremit,Mor,Altın,Kırmızı',['#d62859','#ffae5c','#f4a6b8','#c2553a','#9d5fc0','#e0a92e','#e63946']));
+E('kasm','kaş boyası',Z('Platin,Bakır,Kestane,Mavi,Pembe,Mor,Yeşil',['#d9d2bd','#b86b32','#6e2f1f','#2f6fd0','#e85da0','#7b45b8','#2f8f5b']));
+const R=(d,c,w=2)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`,ust='M37 60q8-9 17-1M83 60q-8-9-17-1';
+E('kirpik','kirpik',Z('Takma,Mavi,Mor,Uç kıvrık,Yıldızlı,Alt üst,Retro',[R(ust,'#111',3.5)+R('M38 57l-6-6M43 54l-3-7M50 54l1-7M82 57l6-6M77 54l3-7M70 54l-1-7','#111'),R(ust+'M38 58l-5-5M82 58l5-5','#2563eb',3),R(ust+'M38 58l-5-5M82 58l5-5','#8b3fd1',3),R('M38 60q-8 0-8-9M82 60q8 0 8-9','#111',2.5),R(ust,'#111')+'<g fill="#ffd23f"><path d="M31 49l2 4 4 1-4 2-2 4-1-4-4-2 4-1zM89 49l2 4 4 1-4 2-2 4-1-4-4-2 4-1z"/></g>',R('M39 58l-4-5M51 58l3-5M81 58l4-5M69 58l-3-5M40 70l-3 4M50 70l2 4M80 70l3 4M70 70l-2 4','#111',1.6),R('M36 58q9-9 19 1M36 58l-7 1M84 58q-9-9-19 1M84 58l7 1','#111',3)]));
+E('far','far',Z('Gül,Turkuaz,Bakır,Gümüş,Lacivert,Turuncu,Fuşya',['#c9637a','#13b5b1','#b4622d','#b9c3d1','#283a8f','#f57c22','#d51f8d']));
+/* detaylı saçlar: açık ve koyu tutamlar */
+const A=d=>R(d,'#fff5',1.6),K=d=>R(d,'#0004',1.6);
+const perde=P('M21 70C14 30 34 11 60 13c27-2 46 18 39 57q-3-24-14-33-14-4-25-19-10 17-25 20-11 14-14 32z')+A('M56 21Q40 28 30 46M64 21q18 7 27 27')+K('M60 17v8');
+E('sacs','saç',[
+['Perde kâküllü',[P('M19 52Q22 14 60 14t41 38q10 34-3 52-10 6-20-4H42q-10 10-20 4-13-18-3-52z')+K('M24 62q-5 22 4 36M96 62q5 22-4 36'),perde]],
+['Bukleli prenses',[[[22,52],[18,68],[22,84],[18,99],[30,108],[98,52],[102,68],[98,84],[102,99],[90,108]].map(p=>C(...p,12)).join('')+P('M22 56Q22 14 60 14t38 42v34H22z'),perde+A('M17 66q6-6 10 0M93 82q6-6 10 0M18 96q6-6 10 0')]],
+['Hollywood dalgası',[P('M22 46Q26 12 62 14q40 4 37 46-8 14 4 26t-6 22q-14 8-18-6H40q-22 10-24-10 14-8 6-24z'),P('M22 66C14 28 36 12 64 14q36 6 35 56-10-10-6-24-8-20-24-22 6 16-14 20-22 0-28 12z')+A('M36 26q14-12 32-6M74 22q20 8 20 30M28 44q8-12 24-10')]],
+['Balık sırtı örgü',[P('M84 40q22 6 16 24l-12-6z'),P(ayrik)+[0,1,2,3,4].map(i=>`<ellipse cx="${97-i}" cy="${62+i*11}" rx="${11-i}" ry="7"/>`).join('')+K('M90 60l7 5 7-5M91 72l6 4 6-4M91 83l5 4 5-4M91 94l4 3 4-3')+A('M34 30q12-12 24-12')]],
+['Pompadour',['',P('M25 60Q16 26 38 14q10-16 36-9 24 6 21 56-3-20-14-27-26 7-48 1-6 9-8 25z')+A('M34 30q6-22 34-20M44 31q8-18 34-13M58 33q12-10 26-3')+K('M28 50l3-12M92 50l-3-12')]],
+['Katlı şık',[P('M21 50Q22 14 60 14t39 36l8 34-11-3 5 20-17-9H36l-17 9 5-20-11 3z'),perde+K('M26 70l-6 14M94 70l6 14')]],
+['Uzay topuzları',[C(27,23,16)+C(93,23,16)+P('M24 62q-10 26-2 46 4-24 12-32zM96 62q10 26 2 46-4-24-12-32z'),P(kahkul)+A('M18 18q8-8 17-2M84 16q9-6 17 2M38 28q12-8 30-6')+K('M22 30q8 6 16 2M82 32q8 4 16-2')]],
+['Pixie',['',P('M22 66C12 24 40 8 66 13q36 5 32 51l-7-17-3 10q-4-18-18-22-16 18-42 17l-4 20z')+A('M34 36q20-4 34-20M46 37q20-4 30-16')+K('M27 46l-2 14')]],
+['Savaşçı atkuyruğu',[P('M64 8q52-6 46 52-2 26 8 44-30-6-28-44 0-30-26-40z')+A('M78 16q26 8 22 44M88 52q0 30 14 44'),P(kisa)+'<ellipse cx="66" cy="14" rx="11" ry="5" fill="#e2ad2b"/>'+A('M32 36q14-16 28-18')]],
+['Çiçek taçlı',[P('M20 56Q20 16 60 16t40 40q8 30-2 50-14 6-22-6H44q-8 12-22 6-10-20-2-50z'),perde+[[30,33,'#ff8fb1'],[44,21,'#ffe066'],[60,16,'#fff'],[76,21,'#c59bff'],[90,33,'#ff8fb1']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}"/><circle cx="${x}" cy="${y}" r="2.5" fill="#f4a100"/>`).join('')]]]);
 })();
 function kfSecili(kim,o){o=o||kayit;return (o.giyim&&o.giyim[kim]&&o.giyim[kim].kf)||(o.kuafor&&o.kuafor[kim])||{}}
 function sacG(kim,o,renk){let k={};try{o=o||kayit;k={...kfSecili(kim,o),...(o===kayit&&kim===kayit.avatar?KF_ONIZ:null)}}catch(e){}return (renk||sacOf(kim,o))+'~'+JSON.stringify(k)}
@@ -1677,7 +1704,7 @@ function kafaCiz(kim,hal='normal',sacO,kfJ){
     if(L.kas)kas=L.kas;
     if(L.dudak||L.ruj){const y=L.dudak||'M48 85q6-5 12-2 6-3 12 2-12 11-24 0z';agiz=`<path d="${y}" fill="${L.ruj||'#c4606c'}"/><path d="M49 86q11 3 22 0" stroke="#0005" stroke-width="1.2" fill="none"/>`}
   }
-  if(L.sacs){const w=x=>x?`<g fill="${sac}" stroke="#0003">${x}</g>`:'';arkaS=w(L.sacs[0]);onS=w(L.sacs[1])}
+  if(L.sacs){const w=x=>x?`<g fill="${sac}" stroke="#0003">${x}</g>`:'';arkaS=w(L.sacs[0]);onS=w(L.sacs[1])+'<path d="M40 25q14-9 34-4" stroke="#fff6" stroke-width="3" fill="none" stroke-linecap="round"/>'}
   return `<svg class="kafa" viewBox="0 0 120 120" role="img" aria-label="Karakter">${arkaS}<circle cx="24" cy="66" r="7" fill="${kulak}"/><circle cx="96" cy="66" r="7" fill="${kulak}"/>${L.yuz?`<path d="${L.yuz}" fill="${ten}"/>`:d?`<path d="M25 55C25 32 40 23 60 23s35 9 35 32v18c0 10-17 31-35 31S25 83 25 73z" fill="${ten}"/>`:`<ellipse cx="60" cy="63" rx="36" ry="41" fill="${ten}"/>`}${bar&&BX[hal][3]?`<path d="M25 55C25 32 40 23 60 23s35 9 35 32v18c0 10-17 31-35 31S25 83 25 73z" fill="#8fc96b" opacity="${BX[hal][3]}"/>`:''}${onS}<path d="${kas}" stroke="${L.kasm||kr}" stroke-width="${d?5:3.5}" fill="none" stroke-linecap="round"/>${L.far?`<path d="M36 62q1-13 9-13t9 13zM66 62q1-13 9-13t9 13z" fill="${L.far}" opacity=".7"/>`:''}${gz(45)}${gz(75)}${L.kirpik||''}${L.allik?`<g fill="${L.allik}" opacity=".6"><ellipse cx="35" cy="77" rx="8" ry="5.5"/><ellipse cx="85" cy="77" rx="8" ry="5.5"/></g>`:''}${ek}${bar&&BX[hal][2]?`<circle cx="34" cy="77" r="6.5" fill="#ff9ab4" opacity="${BX[hal][2]}"/><circle cx="86" cy="77" r="6.5" fill="#ff9ab4" opacity="${BX[hal][2]}"/>`:''}${d||can||kaan||bora||erk?'':'<circle cx="34" cy="77" r="6" fill="#ff9ab4" opacity=".55"/><circle cx="86" cy="77" r="6" fill="#ff9ab4" opacity=".55"/>'}<path d="${L.burun||'M58 72q-2 5 3 5'}" stroke="#c9855f" stroke-width="2" fill="none" stroke-linecap="round"/>${agiz}${hal==='zor'||hal==='panik'?'<path d="M101 38q9 13 0 17-9-4 0-17z" fill="#8fd3ff"/>':''}</svg>`;
 }
 $('anaKafa').innerHTML=kafa('Deniz')+kafa('Melis');
@@ -4935,8 +4962,31 @@ const SANS=[30,24,18,13,9,6];
 const balikSec=n=>{let r=Math.random()*100;const i=SANS.findIndex(o=>(r-=o)<0);return n.balik[i<0?0:i]};
 const tumBalik=()=>[...nadirlik,STAR].flatMap(n=>n.balik);
 const starVeri=v=>{const r=v.rz||(v.rz={});r.star=r.star||{};r.akv=Array.isArray(r.akv)?r.akv:[];return r};
-const koleksiyonHtml=b=>[...nadirlik,STAR].map(n=>{const st=n===STAR;return `<li class="kolTur" style="color:${n.renk}">${st?'🌟 ':''}${n.ad} ${n.balik.filter(a=>Number(b[a])>0).length}/6</li>`+n.balik.map((ad,k)=>{const c=Number(b[ad])||0,res=!c?'<i>?</i>':st?starSvg(ad):n===nadirlik[4]?efsaneSvg(ad):balikSvg(n.renk);return `<li class="${st&&c?'starKart':''}" style="border-color:${n.renk}" title="${c?ad:'???'}">${res}<b>${c?ad:'???'}</b><span>%${SANS[k]}${c?' · ×'+c:''}</span></li>`}).join('')}).join('');
-const balikSvg=r=>`<svg viewBox="0 0 80 48" width="90" aria-hidden="true"><path d="M58 24L78 8v32z" fill="${r}"/><ellipse cx="36" cy="24" rx="30" ry="18" fill="${r}"/><circle cx="20" cy="19" r="4" fill="#221d45"/><path d="M38 12q10 12 0 24" stroke="#221d45" stroke-width="2" fill="none" opacity=".4"/></svg>`;
+const koleksiyonHtml=b=>[...nadirlik,STAR].map(n=>{const st=n===STAR;return `<li class="kolTur" style="color:${n.renk}">${st?'🌟 ':''}${n.ad} ${n.balik.filter(a=>Number(b[a])>0).length}/6</li>`+n.balik.map((ad,k)=>{const c=Number(b[ad])||0,res=!c?'<i>?</i>':st?starSvg(ad):n===nadirlik[4]?efsaneSvg(ad):balikSvg(n.renk,ad);return `<li class="${st&&c?'starKart':''}" style="border-color:${n.renk}" title="${c?ad:'???'}">${res}<b>${c?ad:'???'}</b><span>%${SANS[k]}${c?' · ×'+c:''}</span></li>`}).join('')}).join('');
+/* isimli balık çizimleri: [gövde, ana renk, ikinci renk, süs] */
+const BC={'Çamur Sazanı':[0,'#8b6b45','#5d452c','b'],'Minik Kefal':[1,'#a9bccb','#6f8799',''],'Uykucu Hamsi':[1,'#7fa8d0','#476c94','u'],'Yosunlu Kaya Balığı':[2,'#6d7a58','#3f8f3a','y'],'Gümüş Kanat Kolyoz':[1,'#4f8fa8','#dfe8ee','s'],'Tombul Dere Kayası':[2,'#a28f78','#6e5d4a','b'],
+'Gümüş Alabalık':[0,'#c3ced8','#e58aa0','b'],'Çizgili Levrek':[0,'#9fb8a0','#33483a','s'],'Mercan Yanak':[0,'#f3b49a','#ff5a5f','m'],'Bakır Sazan':[2,'#c8763a','#8a4a1e','p'],'Benekli Yılan Balığı':[3,'#b5a446','#4d3f12','b'],'Turkuaz Kefal':[1,'#2cc4c0','#0e7c86','p'],
+'Mor Turna':[1,'#8a54c8','#4f2a86','s'],'Fırtına Yayını':[0,'#56607a','#ffe14d','wz'],'Kristal Sudak':[0,'#bfeeff','#5fb8e0','k'],'Safir Mersin':[1,'#2457c5','#8fb4ff','wk'],'Alev Yüzgeçli Tirsi':[0,'#f2a33c','#e8331c','a'],'Ametist Levrek':[2,'#a56be0','#e4c4ff','ks'],
+'Hayalet Balığı':[0,'#eef2ff','#aab4e8','h'],'Ay Işığı Yılanı':[3,'#cfe0ff','#ffe88a','o'],'Fısıldayan Fener':[2,'#3a3158','#ffe45c','f'],'Sisli Ayna Balığı':[2,'#b9c4cf','#ffffff','kh'],'Gölge Vatozu':[4,'#3b3550','#8d7ad0','b'],'Kayıp Ruh Sazanı':[0,'#6fd9c6','#c9fff2','ho']};
+function ozelBalik(ad){
+  const [t,c,d,x]=BC[ad],h=ch=>x.includes(ch),P=(p,f,e='')=>`<path d="${p}" fill="${f}" ${e}/>`,C=(a,b,r,f)=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${f}"/>`,L=(p,k,w=2)=>P(p,'none',`stroke="${k}" stroke-width="${w}" stroke-linecap="round"`);
+  let g=t===3?L('M16 24q12-16 25 0t33-2',c,11):t===4?P('M10 24Q26 20 40 4q10 18 24 20-14 2-24 20Q26 28 10 24z',c)+L('M62 24q10-2 15 8',c,2.5):P('M56 24L76 9q-7 15 0 30z',d)+P('M28 14q10-13 24 0zM30 34q8 12 18 0z',d)+`<ellipse cx="35" cy="24" rx="${t===1?29:t===2?25:27}" ry="${t===1?10:t===2?18:14}" fill="${c}"/>`;
+  if(h('s'))g+=L('M28 17q4 7 0 14M37 16q4 8 0 16M46 17q4 7 0 14',d,3);
+  if(h('b'))g+=C(32,19,2,d)+C(42,28,2.5,d)+C(48,20,1.8,d);
+  if(h('p'))g+=L('M30 19q5 5 0 10M39 18q6 6 0 12M48 20q4 4 0 8',d,1.5);
+  if(h('y'))g+=L('M30 8q-4-4 0-7M40 7q4-3 1-6M47 10q5-2 4-7',d,3)+C(44,28,3,d);
+  if(h('m'))g+=C(24,28,5,d);
+  if(h('w'))g+=L('M11 27q-9 3-7 13M13 29q0 8 7 12M11 22Q3 20 3 11',d,1.5);
+  if(h('z'))g+=P('M40 12l-7 13h6l-4 12 13-16h-6l5-9z',d);
+  if(h('k'))g+=L('M28 24l8-9 9 9-9 9zM45 24l6-5 5 5-5 5z','#fff',1.5);
+  if(h('a'))g+=P('M26 13q4-14 10-5 3-9 8 0 9-7 8 6zM60 24q14-20 18-18-9 8-2 12-7 6 0 10-6 4 2 14-10-4-18-18z',d);
+  if(h('o'))g+=C(68,8,3,d)+C(8,40,2,d)+C(52,42,2.5,d);
+  if(h('f'))g+=L('M26 9Q20-1 9 5',c,2)+C(9,6,5,d)+P('M10 29l5-3 2 5 4-3 1 6z','#fff');
+  const ey=t===3?22:t===4?20:21,ex=t===4?24:t===1?15:t===3?18:19;
+  g+=h('u')?L(`M${ex-4} ${ey}q4 4 8 0`,'#123',1.8)+'<text x="24" y="9" font-size="9" fill="#cfe4ff">z z</text>':C(ex,ey,4,'#fff')+C(ex,ey,2,'#111');
+  return `<svg viewBox="0 0 80 48" width="90" aria-hidden="true"${h('h')?' opacity=".75"':''}>${g}</svg>`;
+}
+const balikSvg=(r,ad)=>BC[ad]?ozelBalik(ad):`<svg viewBox="0 0 80 48" width="90" aria-hidden="true"><path d="M58 24L78 8v32z" fill="${r}"/><ellipse cx="36" cy="24" rx="30" ry="18" fill="${r}"/><circle cx="20" cy="19" r="4" fill="#221d45"/><path d="M38 12q10 12 0 24" stroke="#221d45" stroke-width="2" fill="none" opacity=".4"/></svg>`;
 let av=null,bekleme=null,kare=null;
 const yuz=h=>$('balikYuz').innerHTML=kafa(kayit.avatar==='golge'?'Deniz':kayit.avatar,h,kayit.avatar==='golge'?undefined:sacG(kayit.avatar));
 function yemCiz(){
@@ -5089,7 +5139,7 @@ function yakaladi(){
   }
   const efs=n===nadirlik[4];if(efs){const v=starVeri(kayit);v.star[ad]=(v.star[ad]||0)+1}else paraKazan(n.deger,'balik');gunlukOlay('balik',1);kayit.balik[ad]=(kayit.balik[ad]||0)+1;sakla();xpEkle([2,3,4,4,6][nadirlik.indexOf(n)]||2,'🎣 '+n.ad+' balık');
   $('balikYazi').textContent='Yakaladın!';
-  $('av').innerHTML=`${efs?efsaneSvg(ad):balikSvg(n.renk)}<h3 style="color:${n.renk}">${ad}</h3><p>${n.ad}${efs?'':` · +${n.deger} 🪙`}</p>`;if(efs)akvSor();
+  $('av').innerHTML=`${efs?efsaneSvg(ad):balikSvg(n.renk,ad)}<h3 style="color:${n.renk}">${ad}</h3><p>${n.ad}${efs?'':` · +${n.deger} 🪙`}</p>`;if(efs)akvSor();
 }
 $('olta').addEventListener('pointerdown',bas);
 $('olta').addEventListener('click',e=>{if(e.detail===0)bas()});
@@ -5826,7 +5876,7 @@ const bdDurum=t=>{const e=$('bdDurum');if(e)e.textContent=t};
 function bdBob(s,kim){const e=$(kim||'bdBobBen');if(e)e.setAttribute('class','bob '+(s||''))}
 function bdBalon(ben,b){
   const e=$(ben?'bdBalBen':'bdBalRak');if(!e)return;
-  e.innerHTML=`<span>${balikSvg(b.renk||'#9ee6df')}<b>${esc(b.ad)}</b> +${b.deger} 🪙</span>`;e.classList.remove('goster');void e.offsetWidth;e.classList.add('goster');
+  e.innerHTML=`<span>${balikSvg(b.renk||'#9ee6df',b.ad)}<b>${esc(b.ad)}</b> +${b.deger} 🪙</span>`;e.classList.remove('goster');void e.offsetWidth;e.classList.add('goster');
 }
 async function bdTikla(){
   const S=bdS;if(!S)return;const now=performance.now();
