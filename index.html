@@ -10507,4 +10507,95 @@ btn.onclick=()=>{ciz();D.showModal();okundu();cek()};
 cek();setInterval(cek,60000);
 })();
 </script>
+
+<style>
+#karBtn{position:absolute;z-index:5;left:86px;bottom:14px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:#f3d9a0;border:2px solid #3b2a08;box-shadow:0 2px 0 #1a1204;overflow:hidden}
+#karBtn svg{width:100%;height:100%}
+#eg{position:fixed;inset:0;z-index:100000}
+#egIsik{position:fixed;border:3px solid #ffd24a;border-radius:14px;box-shadow:0 0 0 9999px #000b;pointer-events:none}
+#egKutu{position:fixed;left:10px;right:10px;max-width:440px;margin:auto;max-height:62vh;overflow:auto;background:#fff6df;color:#35200f;border:3px solid #8a4522;border-radius:18px;padding:12px}
+#egKutu>svg{float:left;width:84px;margin:0 8px 4px 0}
+#egKutu p{margin:0 0 8px;white-space:pre-line;font-weight:600}
+#egKutu .iki{clear:both}
+#eg.ilk #egKutu>svg{float:none;display:block;width:170px;margin:auto}
+#eg.ilk .agz{d:path("M46 62q14 20 28 0z")}
+#eg.ilk .agz2{d:path("M45 70q15 16 30 0")}
+</style>
+<button type="button" id="karBtn" aria-label="Bilge Karınca" hidden><svg viewBox="0 0 120 130" aria-hidden="true"><path d="M48 22Q30 2 18 14M72 22Q90 2 102 14" stroke="#5a2d16" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="18" cy="14" r="5" fill="#5a2d16"/><circle cx="102" cy="14" r="5" fill="#5a2d16"/><path d="M42 92L20 98l-6 18M78 92l22 4 6 10M50 108l-8 18M70 108l8 18" stroke="#5a2d16" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M106 70v56M106 70q0-9-9-8" stroke="#c99a4e" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="21" ry="19" fill="#8a4522"/><ellipse cx="60" cy="50" rx="34" ry="32" fill="#a5572b"/><path d="M34 35q10-10 20-1M66 34q10-9 20 1" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#fff" stroke="#e2ad2b" stroke-width="3"><circle cx="45" cy="47" r="10"/><circle cx="75" cy="47" r="10"/></g><path d="M55 47h10" stroke="#e2ad2b" stroke-width="3"/><circle cx="46" cy="48" r="4" fill="#111"/><circle cx="74" cy="48" r="4" fill="#111"/><path class="agz" d="M50 65q10 6 20 0" stroke="#3a1608" stroke-width="3" fill="#fff" stroke-linecap="round"/><path d="M38 66q10 10 22 6 12 4 22-6-2 34-22 40-20-6-22-40z" fill="#f4f1e8" opacity=".96"/><path class="agz2" d="M49 72q11 7 22 0" stroke="#3a1608" stroke-width="3" fill="none"/></svg></button>
+<script>
+(function(){
+const lv=n=>seviyeBilgi().l>=n?'✅ açık':`🔒 Seviye ${n}`;
+const A=[
+['ana','','Hoş geldin sevgili oyuncu! Ben karıncayım! Ama sen bana kısaca Eğitmen Bilge Karınca diyebilirsin! 😁'],
+['ana','','Sana temel özellikleri anlatacağım.'],
+['ana','#ana .profil','Burası profilin. Karakterin, altının 🪙 ve elmasın 💎 burada.'],
+['ana','#kulubeBtn','Kulübem: kendi evin.'],
+['ana','#ana [data-git=ayarlar]','Ayarlar: oyunun ayarlarını buradan yaparsın.'],
+['ana','#anaSesBtn','Sesi buradan açıp kapatırsın.'],
+['ana','#gunBtn','Görevler: her gün yeni görev yap, ödül kazan.'],
+['ana','#ana [data-git=arkadaslar]','Arkadaşlar: arkadaş ekle, profillerine bak.'],
+['ana','#habNok','Haberler: yenilikleri ve güncellemeleri buradan okursun.'],
+['ana','#anaSeviye',()=>`Seviyen ve XP'n. Şu an Seviye ${seviyeBilgi().l}. Seviye atladıkça yeni yerler açılır.`],
+['ana','#hediye','Hediyeni buradan almayı unutma!'],
+['ana','#temaBtn','Tema: oyunun görünümünü değiştir.'],
+['ana','#ana [data-git=grupDM]','Deniz & Melis: kimlikler, testler, komik olaylar ve kartlar.'],
+['ana','#ana [data-git=barGiris]',"Deniz'in Barı: içecek ısmarla, sohbet et."],
+['ana','#paraKazanBtn','Oyun oynayıp para kazanacağın yer.'],
+['ana','#postaBtn','Bildirimlerin buraya gelir.'],
+['ana','#ana [data-git=market]','Şimdi Markete girelim.'],
+['market','#marketSekme',()=>`🌾 Çiftçi: tohumlar.\n🎣 Balıkçı: yemler (destansı ${lv(3)}, efsanevi ${lv(6)}).\n🧙 Büyücü: kıyafetler (${lv(kilitler.giyim)}).\n🥚 Hayvan ürünleri.\n💈 Kuaför: yüz, makyaj ve saç.\n🐾 Evcil hayvan: önce evini al.`],
+['grupSehir','#grupSehir [data-git=panayir]',()=>`Panayır: palyaçonun masası (${lv(kilitler.palyaco)}), dönme dolap (${lv(kilitler.dolap)}), falcı (${lv(kilitler.fal)}).`],
+['grupSehir','#grupSehir [data-git=orman]',()=>`Orman: gölde balık tut. Kulübeler: Sincap (${lv(kilitler.ev1)}), Tilki (${lv(kilitler.ev2)}), Ayı (${lv(kilitler.ev3)}).`],
+['grupSehir','#grupSehir [data-git=maden]',()=>`Maden: kazı yap, topladıklarını sat (${lv(kilitler.maden)}).`],
+['ana','#ana [data-git=bahce]',()=>`Çiftliğim: ek, biç, hayvan besle. Yeni tarlalar Seviye 3, 5 ve 6'da. Ahır: ${lv(5)}, ikinci bölme ${lv(7)}.`],
+['ana','#ana [data-git=cantam]','Çantam: topladığın ürünler ve eşyalar burada.'],
+['profil','#profMarketBtn','Profilindeyiz. Buradan profil teması alabilirsin.'],
+['profil','#rzBtn','Rozetlerim: başarılarınla rozet kazan.'],
+['profil','#gardropBtn','Gardırop: aldığın kıyafetleri dene ve giy.'],
+['profil','#fotolar',()=>`Karakterini buradan seçersin. Yeni karakter satın alma: ${lv(kilitler.skin)}.`],
+['profil','#koleksiyon','Balık koleksiyonun. Tutmadığın balıklar "?" görünür.'],
+['ana','#karBtn','Bana tekrar ihtiyacın olursa aşağıdaki butona bas!']];
+document.getElementById('kapiBtn').after(document.getElementById('karBtn'));
+let K=null,i=0,tekrar=false;
+function ciz(){
+  const [ekran,sec,m]=A[i];
+  goster(ekran);
+  if(i===A.length-1)$('karBtn').hidden=false;
+  let t=sec&&document.querySelector(sec);if(t&&t.id==='habNok')t=t.parentElement;
+  if(t){const d=t.closest('details');if(d)d.open=true}
+  K.className=i?'':'ilk';
+  setTimeout(()=>{
+    if(!K)return;
+    if(t&&!t.getClientRects().length){i++;ciz();return}
+    const B=K.querySelector('#egKutu'),I=K.querySelector('#egIsik'),H=innerHeight;
+    B.querySelector('p').textContent=typeof m==='function'?m():m;
+    B.querySelector('.ileri').textContent=i===0?'Tamam 👋':i===A.length-1?'Eğitimi bitir':'Devam';
+    let ust=false;
+    if(t){
+      t.scrollIntoView({block:'center'});const r=t.getBoundingClientRect(),h=Math.min(r.height,H*.42),y=Math.max(4,Math.min(r.top,H-h-4));
+      I.style.cssText=`left:${r.left-4}px;top:${y-4}px;width:${r.width+8}px;height:${h+8}px`;ust=y+h/2>H/2;
+    }else I.style.cssText='left:50%;top:50%;width:0;height:0;border:0';
+    B.style.top=ust?'10px':'auto';B.style.bottom=ust?'auto':'10px';
+    if(!i){B.style.top='8vh';B.style.bottom='auto';B.style.maxHeight='84vh'}else B.style.maxHeight='';
+  },120);
+}
+function bitir(){K.remove();K=null;kayit.egitim=1;sakla();$('karBtn').hidden=false;goster('ana')}
+function baslat(yine){
+  if(K)return;tekrar=yine;i=0;
+  K=document.createElement('div');K.id='eg';
+  K.innerHTML=`<div id="egIsik"></div><div id="egKutu" role="dialog" aria-label="Eğitmen Bilge Karınca">${$('karBtn').innerHTML}<p></p><div class="iki"><button type="button" class="main ileri">Devam</button>${yine?'<button type="button" class="kapat">Kapat</button>':''}</div></div>`;
+  document.body.append(K);
+  K.querySelector('.ileri').onclick=()=>{if(++i<A.length)ciz();else bitir()};
+  if(yine)K.querySelector('.kapat').onclick=bitir;
+  ciz();
+}
+$('karBtn').onclick=()=>baslat(true);
+/* herkes (eski ve yeni) bir kez görmek zorunda */
+setInterval(()=>{
+  if(K){if(!tekrar&&!$('giris').hidden){K.remove();K=null}return}
+  $('karBtn').hidden=!kayit.egitim;
+  if(!kayit.egitim&&!$('ana').hidden&&$('giris').hidden&&!document.getElementById('apSplash'))baslat(false);
+},700);
+})();
+</script>
 </body></html>
