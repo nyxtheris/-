@@ -1739,7 +1739,10 @@ if(typeof kayit.sacBuyu!=='number')kayit.sacBuyu=0;
 if(!Array.isArray(kayit.mankenler))kayit.mankenler=[];
 while(kayit.mankenler.length<3)kayit.mankenler.push({acik:kayit.mankenler.length===0,kombin:null});
 kayit.mankenler=kayit.mankenler.slice(0,3).map((m,i)=>({acik:i===0||!!(m&&m.acik),kombin:(m&&m.kombin&&typeof m.kombin==='object')?m.kombin:null}));
-function sakla(){bulutPlan();try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit));return true}catch(e){return false}}
+/* kilit: buluttan veri indirilip sayfa yenilenirken bellekteki eski kayıt hiçbir yere yazılamaz.
+   senkron: bulutla karşılaştırma bitmeden buluta yazılmaz. */
+let kilit=false,senkron=false;
+function sakla(){if(kilit)return false;bulutPlan();try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit));return true}catch(e){return false}}
 /* ---- bulut hesabı (Supabase) ---- */
 const SB='https://npvlodjnaotiuumjwbxf.supabase.co',SBK='sb_publishable_eMitm6iVcMpp4UXqqCQtgQ_o80dOSJq',OTUR='dm-oturum',SENK='dm-sync';
 let oturum=null;try{oturum=JSON.parse(localStorage.getItem(OTUR))}catch(e){}
@@ -1765,14 +1768,17 @@ function noYaz(n){if(n&&oturum){oturum.no=n;try{localStorage.setItem(OTUR,JSON.s
 function senkYaz(t){try{localStorage.setItem(SENK,t)}catch(e){}}
 async function bulutYaz(ka){
   bulutBekle=false;
-  if(!oturum||!bulutOk)return;
+  if(kilit||!senkron||!oturum||!bulutOk)return;
   if(!await tazele())return;
   if(!ka&&kazancBekle.size)await Promise.allSettled([...kazancBekle]);
   if(!ka&&window.balikEmirUygula)await window.balikEmirUygula();
+  if(kilit)return;
   const t=new Date().toISOString();
+  try{localStorage.setItem('dm-gonderilen',t)}catch(e){}
   const g={para:kayit.para,elmas:kayit.elmas,xp:kayit.xp},gs={...kayit.stok},gm={...((kayit.ahir||{}).sut||{})};
     try{
       const r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit',{m:'PATCH',auth:1,ka,h:{Prefer:'return=representation'},b:{kayit,guncelleme:t}});
+      if(kilit)return;
       senkYaz(t);
       const sv=Array.isArray(r)&&r[0]&&r[0].kayit;
       if(sv&&!kayit.admin){
@@ -1785,7 +1791,7 @@ async function bulutYaz(ka){
       }
     }catch(e){}
 }
-function bulutPlan(){if(!oturum||!bulutOk)return;bulutBekle=true;clearTimeout(bulutT);bulutT=setTimeout(()=>bulutYaz(),2500)}
+function bulutPlan(){if(kilit||!senkron||!oturum||!bulutOk)return;bulutBekle=true;clearTimeout(bulutT);bulutT=setTimeout(()=>bulutYaz(),2500)}
 function bulutHemen(){if(bulutBekle){clearTimeout(bulutT);bulutYaz(true)}}
 addEventListener('pagehide',bulutHemen);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bulutHemen()});
@@ -1809,12 +1815,12 @@ async function girisYap(kayitOl){
     if(!kayitOl)r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit,guncelleme,no',{auth:1});
     if(r&&r[0])noYaz(r[0].no);
     if(r&&r[0]&&r[0].kayit&&Object.keys(r[0].kayit).length){
-      localStorage.setItem(ANAHTAR,JSON.stringify(r[0].kayit));senkYaz(r[0].guncelleme);location.reload();return;
+      bulutIndir(r[0]);return;
     }
     const t=new Date().toISOString();
     const ins=await sb('/rest/v1/kayitlar?select=no',{m:'POST',auth:1,h:{Prefer:'resolution=merge-duplicates,return=representation'},b:{id:oturum.id,kullanici:u,kayit,guncelleme:t}});
     if(ins&&ins[0])noYaz(ins[0].no);
-    senkYaz(t);girisKapat();
+    senkYaz(t);senkron=true;girisKapat();
   }catch(e){
     const m=e.message||'';
     if(e instanceof TypeError){girisMesaj('Sunucuya ulaşılamadı. İnternetini kontrol et.');$('cevrimBtn').hidden=false}
@@ -1869,18 +1875,36 @@ async function kadDegis(){
   $('kadOnay').disabled=false;
 }
 
-(async function bulutBasla(){
-  if(!oturum){girisAc();return}
-  bulutOk=true;
-  if(!await tazele()){if(!oturum){girisAc()}return}
+function bulutIndir(satir){
+  kilit=true;senkron=false;bulutBekle=false;clearTimeout(bulutT);
+  try{localStorage.setItem(ANAHTAR,JSON.stringify(satir.kayit));senkYaz(satir.guncelleme)}catch(e){}
+  location.reload();
+}
+let kontrolde=false;
+async function bulutKontrol(){
+  if(kontrolde||kilit||senkron||!oturum||!bulutOk)return;
+  kontrolde=true;
   try{
-    const r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit,guncelleme,no',{auth:1});
-    if(r&&r[0])noYaz(r[0].no);
-    if(r&&r[0]&&r[0].kayit&&Object.keys(r[0].kayit).length){
-      const bulut=Date.parse(r[0].guncelleme)||0,yerel=Date.parse(localStorage.getItem(SENK))||0;
-      if(bulut>yerel+1000){localStorage.setItem(ANAHTAR,JSON.stringify(r[0].kayit));senkYaz(r[0].guncelleme);location.reload();return}
-    }else bulutPlan();
+    if(await tazele()){
+      const r=await sb('/rest/v1/kayitlar?id=eq.'+oturum.id+'&select=kayit,guncelleme,no',{auth:1});
+      if(r&&r[0])noYaz(r[0].no);
+      if(r&&r[0]&&r[0].kayit&&Object.keys(r[0].kayit).length){
+        const bulut=Date.parse(r[0].guncelleme)||0,yerel=Date.parse(localStorage.getItem(SENK))||0,gon=Date.parse(localStorage.getItem('dm-gonderilen'))||0;
+        if(bulut>yerel+1000&&Math.abs(bulut-gon)>1){bulutIndir(r[0]);return}
+      }
+      senkron=true;bulutPlan();
+    }else if(!oturum)girisAc();
   }catch(e){}
+  finally{kontrolde=false}
+}
+/* arka plandan dönünce başka cihazda/tarayıcıda oynanmış mı diye yeniden bak */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)senkron=false;else bulutKontrol()});
+addEventListener('pageshow',e=>{if(e.persisted){senkron=false;bulutKontrol()}});
+addEventListener('online',bulutKontrol);
+setInterval(()=>{if(!document.hidden)bulutKontrol()},5000);
+(function bulutBasla(){
+  if(!oturum){girisAc();return}
+  bulutOk=true;bulutKontrol();
 })();
 const avatarlar=['Deniz','Melis','Ada','Can','Mira','Kaan','Zeynep','Bora','g1','g2','g3','g4','e1','e2','e3','e4'];
 let SKIN_FIYAT=500;
