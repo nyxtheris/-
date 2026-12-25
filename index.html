@@ -1,4 +1,11 @@
 <!doctype html>
+<!-- ⚠⚠ CLAUDE İÇİN VERİ KORUMA KURALLARI (her sürümde oku, SİLME) ⚠⚠
+1) localStorage anahtarları DEĞİŞMEZ: dm-kayit, dm-oturum, dm-sync, dm-gonderilen, dm-yedek*.
+2) kayit alanları silinmez / yeniden adlandırılmaz; yeni alan varsayılan değerle EKLENİR. Eşya/tema/balık id'leri değişmez.
+3) kilit/senkron mantığı (bulut kontrolü bitmeden buluta yazma yok) kaldırılmaz.
+4) Supabase SQL'leri tablo/veri silmez (drop table, truncate yok).
+5) Her yeni sürümde SURUM artırılır; eski kayıt otomatik yedeklenir.
+-->
 <html lang="tr"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#14133a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="darkreader-lock"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.yemGit{display:block;margin:0 auto 8px 0;padding:6px 12px;border:2px solid #ffe09a;border-radius:999px;background:#ffe09a22;color:#ffe09a;font:700 .85rem var(--body);cursor:pointer}.yemGit:hover{background:#ffe09a44}.yemGit:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .svForm{border-left-color:#ff9ab4}.svForm summary{cursor:pointer;margin-bottom:8px}.svForm label{display:flex;flex-direction:column;gap:4px;font-weight:700;margin:6px 0}.svForm input,.svForm select,.svForm textarea{padding:10px;border-radius:12px;border:2px solid #4a4290;background:var(--sky);color:var(--ink);font:700 1rem var(--body);width:100%;box-sizing:border-box}.svOdul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 </style>
@@ -1714,6 +1721,8 @@ $('barKapakKafa').innerHTML=kafa('Deniz','b1').replace(/^<svg[^>]*>/,'').replace
 /* kayıt: yalnızca bu cihazdaki tarayıcıda */
 const ANAHTAR='dm-kayit';
 let kayit={ad:'',avatar:'golge',para:0,balik:{},enIyi:{},stok:{},odul:0,tarla:[],sahip:[],esya:{},giyim:{},hasat:{},admin:false,adminOnce:0,okunan:0,alinan:{},evler:{},falT:0,falSon:'',arkadas:false,xp:0,silinen:[],elmas:0,odulSv:1};
+const SURUM='1.1';
+try{const h=localStorage.getItem(ANAHTAR);if(h&&!localStorage.getItem('dm-yedek-'+SURUM))localStorage.setItem('dm-yedek-'+SURUM,h)}catch(e){}
 try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&typeof k==='object')kayit={...kayit,...k}}catch(e){}
 if(!Array.isArray(kayit.tarla))kayit.tarla=[];
 while(kayit.tarla.length<25)kayit.tarla.push({acik:kayit.tarla.length===0,id:null,t:0});
@@ -1877,6 +1886,7 @@ async function kadDegis(){
 
 function bulutIndir(satir){
   kilit=true;senkron=false;bulutBekle=false;clearTimeout(bulutT);
+  try{localStorage.setItem('dm-yedek-son',localStorage.getItem(ANAHTAR)||'')}catch(e){}
   try{localStorage.setItem(ANAHTAR,JSON.stringify(satir.kayit));senkYaz(satir.guncelleme)}catch(e){}
   location.reload();
 }
@@ -6828,6 +6838,20 @@ const PT_FIYAT=12,PT=[
 {id:'aurora',ad:'Kuzey Işıkları',e:'✨',bg:'linear-gradient(#0b1d3a,#00c9a7 50%,#845ec2 80%,#0b1d3a)'},
 {id:'volkan',ad:'Volkan',e:'🌋',bg:'linear-gradient(#2b0a0a,#c1121f 55%,#ff9f1c)'},
 {id:'galaksi',ad:'Galaksi',e:'🪐',bg:'linear-gradient(135deg,#0f0c29,#302b63 50%,#a43cbe)'}];
+/* 1.1: çizimli sahneler + çerçeveler */
+{const sahne=g=>`url('data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">'+g+'</svg>')}') center bottom/cover`;
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`,D=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,P=(d,f)=>`<path d="${d}" fill="${f}"/>`,tek=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+[['misir','Mısır Piramitleri','🐪',R(0,0,400,400,'#f7a35c')+D(310,90,42,'#ffe08a')+P('M20 310L140 130L260 310Z','#e0a84e')+P('M140 130L260 310H170Z','#b9822f')+P('M200 310L300 180L400 310Z','#d29a43')+P('M0 300Q120 280 220 310T400 295V400H0Z','#eac374')+tek(3,i=>P(`M${30+i*9} 340q-6-50 10-70l6 2q-12 30-8 68Z`,'#7a4a1f'))],
+['taht','Kralın Taht Odası','👑',R(0,0,400,400,'#4a1d3d')+tek(4,i=>R(14+i*118,40,22,290,'#c9b38a')+R(6+i*118,30,38,16,'#e9d6a8'))+tek(2,i=>P(`M${60+i*230} 50h50v140l-25-22-25 22Z`,'#b3202e')+D(85+i*230,100,13,'#ffd54a'))+P('M130 320V140Q200 60 270 140V320Z','#e0ac2b')+P('M150 320V155Q200 95 250 155V320Z','#8e1230')+D(200,96,10,'#5ee0ff')+R(0,320,400,80,'#2b1230')+P('M160 320h80l70 80H90Z','#c0182f')],
+['deniz','Denizaltı Sarayı','🐠',R(0,0,400,400,'#0d5c8c')+P('M60 0l50 0-60 320H10Z','#ffffff18')+P('M240 0h60l20 320h-90Z','#ffffff14')+tek(9,i=>D((i*97)%390,40+(i*71)%230,4+i%4,'#bff3ff66'))+tek(6,i=>P(`M${15+i*72} 400q-30-60 0-100t0-90q35 40 8 90t12 100Z`,i%2?'#1f9d6b':'#e0607e'))+P('M40 90q25-25 55 0q-30 25-55 0l-22 16v-32Z','#ffb03a')+R(0,350,400,50,'#d9bd84')],
+['uzay','Uzay Üssü','🚀',R(0,0,400,400,'#0a0a2a')+tek(40,i=>D((i*83)%400,(i*47)%300,1+i%2,'#fff'))+D(90,100,48,'#d96f4a')+`<ellipse cx="90" cy="100" rx="80" ry="16" fill="none" stroke="#ffd98a" stroke-width="7"/>`+D(330,70,20,'#cfd3ee')+P('M0 320Q200 270 400 320V400H0Z','#8b8fb5')+D(80,350,22,'#6f7399')+D(300,370,30,'#6f7399')+P('M330 290V190q20-45 40 0v100Z','#eee')+D(350,215,10,'#3bc6ff')+P('M330 260l-20 40h20ZM370 260l20 40h-20Z','#e0474c')],
+['sato','Ay Işığında Şato','🏰',R(0,0,400,400,'#241b52')+D(300,85,50,'#fff3c4')+tek(3,i=>R(50+i*115,150-(i==1)*50,70,180+(i==1)*50,'#4a3f7a')+P(`M${40+i*115} ${150-(i==1)*50}l45-70 45 70Z`,'#a4486f')+R(77+i*115,190,16,28,'#ffd76a'))+R(90,240,220,90,'#3b3166')+P('M175 330v-45q25-30 50 0v45Z','#ffd76a')+P('M0 320Q200 300 400 325V400H0Z','#183d3a')],
+['japon','Japon Bahçesi','⛩️',R(0,0,400,400,'#ffd7df')+P('M60 290L200 90L340 290Z','#7d8fb8')+P('M160 147L200 90L240 147L215 138L200 156L182 137Z','#fff')+R(0,285,400,115,'#86c28b')+P('M20 140q55-30 110 0v12q-55-18-110 0Z','#c62f3c')+R(40,165,70,10,'#c62f3c')+R(48,150,10,190,'#c62f3c')+R(92,150,10,190,'#c62f3c')+P('M400 40q-90 20-130 90','none" stroke="#6b3d2e" stroke-width="12')+tek(16,i=>D(272+(i*37)%120,40+(i*23)%100,11,i%2?'#ff9ab4':'#ffc0d2'))+`<ellipse cx="290" cy="360" rx="90" ry="22" fill="#6cc4e0"/>`]
+].forEach(([id,ad,e,g])=>PT.push({id,ad,e,bg:sahne(g),elmas:20,fiyat:0}));
+}
+PT.forEach(t=>{t.elmas??=PT_FIYAT;t.fiyat??=0});
+const CR=[['altin','Altın Taç','👑','#ffe27a,#b8860b,#fff3b0',3000],['gul','Gül Bahçesi','🌹','#e8435f,#3f8f4f,#ff9ab4',1500],['buz','Buz Kristali','❄️','#e8fbff,#4db8ff,#bfe9ff',2000],['ates','Alev Halkası','🔥','#ffdd00,#ff3c00,#8b0000',2500],['okyanus','Okyanus Dalgası','🐚','#7ee8fa,#1565c0,#b2fff0',1500],['galaksi','Yıldız Tozu','⭐','#ff5ef2,#3a1c71,#41d9ff',3500],['doga','Orman Sarmaşığı','🍃','#b6f36a,#1b5e20,#8bc34a',1000],['seker','Şeker Kalp','💖','#ff77b7,#fff,#ff77b7,#fff',1000],['neon','Neon Işık','⚡','#39ff14,#00e5ff,#ff00d4',3000],['ejder','Ejderha','🐉','#111,#d4af37,#7b0010',5000]].map(([id,ad,e,r,fiyat])=>({id,ad,e,r,fiyat,elmas:0}));
+const crHtml=id=>{const c=CR.find(x=>x.id===id);return c?`<i class="cr" style="background:conic-gradient(${c.r},${c.r.split(',')[0]})"></i><i class="crS">${c.e}</i>`:''};
 const ptSahip=id=>Array.isArray(kayit.profTemalar)&&kayit.profTemalar.includes(id);
 function ptUygula(){const e=$('profilGovde');if(!e)return;const t=PT.find(x=>x.id===kayit.profTema&&ptSahip(x.id));e.style.background=t?t.bg:''}
 {const _pc=profilCiz;profilCiz=function(){const r=_pc.apply(this,arguments);ptUygula();return r}}
@@ -10417,6 +10441,7 @@ yemler.forEach(x=>ek('y:'+x.id,x.ad,x));
 MK.forEach(x=>ek('k:'+x.id,x.ad,x));
 KF_URUN.forEach(x=>ek('q:'+x.id,x.ad,x));
 TEMALAR.forEach(x=>{if(x.id)ek('m:'+x.id,x.ad,x)});
+PT.forEach(x=>ek('p:'+x.id,x.ad,x));CR.forEach(x=>ek('c:'+x.id,x.ad,x));
 let kay={},imza='';
 const aktif=r=>r&&r.indirim>0&&Date.parse(r.bitis)>Date.now();
 const yetkili=()=>!!(kayit.admin&&oturum&&oturum.no===1);
@@ -10425,7 +10450,7 @@ function uygula(){
     u.o[u.alan]=Math.round(f*c);if(e||u.o.elmas!==undefined)u.o.elmas=Math.round(e*c)});
   SKIN_FIYAT=skin.fiyat;
   const yeni=JSON.stringify([...U.values()].map(u=>[u.o[u.alan],u.o.elmas]));
-  if(yeni!==imza){const ilk=!imza;imza=yeni;if(!ilk)try{if($('giyimListe').offsetParent)giyimCiz();else if($('alRaf').offsetParent||$('kfRaf').offsetParent)marketCiz()}catch(e){}}
+  if(yeni!==imza){const ilk=!imza;imza=yeni;if(!ilk)try{if($('profTema').offsetParent)ptCiz();else if($('giyimListe').offsetParent)giyimCiz();else if($('alRaf').offsetParent||$('kfRaf').offsetParent)marketCiz()}catch(e){}}
 }
 async function cek(){
   try{const l=await sb('/rest/v1/fiyatlar?select=*');kay=Object.fromEntries(l.map(r=>[r.anahtar,r]))}catch(e){}
@@ -10719,6 +10744,95 @@ setInterval(()=>{
   $('karBtn').hidden=!kayit.egitim;
   if(!kayit.egitim&&!$('ana').hidden&&$('giris').hidden&&!document.getElementById('apSplash'))baslat(false);
 },700);
+})();
+</script>
+<style>
+.cr{position:absolute;inset:-5px;border-radius:inherit;padding:5px;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.crS{position:absolute;right:-8px;top:-10px;font-style:normal;font-size:17px;pointer-events:none}
+#profilFoto,.crW{position:relative}.crW{display:inline-block;border-radius:50%;flex:none;margin:5px}
+.ptSek,.admSek{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+[aria-selected=true]{outline:3px solid var(--gold)}
+.admKutu{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:12px;text-align:left;margin-bottom:14px}
+.admKutu>section{display:flex;flex-direction:column;gap:10px}.admKutu input,.admKutu select,.admKutu textarea{padding:9px;border-radius:10px;min-width:0}
+.bSatir{display:flex;gap:8px;align-items:center}.bSatir span{flex:1}.bSatir input{width:80px}
+#yonetBtn,#yonetPanel,#gizliBtn{display:none!important}
+</style>
+<script>
+(function(){
+const el=(h,t='div')=>{const e=document.createElement(t);e.innerHTML=h;return e},rpc=(f,b={})=>bulutCagri('/rest/v1/rpc/'+f,{m:'POST',b}),q=(p,x)=>p.querySelector(x);
+duyurular.unshift({id:'surum11',t:'25 Aralık 2026',h:'Yeni sürüm 1.1 yayında!',b:'• 6 yeni çizimli profil sahnesi\n• 10 profil çerçevesi\n• Derli toplu profil'});
+/* 1) kapalı bölümler */
+const katla=(baslik,parcalar)=>{const d=el('<summary>'+baslik+'</summary><div class="panel"></div>','details');d.className='katla';parcalar[0].before(d);d.lastChild.append(...parcalar)};
+const f=$('fotolar');katla('🖼️ Profil fotoğrafı',[f.previousElementSibling,f]);
+const kl=$('koleksiyon');katla('🐟 Balık koleksiyonu',[kl.previousElementSibling,kl]);
+/* 2 + 6) market: Temalar / Çerçeveler */
+const sek=el('<button type="button" data-s="0">🎨 Temalar</button><button type="button" data-s="1">🖼️ Çerçeveler</button>');sek.className='ptSek';$('ptListe').before(sek);
+let kat=0;const cer=()=>((kayit.giyim||{})._c||{}).id||'';
+const sahipC=id=>(kayit.cerceveler||[]).includes(id),yazi=t=>[t.fiyat?t.fiyat+' 🪙':'',t.elmas?t.elmas+' 💎':''].filter(Boolean).join(' + ')||'Ücretsiz';
+ptCiz=function(){
+ ptDene(kayit.profTema&&ptSahip(kayit.profTema)?kayit.profTema:'');
+ [...sek.children].forEach((b,i)=>b.setAttribute('aria-selected',i===kat));
+ $('ptBilgi').textContent=`🪙 ${paraGor()} · 💎 ${elmasGor()}`;$('ptSahne').hidden=kat===1;
+ const liste=kat?CR:[{id:'',ad:'Varsayılan',e:'🎨',bg:'linear-gradient(#3b3480,#55427f)',fiyat:0,elmas:0},...PT];
+ $('ptListe').replaceChildren(...liste.map(t=>{
+  const var_=!t.id||(kat?sahipC(t.id):ptSahip(t.id)),secili=(kat?cer():kayit.profTema||'')===t.id;
+  const k=el(kat?`<div style="position:relative;width:64px;height:64px;margin:10px auto;border-radius:50%">${kafa(kayit.avatar==='golge'?'Deniz':kayit.avatar,'normal')}${crHtml(t.id)}</div>`:`<div class="ptOnizle" style="background:${t.bg.replace(/"/g,'&quot;')};min-height:90px">${t.e}</div>`);k.className='ptKart';
+  if(!kat){const d=el('👀 Dene','button');d.type='button';d.onclick=()=>{ptDene(t.id);$('ptSahne').scrollIntoView({behavior:'smooth'})};k.append(d)}
+  const b=el(`<b>${t.ad}</b><br><small>${secili?(kat?'Takılı ✓ (çıkar)':'Kullanılıyor ✓'):var_?'Uygula':yazi(t)}</small>`,'button');b.type='button';
+  b.onclick=()=>{
+   if(!var_){if(!kayit.admin){if((kayit.para||0)<t.fiyat||(kayit.elmas||0)<t.elmas){$('ptNot').textContent='Altının ya da elmasın yetmiyor.';return}kayit.para-=t.fiyat;kayit.elmas-=t.elmas}
+    const a=kat?'cerceveler':'profTemalar';kayit[a]=[...(kayit[a]||[]),t.id]}
+   if(kat)kayit.giyim={...kayit.giyim,_c:{id:secili?'':t.id}};else kayit.profTema=t.id;
+   sakla();paraYaz();profilCiz();ptCiz()};
+  k.append(b);return k}))};
+sek.onclick=e=>{const b=e.target.closest('[data-s]');if(b){kat=+b.dataset.s;ptCiz()}};
+const pc=profilCiz;profilCiz=function(){pc.apply(this,arguments);$('profilFoto').insertAdjacentHTML('beforeend',crHtml(cer()))};profilCiz();
+const ac=arkCiz;arkCiz=function(){ac.apply(this,arguments);document.querySelectorAll('#arkDost .arkFoto').forEach(b=>{const a=arkListe.find(x=>x.k_id===b.nextElementSibling.dataset.kid),v=a&&arkProf[a.k_id],h=crHtml(((v&&v.giyim||{})._c||{}).id);if(h){const w=el(h,'span');w.className='crW';b.before(w);w.prepend(b);b.style.margin=0}})};
+/* 3) balık düzenleme: oyuncuya uygulanması */
+const eski=window.balikEmirUygula;window.balikEmirUygula=async()=>{await eski();if(!oturum)return;
+ try{const r=await rpc('balik_duzen_al',{p_son:Number(kayit.balikDuzen)||0});if(!r||!r.no)return;kayit.balik=r.balik||{};kayit.balikDuzen=r.no;const z=starVeri(kayit);Object.keys(z.star).forEach(a=>{z.star[a]=Math.min(z.star[a],kayit.balik[a]||0)||0});z.akv=z.akv.filter(a=>kayit.balik[a]);sakla();$('koleksiyon').innerHTML=koleksiyonHtml(kayit.balik)}catch(e){}};
+function balikKur(p){
+ p.innerHTML=`<div class="bSatir"><input id="bNo" type="number" placeholder="Oyuncu ID"><button type="button" class="main" id="bGetir">Getir</button></div><p id="bNot" class="soft"></p><div id="bAlan" hidden><label class="bSatir"><span>Toplam balık</span><input id="bTop" type="number" min="0"></label><div id="bList"></div><button type="button" class="main" id="bKaydet">Koleksiyonu kaydet</button></div><hr><label>🎲 İhtimal ayarı için yem <select id="bYem">${yemler.map(y=>`<option value="${y.id}">${y.ad}</option>`)}</select></label>`;
+ let no=0;const g=x=>q(p,x),al=()=>[...g('#bList').querySelectorAll('input')],n=i=>Math.max(0,Math.floor(+i.value||0)),top=()=>al().reduce((a,i)=>a+n(i),0);
+ g('#bGetir').onclick=async()=>{no=n(g('#bNo'));g('#bAlan').hidden=true;g('#bNot').textContent='Yükleniyor…';
+  try{const r=await rpc('balik_yonet_liste',{p_no:no}),b=r.balik||{};g('#bList').replaceChildren(...tumBalik().map(a=>{const l=el(`<span>${esc(a)}</span><input type="number" min="0" data-a="${esc(a)}" value="${Number(b[a])||0}">`,'label');l.className='bSatir';return l}));g('#bTop').value=top();g('#bNot').textContent=r.ad+' · 0 = tutmamış';g('#bAlan').hidden=false}catch(e){g('#bNot').textContent='Alınamadı: '+e.message}};
+ g('#bList').oninput=()=>g('#bTop').value=top();
+ g('#bTop').onchange=()=>{let fark=n(g('#bTop'))-top();const l=al();if(fark>0)l[0].value=n(l[0])+fark;else for(const i of [...l].sort((a,b)=>n(b)-n(a))){const d=Math.min(n(i),-fark);i.value=n(i)-d;fark+=d}};
+ g('#bKaydet').onclick=async()=>{g('#bNot').textContent='Kaydediliyor…';const b={};al().forEach(i=>{if(n(i))b[i.dataset.a]=n(i)});
+  try{await rpc('admin_balik_yaz',{p_no:no,p_balik:b});g('#bNot').textContent='✅ Kaydedildi.';if(oturum.no===no)await window.balikEmirUygula()}catch(e){g('#bNot').textContent='Olmadı (SQL çalıştırıldı mı?): '+e.message}};
+ g('#bYem').value=secYem;g('#bYem').onchange=()=>{secYem=g('#bYem').value;oranYaz();gizliCiz()};
+ p.append($('gizliPanel'));$('gizliPanel').hidden=false;gizliCiz();
+}
+/* şikayetler */
+async function sikayet(p,yanit){
+ p.textContent='Yükleniyor…';
+ try{const r=await rpc('rapor_listesi')||[];if(!r.length){p.textContent='Bekleyen şikayet yok.';return}
+  p.replaceChildren(...r.map(x=>{const k=el(`<b>🚩 ID ${esc(x.r_hedef_no)} · ${esc(x.r_hedef_ad)}</b><p>${esc(x.r_aciklama)}</p>${x.r_mesaj?`<blockquote>“${esc(x.r_mesaj)}”</blockquote>`:''}<small>Eden: ID ${esc(x.r_eden_no)} · ${esc(x.r_eden_ad)} · ${new Date(x.r_zaman).toLocaleString('tr-TR')}</small><br>`);k.className='raporKart';
+   const t=(y,f)=>{const b=el(y,'button');b.type='button';b.onclick=f;k.append(b)};
+   t('↩️ Şikayet edene yanıtla',()=>yanit(x.r_eden_no,'Şikayetin hakkında',`Şikayetin (ID ${x.r_hedef_no}): “${String(x.r_aciklama).slice(0,200)}”\n\nYanıtımız: `));
+   t('⚠️ Edileni uyar',()=>yanit(x.r_hedef_no,'Uyarı','Hakkında bir şikayet aldık. Lütfen kurallara uy. '));
+   t('⛔ Banla',async()=>{const s=prompt('Kaç saat? (boş = süresiz)','24');if(s===null||(s&&!(+s>0)))return;try{await rpc('admin_banla',{p_no:+x.r_hedef_no,p_sebep:String(x.r_aciklama).slice(0,300),p_saat:s?+s:null});bildirim('Oyuncu banlandı.')}catch(e){bildirim(e.message)}});
+   t('✔ Çözüldü (sil)',async()=>{try{await rpc('rapor_sil',{p_id:+x.r_id});k.remove()}catch(e){bildirim(raporHata(e))}});
+   return k}))}catch(e){p.textContent=raporHata(e)}
+}
+function banKur(p){
+ p.innerHTML='<input type="number" placeholder="Oyuncu ID"><input placeholder="Ban sebebi" maxlength="300"><input type="number" placeholder="Süre (saat), boş = süresiz"><button type="button" class="main">⛔ Banla</button><p class="soft"></p><div></div>';
+ const [id,se,sa]=p.querySelectorAll('input'),nt=q(p,'p'),L=q(p,'div');
+ const liste=async()=>{try{L.replaceChildren(...(await rpc('admin_banlilar')||[]).map(x=>{const d=el(`<span>#${esc(x.no)} ${esc(x.kullanici)} · ${esc(x.sebep||'sebep yok')}</span>`),b=el('Kaldır','button');d.className='bSatir';b.type='button';b.onclick=async()=>{await rpc('admin_ban_kaldir',{p_no:x.no});liste()};d.append(b);return d}))}catch(e){nt.textContent=e.message}};
+ q(p,'button').onclick=async()=>{if(!(+id.value>1)){nt.textContent='Geçerli ID yaz.';return}try{nt.textContent=await rpc('admin_banla',{p_no:+id.value,p_sebep:se.value,p_saat:+sa.value||null})?'Banlandı.':'Oyuncu bulunamadı.';liste()}catch(e){nt.textContent=e.message}};liste();
+}
+/* 4 + 5) admin merkezi */
+const kur=postaAdminKur;postaAdminKur=function(){
+ const kutu=$('postaAdmin'),ilk=kutu.dataset.k!=='1';
+ if((ilk||!gizliYetki())&&$('gizliPanel').closest('#postaAdmin'))$('yonetPanel').before($('gizliPanel'));
+ kur.apply(this,arguments);if(!ilk||kutu.dataset.k!=='1')return;
+ const form=q(kutu,'details'),sifre=['hr','b'],ana=el('<h3>👑 Admin merkezi</h3><div class="admSek"></div>');ana.className='admKutu';
+ const bol=['📢 Bildirim','⛔ Ban','🚩 Şikayetler','🎣 Balık','🔑 Şifre'].map((ad,i)=>{const s=el('','section'),b=el(ad,'button');b.type='button';b.onclick=()=>goster(i);q(ana,'.admSek').append(b);ana.append(s);return s});
+ const goster=i=>{bol.forEach((s,j)=>{s.style.display=i===j?'':'none';q(ana,'.admSek').children[j].setAttribute('aria-selected',i===j)});if(i===2)sikayet(bol[2],yanit)};
+ const yanit=(no,bas,metin)=>{goster(0);$('svHedef').value='id';$('svIdEtiket').hidden=false;$('svId').value=no;$('svBaslik').value=bas;$('svMetin').value=metin.slice(0,600);$('svMetin').focus()};
+ const hr=q(form,'hr'),sf=[];for(let e=hr;e;e=e.nextSibling)sf.push(e);bol[4].append(...sf.slice(1));
+ q(form,'summary').remove();bol[0].append(...form.childNodes);banKur(bol[1]);kutu.replaceChildren(ana);balikKur(bol[3]);goster(0);
+};
 })();
 </script>
 </body></html>
