@@ -903,6 +903,13 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 #bTers{margin:auto;display:flex;flex-direction:column;gap:8px;width:min(560px,100%);text-align:center}#bTers[hidden]{display:none}
 #bGemiler{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
 #bGemiler>div{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:14px;background:#0e1e42}#bGemiler svg{width:100%;height:70px}
+#bDevam{display:none}#balik.tam #bDevam:not([hidden]){display:flex;position:absolute;inset:0;z-index:40;align-items:center;justify-content:center;background:#08142e88}
+#bDevamBtn{font-size:1.2rem;padding:14px 26px;background:#ffd24a;color:#3a2a00}
+#bMenu #bAlbumAc{position:absolute;right:18px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none;box-shadow:none;border:0;color:#fff;animation:none;font-size:.8rem}
+#bAlbumAc i{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;font-style:normal;font-size:2.8rem;background:linear-gradient(135deg,#ffb020,#ffe58a,#ff7ac8);border:3px solid #fff;animation:parla 1.8s ease-in-out infinite}
+#bAlet{margin:auto;display:flex;flex-direction:column;gap:8px;width:min(340px,100%);text-align:center}#bAlet[hidden]{display:none}
+#bAletler{display:grid;gap:8px}#bAletler>div{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:14px;background:#0e1e42}
+@media (prefers-reduced-motion:reduce){#bAlbumAc i{animation:none}}
 </style>
 </head><body>
 <div id="apSplash"><div class="apLogo">Arkadaşlık Oyun Sitesi</div><div class="cvBar"><i id="apBar"></i></div><p class="apYaz soft">Yükleniyor…</p><button type="button" class="main" id="apBtn" hidden>Başla</button></div>
@@ -1136,9 +1143,11 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <div id="bCan"></div>
     <div id="bAlbum" hidden><button type="button" id="bAlbumKapat">Albümü kapat</button><div id="bKitap"></div><small>Sağ sayfaya dokun: ileri. Sol sayfaya dokun: geri.</small></div><div id="bBatik" hidden><div><h3>Teknen battı</h3><p>İskelede uyandın. Kovadaki balıklar denize döndü.</p><button type="button" id="bKalk">Kalk</button></div></div>
     <div id="bPerde" hidden>⚓ Demir atıldı, sabah bekleniyor…</div>
+    <div id="bDevam" hidden><button type="button" id="bDevamBtn">▶ Oyuna devam et</button></div>
     <div id="bMenu" hidden>
-      <div id="bAna"><h3>CozyLand İskelesi</h3><button type="button" id="bAcil">⛵ Denize Açıl</button><button type="button" id="bAlbumAc">📖 Balık Koleksiyon Albümü</button><button type="button" id="bSat">🪣 Kovayı sat</button><p id="bSatNot" aria-live="polite"></p><button type="button" id="bMagAc">🪱 Mağaza</button><button type="button" id="bTersAc">🛠 Gemi Tersanesi</button><button type="button" id="bCik">Ormana dön</button></div>
+      <div id="bAna"><h3>CozyLand İskelesi</h3><button type="button" id="bAcil">⛵ Denize Açıl</button><button type="button" id="bAlbumAc"><i>📖</i><span>Balık Albümü</span></button><button type="button" id="bSat">🪣 Kovayı sat</button><p id="bSatNot" aria-live="polite"></p><button type="button" id="bMagAc">🪱 Mağaza</button><button type="button" id="bTersAc">🛠 Gemi Tersanesi</button><button type="button" id="bAletAc">⚙️ Gemi Aletleri Mağazası</button><button type="button" id="bCik">Ormana dön</button></div>
       <div id="bTers" hidden><h3>Gemi Tersanesi</h3><div id="bGemiler"></div><button type="button" id="bTersGeri">Geri</button></div>
+      <div id="bAlet" hidden><h3>Gemi Aletleri Mağazası</h3><div id="bAletler"></div><button type="button" id="bAletGeri">Geri</button></div>
       <div id="bMag" hidden><h3>Yem mağazası</h3><p id="bMagNot" aria-live="polite"></p><div id="bRaf"></div><button type="button" id="bGeri">Geri</button></div>
     </div>
     <div id="dzCekmece">
@@ -2458,8 +2467,7 @@ function goster(ad){if(ad!=='market'&&typeof kfSepet!=='undefined'){try{kfBosalt
   if(ad!=='sans')kumarIzin=false;
   if(BAKIM){document.documentElement.classList.toggle('kumarHarap',ad==='sans');if(window.__kPlan)window.__kPlan()}
   if(!ekranlar.includes(ad))ad='ana';
-  let balikBakim=false;if(ad==='balik'&&!kayit.admin){ad='orman';balikBakim=true}
-  if(ad==='orman'){const b=document.querySelector('.balikBtn');if(b)b.textContent=kayit.admin?'🎣 Balık tut':'🛠 Balık tut · Bakımda'}
+  
   if(ad==='skin'&&!secSkin)ad='profil';
   ekranlar.forEach(e=>$(e).hidden=e!==ad);
   balikEkran(ad==='balik');
@@ -2495,7 +2503,7 @@ function goster(ad){if(ad!=='market'&&typeof kfSepet!=='undefined'){try{kfBosalt
   if(ad==='market'){$('marketNot').textContent='Hoş geldin gezgin. Tezgâha göz at.';marketCiz()}
   if(ad==='bahce'){$('bahceNot').textContent='';bahceCiz();cifGir();tik=setInterval(bahceCiz,1000)}
   if(ad==='orman'){$('ormanNot').textContent='';ormanKur();ormanCiz();tik=setInterval(ormanCiz,150);
-    if(balikBakim||location.hash==='#balik')$('ormanNot').textContent=kayit.admin?'':'🛠 Balık tutma bakımda. Yenilenen deniz yakında açılacak!'}
+    }
   if(ad==='kapi'){kapiBas();kapiCiz();tik=setInterval(kapiCiz,150)}
   if(ad==='fal'){falKur();falBaslangic();falCiz();tik=setInterval(falCiz,150)}
   if(ad==='panayir'){$('pnNot').textContent='';panayirKur();panayirCiz();tik=setInterval(panayirCiz,150)}
@@ -5129,7 +5137,7 @@ const TUR_YEM=['Sıradan yem','Sıradan veya destansı yem','Destansı yem','Efs
   YENI_BALIK[k].split(',').forEach((a,i)=>{n.balik.push(a);BC[a]=[(i+k)%4,`hsl(${(k*67+i*31)%360} 65% ${k===3?45:62}%)`,`hsl(${(k*67+i*31+50)%360} 70% 40%)`,['b','s','m','p','k','h','o','f','wk','wz'][(i+k*3)%10]]});
   const C=[[1,0],[2,0],[3,0],[0,2],[3,2],[1,1],[2,1],[0,1],[3,1],[1,2],[2,2]];
   n.balik.forEach((a,i)=>{const c=i<5?[0,0]:C[(i-5+k*3)%11];KOSUL[a]={b:i<5?i:(i+k)%5,z:c[0],h:c[1],k}})});
-const bolgeBul=(x,z)=>z>=220?4:x<-55?1:x>55?2:z>=70?3:0;
+const bolgeBul=(x,z)=>z>=374?4:x<-94?1:x>94?2:z>=119?3:0;
 const uyar=(a,q)=>{const c=KOSUL[a],z=q.s>=6&&q.s<16?1:q.s>=16&&q.s<21?2:3;return !c||c.b===q.b&&(!c.z||c.z===z)&&(!c.h||(c.h===2)===q.y)};
 function albumAc(balik,baskasi){
   const K=$('bKitap'),el=$('bAlbum'),host=$('balik').hidden?document.body:document.querySelector('#balik .dzPanel');host.appendChild(el);
@@ -5626,15 +5634,15 @@ function balinaCiz(v,dt){
 }
 
 /* ================= TEK KİŞİLİK AÇIK DENİZ (çok oyunculu sahne eski haliyle kalır) ================= */
-const DUNYA={x:200,z0:9.5,z1:470};
+const DUNYA={x:340,z0:9.5,z1:800};
 const BOLGELER=[{ad:'CozyLand İskelesi',e:'⚓',x:0,z:34,r:44,renk:'#ffd98a'},{ad:'Nilüfer Koyu',e:'🪷',x:-135,z:160,r:44,renk:'#9be08c'},{ad:'Mercan Kayalığı',e:'🪸',x:132,z:232,r:46,renk:'#ff9fb0'},{ad:'Fener Açıkları',e:'🗼',x:-20,z:390,r:58,renk:'#b9c8ff'}];
 const bolgeAdi=(x,z)=>(BOLGELER.find(b=>Math.hypot(x-b.x,z-b.z)<b.r)||{ad:'Açık Deniz',e:'🌊'});
-const SADALAR=[[-23,38,3.4],[25,55,4.2],[-48,96,5],[42,116,3.8],[-95,70,3],[92,88,4],[-12,170,5.5],[62,168,3],[-75,232,4.5],[18,252,3.6],[-162,205,5],[-108,128,2.6],[108,214,2.6],[148,216,2.2],[140,258,3],[175,150,4.5],[-150,310,5],[70,318,4],[-60,338,3.2],[160,370,5.5],[-120,420,4],[95,438,3.4],[-178,108,4],[178,300,3.5]].map(([x,z,r])=>({x,z,r}));
-SADALAR.push({x:-26,z:410,r:6,fener:1});
+const SADALAR=[[-39,65,3.4],[42,94,4.2],[-82,163,5],[71,197,3.8],[-162,119,3],[156,150,4],[-20,289,5.5],[105,286,3],[-128,394,4.5],[31,428,3.6],[-275,348,5],[-184,218,2.6],[184,364,2.6],[252,367,2.2],[238,439,3],[298,255,4.5],[-255,527,5],[119,541,4],[-102,575,3.2],[272,629,5.5],[-204,714,4],[162,745,3.4],[-303,184,4],[303,510,3.5]].map(([x,z,r])=>({x,z,r}));
+SADALAR.push({x:-44,z:697,r:6,fener:1});
 const tohum=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4211);
 const serp=(cx,cz,r,n,tur)=>Array.from({length:n},()=>{const a=tohum()*PI*2,u=Math.sqrt(tohum())*r;return{x:cx+cos(a)*u,z:cz+sin(a)*u,b:.6+tohum()*.8,f:tohum()*9,tur}});
-const NILUFER=[...serp(-135,160,36,90,'yaprak'),...serp(-160,150,12,16,'saz'),...serp(-124,188,11,14,'saz'),...serp(-152,182,10,12,'saz'),...serp(-112,146,8,8,'saz')];
-const MERCAN=serp(132,232,37,80,'mercan');
+const NILUFER=[...serp(-230,272,36,90,'yaprak'),...serp(-272,255,12,16,'saz'),...serp(-211,320,11,14,'saz'),...serp(-258,309,10,12,'saz'),...serp(-190,248,8,8,'saz')];
+const MERCAN=serp(224,394,37,80,'mercan');
 const KIYI_AGAC=Array.from({length:98},(_,i)=>({x:-224+i*4.6+tohum()*2,z:-3-tohum()*9,b:.8+tohum()*.7})).filter(a=>Math.abs(a.x+8)>6&&Math.abs(a.x)>4);
 const SSINIR=(()=>{const l=[];for(let x=-DUNYA.x;x<=DUNYA.x;x+=16)l.push([x,DUNYA.z1+3]);for(let z=14;z<DUNYA.z1;z+=16)l.push([-DUNYA.x-2,z],[DUNYA.x+2,z]);return l})();
 const derin=(x,z)=>(x-kam.x)*sY+(z-kam.z)*cY;
@@ -6234,8 +6242,8 @@ function bMagCiz(){
     return d}));
   if(!$('bMagNot').textContent)$('bMagNot').textContent=`Paran: ${paraGor()} 🪙`;
 }
-const bSayfa=mag=>{$('bTers').hidden=true;const n=kovaAl().length;$('bSat').textContent=`🪣 Kovayı sat (${n}/6)`;$('bSat').disabled=!n;$('bSatNot').textContent='';$('bMenu').hidden=false;$('bAna').hidden=mag;$('bMag').hidden=!mag;if(mag){$('bMagNot').textContent='';bMagCiz()}};
-function hazirla(){bSayfa(false);durdur();if(window.akvSor)setTimeout(akvSor,0);yemCiz();yuz('normal');$('balikYazi').textContent='Deniz sakin. Açıl ve oltanı at.';$('av').innerHTML='';DENIZ.ac();try{MZ.guncelle()}catch(e){}}
+const bSayfa=mag=>{$('bTers').hidden=$('bAlet').hidden=true;const n=kovaAl().length;$('bSat').textContent=`🪣 Kovayı sat (${n}/6)`;$('bSat').disabled=!n;$('bSatNot').textContent='';$('bMenu').hidden=false;$('bAna').hidden=mag;$('bMag').hidden=!mag;if(mag){$('bMagNot').textContent='';bMagCiz()}};
+function hazirla(){durdur();$('bMenu').hidden=true;$('bDevam').hidden=false;if(window.akvSor)setTimeout(akvSor,0);yemCiz();yuz('normal');$('balikYazi').textContent='Deniz sakin. Açıl ve oltanı at.';$('av').innerHTML='';DENIZ.ac();try{MZ.guncelle()}catch(e){}}
 function yeniAlan(){
   let x;do{x=Math.random()*(100-av.n.alan)}while(Math.abs(x-av.x)<18);
   av.x=x;$('yesil').style.cssText=`left:${x}%;width:${av.n.alan}%`;
@@ -8492,6 +8500,10 @@ $('bAlbumAc').onclick=()=>albumAc(kayit.balik);
  $('bGemiler').innerHTML=G.map(([ad,can,bal,alet,ciz,not])=>`<div><svg viewBox="0 0 160 70" aria-hidden="true">${ciz}<path d="M0 63q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#7fd0e8" stroke-width="3"/></svg><b>${ad}</b><small>❤️ ${can} can, 🪣 ${bal} balık, 🔧 ${alet?alet+' ek alet yuvası':'ek alet takılamaz'}</small><button type="button" disabled>${not||'🔒 Yakında'}</button></div>`).join('');
  $('bTersAc').onclick=()=>{$('bAna').hidden=true;$('bTers').hidden=false};
  $('bTersGeri').onclick=()=>bSayfa(false);}
+$('bDevamBtn').onclick=()=>{$('bDevam').hidden=true};
+$('bAletler').innerHTML=[['Pervane Motoru','%20 daha hızlı'],['Turbo Motor','%40 daha hızlı'],['Fırtına Motoru','%70 daha hızlı']].map(([a,h])=>`<div><b>🚤 ${a}</b><small>Hız motoru, ${h}. 1 alet yuvası kaplar.</small><button type="button" disabled>🔒 Yakında</button></div>`).join('');
+$('bAletAc').onclick=()=>{$('bAna').hidden=true;$('bAlet').hidden=false};
+$('bAletGeri').onclick=()=>bSayfa(false);
 $('bAlbumKapat').onclick=()=>{$('bAlbum').hidden=true};
 $('bKalk').onclick=()=>{$('bBatik').hidden=true;DENIZ.uyandim();bSayfa(false)};
 $('bDemir').onclick=()=>DENIZ.demirAt();
