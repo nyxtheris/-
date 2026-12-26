@@ -900,6 +900,9 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 #bKitap em svg{width:70%;max-width:74px;height:auto;max-height:42%;flex:none}
 #bKitap em b{font-size:.62rem}#bKitap em u{text-decoration:none;font-size:.52rem}
 #bKitap em.yok svg{filter:brightness(0);opacity:.4}
+#bTers{margin:auto;display:flex;flex-direction:column;gap:8px;width:min(560px,100%);text-align:center}#bTers[hidden]{display:none}
+#bGemiler{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+#bGemiler>div{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:14px;background:#0e1e42}#bGemiler svg{width:100%;height:70px}
 </style>
 </head><body>
 <div id="apSplash"><div class="apLogo">Arkadaşlık Oyun Sitesi</div><div class="cvBar"><i id="apBar"></i></div><p class="apYaz soft">Yükleniyor…</p><button type="button" class="main" id="apBtn" hidden>Başla</button></div>
@@ -1134,7 +1137,8 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <div id="bAlbum" hidden><button type="button" id="bAlbumKapat">Albümü kapat</button><div id="bKitap"></div><small>Sağ sayfaya dokun: ileri. Sol sayfaya dokun: geri.</small></div><div id="bBatik" hidden><div><h3>Teknen battı</h3><p>İskelede uyandın. Kovadaki balıklar denize döndü.</p><button type="button" id="bKalk">Kalk</button></div></div>
     <div id="bPerde" hidden>⚓ Demir atıldı, sabah bekleniyor…</div>
     <div id="bMenu" hidden>
-      <div id="bAna"><h3>CozyLand İskelesi</h3><button type="button" id="bAcil">⛵ Denize Açıl</button><button type="button" id="bAlbumAc">📖 Balık Koleksiyon Albümü</button><button type="button" id="bSat">🪣 Kovayı sat</button><p id="bSatNot" aria-live="polite"></p><button type="button" id="bMagAc">🪱 Mağaza</button><button type="button" disabled>🔒 Gemi Tersanesi (yakında)</button><button type="button" id="bCik">Ormana dön</button></div>
+      <div id="bAna"><h3>CozyLand İskelesi</h3><button type="button" id="bAcil">⛵ Denize Açıl</button><button type="button" id="bAlbumAc">📖 Balık Koleksiyon Albümü</button><button type="button" id="bSat">🪣 Kovayı sat</button><p id="bSatNot" aria-live="polite"></p><button type="button" id="bMagAc">🪱 Mağaza</button><button type="button" id="bTersAc">🛠 Gemi Tersanesi</button><button type="button" id="bCik">Ormana dön</button></div>
+      <div id="bTers" hidden><h3>Gemi Tersanesi</h3><div id="bGemiler"></div><button type="button" id="bTersGeri">Geri</button></div>
       <div id="bMag" hidden><h3>Yem mağazası</h3><p id="bMagNot" aria-live="polite"></p><div id="bRaf"></div><button type="button" id="bGeri">Geri</button></div>
     </div>
     <div id="dzCekmece">
@@ -5098,13 +5102,14 @@ const akvTurleri=()=>[...nadirlik[4].balik,...STAR.balik];
 const akvSvg=a=>efsaneMi(a)?efsaneSvg(a):starSvg(a);
 const akvFiyat=a=>efsaneMi(a)?nadirlik[4].deger:3500;
 /* listede sağa gittikçe nadirleşir (kategori içi %) */
-const SANS=[30,24,18,13,9,6];
+const SANS=[14,12,10,9,8,7,6.5,6,5,4.5,4,3.5,3,3,2.5,2];
 const balikSec=n=>{let h=n.balik;
- if(!DENIZ.ortak&&!window.__bd){const q=DENIZ.kosul;h=h.filter(a=>uyar(a,q)).flatMap(a=>KOSUL[a].z||KOSUL[a].h?[a,a]:[a])}
- return h[Math.random()*h.length|0]};
+ if(!DENIZ.ortak&&!window.__bd){const q=DENIZ.kosul;h=h.filter(a=>uyar(a,q))}
+ const w=h.map(a=>SANS[n.balik.indexOf(a)]);let r=Math.random()*w.reduce((x,y)=>x+y,0);
+ return h[w.findIndex(x=>(r-=x)<0)]||h[0]};
 const tumBalik=()=>[...nadirlik,STAR].flatMap(n=>n.balik);
 const starVeri=v=>{const r=v.rz||(v.rz={});r.star=r.star||{};r.akv=Array.isArray(r.akv)?r.akv:[];return r};
-const koleksiyonHtml=b=>[...nadirlik,STAR].map(n=>{const st=n===STAR;return `<li class="kolTur" style="color:${n.renk}">${st?'🌟 ':''}${n.ad} ${n.balik.filter(a=>Number(b[a])>0).length}/6</li>`+n.balik.map((ad,k)=>{const c=Number(b[ad])||0,res=!c?'<i>?</i>':st?starSvg(ad):n===nadirlik[4]?efsaneSvg(ad):balikSvg(n.renk,ad);return `<li class="${st&&c?'starKart':''}" style="border-color:${n.renk}" title="${c?ad:'???'}">${res}<b>${c?ad:'???'}</b><span>%${SANS[k]}${c?' · ×'+c:''}</span></li>`}).join('')}).join('');
+const koleksiyonHtml=b=>[...nadirlik,STAR].map(n=>{const st=n===STAR;return `<li class="kolTur" style="color:${n.renk}">${st?'🌟 ':''}${n.ad} ${n.balik.filter(a=>Number(b[a])>0).length}/${n.balik.length}</li>`+n.balik.map((ad,k)=>{const c=Number(b[ad])||0,res=!c?'<i>?</i>':st?starSvg(ad):n===nadirlik[4]?efsaneSvg(ad):balikSvg(n.renk,ad);return `<li class="${st&&c?'starKart':''}" style="border-color:${n.renk}" title="${c?ad:'???'}">${res}<b>${c?ad:'???'}</b><span>%${String(SANS[k]).replace('.',',')}${c?' · ×'+c:''}</span></li>`}).join('')}).join('');
 /* isimli balık çizimleri: [gövde, ana renk, ikinci renk, süs] */
 const BC={'Çamur Sazanı':[0,'#8b6b45','#5d452c','b'],'Minik Kefal':[1,'#a9bccb','#6f8799',''],'Uykucu Hamsi':[1,'#7fa8d0','#476c94','u'],'Yosunlu Kaya Balığı':[2,'#6d7a58','#3f8f3a','y'],'Gümüş Kanat Kolyoz':[1,'#4f8fa8','#dfe8ee','s'],'Tombul Dere Kayası':[2,'#a28f78','#6e5d4a','b'],
 'Gümüş Alabalık':[0,'#c3ced8','#e58aa0','b'],'Çizgili Levrek':[0,'#9fb8a0','#33483a','s'],'Mercan Yanak':[0,'#f3b49a','#ff5a5f','m'],'Bakır Sazan':[2,'#c8763a','#8a4a1e','p'],'Benekli Yılan Balığı':[3,'#b5a446','#4d3f12','b'],'Turkuaz Kefal':[1,'#2cc4c0','#0e7c86','p'],
@@ -6012,7 +6017,7 @@ function dongu(t){
  if(!ortak){const gecen=kis((t-son)/1000||0,0,.5);
  if(hizli>0){const a=Math.min(hizli,gecen*8);hizli-=a;saat=hizli>0?(saat+a)%24:6;if(!(hizli>0)){$('bPerde').hidden=true;yerKaydet()}}else saat=(saat+gecen/60)%24;
  const liman=Math.abs(tekne.x)<5.5&&tekne.z<13;if(liman&&canAl()<3){kayit.tekneCan=3;sakla()}
- const bilgi='❤️'.repeat(canAl())+'🖤'.repeat(3-canAl())+'  🪣 '+kovaAl().length+'/5  📍 '+BOLGE[bolgeBul(tekne.x,tekne.z)];if($('bCan').textContent!==bilgi)$('bCan').textContent=bilgi;
+ const bilgi='❤️'.repeat(canAl())+'🖤'.repeat(3-canAl())+'  🪣 '+kovaAl().length+'/6  📍 '+BOLGE[bolgeBul(tekne.x,tekne.z)];if($('bCan').textContent!==bilgi)$('bCan').textContent=bilgi;
  document.querySelector('#balik .dzPanel').classList.toggle('iskelede',!olta&&!hizli&&Math.abs(tekne.x)<5.5&&tekne.z<13);saatYaz();if(t-yerSon>3000){yerSon=t;yerKaydet()}}
  const dt=Math.min(.05,(t-son)/1000||.016);son=t;T+=dt;
  boyutla();hareket(dt);if(ortak)golgeler.forEach(k=>golgeAdim(k,dt));else if(olta&&olta.golge)olta.golge.o=Math.min(1,olta.golge.o+dt);oltaAdim(dt);ortakAdim(dt);ciz(dt);if(!ortak)yagmurAdim(dt);
@@ -6229,7 +6234,7 @@ function bMagCiz(){
     return d}));
   if(!$('bMagNot').textContent)$('bMagNot').textContent=`Paran: ${paraGor()} 🪙`;
 }
-const bSayfa=mag=>{const n=kovaAl().length;$('bSat').textContent=`🪣 Kovayı sat (${n}/5)`;$('bSat').disabled=!n;$('bSatNot').textContent='';$('bMenu').hidden=false;$('bAna').hidden=mag;$('bMag').hidden=!mag;if(mag){$('bMagNot').textContent='';bMagCiz()}};
+const bSayfa=mag=>{$('bTers').hidden=true;const n=kovaAl().length;$('bSat').textContent=`🪣 Kovayı sat (${n}/6)`;$('bSat').disabled=!n;$('bSatNot').textContent='';$('bMenu').hidden=false;$('bAna').hidden=mag;$('bMag').hidden=!mag;if(mag){$('bMagNot').textContent='';bMagCiz()}};
 function hazirla(){bSayfa(false);durdur();if(window.akvSor)setTimeout(akvSor,0);yemCiz();yuz('normal');$('balikYazi').textContent='Deniz sakin. Açıl ve oltanı at.';$('av').innerHTML='';DENIZ.ac();try{MZ.guncelle()}catch(e){}}
 function yeniAlan(){
   let x;do{x=Math.random()*(100-av.n.alan)}while(Math.abs(x-av.x)<18);
@@ -6274,7 +6279,7 @@ function isabet(){
 }
 function bas(hedef){
   if(DENIZ.mesgul)return;
-  if(!av&&!bekleme&&!isirik&&!DENIZ.ortak&&kovaAl().length>=5){$('balikYazi').textContent='🪣 Kova dolu (5/5). İskeleye dön ve sat.';return}
+  if(!av&&!bekleme&&!isirik&&!DENIZ.ortak&&kovaAl().length>=6){$('balikYazi').textContent='🪣 Kova dolu (6/6). İskeleye dön ve sat.';return}
   if(av){
     if(isabet()){
       av.iyi++;DENIZ.vurus(true);
@@ -8477,6 +8482,16 @@ $('bCik').onclick=()=>document.querySelector('#balik>.geri').click();
 $('bMenuAc').onclick=()=>{durdur();bSayfa(false)};
 $('bSat').onclick=kovaSat;
 $('bAlbumAc').onclick=()=>albumAc(kayit.balik);
+{const govde=(x,w,r)=>`<path d="M${x} 44H${x+w}L${x+w-14} 62H${x+12}Z" fill="${r}" stroke="#3a2010" stroke-width="2"/>`,
+ direk=(x,y,w,r)=>`<path d="M${x} 44V${y}" stroke="#5a3a20" stroke-width="3"/><path d="M${x+3} ${y+2}Q${x+w+8} ${(y+40)/2} ${x+3} 40Z" fill="${r}"/>`,
+ kamara=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="${44-y}" rx="3" fill="#e9d3a8" stroke="#3a2010"/><path d="M${x+5} ${y+7}h${w-10}" stroke="#4aa8d8" stroke-width="5" stroke-dasharray="6 4"/>`;
+ const G=[['Küçük Kayık',3,6,0,govde(52,56,'#b9824f')+'<path d="M70 40l-22 20" stroke="#d8a56c" stroke-width="3"/>','Elindeki gemi'],
+ ['Orta Boy Gemi',5,8,1,govde(34,92,'#2f7f8f')+direk(78,8,34,'#fff4d8')],
+ ['Büyük Gemi',7,12,2,govde(20,120,'#8f3b3b')+kamara(32,28,34)+direk(84,6,30,'#fff4d8')+direk(116,14,20,'#ffd9a0')],
+ ['Dev Gemi',10,15,4,govde(4,152,'#2b3566')+kamara(18,22,46)+kamara(26,10,26)+direk(84,2,28,'#fff')+direk(116,6,26,'#ffe58a')+direk(140,16,14,'#fff')]];
+ $('bGemiler').innerHTML=G.map(([ad,can,bal,alet,ciz,not])=>`<div><svg viewBox="0 0 160 70" aria-hidden="true">${ciz}<path d="M0 63q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#7fd0e8" stroke-width="3"/></svg><b>${ad}</b><small>❤️ ${can} can, 🪣 ${bal} balık, 🔧 ${alet?alet+' ek alet yuvası':'ek alet takılamaz'}</small><button type="button" disabled>${not||'🔒 Yakında'}</button></div>`).join('');
+ $('bTersAc').onclick=()=>{$('bAna').hidden=true;$('bTers').hidden=false};
+ $('bTersGeri').onclick=()=>bSayfa(false);}
 $('bAlbumKapat').onclick=()=>{$('bAlbum').hidden=true};
 $('bKalk').onclick=()=>{$('bBatik').hidden=true;DENIZ.uyandim();bSayfa(false)};
 $('bDemir').onclick=()=>DENIZ.demirAt();
