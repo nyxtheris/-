@@ -2033,7 +2033,7 @@ async function bulutKontrol(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)senkron=false;else bulutKontrol()});
 addEventListener('pageshow',e=>{if(e.persisted){senkron=false;bulutKontrol()}});
 addEventListener('online',bulutKontrol);
-setInterval(()=>{if(!document.hidden)bulutKontrol()},5000);
+setInterval(()=>{if(!document.hidden)bulutKontrol()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)bulutKontrol()});
 (function bulutBasla(){
   if(!oturum){girisAc();return}
   bulutOk=true;bulutKontrol();
@@ -4877,7 +4877,7 @@ async function svDuyuruCek(){
   if(!oturum||!bulutOk)return false;
   try{const r=await bulutCagri('/rest/v1/rpc/duyuru_listesi',{m:'POST',b:{}});sunDuyuru=Array.isArray(r)?r:[];anaGuncelle();return true}catch(e){return false}
 }
-setInterval(()=>{if(!document.hidden)svDuyuruCek().then(()=>{if(!$('posta').hidden)postaCiz(1)})},30000);
+setInterval(()=>{if(!document.hidden)svDuyuruCek().then(()=>{if(!$('posta').hidden)postaCiz(1)})},120000);
 setTimeout(svDuyuruCek,4000);
 const svAktif=()=>sunDuyuru.filter(d=>new Date(d.d_bitis).getTime()>Date.now());
 function svKalan(d){const m=Math.max(0,Math.round((new Date(d.d_bitis).getTime()-Date.now())/60000));return m>=90?Math.round(m/60)+' saat':m+' dk'}
@@ -6704,9 +6704,20 @@ function arkRozetCiz(){
 }
 async function arkSunucuYukle(){
   try{const r=await bulutCagri('/rest/v1/rpc/mesaj_okunmamis',{m:'POST',b:{}});arkOkun={};(Array.isArray(r)?r:[]).forEach(x=>{arkOkun[x.k_id]=Number(x.say)||0})}catch(e){}
-  try{const r=await bulutCagri('/rest/v1/rpc/duello_listesi',{m:'POST',b:{}});arkDuelListe=Array.isArray(r)?r:[];for(const d of arkDuelListe)if(d.d_ode>0)await duOdemeAl(d)}catch(e){}
-  try{const r2=await bulutCagri('/rest/v1/rpc/satranc_listesi',{m:'POST',b:{}});if(Array.isArray(r2))for(const d of r2){stSonucIsle(d);if(d.d_ode>0)await duOdemeAl(d);if(['bekliyor','kabul','oynuyor'].includes(d.d_durum))arkDuelListe.push(d)}}catch(e){}
-  try{const r3=await bulutCagri('/rest/v1/rpc/hafiza_listesi',{m:'POST',b:{}});if(Array.isArray(r3))for(const d of r3){if(d.d_ode>0)await duOdemeAl(d);if(['bekliyor','kabul','oynuyor'].includes(d.d_durum))arkDuelListe.push(d)}}catch(e){}
+  await duelloYukle();
+}
+let duYukleniyor=null;
+let davetYok=false,asSon=null;
+function duelloYukle(){
+  return duYukleniyor||(duYukleniyor=(async()=>{let L=[];
+  let p=null;
+  if(!davetYok)try{p=await bulutCagri('/rest/v1/rpc/davetler',{m:'POST',b:{}})}catch(e){if(e.kod>=400&&e.kod!==401)davetYok=true;else return}
+  asSon=p?p.a:null;
+  try{const r=(p?[p.d||[]].flat(2):await bulutCagri('/rest/v1/rpc/duello_listesi',{m:'POST',b:{}}));L=Array.isArray(r)?r:[];for(const d of L)if(d.d_ode>0)await duOdemeAl(d)}catch(e){}
+  try{const r2=(p?[p.s||[]].flat(2):await bulutCagri('/rest/v1/rpc/satranc_listesi',{m:'POST',b:{}}));if(Array.isArray(r2))for(const d of r2){stSonucIsle(d);if(d.d_ode>0)await duOdemeAl(d);if(['bekliyor','kabul','oynuyor'].includes(d.d_durum))L.push(d)}}catch(e){}
+  try{const r3=(p?[p.h||[]].flat(2):await bulutCagri('/rest/v1/rpc/hafiza_listesi',{m:'POST',b:{}}));if(Array.isArray(r3))for(const d of r3){if(d.d_ode>0)await duOdemeAl(d);if(['bekliyor','kabul','oynuyor'].includes(d.d_durum))L.push(d)}}catch(e){}
+  arkDuelListe=L;
+  })().finally(()=>duYukleniyor=null));
 }
 async function duOdemeAl(d){
   try{
@@ -6724,7 +6735,10 @@ async function canliGenel(){
   await arkSunucuYukle();arkRozetCiz();duDavetKontrol();
   if(!$('arkadaslar').hidden){arkCiz()}
 }
-setInterval(canliGenel,5000);
+setInterval(canliGenel,60000);
+/* düello davetleri anlık kalsın */
+setInterval(async()=>{if(!oturum||!bulutOk||document.hidden)return;await duelloYukle();arkRozetCiz();duDavetKontrol();if(window.asBak)asBak()},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)canliGenel()});
 function arkDuelCiz(){
   const me=oturum&&oturum.id,acik=arkDuelListe.filter(d=>['bekliyor','kabul','oynuyor'].includes(d.d_durum));
   $('arkDuelB').hidden=!acik.length;
@@ -6822,7 +6836,7 @@ $('altinGonderBtn').onclick=async()=>{
   if(n>1000000){nt.textContent='En fazla 1.000.000 altın gönderebilirsin.';return}
   if(n>kayit.para){nt.textContent='Altının yetmiyor.';return}
   $('altinGonderBtn').disabled=true;kayit.para-=n;sakla();paraYaz();
-  try{await bulutCagri('/rest/v1/rpc/altin_gonder',{m:'POST',b:{p_kime:sohbetKim,p_miktar:n}});nt.textContent=`💰 ${n} altın gönderildi!`;$('altinMiktar').value='';sohbetCek(false)}
+  try{await bulutCagri('/rest/v1/rpc/altin_gonder',{m:'POST',b:{p_kime:sohbetKim,p_miktar:n}});nt.textContent=`💰 ${n} altın gönderildi! Arkadaşının hesabına geçmesi 1 dakikayı bulabilir.`;$('altinMiktar').value='';sohbetCek(false)}
   catch(e){kayit.para+=n;sakla();paraYaz();nt.textContent=arkHata(e)}
   $('altinGonderBtn').disabled=false;
 };
@@ -10657,10 +10671,10 @@ if(raf){const b=document.createElement('button');b.type='button';b.className='ha
 
 // gelen teklif
 let son=0;
-setInterval(async()=>{
+window.asBak=async()=>{
  if(kok||document.getElementById('asD')||typeof oturum==='undefined'||!oturum||document.hidden)return;
- let o;try{o=await rpc('as_gelen')}catch(e){return}
- if(!o||o.id===son||document.getElementById('asD'))return;son=o.id;
+ let o;try{o=davetYok?await rpc('as_gelen'):asSon}catch(e){return}
+ if(!o||!o.id||o.id===son||document.getElementById('asD'))return;son=o.id;
  const d=document.createElement('div');d.id='asD';
  d.innerHTML=`<b></b><br>Ateş ve Su · ${o.bolum>100?'3 kişilik · Bölüm '+(o.bolum-100):'Bölüm '+(+o.bolum)}${o.rol==='c'?' · karakterini sen seçeceksin':''}<br><button data-c="1">Kabul et</button> <button data-c="0">Reddet</button>`;
  d.querySelector('b').textContent=arkAdi(o.a)+' seni oyuna çağırıyor';
@@ -10668,7 +10682,7 @@ setInterval(async()=>{
  d.onclick=async e=>{const v=e.target.dataset.c;if(v===undefined)return;d.remove();
   try{await rpc('as_cevap',{p_id:o.id,p_kabul:v==='1'})}catch(x){return hata(x)}
   if(v==='1')oyun(o.id,false,o.bolum,o.a,o.rol)};
-},5000);
+};
 })();
 </script>
 <style>
@@ -10800,7 +10814,7 @@ async function banBak(){
  o.replaceChildren(el('h2','⛔ Hesabın engellendi'),el('p','Sebep: '+(b.sebep||'belirtilmedi')),el('p',b.bitis?'Bitiş: '+new Date(b.bitis).toLocaleString('tr-TR'):'Süre: süresiz'),el('button','Çıkış yap',cikisYap,'main'));
  if(!eski)document.body.append(o);
 }
-setTimeout(banBak,1500);setInterval(()=>{if(!document.hidden)banBak()},30000);
+setTimeout(banBak,1500);setInterval(()=>{if(!document.hidden)banBak()},120000);
 const _prof=arkProfCiz;
 arkProfCiz=function(){
  _prof.apply(this,arguments);
@@ -10818,7 +10832,7 @@ postaAdminKur=function(){
  d.append(el('h3','🔎 Profil ara (ID)'),g,el('button','Ara',()=>{const n=Math.floor(+g.value);if(n>0)adminBak({p_no:n},k)},'main'),k);p.prepend(d);
 };
 const h=document.getElementById('arkHvBtn'),z=el('button','🌾 Çiftliği Ziyaret Et',()=>ziyaret(arkProfKim),'main');z.id='arkCifBtn';h.before(z);
-setInterval(()=>{if(!document.hidden&&!mesgul)tahsil()},60000);setTimeout(tahsil,5000);
+setInterval(()=>{if(!document.hidden&&!mesgul)tahsil()},120000);setTimeout(tahsil,5000);
 })();
 </script>
 <!-- ===== Takım Puzzle ===== -->
@@ -11837,7 +11851,7 @@ function paylas(){
   D.replaceChildren(tur,bas,met,g,dugme('Vazgeç',ciz),not);
 }
 btn.onclick=()=>{ciz();D.showModal();okundu();cek()};
-cek();setInterval(cek,60000);
+cek();setInterval(()=>{if(!document.hidden)cek()},300000);
 })();
 </script>
 
