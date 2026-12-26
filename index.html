@@ -856,6 +856,23 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
 @keyframes apParla{from{box-shadow:0 0 10px #ffd24a,0 0 22px #ffb30088}to{box-shadow:0 0 22px #fff1a8,0 0 48px #ffb300cc;transform:scale(1.05)}}
 .apBil.sakin{animation:none;background:#2b6a46;color:#fff;border-color:#4cd37b}
 .apRehber{max-width:340px;margin:0;background:#0009;border:2px solid #ffd24a;border-radius:14px;padding:10px 14px;font-weight:700;line-height:1.5;color:#fff1c9}
+#bIskele,#bPerde,#bMenu{display:none}
+#balik.tam .iskelede #bIskele{display:grid;gap:6px;position:absolute;z-index:11;right:18px;bottom:134px}
+#bIskele button{margin:0;min-height:36px;padding:6px 12px;font-size:.78rem;background:#0e1e42e0;color:#fff}
+#balik.tam #bPerde:not([hidden]){display:flex;position:absolute;inset:0;z-index:30;align-items:flex-end;justify-content:center;padding-bottom:24px;color:#fff;font-weight:800;text-shadow:0 2px 6px #000}
+#balik.tam #bMenu:not([hidden]){display:flex;position:absolute;inset:0;z-index:40;overflow:auto;padding:12px;background:#08142ecc;color:#fff}
+#bAna,#bMag{margin:auto;display:flex;flex-direction:column;gap:8px;width:min(340px,100%);text-align:center}
+#bAna[hidden],#bMag[hidden]{display:none}
+#bMenu h3{margin:0;font-size:1.3rem}#bMenu button{margin:0;min-height:40px;padding:8px 12px}#bMenu button:disabled{opacity:.5}
+#bAcil{font-size:1.15rem;background:#ffd24a;color:#3a2a00}
+#bRaf{display:grid;gap:6px}#bRaf>div{display:flex;align-items:center;gap:6px;text-align:left}#bRaf span{flex:1;line-height:1.2}#bRaf small{display:block;opacity:.75}
+#bMagNot{margin:0;min-height:1.2em;font-size:.85rem}
+#balik.tam #yemSec{width:auto;grid-template-columns:repeat(3,54px)}
+#balik.tam #yemSec button{flex-direction:row;justify-content:center;gap:3px;min-height:34px;border-radius:999px}
+#balik.tam #yemSec b{display:none}
+#balik.tam #cubuk{bottom:54px}
+#balik.tam #yemMarketBtn{display:none}
+#balik.tam .dzPanel:has(#gizliBtn[hidden]) #dzAyar{display:none}
 </style>
 </head><body>
 <div id="apSplash"><div class="apLogo">Arkadaşlık Oyun Sitesi</div><div class="cvBar"><i id="apBar"></i></div><p class="apYaz soft">Yükleniyor…</p><button type="button" class="main" id="apBtn" hidden>Başla</button></div>
@@ -1085,9 +1102,14 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
     <button type="button" class="main" id="olta">Oltayı at</button>
     <div id="yemSec"></div>
     <button type="button" class="yemGit" id="yemMarketBtn">🧙 Büyücüden yem al</button>
+    <div id="bIskele"><button type="button" id="bMenuAc">⚓ İskele Menüsünü Aç</button><button type="button" id="bDemir">Demir At</button></div>
+    <div id="bPerde" hidden>⚓ Demir atıldı, sabah bekleniyor…</div>
+    <div id="bMenu" hidden>
+      <div id="bAna"><h3>CozyLand İskelesi</h3><button type="button" id="bAcil">⛵ Denize Açıl</button><button type="button" id="bMagAc">🪱 Mağaza</button><button type="button" disabled>🔒 Gemi Tersanesi (yakında)</button><button type="button" id="bCik">Ormana dön</button></div>
+      <div id="bMag" hidden><h3>Yem mağazası</h3><p id="bMagNot" aria-live="polite"></p><div id="bRaf"></div><button type="button" id="bGeri">Geri</button></div>
+    </div>
     <div id="dzCekmece">
-    <p class="soft">Sol alttaki topuzla kayığı sür, ekranı sağa sola kaydırıp etrafa bak. Sağ üstteki harita dokununca büyür. Balık simgeli sürüye dokunup oltanı at, “!” çıkınca çek, sonra ibre yeşildeyken “Çek!”e bas.</p>
-    <p class="soft" id="oranlar" style="font-size:.8rem"></p>
+    <p id="oranlar" hidden></p>
     <button type="button" id="gizliBtn" hidden>🛠 Test ihtimalleri</button> <button type="button" id="yonetBtn" hidden>🗑 Koleksiyon yönet</button>
     <div id="yonetPanel" hidden style="border:1px dashed #888;border-radius:12px;padding:10px;margin-top:8px;text-align:left"><label>Oyuncu ID <input type="number" id="yonetNo" min="1" inputmode="numeric" style="width:90px"></label> <button type="button" id="yonetGetir">Getir</button><p class="soft" id="yonetDurum" aria-live="polite"></p><div id="yonetListe"></div></div>
     <div id="gizliPanel" hidden style="border:1px dashed #888;border-radius:12px;padding:10px;margin-top:8px;text-align:left"></div>
@@ -5086,7 +5108,7 @@ const VAKIT={
  gece:{e:'🌙',ad:'Gece',c0:'#060a1f',c1:'#152150',c2:'#3a4a82',sun:'#d6e2ff',deep:'#050d22',shal:'#12314f',mtn:'#0e1533',sp:[.74,.66],gece:1,boya:'rgba(12,20,70,.38)'}};
 const SIRA=['gunduz','aksam','gece'];
 /* tek kişilik: oyun saati (1 saat = 1 dakika). 06-16 sabah, 16-21 gün batımı, 21-06 akşam */
-let saat=6,yerAnahtar='',yerSon=0,saatYazi='';
+let hizli=0,saat=6,yerAnahtar='',yerSon=0,saatYazi='';
 const donem=h=>h>=6&&h<16?'gunduz':h>=16&&h<21?'aksam':'gece';
 function karisim(){
  /* her dönemin son oyun saatinde renkler yavaşça sonrakine döner */
@@ -5796,7 +5818,7 @@ function boyutla(){
 function hareket(dt){
  let ix=kx+(tus.ArrowRight?1:0)-(tus.ArrowLeft?1:0),iy=ky+(tus.ArrowUp?1:0)-(tus.ArrowDown?1:0);
  const m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m}
- if(olta){ix=0;iy=0}
+ if(olta||hizli){ix=0;iy=0}
  /* topuz bakılan yöne göre sürer */
  const hx=ix*cY+iy*sY,hz=-ix*sY+iy*cY,A=ortak?ALAN:DUNYA;
  const hizi=ortak?TEKNE.hiz:9;
@@ -5862,7 +5884,9 @@ function ciz(dt){
 }
 function dongu(t){
  if(!gorunuyor()){kare=0;yerKaydet();try{MZ.guncelle()}catch(e){}return}
- if(!ortak){saat=(saat+kis((t-son)/1000||0,0,.5)/60)%24;saatYaz();if(t-yerSon>3000){yerSon=t;yerKaydet()}}
+ if(!ortak){const gecen=kis((t-son)/1000||0,0,.5);
+ if(hizli>0){const a=Math.min(hizli,gecen*8);hizli-=a;saat=hizli>0?(saat+a)%24:6;if(!(hizli>0)){$('bPerde').hidden=true;yerKaydet()}}else saat=(saat+gecen/60)%24;
+ document.querySelector('#balik .dzPanel').classList.toggle('iskelede',!olta&&!hizli&&Math.abs(tekne.x)<5.5&&tekne.z<13);saatYaz();if(t-yerSon>3000){yerSon=t;yerKaydet()}}
  const dt=Math.min(.05,(t-son)/1000||.016);son=t;T+=dt;
  boyutla();hareket(dt);if(ortak)golgeler.forEach(k=>golgeAdim(k,dt));else if(olta&&olta.golge)olta.golge.o=Math.min(1,olta.golge.o+dt);oltaAdim(dt);ortakAdim(dt);ciz(dt);
  kare=requestAnimationFrame(dongu);
@@ -5901,7 +5925,8 @@ function svgResim(s){
  return{img,oran};
 }
 return{
- ac(){if(!kurulu)kur();yerYukle();vakitYaz();W=0;boyutla();if(!kare){son=performance.now();kare=requestAnimationFrame(dongu)}},
+ demirAt(){if(ortak||olta||hizli)return;hizli=(6-saat+24)%24||24;tekne.vx=tekne.vz=0;$('bPerde').hidden=false},
+  ac(){hizli=0;$('bPerde').hidden=true;if(!kurulu)kur();yerYukle();vakitYaz();W=0;boyutla();if(!kare){son=performance.now();kare=requestAnimationFrame(dongu)}},
  /* sahneyi düello ekranına taşır; aynı düelloda yeniden çizilirse kayık yerinde kalır */
  duello(yuva,bilgi){
   if(!kurulu)kur();
@@ -5972,7 +5997,7 @@ const yemSure={y1:5000,y2:3000,y3:2000};
 const yuz=h=>$('balikYuz').innerHTML=kafa(kayit.avatar==='golge'?'Deniz':kayit.avatar,h,kayit.avatar==='golge'?undefined:sacG(kayit.avatar));
 function yemCiz(){
   const y=yemler.find(x=>x.id===secYem);
-  $('yemSec').replaceChildren(...yemler.map(m=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',m.id===secYem);b.innerHTML=`<span class="pe">${m.em}</span><b>${m.ad}</b><small>${kayit.admin?'∞':stok('y_'+m.id)}</small>`;b.onclick=()=>{if(av||bekleme)return;secYem=m.id;yemCiz()};return b}));
+  $('yemSec').replaceChildren(...yemler.map(m=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',m.id===secYem);b.setAttribute('aria-label',m.ad);b.innerHTML=`<span class="pe">${m.em}</span><b>${m.ad}</b><small>${kayit.admin?'∞':stok('y_'+m.id)}</small>`;b.onclick=()=>{if(av||bekleme)return;secYem=m.id;yemCiz()};return b}));
   oranYaz();
   gizliCiz();
 }
@@ -6056,7 +6081,17 @@ $('yonetGetir').onclick=yonetCiz;
 $('gizliBtn').onclick=()=>{$('gizliPanel').hidden=!$('gizliPanel').hidden;gizliCiz()};
 function dugme(m){$('olta').textContent=m}
 function durdur(){clearTimeout(bekleme);cancelAnimationFrame(kare);av=null;bekleme=null;isirik=false;bosOlta=false;$('cubuk').hidden=true;DENIZ.eve();DENIZ.topla();dugme('Oltayı at')}
-function hazirla(){durdur();if(window.akvSor)setTimeout(akvSor,0);yemCiz();yuz('normal');$('balikYazi').textContent='Deniz sakin. Açıl ve oltanı at.';$('av').innerHTML='';DENIZ.ac();try{MZ.guncelle()}catch(e){}}
+function bMagCiz(){
+  $('bRaf').replaceChildren(...yemler.map(y=>{const d=document.createElement('div'),ok=lvOk(YEM_LV[y.id]);
+    d.innerHTML=`<span>${y.em} <b>${y.ad}</b><small>${ok?`tanesi ${y.fiyat} 🪙, elinde ${stok('y_'+y.id)}`:`🔒 ${sv(YEM_LV[y.id])} açılır`}</small></span>`;
+    if(ok)for(const n of[1,10]){const b=document.createElement('button');b.type='button';b.textContent=n+' al';
+      b.onclick=()=>{const top=y.fiyat*n;if(kayit.para<top){$('bMagNot').textContent=`Altının yetmiyor, ${top} 🪙 gerekli.`;return}
+        kayit.para-=top;kayit.stok['y_'+y.id]=stok('y_'+y.id)+n;sakla();yemCiz();bMagCiz();$('bMagNot').textContent=`${n} ${y.ad.toLowerCase()} aldın.`};d.appendChild(b)}
+    return d}));
+  if(!$('bMagNot').textContent)$('bMagNot').textContent=`Paran: ${paraGor()} 🪙`;
+}
+const bSayfa=mag=>{$('bMenu').hidden=false;$('bAna').hidden=mag;$('bMag').hidden=!mag;if(mag){$('bMagNot').textContent='';bMagCiz()}};
+function hazirla(){bSayfa(false);durdur();if(window.akvSor)setTimeout(akvSor,0);yemCiz();yuz('normal');$('balikYazi').textContent='Deniz sakin. Açıl ve oltanı at.';$('av').innerHTML='';DENIZ.ac();try{MZ.guncelle()}catch(e){}}
 function yeniAlan(){
   let x;do{x=Math.random()*(100-av.n.alan)}while(Math.abs(x-av.x)<18);
   av.x=x;$('yesil').style.cssText=`left:${x}%;width:${av.n.alan}%`;
@@ -8291,6 +8326,11 @@ function mCiz(d,s){
 })();
 
 $('arkAraBtn').onclick=arkAra;
+$('bAcil').onclick=()=>{$('bMenu').hidden=true};
+$('bMagAc').onclick=()=>bSayfa(true);$('bGeri').onclick=()=>bSayfa(false);
+$('bCik').onclick=()=>document.querySelector('#balik>.geri').click();
+$('bMenuAc').onclick=()=>{durdur();bSayfa(false)};
+$('bDemir').onclick=()=>DENIZ.demirAt();
 $('dzAyar').onclick=()=>document.querySelector('#balik .dzPanel').classList.toggle('ayar');
 $('arkAraNo').addEventListener('keydown',e=>{if(e.key==='Enter')arkAra()});
 $('arkadaslar').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)arkEylem(b)});
