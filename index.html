@@ -8865,12 +8865,14 @@ const CRS={y:'M0-7C6-4 6 4 0 7C-6 4-6-4 0-7Z',c:'M0-2C-4-10 4-10 0-2C8-6 10 3 2 
 /* id, ad, emoji, fiyat, halka koyu, halka açık, süs, süs rengi, adet, tepe süsü */
 const CR=[['altin','Altın Taç','👑',3000,'#8a5a00','#ffe58a','g','#fff1b0',8,'t'],['gul','Gül Bahçesi','🌹',1500,'#1f5c32','#6fbf73','c','#e8435f',8,'c'],['buz','Buz Kristali','❄️',2000,'#2b6fb0','#dff6ff','k','#fff',10,'g'],['ates','Alev Halkası','🔥',2500,'#8b0000','#ff8c1a','a','#ffd23f',12,'a'],['okyanus','Okyanus Dalgası','🐚',1500,'#0b4f8a','#5fd4e8','d','#e6fdff',10,'p'],['galaksi','Yıldız Tozu','⭐',3500,'#24115a','#a45cff','s','#ffe9ff',9,'s'],['doga','Orman Sarmaşığı','🍃',1000,'#4a3015','#8d6a3a','y','#7ccf4a',14,'y'],['seker','Şeker Kalp','💖',1000,'#c73b7c','#ffd1e8','h','#ff5c9e',8,'h'],['neon','Neon Işık','⚡',3000,'#07121f','#14263d','z','#39ffd0',8,'z'],['ejder','Ejderha','🐉',5000,'#14060a','#7b0d18','g','#e8b923',12,'a'],
 ['sakura','Sakura Rüyası','🌸',50000,'#8a4a5e','#f3b6c8','c','#ffd9e6',11,'c'],['kelebek','Kelebek Vadisi','🦋',50000,'#3d2a7a','#8fd3ff','b','#ffb347',7,'b'],['kraliyet','Kraliyet Mücevheri','💎',50000,'#3b0a57','#d4a737','g','#48e0c0',10,'t'],['ay','Ay Masalı','🌙',50000,'#0d1440','#4757b8','s','#fff3b0',7,'m'],['gunes','Güneş Mührü','☀️',50000,'#a34a00','#ffd24a','d','#fff0a0',16,'s'],['cark','Buhar Çarkları','⚙️',50000,'#3a2416','#b97a45','r','#e9c07a',8,'r'],['korsan','Korsan Hazinesi','⚓',50000,'#3b2410','#9a6a2f','g','#ffd34d',9,'q'],['kis','Kış Masalı','🎄',50000,'#0f4d2e','#2f8f55','k','#fff',8,'s'],['cadi','Cadılar Gecesi','🎃',50000,'#1b0a2e','#6b2fa0','p','#ff8a1f',7,'m'],['melodi','Melodi','🎵',50000,'#10324a','#e86aa6','n','#fff',9,'n']].map(([id,ad,e,fiyat,k1,k2,sus,sr,n,tepe])=>({id,ad,e,fiyat,elmas:0,k1,k2,sus,sr,n,tepe}));
+[['adm_kaptan','Kaptan Dümeni','⚓','#0b1c4a','#e0b33c','r','#ffe58a',10,'q'],['adm_kral','Admin Tahtı','👑','#5a0712','#ffd24a','g','#ff4d6d',12,'t'],['adm_elmas','Elmas Komutan','💠','#063a4a','#bff6ff','k','#ffffff',12,'t'],['adm_golge','Gece Amirali','🌌','#05030f','#7b3cff','s','#7cf7ff',14,'m']]
+.forEach(([id,ad,e,k1,k2,sus,sr,n,tepe])=>CR.push({id,ad,e,fiyat:0,elmas:0,k1,k2,sus,sr,n,tepe,adm:1}));
 let crNo=0;
 const crHtml=id=>{const c=CR.find(x=>x.id===id);if(!c)return '';const g='crg'+(++crNo),
 p=(d,x,y,a,o)=>`<path d="${CRS[d]}" transform="translate(${x} ${y}) rotate(${a}) scale(${o})" fill="${c.sr}" stroke="${c.k1}" stroke-width="1" stroke-linejoin="round"/>`,
 halka=(r,w,f)=>`<circle r="${r}" fill="none" stroke="${f}" stroke-width="${w}"/>`;
 let o='';for(let i=0;i<c.n;i++){const a=(i+.5)*360/c.n,t=a*Math.PI/180;o+=p(c.sus,(50*Math.sin(t)).toFixed(1),(-50*Math.cos(t)).toFixed(1),a,.8)}
-return `<svg class="crH" viewBox="-62 -62 124 124" aria-hidden="true"><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.k2}"/><stop offset=".5" stop-color="${c.k1}"/><stop offset="1" stop-color="${c.k2}"/></linearGradient>${halka(50,10,c.k1)}${halka(50,7,`url(#${g})`)}${halka(46,1,c.k2)}${halka(54,1,c.k2)}${o}${p(c.tepe,0,-50,0,1.55)}</svg>`};
+return `<svg class="crH${c.adm?' crAdm':''}" viewBox="-62 -62 124 124" aria-hidden="true"><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.k2}"/><stop offset=".5" stop-color="${c.k1}"/><stop offset="1" stop-color="${c.k2}"/></linearGradient>${halka(50,10,c.k1)}${halka(50,7,`url(#${g})`)}${halka(46,1,c.k2)}${halka(54,1,c.k2)}${o}${p(c.tepe,0,-50,0,1.55)}</svg>`};
 const ptSahip=id=>Array.isArray(kayit.profTemalar)&&kayit.profTemalar.includes(id);
 function ptUygula(){const e=$('profilGovde');if(!e)return;const t=PT.find(x=>x.id===kayit.profTema&&ptSahip(x.id));e.style.background=t?t.bg:''}
 {const _pc=profilCiz;profilCiz=function(){const r=_pc.apply(this,arguments);ptUygula();return r}}
@@ -12999,7 +13001,10 @@ setInterval(()=>{
 
 <style>
 .crH{position:absolute!important;left:-12%!important;top:-12%!important;width:124%!important;height:124%!important;max-width:none!important;max-height:none!important;margin:0!important;pointer-events:none}
-#profilFoto,.crW{position:relative}.crW{display:inline-block;border-radius:50%;flex:none;margin:5px}
+#profilFoto,.crW{position:relative}.arkSatir button.arkFoto{padding:0;grid-template:100%/100%;place-items:center}
+.kaptan{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;background:linear-gradient(110deg,#b8860b,#ffe58a 45%,#fff8d6 55%,#c9941a);background-size:250% 100%;color:#14204a;border:2px solid #14204a;box-shadow:0 0 8px #ffd24a;font:900 .72rem var(--head);letter-spacing:.08em;vertical-align:middle;white-space:nowrap;animation:kaptanP 3s linear infinite}
+@keyframes kaptanP{to{background-position:-250% 0}}
+.crH.crAdm{filter:drop-shadow(0 0 4px #ffd24a)}.crW{display:inline-block;border-radius:50%;flex:none;margin:5px}
 .ptSek,.admSek{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 [aria-selected=true]{outline:3px solid var(--gold)}
 .admKutu{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:12px;text-align:left;margin-bottom:14px}
@@ -13029,7 +13034,7 @@ ptCiz=function(){
  ptDene(kayit.profTema&&ptSahip(kayit.profTema)?kayit.profTema:'');
  [...sek.children].forEach((b,i)=>b.setAttribute('aria-selected',i===kat));
  $('ptBilgi').textContent=`🪙 ${paraGor()} · 💎 ${elmasGor()}`;$('ptSahne').hidden=kat===1;
- const liste=kat?CR:[{id:'',ad:'Varsayılan',e:'🎨',bg:'linear-gradient(#3b3480,#55427f)',fiyat:0,elmas:0},...PT];
+ const liste=kat?CR.filter(c=>!c.adm||kayit.admin):[{id:'',ad:'Varsayılan',e:'🎨',bg:'linear-gradient(#3b3480,#55427f)',fiyat:0,elmas:0},...PT];
  $('ptListe').replaceChildren(...liste.map(t=>{
   const var_=!t.id||(kat?sahipC(t.id):ptSahip(t.id)),secili=(kat?cer():kayit.profTema||'')===t.id;
   const k=el(kat?`<div style="position:relative;width:64px;height:64px;margin:14px auto;border-radius:50%;background:#1b1540">${crHtml(t.id)}</div>`:`<div class="ptOnizle" style="background:${t.bg.replace(/"/g,'&quot;')};min-height:90px">${t.e}</div>`);k.className='ptKart';
@@ -13046,6 +13051,11 @@ ptCiz=function(){
 sek.onclick=e=>{const b=e.target.closest('[data-s]');if(b){kat=+b.dataset.s;ptCiz()}};
 const pc=profilCiz;profilCiz=function(){pc.apply(this,arguments);$('profilFoto').insertAdjacentHTML('beforeend',crHtml(cer()))};profilCiz();
 const ac=arkCiz;arkCiz=function(){ac.apply(this,arguments);document.querySelectorAll('#arkDost .arkFoto').forEach(b=>{const a=arkListe.find(x=>x.k_id===b.nextElementSibling.dataset.kid),v=a&&arkProf[a.k_id],h=crHtml(((v&&v.giyim||{})._c||{}).id);if(h){const w=el(h,'span');w.className='crW';b.before(w);w.prepend(b);b.style.margin=0}})};
+/* kaptan simgesi: yalnızca ID 1 */
+const rozet=h=>{if(h&&!h.querySelector('.kaptan'))h.insertAdjacentHTML('beforeend','<span class="kaptan" lang="en">GAME FOUNDER</span>')};
+const pk=profilCiz;profilCiz=function(){pk.apply(this,arguments);if(!BAKIM&&oturum&&oturum.no===1)rozet($('profilAd'))};profilCiz();
+const ak=arkCiz;arkCiz=function(){ak.apply(this,arguments);document.querySelectorAll('#arkDost .arkFoto').forEach(f=>{const r=f.closest('.arkSatir'),b=r&&r.querySelector('b'),k=r&&r.querySelector('[data-kid]'),a=k&&arkListe.find(x=>x.k_id===k.dataset.kid);if(a&&Number(a.k_no)===1)rozet(b)})};
+const pa=arkProfCiz;arkProfCiz=function(){pa.apply(this,arguments);const a=arkListe.find(x=>x.k_id===arkProfKim);if(a&&Number(a.k_no)===1)rozet($('arkPAd'))};
 /* 3) balık düzenleme: oyuncuya uygulanması */
 const eski=window.balikEmirUygula;window.balikEmirUygula=async()=>{await eski();if(!oturum)return;
  try{const r=await rpc('balik_duzen_al',{p_son:Number(kayit.balikDuzen)||0});if(!r||!r.no)return;kayit.balik=r.balik||{};kayit.balikDuzen=r.no;const z=starVeri(kayit);Object.keys(z.star).forEach(a=>{z.star[a]=Math.min(z.star[a],kayit.balik[a]||0)||0});z.akv=z.akv.filter(a=>kayit.balik[a]);sakla();$('koleksiyon').innerHTML=koleksiyonHtml(kayit.balik)}catch(e){}};
