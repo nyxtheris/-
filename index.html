@@ -13268,7 +13268,7 @@ function mBak(ex,ey,ez,tx,ty,tz){let zx=ex-tx,zy=ey-ty,zz=ez-tz,l=hyp(zx,zy,zz);
 
 /* ---------- geometri kurucu ----------  köşe: konum3 normal3 renk3 malzeme1 salınım1 */
 /* malzeme: 0 düz 1 çim 2 ahşap 3 yaprak 4 toprak 5 ten 6 ışıklı 7 su 8 kiremit 9 tüy 10 kumaş 11 taş 12 saman */
-const RO={};const rgb=h=>RO[h]||(RO[h]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
+const RO={};const rgb=h=>(h=typeof h==='string'&&h?h:'#d9a0b8',RO[h])||(RO[h]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
 const renkTon=(h,k)=>{const c=rgb(h),m=k<0?0:1,t=Math.abs(k);return '#'+c.map(x=>Math.round((x+(m-x)*t)*255).toString(16).padStart(2,'0')).join('')};
 class Ag{
   constructor(){this.v=[];this.m=mI();this.n=normalM(this.m);this.yig=[];this.sal=null}
@@ -13672,8 +13672,9 @@ function insanKur(G){
   if(G.kadin){for(let i=0;i<18;i++){const t=PI*.82+i/17*PI*1.36,x=cos(t)*.108,z=sin(t)*.108;a.dal([x,.2,z-.02],[x*1.35,-.12-r()*.06,z*1.05-.035],.038,.014,i%4?sc:sc2,9,7)}}
   else for(let i=0;i<14;i++){const t=PI*1.02+i/13*PI*.96,x=cos(t)*.108,z=sin(t)*.108;a.dal([x,.19,z-.015],[x*.9,.085,z*.82-.02],.026,.01,sc,9,6)}
   if(G.goz){for(const s of[-1,1]){for(let k=0;k<12;k++){const u=k/12*PI*2,v=(k+1)/12*PI*2;a.dal([s*.043+cos(u)*.027,.151+sin(u)*.021,.126],[s*.043+cos(v)*.027,.151+sin(v)*.021,.126],.0035,.0035,G.goz,0,4)}a.dal([s*.07,.155,.124],[s*.114,.15,.01],.003,.003,G.goz,0,4)}a.dal([-.016,.155,.128],[.016,.155,.128],.003,.003,G.goz,0,4)}
-  if(G.sapka){const rk=G.sapka.renk,id=G.sapka.id+' '+(G.sapka.tip||'');
-    if(/tac/.test(id)){a.torna(0,.255,-.01,[[.045,.082,.085],[0,.08,.083]],rk,0,16);for(let k=0;k<7;k++){const t=k/7*PI*2;a.dal([cos(t)*.08,.29,sin(t)*.083-.01],[cos(t)*.086,.35,sin(t)*.09-.01],.014,.002,rk,0,5)}}
+  if(G.sapka){const rk=G.sapka.renk||'#ff8fb1',id=G.sapka.id+' '+(G.sapka.tip||'');
+    if(/cicek/.test(id)){for(let k=0;k<10;k++){const t=k/10*PI*2,x=cos(t)*.112,z=sin(t)*.116-.012;a.kure(x,.258,z,.028,.022,.028,['#ff8fb1','#fff2a8','#ffffff'][k%3],0,8,5);a.kure(x*.98,.243,z*.98,.022,.008,.022,'#5c9a32',0,6,4)}}
+    else if(/tac/.test(id)){a.torna(0,.255,-.01,[[.045,.082,.085],[0,.08,.083]],rk,0,16);for(let k=0;k<7;k++){const t=k/7*PI*2;a.dal([cos(t)*.08,.29,sin(t)*.083-.01],[cos(t)*.086,.35,sin(t)*.09-.01],.014,.002,rk,0,5)}}
     else if(/buyucu/.test(id)){a.torna(0,.235,-.015,[[.36,.004,.004],[.2,.055,.055],[.03,.127,.132],[0,.23,.235],[-.012,.12,.125]],rk,10,20)}
     else if(/hasir|kovboy|silindir/.test(id)){const y=/silindir/.test(id)?.21:.1;a.torna(0,.235,-.015,[[y,.005,.005],[y-.02,.085,.09],[.02,.125,.13],[0,.215,.22],[-.012,.12,.125]],rk,/hasir/.test(id)?12:10,22);a.torna(0,.26,-.015,[[.018,.128,.133],[-.015,.13,.135]],'#c9352f',10,22)}
     else{a.kure(0,.215,-.012,.127,.098,.132,rk,10,20,8,0,.5);if(/kep/.test(id))a.kure(0,.222,.125,.075,.012,.07,renkTon(rk,-.15),10,12,4);else a.kure(.02,.32,-.02,.028,.028,.028,rk,10)}}
