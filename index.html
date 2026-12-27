@@ -13324,7 +13324,8 @@ class Ag{
     const m=[a[0]+dx*boy*.55,a[1]+yuk*.85,a[2]+dz*boy*.55],u=[a[0]+dx*boy,a[1]+yuk*.6,a[2]+dz*boy],n=[dx*-.25,1,dz*-.25];
     const L=[m[0]+px,m[1],m[2]+pz],R=[m[0]-px,m[1],m[2]-pz],o=(s0+s1)/2;
     this.ucgen(a,L,R,renk,3,[n,n,n],[s0,o,o]);this.ucgen(L,u,R,renk,3,[n,n,n],[o,s1,o]);return this}
-  bitir(gl){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.v),gl.STATIC_DRAW);return {b,n:this.v.length/11}}
+  bitir(gl){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.v),gl.STATIC_DRAW);const v=this.v,a=[1e9,1e9,1e9],u=[-1e9,-1e9,-1e9];for(let i=0;i<v.length;i+=11)for(let j=0;j<3;j++){a[j]=Math.min(a[j],v[i+j]);u[j]=Math.max(u[j],v[i+j])}
+    return {b,n:v.length/11,o:a.map((x,j)=>(x+u[j])/2),r:Math.hypot(u[0]-a[0],u[1]-a[1],u[2]-a[2])/2}}
 }
 
 /* ---------- çizici ---------- */
@@ -13927,7 +13928,7 @@ function derle(v,f){const p=gl.createProgram();for(const [t,k] of[[gl.VERTEX_SHA
 function glKur(){
   gl=cv.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!gl)throw new Error('WebGL yok');
   prog=derle(VS,FS);gprog=derle(GVS,GFS);kprog=derle(KVS,KFS);
-  GB=min(1536,gl.getParameter(gl.MAX_TEXTURE_SIZE));
+  GB=min(kayip>1?1024:1536,gl.getParameter(gl.MAX_TEXTURE_SIZE));
   golgeTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,golgeTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,GB,GB,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
   for(const [a,b] of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
   golgeFB=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,golgeFB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,golgeTex,0);
@@ -14063,8 +14064,16 @@ function ciziYap(){
   for(let i=1;i<4;i++)gl.disableVertexAttribArray(i);gl.bindBuffer(gl.ARRAY_BUFFER,TAM_M);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true);
   gl.useProgram(prog);const U=prog.u;gl.uniformMatrix4fv(U.VP,false,VP);gl.uniformMatrix4fv(U.LVP,false,LVP);gl.uniform1f(U.T,T);gl.uniform1f(U.PX,1/GB);gl.uniform1f(U.GECE,G.gece);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,golgeTex);gl.uniform1i(U.SH,0);gl.uniform3fv(U.SD,G.sd);gl.uniform3fv(U.SC,G.sc);gl.uniform3fv(U.GOK,G.gok);gl.uniform3fv(U.YER,G.yer);gl.uniform3fv(U.SIS,G.sis);gl.uniform3f(U.CAM,kamera.ex,kamera.ey,kamera.ez);gl.uniform4f(U.TINT,0,0,0,0);
-  for(const d of liste){bagla(d.mesh);gl.uniformMatrix4fv(U.M,false,d.m);gl.uniformMatrix3fv(U.NM,false,normalM(d.m));gl.drawArrays(gl.TRIANGLES,0,d.mesh.n)}
+  for(const d of liste){if(!gorunur(d))continue;bagla(d.mesh);gl.uniformMatrix4fv(U.M,false,d.m);gl.uniformMatrix3fv(U.NM,false,normalM(d.m));gl.drawArrays(gl.TRIANGLES,0,d.mesh.n)}
 }
+/* kameranın görmediği parçayı çizme (küre testi, 0.6 pay) */
+function gorunur(d){
+  const q=d.mesh,m=d.m,[x,y,z]=q.o,P=VP;
+  const X=m[0]*x+m[4]*y+m[8]*z+m[12],Y=m[1]*x+m[5]*y+m[9]*z+m[13],Z=m[2]*x+m[6]*y+m[10]*z+m[14];
+  const R=q.r*Math.max(Math.hypot(m[0],m[1],m[2]),Math.hypot(m[4],m[5],m[6]),Math.hypot(m[8],m[9],m[10]))+.6;
+  for(let i=0;i<3;i++)for(const s of[1,-1]){const a=P[3]+s*P[i],b=P[7]+s*P[4+i],c=P[11]+s*P[8+i],e=P[15]+s*P[12+i];
+    if(a*X+b*Y+c*Z+e<-R*Math.hypot(a,b,c))return false}
+  return true}
 /* dünya -> ekran (kap koordinatı) */
 function ekranda(x,y,z){const m=VP,w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<.3)return null;return [((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*kap.clientWidth,(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5)*kap.clientHeight,w]}
 function zeminde(sx,sy){const en=kap.clientWidth,yk=kap.clientHeight,oran=en/yk,tg=Math.tan((oran>1?.74:1)/2),vx=(sx/en*2-1)*tg*oran,vy=(1-sy/yk*2)*tg;
@@ -14124,14 +14133,32 @@ function yakinBul(){
   for(const o of ogeler){const g=o.git||[o.x,o.z],u=min(hyp(ben.x-o.x,ben.z-o.z),hyp(ben.x-g[0],ben.z-g[1])+.15);if(u>o.r)continue;const p=hyp(bx-o.x,bz-o.z)*(o.hayvan?.8:1)*(o.hayvan&&o.soluk?1.6:1);if(p<el_){el_=p;en=o}}
   yakin=en}
 let ogeT=0,kalite=1.7,olcT=0,olcN=0;
+/* grafik bağlamı kaybı ve çizim hataları: siyah ekranda kalma */
+let kayip=0,hataSay=0,kayipT=0;
+function vazgec(e){console.warn('3B çiftlik:',e);hata=true;durdur3();$('cfHarita').hidden=true;$('cfDon').hidden=true;
+  not('3 boyutlu çiftlik açılamadı, harita gösteriliyor. Hata: '+((e&&e.message)||e))}
+function tuvalYenile(){
+  clearTimeout(kayipT);if(raf)cancelAnimationFrame(raf);raf=0;
+  const eski=cv;tuvalKur();eski.replaceWith(cv);gl=null;parmak.clear();
+  if(!aktif)return;
+  try{glKur();son=performance.now();raf=requestAnimationFrame(kare)}catch(e){vazgec(e)}
+}
+function baglamGitti(e){
+  e.preventDefault();if(e.target!==cv)return;
+  if(++kayip>3){vazgec('grafik belleği yetmedi');return}
+  if(kayip>1)kalite=1;clearTimeout(kayipT);kayipT=setTimeout(tuvalYenile,1200);
+}
 function kare(z){
   raf=0;if(!aktif)return;raf=requestAnimationFrame(kare);
   const dt=min(.05,(z-son)/1000||.016);olcT+=min(.2,(z-son)/1000||.016);if(++olcN>=90){if(olcT/olcN>.03&&kalite>1)kalite=max(1,kalite-.3);olcT=olcN=0}son=z;T+=dt;
   if(gl.isContextLost())return;
+  try{
   boyutla();oyuncuAdim(dt);
   ogeT-=dt;if(ogeT<=0||!ogeler.length){ogeler=ogeKur();ogeT=.25}else for(const o of ogeler)if(o.g){o.x=o.g.x;o.z=o.g.z}
   yakinBul();kameraAdim(dt);sahneTopla(dt);ciziYap();etiketler();arayuz();
   if(panelAcik()!==katman.classList.contains('panelli'))katman.classList.toggle('panelli',panelAcik());
+  hataSay=0;
+  }catch(e){console.error(e);if(++hataSay>=30)vazgec(e)}
 }
 
 /* ---------- arayüz ve kumanda ---------- */
@@ -14148,15 +14175,8 @@ function dokun(x,y){
   if(z){kuyruk.forEach(g=>g.iptal&&g.iptal());if(ben.is&&ben.is.iptal)ben.is.iptal();hepsiniIptal();ben.yol=yolBul(ben.x,ben.z,kis(z[0],SINIRLAR.x0+.5,SINIRLAR.x1-.5),kis(z[1],SINIRLAR.z0+.5,SINIRLAR.z1-.5));
     parcacik(z[0],.08,z[1],'#ffe27a',8,{yay:.5,zip:1,g:3,omur:.5,boy:.025})}
 }
-function arayuzKur(){
-  katman=el('div','','ui');katman.id='cf3d';
-  cv=el('canvas');cv.id='cfCan';cv.setAttribute('aria-label','Çiftlik. Yürümek için yere dokun.');ust=el('canvas');ust.id='cfUst';uc=ust.getContext('2d');
-  const joyK=el('div','<i></i>');joyK.id='cfJoy';const eylem=el('div');eylem.id='cfEylem';const menu=el('div');menu.id='cfMenu';menu.hidden=true;
-  const yukle=el('div','🌾 Çiftliğin hazırlanıyor…');yukle.id='cfYukle';
-  katman.append(cv,ust,joyK,eylem,menu,yukle);kap.insertBefore(katman,kap.querySelector('.cifUst'));
-  const harita=dugme('🗺️',()=>{haritaModu=!haritaModu;haritaModu?durdur3():baslat();harita.textContent=haritaModu?'🚶':'🗺️';harita.setAttribute('aria-label',haritaModu?'3 boyutlu çiftliğe dön':'Kuşbakışı haritayı aç')});harita.id='cfHarita';harita.setAttribute('aria-label','Kuşbakışı haritayı aç');
-  $('cifCanta').parentNode.insertBefore(harita,$('cifCanta'));
-  const don=dugme('🔄',()=>{kamera.yaw+=PI/2},'');don.id='cfDon';don.setAttribute('aria-label','Kamerayı döndür');$('cifCanta').parentNode.insertBefore(don,harita);
+function tuvalKur(){
+  cv=el('canvas');cv.id='cfCan';cv.setAttribute('aria-label','Çiftlik. Yürümek için yere dokun.');
   cv.addEventListener('pointerdown',e=>{e.preventDefault();sesC();cv.setPointerCapture(e.pointerId);const [x,y]=yerel(e);parmak.set(e.pointerId,{x,y});if(parmak.size===1)kaydi=0;else kaydi=99});
   cv.addEventListener('pointermove',e=>{const p=parmak.get(e.pointerId);if(!p)return;const [x,y]=yerel(e);
     if(parmak.size===1){const dx=x-p.x,dy=y-p.y;kaydi+=Math.abs(dx)+Math.abs(dy);if(kaydi>10){kamera.yaw-=dx*.008;kamera.egim=kis(kamera.egim+dy*.004,.2,1.15)}}
@@ -14165,6 +14185,17 @@ function arayuzKur(){
   const bit=e=>{const p=parmak.get(e.pointerId);if(!p)return;parmak.delete(e.pointerId);if(e.type==='pointerup'&&!parmak.size&&kaydi<=10)dokun(p.x,p.y)};
   cv.addEventListener('pointerup',bit);cv.addEventListener('pointercancel',bit);
   cv.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();kamera.uzak=kis(kamera.uzak*Math.exp(e.deltaY*.001),4,16)},{passive:false});
+  cv.addEventListener('webglcontextlost',baglamGitti);
+}
+function arayuzKur(){
+  katman=el('div','','ui');katman.id='cf3d';
+  tuvalKur();ust=el('canvas');ust.id='cfUst';uc=ust.getContext('2d');
+  const joyK=el('div','<i></i>');joyK.id='cfJoy';const eylem=el('div');eylem.id='cfEylem';const menu=el('div');menu.id='cfMenu';menu.hidden=true;
+  const yukle=el('div','🌾 Çiftliğin hazırlanıyor…');yukle.id='cfYukle';
+  katman.append(cv,ust,joyK,eylem,menu,yukle);kap.insertBefore(katman,kap.querySelector('.cifUst'));
+  const harita=dugme('🗺️',()=>{haritaModu=!haritaModu;haritaModu?durdur3():baslat();harita.textContent=haritaModu?'🚶':'🗺️';harita.setAttribute('aria-label',haritaModu?'3 boyutlu çiftliğe dön':'Kuşbakışı haritayı aç')});harita.id='cfHarita';harita.setAttribute('aria-label','Kuşbakışı haritayı aç');
+  $('cifCanta').parentNode.insertBefore(harita,$('cifCanta'));
+  const don=dugme('🔄',()=>{kamera.yaw+=PI/2},'');don.id='cfDon';don.setAttribute('aria-label','Kamerayı döndür');$('cifCanta').parentNode.insertBefore(don,harita);
   const kol=joyK.firstChild,surukle=e=>{const q=joyK.getBoundingClientRect(),dik=ekran.classList.contains('dondur');let x=e.clientX-(q.left+q.width/2),y=e.clientY-(q.top+q.height/2);if(dik){const t=x;x=y;y=-t}
     const R=joyK.offsetWidth*.36,l=hyp(x,y);if(l>R){x*=R/l;y*=R/l}joy.x=x/R;joy.y=y/R;kol.style.transform=`translate(${x}px,${y}px)`};
   joyK.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();sesC();joy.id=e.pointerId;joyK.setPointerCapture(e.pointerId);surukle(e)});
@@ -14179,7 +14210,8 @@ function baslat(){
   if(hata||haritaModu||aktif||ekran.hidden)return;
   if(!katman)arayuzKur();
   kap.classList.add('uc3');katman.hidden=false;aktif=true;sonArayuz='';ogeler=[];
-  const git_=()=>{if(!aktif)return;try{if(!gl)glKur();$('cfYukle').hidden=true;son=performance.now();if(!raf)raf=requestAnimationFrame(kare)}catch(e){console.warn('3B çiftlik:',e);hata=true;durdur3();$('cfHarita').hidden=true;$('cfDon').hidden=true;not('Bu cihaz 3 boyutlu çiftliği açamadı, harita görünümü açık.')}};
+  if(gl&&gl.isContextLost()){tuvalYenile();return}
+  const git_=()=>{if(!aktif)return;try{if(!gl)glKur();$('cfYukle').hidden=true;son=performance.now();if(!raf)raf=requestAnimationFrame(kare)}catch(e){vazgec(e)}};
   if(gl)git_();else{$('cfYukle').hidden=false;setTimeout(git_,60)}
 }
 const araba0=arabaGit;arabaGit=function(em){araba0(em);arabaZ=.01};
