@@ -3707,34 +3707,77 @@ const EMV={sapka:'🧢',gozluk:'🕶️',ust:'👕',alt:'👖',elbise:'👗',aya
 [['peri','yne0','Gün batımı perisi','🦋',9500,28,'#ff7a59',['#ffe2a8','#c9356b','#ffc04d']],['karkralicesi','yne1','Kutup ışığı kraliçesi','🌌',11000,32,'#1f8f86',['#e9fff8','#3b2a7a','#8affc8']],['kimono','yne2','Gece mavisi kimono','🎐',9500,28,'#1c2a5e',['#e8c66a','#2f6f8f','#bfe0ff']],['sovalye','yne3','Altın gül şövalyesi','🌹',11000,32,'#8a1f3d',['#ffd97a','#4a1226','#ff9bb5']]].forEach(([tip,id,ad,em,fiyat,elmas,renk,ton])=>esyalar.push({id,kat:'efsane',slot:'elbise',tip,ad,em,fiyat,elmas,renk,ton}));
 [['kah1','ynk0','Zümrüt şimşek',9500,30,'#17784a',['#eafff2','#12343a','#d8ff3f']],['kah5','ynk1','Gül kuvarsı yıldızı',10500,32,'#b0336f',['#ffe3ee','#4a1440','#ffc2dc']],['kah6','ynk2','Kızıl siber koruyucu',11500,35,'#3a1620',['#d9b0b0','#17090d','#ff3b5c']]].forEach(([taban,id,ad,fiyat,elmas,renk,ton])=>esyalar.push({id,taban,kat:'kahraman',slot:'elbise',tip:'kahraman',ad,em:'🦸',fiyat,elmas,renk,ton}));
 /* sıfırdan çizilen kostümler: [gövde, sağ kol, arka katman] */
+let ozelNo=0;
 function ozelCiz(e,ten){
-  const r=e.renk,t=e.tip,F=(d,f=r,k='#0004')=>`<path d="${d}" fill="${f}" stroke="${k}" stroke-width="1.4" stroke-linejoin="round"/>`,L=(d,k,w=1.6)=>`<path d="${d}" stroke="${k}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`,
-    C=(x,y,n,f)=>`<circle cx="${x}" cy="${y}" r="${n}" fill="${f}"/>`,
-    cicek=(x,y,n,f)=>[0,1,2,3,4].map(i=>C(x+n*Math.cos(i*1.257),y+n*Math.sin(i*1.257),n*.8,f)).join('')+C(x,y,n*.55,'#ffd23f'),
-    ust=F(TORSO),etek=(d,f)=>F(d,f),kollar=(k,govde,arka='')=>[govde+kol(KOL.lk,k),kol(KOL.rk,k),arka];
-  if(t==='yn_cilek')return kollar('#fff4ee',ust+etek('M42 180H78Q112 214 88 242Q60 256 32 242Q8 214 42 180Z')
-    +[[40,200],[60,196],[80,200],[30,218],[50,216],[70,216],[90,218],[40,234],[60,236],[80,234],[52,152],[68,166]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.6" ry="2.6" fill="#ffe58a"/>`).join('')
-    +F('M42 178L48 192L54 182L60 196L66 182L72 192L78 178Z','#3f9e4d')+F('M50 120L54 132L60 124L66 132L70 120Q60 128 50 120Z','#3f9e4d'));
-  if(t==='yn_ari')return kollar('#2a2430',ust+etek('M42 180H78L94 232Q60 244 26 232Z')
-    +L('M45 155Q60 160 75 155M42 172H78M37 197Q60 204 83 197M31 217Q60 227 89 217','#2a2430',8)+L('M50 122Q42 96 34 100M70 122Q78 96 86 100','#2a2430',2)+C(34,100,3.5,'#2a2430')+C(86,100,3.5,'#2a2430'),
-    [-1,1].map(y=>`<ellipse cx="${60+y*40}" cy="146" rx="26" ry="15" transform="rotate(${-y*28} ${60+y*40} 146)" fill="#dff4ffcc" stroke="#7fb8dd"/><ellipse cx="${60+y*34}" cy="176" rx="17" ry="10" transform="rotate(${y*24} ${60+y*34} 176)" fill="#dff4ffaa" stroke="#7fb8dd"/>`).join(''));
-  if(t==='yn_galaksi')return kollar(r,ust+etek('M42 178H78Q88 220 112 258Q60 270 8 258Q32 220 42 178Z')
-    +L('M20 250Q70 232 74 206Q76 188 52 184','#8a6cff88',7)+L('M26 254Q84 242 88 222','#ff7ad988',4)
-    +[[48,142],[70,152],[56,168],[46,206],[66,198],[82,232],[34,240],[58,226],[72,250],[50,254],[94,252]].map(([x,y],i)=>C(x,y,i%3?1.2:2.2,'#fff')).join('')+L('M42 179H78','#ffd97a',3),
-    F('M42 128Q4 180 2 260Q30 246 60 258Q90 246 118 260Q116 180 78 128Z','#2b1a5ecc'));
-  if(t==='yn_ejder')return kollar(r,ust+etek('M42 180H78L86 244H64L60 204L56 244H34Z')
-    +[138,148,158,168].map((y,i)=>L(`M50 ${y}q5 7 10 0q5 7 10 0`,'#ffd166',2)).join('')+F('M38 128L28 112L46 122Z','#ffd166')+F('M82 128L92 112L74 122Z','#ffd166')+L('M41 180H79','#ffd166',4),
-    [-1,1].map(y=>F(`M${60+y*14} 140L${60+y*58} 96L${60+y*54} 130L${60+y*60} 162L${60+y*44} 156L${60+y*42} 184L${60+y*30} 166L${60+y*16} 170Z`,'#7a1f2b')+L(`M${60+y*14} 140L${60+y*54} 130M${60+y*14} 140L${60+y*42} 184`,'#ffd166')).join('')+F('M66 196Q104 210 100 246L112 240L104 262L90 246L96 242Q94 222 66 212Z'));
-  if(t==='yn_deniz')return kollar('#ffffff55',ust+etek('M42 178H78Q112 190 104 216q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0Q8 190 42 178Z',r)
-    +[24,38,52,66,80,96].map((x,i)=>L(`M${x} 218q-9 10 0 20q9 10 0 ${i%2?22:14}`,i%2?'#ffc2ef':'#aef4ff',3)).join('')+[[44,194],[60,188],[78,196],[52,206],[70,206],[60,150]].map(([x,y])=>C(x,y,2.4,'#ffffffcc')).join('')+L('M42 179H78','#fff',3));
-  if(t==='yn_ag')return kollar('#17121c',ust+etek('M42 178H78Q86 214 108 260L94 250L84 264L72 252L60 264L48 252L36 264L26 250L12 260Q34 214 42 178Z','#17121c')
-    +L('M60 180L20 252M60 180L40 258M60 180V260M60 180L80 258M60 180L100 252M49 200Q60 208 71 200M40 218Q50 228 60 222Q70 228 80 218M30 238Q45 250 60 242Q75 250 90 238','#d8d2e8',1)
-    +C(60,151,5,r)+C(60,144,3,r)+L('M56 148L46 142M55 152L44 152M56 155L47 163M64 148L74 142M65 152L76 152M64 155L73 163',r,1.8),
-    F('M46 126L30 100L40 134Z',r)+F('M74 126L90 100L80 134Z',r));
-  return kollar('#fff7fa',ust+etek('M42 178H78Q92 218 114 254Q60 272 6 254Q28 218 42 178Z')
-    +L('M50 190Q40 222 56 244T40 260M70 190Q84 216 70 234T86 260','#7fae6b',2)
-    +[[46,198,4],[74,206,4],[36,232,5],[62,228,4],[88,238,5],[20,252,4],[52,256,4],[100,253,3.5],[76,258,4],[48,138,3.5],[72,138,3.5],[60,178,5]].map(([x,y,n])=>cicek(x,y,n,'#ff9fc0')).join(''),
-    F('M44 122Q14 170 16 232Q34 222 46 230L50 130ZM76 122Q106 170 104 232Q86 222 74 230L70 130Z','#ffe3ee99'));
+  const t=e.tip.slice(3),u='oz'+(++ozelNo);let defs='',n=0;
+  const G=(...c)=>{const id=u+'g'+(n++);defs+=`<linearGradient id="${id}" x1="0" y1="0" x2=".25" y2="1">${c.map((r,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${r}"/>`).join('')}</linearGradient>`;return`url(#${id})`},
+    F=(d,f,k='none',w=.8,o=1)=>`<path d="${d}" fill="${f}" stroke="${k}" stroke-width="${w}" stroke-linejoin="round" opacity="${o}"/>`,
+    L=(d,k,w=.8,o=1,dash='')=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"${dash?` stroke-dasharray="${dash}"`:''}/>`,
+    C=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`,
+    par=(x,y,r,f='#fff')=>F(`M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z`,f),
+    /* etek: kumaş + kıvrım gölgeleri + dalgalı etek ucu */
+    etek=(w,y,fill,dil=6,bel=178)=>{const a=60-w,adim=2*w/dil;let d=`M43 ${bel}H77C${82+w*.1} ${bel+24} ${60+w*.8} ${y-30} ${60+w} ${y-4}`;
+      for(let i=1;i<=dil;i++)d+=`Q${60+w-adim*(i-.5)} ${y+9} ${60+w-adim*i} ${y-4+(i<dil?2:0)}`;
+      d+=`C${60-w*.8} ${y-30} ${38-w*.1} ${bel+24} 43 ${bel}Z`;
+      let s=F(d,fill,'#00000055');
+      for(let i=1;i<dil;i++){const x=a+adim*i,b=60+(i/dil-.5)*26;
+        s+=F(`M${b} ${bel+3}Q${(b+x)/2-3} ${(bel+y)/2} ${x-adim*.32} ${y}L${x} ${y-2}Q${(b+x)/2+1} ${(bel+y)/2} ${b} ${bel+3}Z`,'#000','none',0,.17)
+          +L(`M${b+1.5} ${bel+8}Q${(b+x)/2+5} ${(bel+y)/2} ${x+adim*.3} ${y-2}`,'#fff',1.1,.28)}
+      return s},
+    korsaj=(f,cizgi)=>F(KORSAJ,f,'#00000055')+F('M41.5 174Q43 160 40 147Q47 160 49 186H40Z','#000','none',0,.18)+F('M78.5 174Q77 160 80 147Q73 160 71 186H80Z','#000','none',0,.18)
+      +L('M51 148Q54 165 53 180M69 148Q66 165 67 180',cizgi,.8,.8)+L('M39 138Q49 148 60 141Q71 148 81 138',cizgi,1.6),
+    kemer=(f,tas)=>F('M42 176Q60 183 78 176L79 182Q60 190 41 182Z',f,'#0004')+F('M60 177l5 5-5 6-5-6Z',tas,'#fff',.7),
+    cicek=(x,y,r,f)=>[0,1,2,3,4].map(i=>{const a=i*1.2566+x;return`<ellipse cx="${x+Math.cos(a)*r*.62}" cy="${y+Math.sin(a)*r*.62}" rx="${r*.62}" ry="${r*.44}" transform="rotate(${a*57.3} ${x+Math.cos(a)*r*.62} ${y+Math.sin(a)*r*.62})" fill="${f}" stroke="#c0507833" stroke-width=".6"/>`}).join('')+C(x,y,r*.28,'#f6c453'),
+    iki=f=>f(-1)+f(1),ciplak=F(TORSO,ten),
+    son=(govde,arka='',sag='')=>[`<defs>${defs}</defs>`+govde,sag,arka];
+
+  if(t==='cilek'){const k=G('#ff6b6b','#d91e45','#8f0d2e'),y=G('#7ccf6a','#24713a');
+    let c='';for(let r=0;r<5;r++){const yy=194+r*11,w=17+r*6;for(let x=-w;x<=w;x+=11){const X=60+x+(r%2?4:0);c+=F(`M${X} ${yy-2.2}q2.4 2.6 0 4.600q-2.4-2 0-4.600Z`,'#ffe9a0')}}
+    return son(ciplak+etek(42,240,k,7)+c+L('M22 236Q60 252 98 236','#fff',2.4,.9,'1 4')+korsaj(k,'#ffd9d9')
+      +[-12,-6,0,6,12].map(x=>F(`M${60+x-5} 177Q${60+x} 182 ${60+x*1.25} ${194-Math.abs(x)*.3}Q${60+x+3} 184 ${60+x+5} 177Z`,y,'#1d5c2e')).join('')
+      +iki(s=>F(`M${60+s*17} 126q${s*13} 1 ${s*11} 15q${-s*8} 3 ${-s*13}-4Z`,'#fff6f2','#d98a9a')+L(`M${60+s*9} 123L${60+s*14} 140`,'#24713a',2.2))
+      +F('M60 142l-8-4 2 8Zm0 0 8-4-2 8Z',y)+F('M60 143q6 0 4 6l-4 6-4-6q-2-6 4-6Z',k,'#fff',.6))}
+  if(t==='ari'){const k=G('#ffe566','#ffbd1f','#e08a00'),s=G('#4a4152','#17131c'),kn=G('#ffffffee','#bfe6ffaa','#e9d5ffaa');
+    return son(ciplak+etek(36,234,k,6)+[[199,24,5.500],[218,31,7]].map(([y,w,h])=>F(`M${60-w} ${y}Q60 ${y+9} ${60+w} ${y}l2 ${h}Q60 ${y+h+10} ${58-w} ${y+h}Z`,s)).join('')
+      +L('M25 232Q60 248 95 232','#fff3b0',3,1,'.1 5')+korsaj(s,'#ffd23f')+F('M42 154Q60 162 78 154V162Q60 170 42 162Z',k)+kemer(s,'#ffd23f')
+      +F('M60 135l5 3v6l-5 3-5-3v-6Z',k,'#fff',.7)+iki(x=>L(`M${60+x*8} 122q${x*3}-9 ${x*13}-9`,'#fff',3,.25)),
+      iki(x=>F(`M${60+x*16} 146C${60+x*34} 92 ${60+x*66} 100 ${60+x*56} 132C${60+x*50} 152 ${60+x*30} 154 ${60+x*16} 146Z`,kn,'#6fa8d6',1)
+        +F(`M${60+x*17} 156C${60+x*46} 152 ${60+x*56} 180 ${60+x*40} 190C${60+x*28} 192 ${60+x*20} 174 ${60+x*17} 156Z`,kn,'#6fa8d6',1)
+        +L(`M${60+x*17} 145Q${60+x*36} 120 ${60+x*54} 118M${60+x*34} 128L${60+x*50} 138M${60+x*18} 158Q${60+x*32} 170 ${60+x*42} 186`,'#6fa8d6',.7)))}
+  if(t==='ag'){const k=G('#3a2b48','#120d18','#050307'),kz=G('#e0304f','#6b0a1f');
+    let ag='';[-42,-27,-13,0,13,27,42].forEach(x=>ag+=L(`M60 184Q${60+x*.4} 215 ${60+x} 256`,'#cfc6e6',.6,.75));
+    [[202,11],[220,20],[239,31]].forEach(([y,w])=>{for(let i=0;i<6;i++){const x=60-w+i*w/3;ag+=L(`M${x} ${y}Q${x+w/6} ${y+8} ${x+w/3} ${y}`,'#cfc6e6',.6,.75)}});
+    return son(ciplak+etek(48,258,k,8)+F('M60 182Q56 224 42 260Q60 270 78 260Q64 224 60 182Z',kz,'#ff8fa3',.6,.9)+ag+korsaj(k,'#cfc6e6')
+      +L('M50 150l20 7-20 7 20 7M70 150l-20 7 20 7-20 7','#e0304f',.9)+L('M52 122Q60 134 68 122M56 127L60 138 64 127','#cfc6e6',.8)+C(60,140,3,kz)+kemer(k,'#e0304f'),
+      iki(x=>F(`M${60+x*8} 126C${60+x*20} 100 ${60+x*34} 108 ${60+x*36} 92C${60+x*46} 118 ${60+x*36} 140 ${60+x*22} 148Z`,kz,'#0006')
+        +L(`M${60+x*10} 126L${60+x*36} 93M${60+x*16} 132L${60+x*39} 112M${60+x*20} 140L${60+x*36} 130`,'#1a0610',.8)))}
+  if(t==='sakura'){const k=G('#ffffff','#fff0f5','#ffc9dd');
+    const cl=[[37,190,4],[44,197,6],[53,205,4],[60,214,3],[30,238,6],[40,247,4.500],[22,249,4],[92,240,5.500],[83,250,4],[101,250,3.500],[68,252,3],[46,141,4.500],[53,146,3],[76,139,3.500]];
+    return son(ciplak+etek(54,256,k,9)+etek(34,226,'#ffdbe866',6)+L('M45 188Q66 210 54 228T30 244M54 228Q72 236 88 243','#a9776b',.9,.8)
+      +cl.map(([x,y,r],i)=>cicek(x,y,r,i%3?'#ffb3cd':'#ff8fb8')).join('')+[[72,206],[84,220],[50,232],[64,240],[34,218],[77,190]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1.3" transform="rotate(${i*47} ${x} ${y})" fill="#ff9fc0"/>`).join('')
+      +korsaj(k,'#e8a0b8')+cicek(46,141,4.5,'#ff8fb8')+cicek(53,146,3,'#ffc2d8')+kemer(G('#ffd1e0','#f08fb0'),'#fff'),
+      iki(x=>F(`M${60+x*17} 130C${60+x*44} 160 ${60+x*56} 220 ${60+x*66} 262Q${60+x*46} 250 ${60+x*26} 256Z`,'#ffd6e755','#fff',.8)))}
+  if(t==='galaksi'){const k=G('#4b2f9e','#241561','#0b0724'),p=G('#2c1a6e','#6b2f8f','#171046'),a=G('#fff1b8','#d9a441');
+    const yl=[[40,212],[78,204],[52,236],[88,240],[30,246],[66,250],[72,228],[46,196],[60,218],[96,252],[24,256]];
+    return son(ciplak+etek(52,259,k,8)+L('M24 252C50 246 84 232 78 210S56 194 62 188','#8f7bff',9,.3)+L('M30 254C62 250 92 232 84 212','#ff8fe0',4,.35)
+      +yl.map(([x,y],i)=>i%3?C(x,y,.9,'#fff'):par(x,y,4.5,'#ffe9a8')).join('')+L('M46 200L40 212 52 236 66 250M78 204L72 228 88 240','#ffe9a8',.5,.6)
+      +korsaj(k,'#ffe09a')+F('M60 144q-7 3-5 10 6-1 9-7-1 8-9 9 9 4 13-5Z',a)+[[47,150],[72,160],[50,170]].map(([x,y])=>par(x,y,2.6)).join('')+kemer(a,'#8f7bff')
+      +iki(x=>F(`M${60+x*16} 126q${x*10}-3 ${x*11} 8q${-x*7}-1 ${-x*11} 2Z`,a,'#8a6420')),
+      F('M43 128C18 160 14 220 2 262Q30 250 60 261Q90 250 118 262C106 220 102 160 77 128Z',p,'#ffe09a',1.2)
+      +[[20,206],[14,238],[100,198],[106,234],[24,176],[95,170]].map(([x,y])=>par(x,y,3)).join(''))}
+  if(t==='ejder'){const k=G('#d8404a','#8c1424','#3d0710'),a=G('#ffeaa0','#e2a832','#8a5a10'),z=G('#a8202e','#2a050c');
+    let pul='';for(let r=0;r<4;r++)for(let x=-2;x<=2;x++){const X=60+x*7+(r%2?3.500:0),Y=149+r*7;if(Math.abs(X-60)<17-r)pul+=L(`M${X-3.500} ${Y}q3.500 6 7 0`,'#ffcf66',.8,.8)}
+    return son(ciplak+etek(44,258,z,6)+F('M51 182L42 254L60 244L78 254L69 182Z',k,'#e2a832')+[196,210,224,236].map((y,i)=>L(`M${52-i*2} ${y}L60 ${y+7}L${68+i*2} ${y}`,a,1.4)).join('')
+      +korsaj(k,'#ffcf66')+pul+kemer(a,'#35e0b0')
+      +iki(x=>[0,1,2].map(i=>F(`M${60+x*(14+i*3)} ${124+i*5}q${x*(16-i*2)} ${-10+i*3} ${x*(17-i*3)} ${3+i*2}q${-x*9} 0 ${-x*(17-i*3)} 6Z`,a,'#6b4308')).join('')),
+      iki(x=>F(`M${60+x*12} 142Q${60+x*30} 94 ${60+x*64} 90Q${60+x*56} 108 ${60+x*62} 160Q${60+x*50} 146 ${60+x*46} 178Q${60+x*36} 158 ${60+x*28} 180Q${60+x*24} 162 ${60+x*12} 166Z`,z,'#e2a832',1)
+        +L(`M${60+x*13} 144Q${60+x*32} 104 ${60+x*63} 91M${60+x*31} 111Q${60+x*50} 120 ${60+x*61} 158M${60+x*31} 111Q${60+x*46} 140 ${60+x*46} 177M${60+x*31} 111Q${60+x*28} 140 ${60+x*28} 178`,a,1.3)
+        +F(`M${60+x*31} 111l${x*1}-11 ${x*5} 8Z`,a))+F('M70 200C96 214 112 226 100 248Q96 256 108 258L97 266L92 252Q86 244 92 236Q92 224 68 214Z',k,'#e2a832'))}
+  const k=G('#efe6ff','#b7a2ff','#6d55c8'),c=G('#ffffffcc','#c7b8ff88','#8fe9ff55');
+  return son(ciplak+[18,31,45,58,74,89,101].map((x,i)=>L(`M${x} 214q${i%2?9:-9} 11 0 22t0 ${18+i%3*7}`,i%2?'#ffb8ea':'#9ceeff',i%3?1.6:3,.85)+C(x,254+i%3*7,1.8,'#fff')).join('')
+    +etek(48,220,c,7)+etek(36,206,c,6)+etek(24,194,k,5)+L('M14 215Q37 232 60 218Q83 232 106 215M26 201Q43 214 60 205Q77 214 94 201','#fff',1.2,.9,'.1 3.500')
+    +korsaj(k,'#fff')+kemer(G('#fff','#cdbbff'),'#7ff0ff')+[[47,153],[72,150],[55,165],[66,170],[60,156],[38,210],[82,206]].map(([x,y])=>C(x,y,1.7,'#fff',.9)).join('')+par(73,162,4)+par(45,188,3.5),
+    iki(x=>F(`M${60+x*17} 130C${60+x*42} 140 ${60+x*30} 176 ${60+x*50} 200Q${60+x*34} 192 ${60+x*38} 210C${60+x*18} 184 ${60+x*30} 156 ${60+x*18} 142Z`,c,'#fff',.7)));
 }
 [['yn_cilek','gunluk','Çilek elbisesi','🍓',3200,0,'#e8384f'],['yn_ari','gunluk','Arıcık kostümü','🐝',3800,0,'#ffcf2e'],['yn_ag','gotik','Örümcek ağı elbisesi','🕷️',7500,10,'#b3122f'],['yn_sakura','gelin','Sakura bahçesi gelinliği','🌸',8000,20,'#fff7fa'],
 ['yn_galaksi','efsane','Galaksi pelerinli elbise','🌌',12000,35,'#1d1648'],['yn_ejder','efsane','Ejderha takımı','🐉',13000,40,'#b02a37'],['yn_deniz','efsane','Denizanası elbisesi','🪼',11000,30,'#8f7bea']
