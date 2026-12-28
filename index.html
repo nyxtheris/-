@@ -2327,7 +2327,7 @@ function efsaneCiz(e,ten){
   }
   if(t==='kahraman'){
     /* gölgeli, zırh plakalı kahraman takımları */
-    const h=e.id,g='kh'+(++kahNo),K='#0c0b14';
+    const h=e.taban||e.id,g='kh'+(++kahNo),K='#0c0b14';
     const gr=(ad,a,b,c,yatay)=>`<linearGradient id="${g}${ad}" x1="0" y1="0" x2="${yatay?1:0}" y2="${yatay?0:1}"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
     const u=ad=>`url(#${g}${ad})`;
     const ton=(c,k)=>'#'+[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16);return Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,'0')}).join('');
@@ -2416,6 +2416,7 @@ function efsaneCiz(e,ten){
 function elbiseCiz(e,ten){
   const r=e.renk,t=e.tip,F=(d,f=r,k='#0003')=>`<path d="${d}" fill="${f}" stroke="${k}" stroke-width="1.4" stroke-linejoin="round"/>`,L=(d,k,w=1.600)=>`<path d="${d}" stroke="${k}" stroke-width="${w}" fill="none"/>`;
   const korsaj=F(KORSAJ,r,'#d9d4e8'),ciplak=F(TORSO,ten,'none');
+  if(t.startsWith('yn_'))return ozelCiz(e,ten);
   if(t==='gelinlik')return[ciplak+F('M41 178Q28 208 10 246Q60 258 110 246Q92 208 79 178Z',r,'#d9d4e8')+korsaj+L('M46 188L28 244M60 188V251M74 188L92 244','#d9d4e8')+L('M42 179H78','#ff9ab4',4)+L('M10 246'+'q5 7 10 0'.repeat(10),'#fff',2.500),''];
   if(t==='prenses')return[ciplak+F('M42 180Q6 196 6 244Q60 264 114 244Q114 196 78 180Z',r,'#d9d4e8')+L('M14 222Q37 240 60 222Q83 240 106 222','#fff',3)+L('M24 204Q42 218 60 204Q78 218 96 204','#fff',2.500)+korsaj+'<circle cx="39" cy="134" r="10" fill="'+r+'" stroke="#d9d4e8"/>'+L('M42 180H78','#e8b43a',3),`<circle cx="81" cy="134" r="10" fill="${r}" stroke="#d9d4e8"/>`];
   if(t==='balik')return[ciplak+F('M41.500 176Q35 198 41 226Q38 240 20 250Q60 262 100 250Q82 240 79 226Q85 198 78.500 176Z',r,'#d9d4e8')+korsaj+L('M41 226Q60 234 79 226M56 232L44 252M64 232L76 252','#d9d4e8'),''];
@@ -3682,6 +3683,62 @@ const EMV={sapka:'🧢',gozluk:'🕶️',ust:'👕',alt:'👖',elbise:'👗',aya
 ['kah5','Yıldız ışığı kahramanı','🌟',10000,32,'#4b2a9e',['#e8c66a','#1c1b4e','#ffd97a']],
 ['kah6','Siber koruyucu','🤖',11000,35,'#2a3040',['#aab6c8','#121622','#27f0d0']]
 ].forEach(([id,ad,em,fiyat,elmas,renk,ton])=>esyalar.push({id,kat:'kahraman',slot:'elbise',tip:'kahraman',ad,em,fiyat,elmas,renk,ton}));
+/* yeni koleksiyon */
+[['gunluk','sapka','bere','yn1','Lavanta bere',450,'#a98be0'],
+['gunluk','sapka','kovboy','yn2','Karamel kovboy şapkası',1400,'#b9773a'],
+['gunluk','sapka','kedi','yn3','Pamuk şeker kedi kulağı',1600,'#ffa8cf'],
+['gunluk','gozluk','gkalp','yn4','Lila kalp gözlük',700,'#9b6cf0'],
+['gunluk','ust','hoodie','yn5','Nane yeşili kapüşonlu',1100,'#63c9a8'],
+['gunluk','ust','kazak','yn6','Hardal kazak',1000,'#d9a21f'],
+['gunluk','alt','etek','yn7','Gök mavisi etek',800,'#6fb7ee'],
+['gunluk','alt','kargo','yn8','Haki kargo pantolon',1100,'#6f7a45'],
+['gunluk','ayak','babet','yn9','Mercan babet',1000,'#ff7a66'],
+['gunluk','elbise','yazlik','yn10','Limon sarısı yazlık elbise',2500,'#ffd84d'],
+['gunluk','elbise','yazlik','yn11','Deniz turkuazı elbise',2600,'#1fb5b0'],
+['gotik','elbise','gotik','yn12','Bordo gece elbisesi',7500,'#4a0c1c'],
+['gotik','elbise','gotik','yn13','Gece yarısı moru elbise',7500,'#2a1248'],
+['gotik','sapka','buyucu','yn14','Kan kırmızısı cadı şapkası',2200,'#7a1022'],
+['gotik','ayak','bot','yn15','Mor gotik bot',1800,'#3b1d5c'],
+['gelin','elbise','gelinlik','yn16','Pudra pembesi gelinlik',6000,'#ffd9e4'],
+['gelin','elbise','gelinlik','yn17','Buz mavisi gelinlik',6500,'#d8ecff'],
+['gelin','duvak','duvak','yn18','Pembe duvak',3500,'#ffd0e2'],
+['gelin','ayak','topuklu','yn19','Şampanya topuklu',1700,'#e9cf9a']
+].forEach(([kat,slot,tip,id,ad,fiyat,renk])=>esyalar.push({id,kat,slot,tip,ad,em:EMV[slot],fiyat,renk}));
+[['peri','yne0','Gün batımı perisi','🦋',9500,28,'#ff7a59',['#ffe2a8','#c9356b','#ffc04d']],['karkralicesi','yne1','Kutup ışığı kraliçesi','🌌',11000,32,'#1f8f86',['#e9fff8','#3b2a7a','#8affc8']],['kimono','yne2','Gece mavisi kimono','🎐',9500,28,'#1c2a5e',['#e8c66a','#2f6f8f','#bfe0ff']],['sovalye','yne3','Altın gül şövalyesi','🌹',11000,32,'#8a1f3d',['#ffd97a','#4a1226','#ff9bb5']]].forEach(([tip,id,ad,em,fiyat,elmas,renk,ton])=>esyalar.push({id,kat:'efsane',slot:'elbise',tip,ad,em,fiyat,elmas,renk,ton}));
+[['kah1','ynk0','Zümrüt şimşek',9500,30,'#17784a',['#eafff2','#12343a','#d8ff3f']],['kah5','ynk1','Gül kuvarsı yıldızı',10500,32,'#b0336f',['#ffe3ee','#4a1440','#ffc2dc']],['kah6','ynk2','Kızıl siber koruyucu',11500,35,'#3a1620',['#d9b0b0','#17090d','#ff3b5c']]].forEach(([taban,id,ad,fiyat,elmas,renk,ton])=>esyalar.push({id,taban,kat:'kahraman',slot:'elbise',tip:'kahraman',ad,em:'🦸',fiyat,elmas,renk,ton}));
+/* sıfırdan çizilen kostümler: [gövde, sağ kol, arka katman] */
+function ozelCiz(e,ten){
+  const r=e.renk,t=e.tip,F=(d,f=r,k='#0004')=>`<path d="${d}" fill="${f}" stroke="${k}" stroke-width="1.4" stroke-linejoin="round"/>`,L=(d,k,w=1.6)=>`<path d="${d}" stroke="${k}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`,
+    C=(x,y,n,f)=>`<circle cx="${x}" cy="${y}" r="${n}" fill="${f}"/>`,
+    cicek=(x,y,n,f)=>[0,1,2,3,4].map(i=>C(x+n*Math.cos(i*1.257),y+n*Math.sin(i*1.257),n*.8,f)).join('')+C(x,y,n*.55,'#ffd23f'),
+    ust=F(TORSO),etek=(d,f)=>F(d,f),kollar=(k,govde,arka='')=>[govde+kol(KOL.lk,k),kol(KOL.rk,k),arka];
+  if(t==='yn_cilek')return kollar('#fff4ee',ust+etek('M42 180H78Q112 214 88 242Q60 256 32 242Q8 214 42 180Z')
+    +[[40,200],[60,196],[80,200],[30,218],[50,216],[70,216],[90,218],[40,234],[60,236],[80,234],[52,152],[68,166]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.6" ry="2.6" fill="#ffe58a"/>`).join('')
+    +F('M42 178L48 192L54 182L60 196L66 182L72 192L78 178Z','#3f9e4d')+F('M50 120L54 132L60 124L66 132L70 120Q60 128 50 120Z','#3f9e4d'));
+  if(t==='yn_ari')return kollar('#2a2430',ust+etek('M42 180H78L94 232Q60 244 26 232Z')
+    +L('M45 155Q60 160 75 155M42 172H78M37 197Q60 204 83 197M31 217Q60 227 89 217','#2a2430',8)+L('M50 122Q42 96 34 100M70 122Q78 96 86 100','#2a2430',2)+C(34,100,3.5,'#2a2430')+C(86,100,3.5,'#2a2430'),
+    [-1,1].map(y=>`<ellipse cx="${60+y*40}" cy="146" rx="26" ry="15" transform="rotate(${-y*28} ${60+y*40} 146)" fill="#dff4ffcc" stroke="#7fb8dd"/><ellipse cx="${60+y*34}" cy="176" rx="17" ry="10" transform="rotate(${y*24} ${60+y*34} 176)" fill="#dff4ffaa" stroke="#7fb8dd"/>`).join(''));
+  if(t==='yn_galaksi')return kollar(r,ust+etek('M42 178H78Q88 220 112 258Q60 270 8 258Q32 220 42 178Z')
+    +L('M20 250Q70 232 74 206Q76 188 52 184','#8a6cff88',7)+L('M26 254Q84 242 88 222','#ff7ad988',4)
+    +[[48,142],[70,152],[56,168],[46,206],[66,198],[82,232],[34,240],[58,226],[72,250],[50,254],[94,252]].map(([x,y],i)=>C(x,y,i%3?1.2:2.2,'#fff')).join('')+L('M42 179H78','#ffd97a',3),
+    F('M42 128Q4 180 2 260Q30 246 60 258Q90 246 118 260Q116 180 78 128Z','#2b1a5ecc'));
+  if(t==='yn_ejder')return kollar(r,ust+etek('M42 180H78L86 244H64L60 204L56 244H34Z')
+    +[138,148,158,168].map((y,i)=>L(`M50 ${y}q5 7 10 0q5 7 10 0`,'#ffd166',2)).join('')+F('M38 128L28 112L46 122Z','#ffd166')+F('M82 128L92 112L74 122Z','#ffd166')+L('M41 180H79','#ffd166',4),
+    [-1,1].map(y=>F(`M${60+y*14} 140L${60+y*58} 96L${60+y*54} 130L${60+y*60} 162L${60+y*44} 156L${60+y*42} 184L${60+y*30} 166L${60+y*16} 170Z`,'#7a1f2b')+L(`M${60+y*14} 140L${60+y*54} 130M${60+y*14} 140L${60+y*42} 184`,'#ffd166')).join('')+F('M66 196Q104 210 100 246L112 240L104 262L90 246L96 242Q94 222 66 212Z'));
+  if(t==='yn_deniz')return kollar('#ffffff55',ust+etek('M42 178H78Q112 190 104 216q-11 12-22 0q-11 12-22 0q-11 12-22 0q-11 12-22 0Q8 190 42 178Z',r)
+    +[24,38,52,66,80,96].map((x,i)=>L(`M${x} 218q-9 10 0 20q9 10 0 ${i%2?22:14}`,i%2?'#ffc2ef':'#aef4ff',3)).join('')+[[44,194],[60,188],[78,196],[52,206],[70,206],[60,150]].map(([x,y])=>C(x,y,2.4,'#ffffffcc')).join('')+L('M42 179H78','#fff',3));
+  if(t==='yn_ag')return kollar('#17121c',ust+etek('M42 178H78Q86 214 108 260L94 250L84 264L72 252L60 264L48 252L36 264L26 250L12 260Q34 214 42 178Z','#17121c')
+    +L('M60 180L20 252M60 180L40 258M60 180V260M60 180L80 258M60 180L100 252M49 200Q60 208 71 200M40 218Q50 228 60 222Q70 228 80 218M30 238Q45 250 60 242Q75 250 90 238','#d8d2e8',1)
+    +C(60,151,5,r)+C(60,144,3,r)+L('M56 148L46 142M55 152L44 152M56 155L47 163M64 148L74 142M65 152L76 152M64 155L73 163',r,1.8),
+    F('M46 126L30 100L40 134Z',r)+F('M74 126L90 100L80 134Z',r));
+  return kollar('#fff7fa',ust+etek('M42 178H78Q92 218 114 254Q60 272 6 254Q28 218 42 178Z')
+    +L('M50 190Q40 222 56 244T40 260M70 190Q84 216 70 234T86 260','#7fae6b',2)
+    +[[46,198,4],[74,206,4],[36,232,5],[62,228,4],[88,238,5],[20,252,4],[52,256,4],[100,253,3.5],[76,258,4],[48,138,3.5],[72,138,3.5],[60,178,5]].map(([x,y,n])=>cicek(x,y,n,'#ff9fc0')).join(''),
+    F('M44 122Q14 170 16 232Q34 222 46 230L50 130ZM76 122Q106 170 104 232Q86 222 74 230L70 130Z','#ffe3ee99'));
+}
+[['yn_cilek','gunluk','Çilek elbisesi','🍓',3200,0,'#e8384f'],['yn_ari','gunluk','Arıcık kostümü','🐝',3800,0,'#ffcf2e'],['yn_ag','gotik','Örümcek ağı elbisesi','🕷️',7500,10,'#b3122f'],['yn_sakura','gelin','Sakura bahçesi gelinliği','🌸',8000,20,'#fff7fa'],
+['yn_galaksi','efsane','Galaksi pelerinli elbise','🌌',12000,35,'#1d1648'],['yn_ejder','efsane','Ejderha takımı','🐉',13000,40,'#b02a37'],['yn_deniz','efsane','Denizanası elbisesi','🪼',11000,30,'#8f7bea']
+].forEach(([tip,kat,ad,em,fiyat,elmas,renk])=>esyalar.push({id:tip,tip,kat,slot:'elbise',ad,em,fiyat,elmas,renk}));
 /* uzun gotik ve vampir elbiseleri Efsane sekmesinde */
 esyalar.forEach(e=>{if(e.tip==='gotik'||e.tip==='vampir')e.kat='efsane'});
 /* fiyat zammı */
@@ -3753,7 +3810,7 @@ const GRUP={sapka:{bere:'Bereler',kep:'Kasketler',hasir:'Hasır şapkalar',buyuc
 duvak:{duvak:'Duvaklar'},gozluk:{gyuvarlak:'Yuvarlak gözlükler',gunes:'Güneş gözlükleri',gkalp:'Kalp gözlükler',gkedi:'Kedi gözlükler',gyildiz:'Yıldız gözlükler',gkare:'Kare gözlükler'},
 boyun:{elmas:'Elmaslı takılar',inci:'İnci kolyeler',hac:'Haç kolyeler',zincir:'Zincirler',fular:'Fularlar',papyon:'Papyonlar',choker:'Chokerlar',kalpk:'Kalp kolyeler',yildizk:'Yıldız kolyeler'},
 ust:{tisort:'Tişörtler',hirka:'Hırkalar',hoodie:'Kapüşonlular',ceket:'Ceketler',kazak:'Kazaklar',korse:'Korseler',askili:'Askılı üstler'},alt:{pantolon:'Pantolonlar',sort:'Şortlar',etek:'Etekler',kargo:'Kargo pantolonlar',tutu:'Tütü etekler',mini:'Mini etekler'},
-elbise:{yazlik:'Yazlık elbiseler',gotik:'Gotik elbiseler',gelinlik:'Gelinlikler',prenses:'Prenses gelinlikler',balik:'Balık gelinlikler',abiye:'Abiyeler',vampir:'Vampir elbiseleri',korsan:'Korsan takımları',sovalye:'Şövalye zırhları',peri:'Kelebek perileri',mucit:'Mucit takımları',astronot:'Uzay kıyafetleri',samuray:'Samuray zırhları',firavun:'Mısır takımları',denizkizi:'Deniz kızı kostümleri',anka:'Anka takımları',karkralicesi:'Kar kraliçesi takımları',kimono:'Kimonolar',elf:'Orman elfi takımları',yilbasi:'Yılbaşı takımları',kahraman:'Süper kahraman kostümleri',kokteyl:'Mini parti elbiseleri'},ayak:{spor:'Spor ayakkabılar',bot:'Botlar',topuklu:'Topuklu ayakkabılar',cizme:'Çizmeler',sandalet:'Sandaletler',babet:'Babetler'}};
+elbise:{yn_cilek:'Çilek elbiseleri',yn_ari:'Arı kostümleri',yn_ag:'Örümcek elbiseleri',yn_sakura:'Sakura gelinlikleri',yn_galaksi:'Galaksi elbiseleri',yn_ejder:'Ejderha takımları',yn_deniz:'Denizanası elbiseleri',yazlik:'Yazlık elbiseler',gotik:'Gotik elbiseler',gelinlik:'Gelinlikler',prenses:'Prenses gelinlikler',balik:'Balık gelinlikler',abiye:'Abiyeler',vampir:'Vampir elbiseleri',korsan:'Korsan takımları',sovalye:'Şövalye zırhları',peri:'Kelebek perileri',mucit:'Mucit takımları',astronot:'Uzay kıyafetleri',samuray:'Samuray zırhları',firavun:'Mısır takımları',denizkizi:'Deniz kızı kostümleri',anka:'Anka takımları',karkralicesi:'Kar kraliçesi takımları',kimono:'Kimonolar',elf:'Orman elfi takımları',yilbasi:'Yılbaşı takımları',kahraman:'Süper kahraman kostümleri',kokteyl:'Mini parti elbiseleri'},ayak:{spor:'Spor ayakkabılar',bot:'Botlar',topuklu:'Topuklu ayakkabılar',cizme:'Çizmeler',sandalet:'Sandaletler',babet:'Babetler'}};
 function esyaIkon(e){
   const c=e.renk||(e.slot==='duvak'?'#ffffff':'#9aa0b5'),t=esyaTip(e),G='stroke="#0002" stroke-width="1"';
   const S=(vb,ic)=>`<svg viewBox="${vb}" aria-hidden="true" focusable="false">${ic}</svg>`;
@@ -4120,8 +4177,15 @@ $('hvEvAl').onclick=()=>{git('market');const b=document.querySelector('#marketSe
 $('hvSahne').addEventListener('click',e=>{const p=e.target.closest('.hvPet');if(!p)return;hvSec=p.dataset.id;hvSecimCiz()});
 $('hvSev').onclick=()=>{
   const p=document.querySelector(`#hvSahne .hvPet[data-id="${hvSec}"]`);if(!p)return;
-  hvKalp(p);$('hvNot').textContent=`${hvAd(hvSec)}: ${HV_SES[hvSec]||'💗'} Seni çok sevdi!`;
+  hvKalp(p);
   const o=hvPets.find(x=>x.id===hvSec);if(o){o.zip=1;o.zipT=0}
+  const sure=(hvZiyaret?12:6)*3600000,odul=hvZiyaret?5:20,anahtar=(hvZiyaret?arkProfKim:'ben')+':'+hvSec;
+  if(!kayit.sevme||typeof kayit.sevme!=='object')kayit.sevme={};
+  const kalan=(Number(kayit.sevme[anahtar])||0)+sure-Date.now();
+  let ek;
+  if(kalan>0){const dk=Math.ceil(kalan/60000);ek=`XP için ${dk>=60?Math.floor(dk/60)+' sa ':''}${dk%60} dk sonra tekrar sev.`}
+  else{kayit.sevme[anahtar]=Date.now();xpEkle(odul,'🐾 '+hvAd(hvSec)+' sevgisi');sakla();ek=`+${bufAktif('xp')?odul*2:odul} XP`}
+  $('hvNot').textContent=`${hvAd(hvSec)}: ${HV_SES[hvSec]||'💗'} Seni çok sevdi! ${ek}`;
 };
 $('hvAdKaydet').onclick=()=>{
   if(hvZiyaret||!hvSec)return;
@@ -4367,14 +4431,14 @@ function ormanCiz(){
 
 
 /* ---- seviye sistemi ---- */
-const MAXLV=20;
-const XP_GEREK=[50,100,200,300,500,700,900,1300,1500,1700,1900,2100,2300,2500,2720,2920,3300,3800,4200];
+const MAXLV=25;
+const XP_GEREK=[50,100,200,300,500,700,900,1300,1500,1700,1900,2100,2300,2500,2720,2920,3300,3800,4200,4500,4700,5000,5500,6000];
 const xpGerek=l=>XP_GEREK[l-1];
 function seviyeBilgi(x){let l=1,k=(x===undefined?kayit.xp:Number(x))||0;while(l<MAXLV&&k>=xpGerek(l)){k-=xpGerek(l);l++}return{l,k,g:l<MAXLV?xpGerek(l):0}}
 const kilitler={skin:2,giyim:3,palyaco:3,dolap:4,ev1:4,fal:4,ev2:6,ev3:8,maden:5};
 const kilitAd={skin:'🧑 Karakter satın alma',giyim:'👕 Kıyafet marketi',palyaco:'🎪 Palyaçonun masası',dolap:'🎡 Dönme dolap',ev1:'🐿️ Sincap Kulübesi',fal:'🔮 Falcı',ev2:'🦊 Tilki Evi',ev3:'🐻 Ayı Köşkü'};
 const URUN_LV=[1,2,4,5,7,8,4,10,13],YEM_LV={y1:1,y2:3,y3:6},PLOT_LV=[1,1,3,5,6,7,8,8];
-const sv=n=>`Seviye ${n}'${({6:'da',2:'de',7:'de',8:'de',1:'de',9:'da',10:'da',11:'de',12:'de',13:'te',14:'te',15:'te',16:'da',17:'de',18:'de',19:'da',20:'de'})[n]||'te'}`;
+const sv=n=>`Seviye ${n}'${({6:'da',2:'de',7:'de',8:'de',1:'de',9:'da',10:'da',11:'de',12:'de',13:'te',14:'te',15:'te',16:'da',17:'de',18:'de',19:'da',20:'de',21:'de',22:'de',23:'te',24:'te',25:'te'})[n]||'te'}`;
 const lvOk=n=>kayit.admin||seviyeBilgi().l>=n;
 const acik=oz=>lvOk(kilitler[oz]);
 const SV=[null,
@@ -4387,7 +4451,7 @@ const SV=[null,
  {a:'Tarlada 6. alan · 5. bitki · Ahırın 2. bölmesi',o:{e:8}},
  {a:'Tarlada 7. ve 8. alan · 6. bitki · Ayı Köşkü · 2. maden',o:{e:10}},
  {a:'Ahırın 3. bölmesi',o:{e:5}},{a:'7. bitki: Balkabağı',o:{e:5}},{a:'Ahırın 4. bölmesi',o:{e:5}},{a:'Ahırın 5. bölmesi',o:{e:5}},{a:'8. bitki: Karpuz',o:{e:5}},{a:'Ahırın 6. bölmesi',o:{e:5}},{a:'Tarlada 1 yeni alan',o:{e:5}},
-  {a:'Tarlada 1 yeni alan',o:{e:5}},{a:'Tarlada 2 yeni alan',o:{e:5}},{a:'Tarlada 2 yeni alan',o:{e:5}},{a:'Tarlada 1 yeni alan',o:{e:5}},{a:'Tarlada 2 yeni alan',o:{e:5}}];
+  {a:'Tarlada 1 yeni alan',o:{e:5}},{a:'Tarlada 2 yeni alan',o:{e:5}},{a:'Tarlada 2 yeni alan',o:{e:5}},{a:'Tarlada 1 yeni alan',o:{e:5}},{a:'Tarlada 2 yeni alan',o:{e:5}},{a:'Elmas ödülü',o:{e:5}},{a:'Elmas ödülü',o:{e:5}},{a:'Elmas ödülü',o:{e:5}},{a:'Elmas ödülü',o:{e:5}},{a:'Elmas ödülü',o:{e:5}}];
 const odulYaz=o=>o?[o.a?`🪙 ${o.a}`:'',o.e?`💎 ${o.e}`:''].filter(Boolean).join(' · '):'';
 const elmasGor=()=>kayit.admin?'∞':(kayit.elmas||0);
 let toastT=null;
@@ -4400,7 +4464,7 @@ function seviyeOdulVer(){
   const cur=seviyeBilgi().l,son=kayit.odulSv||1;
   if(son>=cur)return;
   let a=0,e=0;
-  for(let l=son+1;l<=cur;l++){const o=SV[l].o||{};a+=o.a||0;e+=o.e||0}
+  for(let l=son+1;l<=cur;l++){const o=(SV[l]||{}).o||{};a+=o.a||0;e+=o.e||0}
   kayit.odulSv=cur;
   if(a){if(kayit.admin)kayit.adminOnce=(kayit.adminOnce||0)+a;else paraKazan(a,'seviye')}
   kayit.elmas=(kayit.elmas||0)+e;
@@ -4438,7 +4502,7 @@ function seviyeCiz(){
   const ul=document.getElementById('seviyeListe');
   if(ul){
     if(s.l>=MAXLV)yaz(ul,'<li class="acik"><b>Tüm seviyeler açıldı 🎉</b><span>Bütün özellikler senin.</span></li>');
-    else{const n=s.l+1,o=odulYaz(SV[n].o);yaz(ul,`<li class="acik"><b>Seviye ${n}<small>${s.g-s.k} XP kaldı</small></b><span>${SV[n].a}</span>${o?`<span class="odul">🎁 Ödül: ${o}</span>`:''}</li>`)}
+    else{const n=s.l+1,sn=SV[n]||{a:'Yeni seviye'},o=odulYaz(sn.o);yaz(ul,`<li class="acik"><b>Seviye ${n}<small>${s.g-s.k} XP kaldı</small></b><span>${sn.a}</span>${o?`<span class="odul">🎁 Ödül: ${o}</span>`:''}</li>`)}
   }
   const gm=document.querySelector('#marketSekme [data-s="giyim"]');
   if(gm){const tx='👕 Kıyafet'+(acik('giyim')?'':' 🔒');if(gm.textContent!==tx)gm.textContent=tx}
@@ -9821,9 +9885,9 @@ $c('cvMListe').onclick=e=>{const b=e.target.closest('[data-u],[data-kl]');if(!b)
   const k=K(),id=b.dataset.u,n=k.cvUp[id]||0,c=maliyet(n);if(n>=MX[id]||k.cvJeton<c)return;k.cvJeton-=c;k.cvUp[id]=n+1;sakla();ekr('cvMagaza')};
 const BTN=[['m','⛏️']];
 function basla(i){
-  const k=K(),s=st(),kl=md==='k',lv=kl?LV[i]:null,l=kl?{w:[],n:1}:gece(i+1),av=kl?ORD.filter(x=>x==='k'||k.cvTek[x]):ORD.slice(),eh=kl?700+300*i:0;
-  g={md,i,lv,l,s,av,m:kl?1+.25*i:1+.12*i,t:0,nw:0,act:false,cnt:kl?3:10,ban:{s:kl?'SEVİYE '+(i+1)+' · '+lv.kb.toUpperCase():'🌙 GECE '+(i+1),l:3.2},q:[],u:[],hp:s.hp,max:s.hp,ehp:eh,emx:eh,et:3,jeton:0,kills:0,tot:l.n,ar:[],fx:[],pop:[],mn:0,mt:[],gold:MC[0],svN:0,cmd:1,sc:[null,null,null],bow:null,mode:null,pan:0,cam:0,rl:2,bit:false,pz:false,sp:1,won:false,
-    ai:{gold:150,n:0,mode:1,want:kl?lv.u[0]:'k',tm:1.5}};jc=-1;
+  const k=K(),s=st(),kl=md==='k',lv=kl?LV[i]:null,l=kl?{w:[],n:1}:gece(i+1),av=kl?ORD.filter(x=>x==='k'||k.cvTek[x]):ORD.slice(),eh=kl?(i>=6?[2100,2350,2600,2900][i-6]:700+300*i):0;
+  g={md,i,lv,l,s,av,m:kl?1+.25*i:1+.12*i,t:0,nw:0,act:false,cnt:kl?3:10,ban:{s:kl?'SEVİYE '+(i+1)+' · '+lv.kb.toUpperCase():'🌙 GECE '+(i+1),l:3.2},q:[],u:[],hp:s.hp,max:s.hp,ehp:eh,emx:eh,et:3,jeton:0,kills:0,tot:l.n,ar:[],fx:[],pop:[],mn:0,mt:[],gold:kl&&i>=6?400:MC[0],svN:0,cmd:1,sc:[null,null,null],bow:null,mode:null,pan:0,cam:0,rl:2,bit:false,pz:false,sp:1,won:false,
+    ai:{gold:kl&&i>=6?0:150,n:0,mode:1,want:kl?lv.u[0]:'k',tm:1.5}};jc=-1;
   if(!kl&&i>0&&k.cvOrdu&&k.cvOrdu.n===i){const o=k.cvOrdu;g.gold=Math.max(MC[0],o.gold||0);g.mn=Math.min(MAXM,o.mn||0);for(let q=0;q<g.mn;q++)g.mt[q]=1.5;
     let c=0;for(const t of ORD)for(let q=0;q<(o.u[t]||0)&&c<40;q++,c++)mkU(0,UN[t],TX+22+rnd(0,60),rnd(262,298),1+.2*(k.cvYk[t]||0))}
   $c('cvAlt').innerHTML='<span id="cvAltin"></span><span id="cvBt">'+BTN.concat(av.map(x=>[x,UN[x].ic])).map(b=>{const y=K().cvYk[b[0]]||0;return `<button type="button" class="cvR" data-b="${b[0]}">${y?'<i class="cvSt">'+'★'.repeat(y)+'</i>':''}<b>${b[1]}</b><small></small></button>`}).join('')+'</span>';
@@ -9924,14 +9988,14 @@ function gunc(dt){const G=g;G.t+=dt;
     else if(!G.q.length&&!G.u.some(u=>u.s===1&&!u.dead)){if(G.nw>=G.l.w.length){bitir(true);return}G.act=false;G.cnt=8}
     while(G.q.length&&G.q[0].at<=G.t){const d=E[G.q.shift().t];mkU(1,d,WW+20,d.t==='b'?274:252+Math.random()*52,G.m)}
   }else{
-    const a=G.ai,i=G.i,lv=G.lv;a.gold+=(7+2*i+Math.min(9,G.t/30))*lv.gm*dt;a.tm-=dt;
+    const a=G.ai,i=G.i,lv=G.lv;a.gold+=(i>=6?[17,18,19,20][i-6]+Math.min(5,G.t/40):(7+2*i+Math.min(9,G.t/30))*lv.gm)*dt;a.tm-=dt;
     if(a.tm<=0){a.tm=.5;const mine=G.u.filter(u=>u.s===1&&!u.dead&&u.d.kd!=='n'),ok=lv.u.slice();
       if(!ok.includes(a.want))a.want=ok[0];const d=UN[a.want];
-      if(a.gold>=d.c&&mine.length<POPF()&&!(d.mx&&mine.filter(u=>u.d===d).length>=Math.min(d.mx,2))){a.gold-=d.c;mkU(1,d,EX-22,rnd(262,298),1+.08*Math.max(0,i-4));a.want=ok[Math.floor(Math.random()*ok.length)]}
+      if(a.gold>=d.c&&mine.length<POPF()&&!(d.mx&&mine.filter(u=>u.d===d).length>=Math.min(d.mx,2))){a.gold-=d.c;mkU(1,d,EX-22,rnd(262,298),1+(i>=6?.04:.08)*Math.max(0,i-4));a.want=ok[Math.floor(Math.random()*ok.length)]}
       else if(mine.length>=POPF()||(d.mx&&mine.filter(u=>u.d===d).length>=2))a.want=ok[Math.floor(Math.random()*ok.length)];
       const n=mine.length;if(a.mode===1&&G.t>35&&n>=lv.a)a.mode=2;else if(a.mode===2&&n<=1)a.mode=1}
     G.et-=dt;if(G.et<=0){let t=null,bd=1e9;for(const o of G.u)if(o.s===0&&!o.dead&&!o.hid&&EX-o.x<380&&EX-o.x<bd){bd=EX-o.x;t=o}
-      if(t){G.et=3;dmgU(t,15+3*G.i);G.fx.push({k:'mag',c:'#ffb36a',x1:EX,y1:78,x2:t.x,y2:t.y-30,l:.2,m:.2})}else G.et=.5}
+      if(t){G.et=3;dmgU(t,15+3*Math.min(G.i,5));G.fx.push({k:'mag',c:'#ffb36a',x1:EX,y1:78,x2:t.x,y2:t.y-30,l:.2,m:.2})}else G.et=.5}
   }
   for(let i=0;i<G.mn;i++){G.mt[i]-=dt;if(G.mt[i]<=0){G.mt[i]=3;G.gold+=NUG;G.pop.push({x:110+i*130,y:318,l:.9,s:'+'+NUG})}}
   for(const u of G.u.slice())if(!u.dead)updU(u,dt);
