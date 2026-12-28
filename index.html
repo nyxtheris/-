@@ -14289,7 +14289,7 @@ if(!ekran.hidden)baslat();
   <canvas id="dyTuval"></canvas>
   <div id="dyUst"><button type="button" id="dyGeri">← Kayıtlar</button><div id="dyBilgi"></div><button type="button" id="dyHiz">▶ 1x</button></div>
   <div id="dyProfil" class="dyPencere" hidden></div>
-  <div id="dyAlt"><label id="dyFirca" hidden>🖌️ Fırça <b id="dyFircaBoy">5</b><input type="range" min="1" max="18" value="5"></label><div id="dyIcerik"></div><div id="dySekme"></div></div>
+  <div id="dyAlt"><label id="dyFirca" hidden>Fırça boyutu <b id="dyFircaBoy">5</b><input type="range" min="1" max="18" value="5"></label><div id="dyIcerik"></div><div id="dySekme"></div></div>
   <div id="dyKayit"><div class="ic" id="dyKayitIc"></div></div>
   <div id="dyMesaj" hidden></div>
 </div>
@@ -14923,7 +14923,7 @@ const ALET={
  doga:[['agac','🌳','Ağaç'],['cali','🫐','Meyve'],['kaya','🪨','Kaya'],['bakirk','🟠','Bakır'],['demirk','⚙️','Demir']],
  guc:[['yagmur','🌧️','Yağmur'],['sifa','💖','Şifa'],['simsek','⚡','Yıldırım'],['meteor','☄️','Meteor'],['hortum','🌪️','Hortum'],['yangin','🔥','Yangın'],['deprem','🌍','Deprem'],['gokkusagi','🌈','Gökkuşağı'],['helva','🍞','Bereketli sofra'],['volkan','🌋','Volkan'],['ilham','💡','İlham'],['hazine','💰','Hazine'],['kahraman','🦸','Kahraman'],['genclik','🧒','Gençlik'],['uyku','💤','Uyku'],['devir','🔄','Mevsim']],
  iliski:[['ask','💘','Aşk'],['bereket','👶','Bereket'],['buyruk','📣','Seslen'],['lider','👑','Lider yap'],['ordu','🛡️','Ordu kur'],['harp','⚔️','Savaş'],['baris','🕊️','Barış']]};
-const fircali=()=>/^z\d/.test(arac)||['agac','cali','kaya','bakirk','demirk','yagmur','meteor','yangin'].includes(arac);
+const fircali=()=>/^z\d/.test(arac)||[...ALET.guc,...ALET.iliski].some(a=>a[0]===arac)||['agac','cali','kaya','bakirk','demirk','yagmur','meteor','yangin'].includes(arac);
 let fb=5;
 function sekmeCiz(){
  q('dySekme').innerHTML=[['toprak','🌍','Topraklar'],['doga','🌳','Doğa'],['canli','🐾','Canlılar'],['guc','⚡','Güçler'],['iliski','💞','İlişkiler']].map(([k,e,a])=>`<button type="button" data-sk="${k}" class="${sekme===k?'sec':''}"><span>${e}</span>${a}</button>`).join('');
@@ -15085,7 +15085,7 @@ const birak=e=>{if(!par.delete(e.pointerId))return;if(e.type==='pointerup'&&!par
 tuval.addEventListener('pointerup',birak);tuval.addEventListener('pointercancel',birak);
 tuval.addEventListener('wheel',e=>{e.preventDefault();if(D)yakinlas(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
 
-const HIZ=[0,1,5,10,20];
+const HIZ=[0,1,5,10,20,50];
 const hizYaz=()=>q('dyHiz').textContent=hiz?'▶ '+hiz+'x':'⏸ Durdu';
 q('dyHiz').onclick=()=>{hiz=HIZ[(HIZ.indexOf(hiz)+1)%HIZ.length];hizYaz()};
 
@@ -15702,8 +15702,8 @@ function yanitla(e,m){
  ||v_(/hedef|hayal/,()=>`Hedefim ${hedefAd(e).toLocaleLowerCase('tr')}. Yolun %${Math.floor(e.hp||0)} kadarını aldım`)
  ||v_(/ne istiyorsun|istek/,()=>e.tok<40?'Önce bir lokma yemek':`Şu an ${istek(e)} istiyorum`)
  ||v_(/okul|ders/,()=>cocuk||genc?(okulBul(k)?P('Güzel gidiyor, bugün sayı saydık',`${kisiAd(k.ogretmen)||'Öğretmenim'} bizi övdü`,'Yazmak zor ama öğreneceğim'):'Köyümüzde henüz okul yok'):k&&k.ogretmen===e.id?'Çocuklara ders veriyorum, gözleri parlıyor':cocukSayisi(e)?'Ben okula gidemedim, çocuklarım gitsin':'Benim okulum hayat oldu')
- ||v_(/iş|meslek|yapıyor|neler yaptın/,()=>cocuk?P('Oyun oynadım, sonra yine oynadım','Taş topladım','Ders dinledim'):genc?P('Okul, sonra büyüklere yardım','Arkadaşlarla gezdim'):yasli?P('Güneşte oturdum, torun sevdim','Gençlere akıl verdim'):meslek(e)?`${meslek(e)[1].slice(3).trim()} olarak çalışıyorum, ${(ISAD[e.is]||'').toLocaleLowerCase('tr')}`:`Ne gerekirse yaparım. Şimdi ${(ISAD[e.is]||'düşünüyorum').toLocaleLowerCase('tr')}`)
- ||v_(/en güzel|hatır|anı|geçmiş/,()=>e.ani?.[0]||(cocuk?'Dedemle yıldız saydığımız gece':'Ailemle ateş başında güldüğümüz akşamlar'))
+ ||v_(/(^|\s)(iş(in|ler|i)?(\s|\?|$)|mesle|neler yaptın)/,()=>cocuk?P('Oyun oynadım, sonra yine oynadım','Taş topladım','Ders dinledim'):genc?P('Okul, sonra büyüklere yardım','Arkadaşlarla gezdim'):yasli?P('Güneşte oturdum, torun sevdim','Gençlere akıl verdim'):meslek(e)?`${meslek(e)[1].slice(3).trim()} olarak çalışıyorum, ${(ISAD[e.is]||'').toLocaleLowerCase('tr')}`:`Ne gerekirse yaparım. Şimdi ${(ISAD[e.is]||'düşünüyorum').toLocaleLowerCase('tr')}`)
+ ||v_(/en güzel|hatıra|(^|\s)anı(n|ların?)?(\s|\?|$)|geçmiş/,()=>e.ani?.[0]||(cocuk?'Dedemle yıldız saydığımız gece':'Ailemle ateş başında güldüğümüz akşamlar'))
  ||v_(/korku|korkut/,()=>cocuk?'Gök gürültüsü ve karanlık':genc?'Sevdiklerimi hayal kırıklığına uğratmak':yasli?'Unutulmak':'Aileme bir şey olması')
  ||v_(/arkadaş/,()=>tanidik?`${tanidik.ad} ile iyi anlaşıyoruz`:'Henüz yakın bir arkadaşım yok')
  ||v_(/lider|başkan|memnun/,()=>{const b=k&&kimlik.get(k.bas);return b?(b===e?'Lider benim, herkesi dinlemeye çalışıyorum':asi?`${b.ad} mi? Daha iyisi bulunur`:`${b.ad} elinden geleni yapıyor`):'Henüz liderimiz yok'})
@@ -16273,7 +16273,7 @@ function konusOyuncu(e,m){
  const c=yanitla(e,m);(e._kd=e._kd||[]).push('Sen: '+m,`${e.ad}: ${c}`);while(e._kd.length>12)e._kd.shift();
  e._mesgul=performance.now()+5000;soyle(e,c,6000);
  /* yakınlar da duyar */
- const o=yakin(e,6,o=>o.s==='insan'&&o.is!=='uyu');if(o&&Math.random()<.35){const w=D,s=akraba(o,e)?`${hitap(o,e).replace(/^./,x=>x.toLocaleUpperCase('tr'))}, kiminle konuşuyorsun?`:'Gökten ses mi geldi?';setTimeout(()=>{if(D===w&&!o.olu)soyle(o,s,3500)},1600)}
+ const o=yakin(e,6,o=>o.s==='insan'&&o.is!=='uyu'&&akraba(o,e));if(o&&!(o._mesgul>performance.now())&&Math.random()<.2){const w=D,s=akraba(o,e)?`${hitap(o,e).replace(/^./,x=>x.toLocaleUpperCase('tr'))}, kiminle konuşuyorsun?`:'Gökten ses mi geldi?';setTimeout(()=>{if(D===w&&!o.olu)soyle(o,s,3500)},1600)}
  const g=q('dyGecmis');if(g){g.innerHTML=gecmis(e);g.scrollTop=1e9}}
 q('dyProfil').addEventListener('click',ev=>{
  const b=ev.target.closest('[data-y]');if(!b||!D)return;const a=b.dataset.y,v=b.dataset.v,e=kimlik.get(secili);
@@ -16336,6 +16336,542 @@ toplum=function(){
  if(!hiz)return;
  cenazeTur();orgTur();
  for(const e of D.c)if(e.s==='insan'){hazirla(e);if(e.yas<YET)e.asker=0}};
+
+/* ===== TANRI PANELİ (çizim ikonlar) + PİKSEL YAĞMURU ===== */
+const P={kalp:'M12 20C5 15 3 12 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 12 19 15 12 20z',yildiz:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6-4.5-4.2 6.1-.8z',agac:'M12 3l6 8h-3l4 6H5l4-6H6zM12 17v5',kisi:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-10 15-10 16 0',iki:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c1-8 13-8 14 0M17 5a3 3 0 0 1 0 6M18 14c3 1 4 3 4 6',bulut:'M7 14a4 4 0 0 1 0-8 5 5 0 0 1 10 0 4 4 0 0 1 0 8zM8 17l-1 3M13 17l-1 3M18 17l-1 3',alev:'M12 3c1 5 7 6 6 12a6 6 0 0 1-12 0c0-3 2-4 3-7 2 2 2 3 2 4 2-2 2-5 1-9z',dag:'M2 20l7-12 4 6 3-4 6 10zM9 3v2M5 4l1 2M13 4l-1 2',ev:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',soz:'M4 5h16v11H10l-5 4v-4H4z',liste:'M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1',ay:'M15 3a9 9 0 1 0 6 13A8 8 0 0 1 15 3z'};
+const I={gez:['#fff6f3','M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3'],
+toprak:['#a5d66f','M3 17l9 5 9-5M3 12l9 5 9-5M12 2l9 5-9 5-9-5z'],doga:['#7fdc86',P.agac],canli:['#ffcf8a','M7 10a2 2 0 1 0 0-4M17 10a2 2 0 1 1 0-4M10 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM15 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 11c-4 0-7 6-4 9 2 1 2-1 4-1s2 2 4 1c3-3 0-9-4-9z'],guc:['#ffe066','M13 2L5 14h6l-1 8 9-13h-6z'],iliski:['#ff9ac4',P.iki],panel:['#cfd6ff',P.liste],
+agac:['#7fdc86',P.agac],cali:['#8ea0ff','M8 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],kaya:['#c5c9d3','M3 19l3-9 6-5 7 5 2 9zM12 5l-2 7 4 3'],bakirk:['#f09a55','M4 18l4-10h8l4 10zM9 12h6'],demirk:['#b8c4d8','M4 18l4-10h8l4 10zM9 12h6'],
+sifa:['#ff8fb4','M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'],helva:['#ffd27a','M4 11c0-8 16-8 16 0v9H4zM9 9v3M14 9v3'],dirilt:['#e6fbff','M12 21V7M5 14l7-11 7 11M2 9c4 0 6 3 10 5 4-2 6-5 10-5'],isik:['#fff2a8','M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3'],ruya:['#b9a8ff',P.ay],dostluk:['#9ee6ff',P.iki],kahraman:['#ffd84a','M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM12 7l1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.700-3 1.700.5-3.500L7 10.5l3.500-.5z'],genclik:['#9ee6ff','M20 12a8 8 0 1 1-3-6M17 2v4h-4'],ilham:['#ffe066','M9 18h6M10 22h4M12 2a7 7 0 0 0-3 13v1h6v-1a7 7 0 0 0-3-13z'],hazine:['#ffcf40','M3 10h18v10H3zM3 10c0-8 18-8 18 0M12 12v3'],uyku:['#a99cff','M4 8h7l-7 9h7M14 4h6l-6 7h6'],mangal:['#ff9b4a',P.alev],
+yagmur:['#6fc3ff',P.bulut],gokkusagi:['#ffa6d5','M2 18a10 10 0 0 1 20 0M6 18a6 6 0 0 1 12 0M10 18a2 2 0 0 1 4 0'],cicek:['#ff9ac4','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9c-4-8 4-8 0 0M15 12c8-4 8 4 0 0M12 15c4 8-4 8 0 0M9 12c-8 4-8-4 0 0'],koru:['#5fcf6a','M7 3l5 9H2zM7 12v8M17 7l5 8H12zM17 15v5'],surup:['#ffcf8a','M4 8l3 3h10l3-3v6l-4 3v3H8v-3l-4-3zM9 13h.1M15 13h.1'],devir:['#8ee6c8','M4 12a8 8 0 0 1 14-5M18 3v4h-4M20 12a8 8 0 0 1-14 5M6 21v-4h4'],
+simsek:['#fff36a','M13 2L5 14h6l-1 8 9-13h-6z'],meteor:['#ff7a3d','M9 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 10l8-8M15 13l6-6M9 9l5-5'],hortum:['#cfe0ee','M3 4h18M5 8h15M8 12h11M9 16h7M11 20h3'],yangin:['#ff5a36',P.alev],deprem:['#d9a066','M2 12h4l2-7 4 15 4-12 2 4h4'],volkan:['#ff6a2a',P.dag],salgin:['#a8d84a','M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v5M12 17v5M2 12h5M17 12h5M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3'],kitlik:['#c9a04a','M12 22V10c0-5 6-5 7-1M12 15c-5 0-7-3-7-6 4 0 7 2 7 6'],ayaz:['#cfeaff','M12 2v20M3 7l18 10M21 7L3 17M9 4l3 3 3-3M9 20l3-3 3 3'],
+konus:['#fff6f3',P.soz],ask:['#ff5c8a',P.kalp],bereket:['#ffe09a','M12 9a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM6 22c-2-14 14-14 12 0zM12 5h.1'],buyruk:['#ffd27a','M3 10v4h4l10 6V4L7 10zM20 9v6'],lider:['#ffd84a','M3 7l5 5 4-8 4 8 5-5-2 13H5z'],ordu:['#9fc0ff','M12 2l8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z'],harp:['#ff7a7a','M4 4l14 14M20 4L6 18M15 21l6-6M3 15l6 6'],baris:['#e6fbff','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 2v20M12 12l-7 7M12 12l7 7'],
+orgut:['#ffb08a','M5 22V3h13l-3 4 3 4H5'],aile:['#ffc4a8',P.iki],akis:['#fff6f3',P.soz],gunluk:['#ffe09a',P.yildiz],insan:['#ffcf8a',P.kisi],fav:['#ffe066',P.yildiz],koyler:['#a5d66f',P.ev],kayip:['#d8c8ff','M10 9h4l1 13H9zM12 2c4 4 2 5 0 5s-4-1 0-5z'],istat:['#8ee6c8','M4 21V11M10 21V4M16 21v-7M22 21H2'],zaman:['#cfd6ff','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2'],ayar:['#cfd6ff','M3 7h18M3 17h18M8 4v6M16 14v6'],hepsi:['#cfd6ff',P.liste],dunya:['#6fc3ff','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2c-7 6-7 14 0 20 7-6 7-14 0-20']};
+const svg=k=>I[k]?`<svg viewBox="0 0 24 24" fill="none" stroke="${I[k][0]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${I[k][1]}"/></svg>`:'';
+const karo=k=>{const c=ZRENK[+k[1]],kl=d=>`rgb(${c.map(v=>Math.min(255,v+d))})`;let h='';for(let i=0;i<16;i++)h+=`<rect x="${i%4*6}" y="${(i>>2)*6}" width="6" height="6" fill="${kl([14,-8,2,-16,8][(i*7+(i>>2))%5])}"/>`;return `<svg viewBox="0 0 24 24">${h}</svg>`};
+const resim={};
+function hayvanResmi(k){if(k in resim)return resim[k];const c=document.createElement('canvas');c.width=c.height=96;const o=ctx;ctx=c.getContext('2d');ctx.translate(48,76);ctx.scale(1.6,1.6);ctx.lineCap='round';
+ const e={s:k,id:7,yas:TUR[k].yet+1,boy:1,yur:0,vardi:1,is:'gez',cins:'d',yon:1,hz:1,x:0,y:0,kis:[]};
+ try{if(k==='insan')insanCiz(e,0,0);else hayvanCiz(e,0);resim[k]=`<img alt="" src="${c.toDataURL()}">`}catch(x){resim[k]=svg('canli')}finally{ctx=o}return resim[k]}
+function suslu(){
+ const i=q('dyIcerik');
+ for(const b of i.querySelectorAll('button')){const d=b.dataset,k=d.al||d.ac2||d.liste||('gunluk' in d?'gunluk':'koyler' in d?'koyler':'dunya' in d?'dunya':''),e=b.querySelector('.e');if(!e)continue;
+  e.innerHTML=d.tur?hayvanResmi(d.tur):/^z\d/.test(k)?karo(k):svg(k)}
+ for(const b of q('dySekme').querySelectorAll('button'))b.querySelector('span').innerHTML=svg(b.dataset.sk);
+ for(const b of katSatir.querySelectorAll('button'))b.textContent=b.textContent.replace(/^[^\p{L}]+/u,'');
+ const s=i.querySelector('button.sec');q('dySecili').textContent=s?s.textContent:'Bir araç seç';
+ if(fircali())q('dyFirca').hidden=false}
+const icerik0=icerikCiz;icerikCiz=function(){const i=q('dyIcerik'),y=i.scrollTop;icerik0();suslu();i.scrollTop=y};
+const sekme0=sekmeCiz;sekmeCiz=function(){sekme0();suslu()};
+const bas_=document.createElement('div');bas_.id='dyBasl';bas_.innerHTML='<b id="dySecili"></b><button type="button" id="dyKucult">Paneli küçült</button>';q('dyAlt').prepend(bas_);
+q('dyAlt').insertBefore(q('dySekme'),katSatir);
+q('dyKucult').onclick=ev=>{ev.stopPropagation();const k=q('dyAlt').classList.toggle('kucuk');q('dyKucult').textContent=k?'Paneli aç':'Paneli küçült'};
+q('dyAlt').addEventListener('click',()=>setTimeout(()=>{if(D)suslu()},0));
+new ResizeObserver(()=>{q('dyProfil').style.bottom=q('dyAlt').offsetHeight+8+'px'}).observe(q('dyAlt'));
+const st2=document.createElement('style');st2.textContent=`#dyAlt{border-radius:18px 18px 0 0;max-width:640px;margin:0 auto}
+#dyBasl{display:flex;justify-content:space-between;align-items:center;padding:0 4px 5px;font-size:13px}#dy #dyKucult{padding:4px 10px;font-size:12px}
+#dyAlt.kucuk>:not(#dyBasl):not(#dyFirca){display:none!important}
+#dy #dySekme button{font-size:11px;background:transparent;border-color:transparent}#dy #dySekme button.sec{background:#ffe09a}#dySekme span{height:22px}#dySekme svg{width:22px;height:22px}#dySekme .sec svg{stroke:#221d45}
+#dyIcerik{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));grid-auto-rows:min-content;max-height:min(152px,26vh);overflow:hidden auto;touch-action:pan-y}
+#dy #dyIcerik>button{min-width:0;padding:6px 2px;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+#dy #dyIcerik>button.sec{background:#14133a;color:#ffe09a;border-color:#ffe09a}
+#dyIcerik .e{display:flex;justify-content:center;height:30px;margin-bottom:3px}#dyIcerik .e svg{width:28px;height:28px}#dyIcerik .e img{width:34px;height:34px;margin-top:-3px}`;
+document.head.appendChild(st2);
+
+/* piksel yağmuru */
+let damla=[],vurus=null;
+const TEK_SEFER=['devir','surup','mangal','dirilt'];
+const DUA={yagmur:['su','yemek'],gokkusagi:['gunes','af'],helva:['yemek'],sifa:['sifa'],ask:['ask'],bereket:['bebek'],isik:['af','sukur']};
+tuval.addEventListener('pointerdown',()=>{vurus=null});
+function zeminKoy(a,b,t){if(a<0||a>=W||b<Y0||b>=Y1)return;const i=b*W+a,d=[0,0,0],oc=ozet.getContext('2d');D.zemin[i]=t;tipler[i]=t;delete D.ekili[i];parca.delete(((b/CH)|0)*128+((a/CH)|0));renk(a,b,d,0);oc.fillStyle=`rgb(${d.map(v=>v|0)})`;oc.fillRect((a*ozet.width/W)|0,((b-Y0)*ozet.height/(Y1-Y0))|0,1,1);kirli=true}
+function dokunKisi(e,v){
+ const a=v.arac,ins=e.s==='insan',buyuk=ins&&e.yas>=TUR.insan.yet,soz=m=>{if(ins)soyle(e,m,4000)};
+ if(ins){v.n++;hazirla(e);if(DUA[a])yanit(e.x,e.y,1,DUA[a])}
+ if(a==='sifa'){e.can=TUR[e.s].can;e.tok=e.suz=e.en=100;if(ins)inan(e,10);soz('💖 İyileştim!')}
+ else if(a==='helva'){e.tok=100;if(ins)inan(e,10);soz('🍞 Gökten yemek yağdı!')}
+ else if(a==='yagmur'){e.suz=100;if(ins)inan(e,5);soz('🌧️ Yağmur!')}
+ else if(a==='gokkusagi'){e.korku=0;if(ins)inan(e,12);soz('🌈 Ne kadar güzel!')}
+ else if(a==='isik'){e.korku=0;e.yas_=0;if(ins)inan(e,20);soz('🙏 İçim nurla doldu')}
+ else if(a==='ask'){if(buyuk&&!kimlik.get(e.es)){const o=v.bekar.find(o=>o.cins!==e.cins&&!kimlik.get(o.es)&&!akraba(e,o));if(o){e.es=o.id;o.es=e.id;soz('💘 Âşık oldum!');soyle(o,'💘 Âşık oldum!',4000)}else v.bekar.push(e)}}
+ else if(a==='bereket'){const o=kimlik.get(e.es);if(buyuk&&o){const anne=e.cins==='d'?e:o,baba=anne===e?o:e;if(!(anne.gebe>0)&&anne.yas<45){anne.gebe=3;anne.bab=baba.id;soyle(anne,'👶 Bebek bekliyoruz!',4000)}}}
+ else if(a==='kahraman'){if(buyuk){if(!e.kahraman){e.kahraman=1;e.guc*=2;e.boy*=1.2}inan(e,40);soz('🦸 Bu güç bana senden!')}}
+ else if(a==='genclik'){if(ins&&e.yas>35){e.yas=22;inan(e,15);soz('🧒 Gençleştim!')}}
+ else if(a==='uyku'){e.kavga=0;git(e,'uyu',e.x,e.y,8);soz('🥱 Uykum geldi…')}
+ else if(a==='ruya'){if(ins){e.hp=Math.min(99,(e.hp||0)+40);inan(e,12);soz('🌙 Güzel bir rüya gördüm…');ani(e,'anlamlı bir rüya gördüm')}}
+ else if(a==='dostluk'){if(ins){e.kavga=0;for(const o of v.bekar){e.tn[o.id]=Math.max(40,e.tn[o.id]||0);o.tn[e.id]=Math.max(40,o.tn[e.id]||0)}v.bekar.push(e);soz('🤝 Barışalım');const k=koyu(e);if(k?.savas)baris(k)}}
+ else if(a==='salgin'){e.can-=35;e.en=10;soz('🤒 Hastayım')}
+ else if(a==='ayaz'){e.can-=12;soz('🥶 Üşüdüm!')}
+ else if(a==='kitlik'){e.tok=Math.min(e.tok,25);soz('🥀 Açım…')}
+ else if(a==='simsek'){e.can-=45;soz('😱 Çarpıldım!')}
+ else if(a==='yangin'){e.can-=30;soz('🔥 Yanıyorum!')}
+ else if(a==='deprem'){e.can-=15;soz('😱 Yer sallanıyor!')}
+ else if(a==='meteor'||a==='volkan')ol(e,a==='meteor'?'meteor':'volkan');
+ else if(a==='hortum'){const x=e.x+R(-9,9),y=e.y+R(-9,9);if(!su(x,y)){e.x=x;e.y=y;e._px=undefined}e.can-=15}
+ else if(ins){const k=koyu(e);if(!k)return;
+  if(a==='lider'){if(buyuk&&!v.lider){v.lider=1;k.bas=e.id;e.asker=0;soz('👑 Onur duydum!')}return}
+  if(v.koy.has(k.id))return;v.koy.add(k.id);
+  if(a==='ordu')orduKur(k);else if(a==='baris'){if(k.savas)baris(k)}
+  else if(a==='harp'){const o=D.koy.filter(o=>o!==k&&!o.savas&&halk(o).length).sort((p,r)=>Math.hypot(p.x-k.x,p.y-k.y)-Math.hypot(r.x-k.x,r.y-k.y))[0];if(!savasAc(k,o))olay('Savaş için barışta iki köy gerekli.')}
+  else if(a==='ilham'){k.bilgi+=150;arastir(k);soz('💡 Bir fikrim var!')}
+  else if(a==='hazine'){for(const m in k.m)k.m[m]+=30;soz('💰 Hazine bulduk!')}
+  else if(a==='buyruk'&&!v.acildi){v.acildi=1;buyrukAc(k)}}}
+function dokunYer(x,y,v){
+ const a=v.arac,X=x|0,Y=y|0;if(X<0||X>=W||Y<Y0||Y>=Y1)return;const i=Y*W+X,degis=()=>parca.delete(((Y/CH)|0)*128+((X/CH)|0));
+ if(a==='yagmur'){delete D.bos[i];if(tip(X,Y)===8)zeminKoy(X,Y,3);else degis();for(const k of D.koy)for(const p of k.yapi)if(p.t==='tarla'&&Math.hypot(p.x-x,p.y-y)<2)p.i=1}
+ else if(a==='meteor'||a==='volkan'){if(!su(x,y))zeminKoy(X,Y,Math.random()<.4?5:8)}
+ else if((a==='yangin'||a==='simsek'||a==='hortum')&&nesne(X,Y)){topla(X,Y);degis()}
+ else if((a==='cicek'||a==='koru')&&tip(X,Y)>2&&tip(X,Y)<6&&Math.random()<.25){D.ekili[i]=a==='cicek'?4:1;delete D.bos[i];degis()}
+ else if(a==='kitlik')for(const k of D.koy){if(Math.hypot(k.x-x,k.y-y)<3)k.m.yiyecek=0;for(const p of k.yapi)if(p.t==='tarla'&&Math.hypot(p.x-x,p.y-y)<2)p.i=0}}
+const uygula0=uygula;
+uygula=function(sx,sy){
+ if(![...ALET.guc,...ALET.iliski].some(a=>a[0]===arac))return uygula0(sx,sy);
+ const n=ekranDunya(sx,sy);if(!n)return;const[x,y]=n,t=performance.now(),tek=TEK_SEFER.includes(arac);
+ if(vurus&&vurus.arac===arac){if(tek)return}else vurus={arac,temas:new Set(),koy:new Set(),bekar:[],n:0};
+ const v=vurus,r=fb;if(ANI[arac])D.son={t:D.t,m:ANI[arac]};
+ const adet=Math.max(0,Math.min(Math.round(r*r*5+40),3000-damla.length));
+ for(let i=0;i<adet;i++){const a=Math.random()*6.283,u=Math.sqrt(Math.random())*(r+.5);damla.push({x:x+Math.cos(a)*u,y:y+Math.sin(a)*u,t:t+Math.random()*1600,v})}
+ if(tek)v.ozel={sx,sy,t:t+900};
+ if(MUCIZE.includes(arac))setTimeout(()=>{if(D)inkarTepkisi(x,y)},1200);
+ if(['meteor','volkan','deprem','yangin','hortum','simsek'].includes(arac)){korkut(x,y,r+12,'Gök öfkelendi!');if(arac!=='simsek')yik(x,y,r,arac==='yangin'||arac==='hortum'?1:2)}
+};
+const ciz0=ciz;let sonD=null;
+ciz=function(t){
+ ciz0(t);if(sonD!==D){damla=[];sonD=D}if(!damla.length)return;
+ const s=Math.max(3,Math.min(9,kam.z*.3)),h=BOY*.45,kalan=[],biten=new Set();
+ ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
+ for(const d of damla){const v=d.v,p=(t-d.t)/700;
+  if(v.ozel&&t>=v.ozel.t){const o=v.ozel;v.ozel=null;const eski=arac;arac=v.arac;try{if(arac==='devir'||arac==='surup'||arac==='mangal'||arac==='dirilt')uygula0(o.sx,o.sy)}finally{arac=eski}}
+  if(p<0){kalan.push(d);continue}
+  const X=EX(d.x),Y=EY(d.y);ctx.fillStyle=I[v.arac]?I[v.arac][0]:'#fff';
+  if(p<1){const yy=Y-(1-p)*h;ctx.globalAlpha=.4;ctx.fillRect(X,yy-s*2,s,s*2);ctx.globalAlpha=1;ctx.fillRect(X,yy,s,s);kalan.push(d)}
+  else{ctx.fillRect(X-s,Y,s*3,s*.7);biten.add(v);
+   if(!TEK_SEFER.includes(v.arac)){dokunYer(d.x,d.y,v);for(const e of D.c)if(!e.olu&&!v.temas.has(e.id)&&Math.abs(e.x-d.x)<.9&&Math.abs(e.y-d.y)<.9){v.temas.add(e.id);dokunKisi(e,v)}}}}
+ ctx.restore();damla=kalan;D.c=D.c.filter(e=>!e.olu);
+ for(const v of biten)if(!TEK_SEFER.includes(v.arac)&&!kalan.some(d=>d.v===v))olay(v.n?`${v.n} kişiye piksel değdi.`:'Piksel kimseye değmedi.')};
+
+/* ===== GERÇEKÇİ DÜNYA: sohbet, ateş, hayvan bağı, yas ===== */
+const AILE=['es','anne','baba','evlat','abla','abi','kardes','nine','dede','torun'];
+const mesgulIs=e=>['uyu','kac','savas','cenk','avla'].includes(e.is);
+const simdi_=()=>performance.now();
+
+/* sohbet: yalnız yan yana, uygun kişiler, gerçek duruma dayalı konu */
+sohbet=function(a,b){
+ if(!a||!b||a===b||a.s!=='insan'||b.s!=='insan'||mesgulIs(a)||mesgulIs(b)||Math.hypot(a.x-b.x,a.y-b.y)>3.5)return;
+ const t=simdi_();if(a._mesgul>t||b._mesgul>t||a._ara>D.t||b._ara>D.t||a.korku>D.t||b.korku>D.t)return;
+ hazirla(a);hazirla(b);if(evre(a)==='bebek'||evre(b)==='bebek')return;
+ if(b.matem&&!a.matem)[a,b]=[b,a];
+ const r=akraba(a,b),ca=!buyukMu(a),cb=!buyukMu(b),k=koyu(a),l=[],ek=(...x)=>l.push(x);
+ if(a.matem){if(!r&&(a.tn[b.id]||0)<15)return;ek(`${a.matem.ad} aklımdan çıkmıyor…`,cb?'Ağlama, yanındayım':'Acını anlıyorum, yalnız değilsin','İyi ki yanımdasın')}
+ else if((ca||cb)&&!r)return;
+ else if(a.tn[b.id]===undefined&&a.koy!==b.koy)ek(`Merhaba, ben ${a.ad}. Seni buralarda görmemiştim`,`Ben ${b.ad}, tanıştığımıza sevindim`);
+ else{
+  if(a.tok<35)ek('Karnım çok acıktı',k&&k.m.yiyecek>0?'Ambarda yiyecek var, gidelim':'Birlikte yiyecek arayalım');
+  if(a.suz<35)ek('Çok susadım','Su kıyısına gidelim');
+  if(a.can<TUR.insan.can*.5)ek('Yaralıyım, canım acıyor','Otur biraz, sana bakayım');
+  if(b.matem)ek('Başın sağ olsun','Sağ ol… çok zor');
+  if(D.son&&D.t-D.son.t<60&&Math.hypot(a.x-b.x,a.y-b.y)<3)ek(D.son.m,'Ben de gördüm, hâlâ şaşkınım');
+  if(k?.savas&&a.koy===b.koy)ek('Savaş sürüyor, dikkatli ol','Sen de kendine dikkat et');
+  if(a.gebe>0&&r==='es')ek('Bebeğimiz kıpırdadı','Ona güzel bir beşik yapacağım');
+  const h=D.c.find(h=>h.sahip===a.id&&h.lakap);if(h)ek(`${h.lakap} bugün peşimden hiç ayrılmadı`,'Seni çok seviyor belli');
+  if(r==='es')ek('Yorulmuşsundur, gel yanıma','Seninle olunca geçiyor');
+  if(ca&&r)ek(`${hitap(a,b).replace(/^./,x=>x.toLocaleUpperCase('tr'))}, benimle oynar mısın?`,'Gel bakalım, biraz oynayalım','Yaşasın!');
+  else if(cb&&r)ek('Bugün neler yaptın bakalım?','Oyun oynadım!','Aferin, uzağa gitme');
+  if(!l.length&&!ca&&!cb&&a.koy===b.koy){const m=meslek(a);if(m&&['odun','tas','insa','hasat','balik'].includes(a.is))ek('Bu iş iki kişiyle daha çabuk biter','Ver bir ucunu, yardım edeyim');else if(mevsim()===3)ek('Hava iyice soğudu','Akşama ateşi harlayalım');else if(mevsim()===2&&k)ek(`Ambarda ${Math.floor(k.m.yiyecek)} yiyecek var`,k.m.yiyecek<10?'Kış gelmeden toplamalıyız':'Kışı çıkarırız')}}
+ const w=a._son||(a._son=[]),uygun=l.filter(x=>!w.includes(x[0]));if(!uygun.length)return;
+ const sec_=uygun[0];w.push(sec_[0]);if(w.length>6)w.shift();a._ara=b._ara=D.t+45;
+ konusBaslat(a,b,sec_,'sohbet')};
+const ilerle0=konusIlerle;
+konusIlerle=function(t){for(const c of konusmalar)if(mesgulIs(c.a)||mesgulIs(c.b)||Math.hypot(c.a.x-c.b.x,c.a.y-c.b.y)>5)c.bitti=1;konusmalar=konusmalar.filter(c=>!c.bitti);ilerle0(t)};
+
+/* Tanrı ile konuşma: önce kulun o anki hâli */
+const yanitla0=yanitla;
+yanitla=function(e,m){
+ hazirla(e);const d=m.toLocaleLowerCase('tr'),c=!buyukMu(e);
+ if(evre(e)==='bebek')return yanitla0(e,m);
+ if(e.is==='uyu'&&e.vardi){e.is='bos';return 'Hıh? Uyuyordum… Bir şey mi dedin Tanrım?'}
+ if(e._yan>D.t)return 'Yanıyorum! Yardım et, su!';
+ if(e.is==='savas')return 'Şimdi olmaz Tanrım, dövüşüyorum!';
+ if(/ne yapıyorsun|neredesin/.test(d))return `Şu an: ${(e.matem?'yas tutuyorum':ISAD[e.is]||'dolaşıyorum').toLocaleLowerCase('tr')}`;
+ if(/hayvan|köpe|kedi|at[ıi]n/.test(d)){const h=D.c.filter(h=>h.sahip===e.id);return h.length?`Dostlarım: ${h.map(h=>h.lakap||TUR[h.s].ad).join(', ')}`:'Henüz bir hayvanım yok'}
+ if(e.matem&&/nasıl|naber|merhaba|selam|mutlu|üzgün|neyin/.test(d))return `İyi değilim… ${e.matem.ad} artık yok. İçim yanıyor`;
+ if(e.matem&&/üzülme|yanındayım|başın sağ/.test(d)){e.matem.bit-=GUN*2;inan(e,8);return 'Acım dinmiyor ama sesin bana güç veriyor'}
+ const y=yanitla0(e,m);
+ return /Aklım erme|Bunu uzun uzun|bir daha söyle/.test(y)?(c?'Anlamadım, ne demek o?':'Tam anlayamadım Tanrım. Ailemi, işimi ya da bir dileğimi sorabilirsin'):y};
+
+/* ateş: yayılır, yakar, suda ve yağmurda söner */
+let atesler=[],atesD=null;
+function tutustur(x,y,sure=9){const X=x|0,Y=y|0;if(atesler.length>220||su(x,y)||Y<Y0||Y>=Y1||atesler.some(a=>a.X===X&&a.Y===Y))return;atesler.push({X,Y,x:X+.5,y:Y+.7,bit:D.t+sure*(.6+Math.random()),t:0})}
+const yer0=dokunYer;
+dokunYer=function(x,y,v){const a=v.arac;
+ if(a==='yangin'){if(nesne(x|0,y|0)||Math.random()<.08)tutustur(x,y);return}
+ if(a==='meteor'&&Math.random()<.05)tutustur(x,y,6);
+ if(a==='simsek'&&nesne(x|0,y|0)&&Math.random()<.15)tutustur(x,y,6);
+ if(a==='yagmur')atesler=atesler.filter(f=>Math.hypot(f.x-x,f.y-y)>1.5);
+ yer0(x,y,v)};
+const kisi0=dokunKisi;
+dokunKisi=function(e,v){kisi0(e,v);if(e.olu)return;if(v.arac==='yangin'||v.arac==='meteor')e._yan=D.t+6;if(v.arac==='yagmur')e._yan=0};
+const adim0=adim;
+adim=function(dt){adim0(dt);if(atesD!==D){atesler=[];atesD=D}
+ for(const f of atesler){f.t+=dt;if(f.t<1)continue;f.t=0;
+  if(Math.random()<.12){const x=f.X+Math.round(R(-1.5,1.5)),y=f.Y+Math.round(R(-1.5,1.5));if(nesne(x,y))tutustur(x,y,7)}
+  for(const e of D.c)if(Math.abs(e.x-f.x)<.9&&Math.abs(e.y-f.y)<.9&&!TUR[e.s].ucan&&!TUR[e.s].su)e._yan=D.t+5}
+ atesler=atesler.filter(f=>{if(f.bit>D.t)return true;if(nesne(f.X,f.Y)){topla(f.X,f.Y);parca.delete(((f.Y/CH)|0)*128+((f.X/CH)|0))}return false});
+ for(const e of D.c){if(!(e._yan>D.t)||e.olu)continue;if(su(e.x,e.y)){e._yan=0;continue}
+  e.can-=4*dt;if(e.is!=='kac'){const x=e.x+R(-6,6),y=e.y+R(-6,6);if(!su(x,y))git(e,'kac',x,y,0);if(e.s==='insan')soyle(e,'Yanıyorum! Suuu!',2000)}
+  if(e.can<=0)ol(e,'yanarak')}
+ D.c=D.c.filter(e=>!e.olu)};
+function alev(x,y,b,t,i){ctx.globalCompositeOperation='lighter';
+ for(let j=0;j<7;j++){const p=(t/650+j*.143+i*.37)%1,r=b*(1-p)*.55+1,px=x+Math.sin(j*2.4+t/140+i)*b*.35*(1-p),py=y-p*b*1.7,g=ctx.createRadialGradient(px,py,0,px,py,r);
+  g.addColorStop(0,p<.3?'rgba(255,240,170,.85)':p<.65?'rgba(255,140,30,.7)':'rgba(200,40,10,.45)');g.addColorStop(1,'rgba(255,60,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill()}
+ ctx.fillStyle='#ffd070';ctx.fillRect(x+Math.sin(t/200+i*5)*b,y-((t/900+i*.21)%1)*b*3,2,2);ctx.globalCompositeOperation='source-over';
+ const q=(t/1600+i*.53)%1;ctx.fillStyle=`rgba(60,55,55,${.3*(1-q)})`;ctx.beginPath();ctx.arc(x+q*b,y-b*1.4-q*b*2.5,b*(.25+q*.6),0,7);ctx.fill()}
+const efekt0=efektCiz;
+efektCiz=function(t){efekt0(t);const z=kam.z;
+ atesler.forEach((f,i)=>{const x=EX(f.x),y=EY(f.y);if(x<-z*3||x>EN+z*3||y<-z||y>BOY+z*4)return;elips(x,y,z*.7,z*.3,'rgba(30,14,5,.55)');alev(x,y,Math.max(5,z*.85),t,i)})};
+
+/* hayvanlar: evcilleştirme, av köpeği, yabanilerle dövüş */
+const EVCIL=['koyun','inek','at','tavuk','esek','kopek','kedi','tavsan','geyik','keci','ordek','kaz','fil'];
+const LAKAP=['Boncuk','Karabaş','Pamuk','Duman','Fındık','Zeytin','Paşa','Minnoş','Tarçın','Yıldız'];
+const vahsi=h=>TUR[h.s].etci&&!TUR[h.s].kucuk&&!h.sahip;
+const de=(e,m,ara=25)=>{if(e._tepki>D.t)return;e._tepki=D.t+ara;soyle(e,m,3000)};
+function bagKur(){
+ const ins=D.c.filter(e=>e.s==='insan'&&!mesgulIs(e)&&evre(e)!=='bebek');
+ for(const e of ins){
+  const v=yakin(e,9,h=>h.s!=='insan'&&vahsi(h));
+  if(v){const ad=TUR[v.s].ad.toLocaleLowerCase('tr');
+   if(buyukMu(e)&&e.yas<60&&e.can>50&&!e.kis.includes('korkak')){git(e,'savas',v.x,v.y,1.2,v.id);de(e,`Geri çekil ${ad}! Ailemden uzak dur!`);e._av=v.id}
+   else{const x=e.x*2-v.x,y=e.y*2-v.y;if(!su(x,y))git(e,'kac',x,y,0);de(e,buyukMu(e)?`Dikkat, ${ad} var!`:`Anne! ${TUR[v.s].ad} geliyor!`)}
+   continue}
+  if(e._av&&!kimlik.get(e._av)){e._av=0;inan(e,3);de(e,'Alt ettik! Köy güvende',5);ani(e,'yabani bir hayvanı alt ettim')}
+  if(e.tok<40||e.matem||D.c.filter(h=>h.sahip===e.id).length>=2)continue;
+  const h=yakin(e,7,h=>EVCIL.includes(h.s)&&!h.sahip);
+  if(!h||!(Math.random()<.25||h.evc>0&&h.evcKim===e.id))continue;
+  if(Math.hypot(h.x-e.x,h.y-e.y)>1.6){git(e,'gez',h.x+.7,h.y,1);git(h,'dinlen',h.x,h.y,3);continue}
+  h.evcKim=e.id;h.evc=(h.evc||0)+20;git(e,'dinlen',e.x,e.y,2);git(h,'dinlen',h.x,h.y,3);de(e,'Gel kızım, korkma… al bakalım',8);
+  if(h.evc>=100){h.sahip=e.id;h.lakap=sec(LAKAP);soyle(e,`Artık adın ${h.lakap}!`,4000);ani(e,`${h.lakap} adında bir ${TUR[h.s].ad.toLocaleLowerCase('tr')} evcilleştirdim`);yaz('gelisim',`${e.ad}, ${TUR[h.s].ad.toLocaleLowerCase('tr')} evcilleştirdi: ${h.lakap}`,e);efekt.push({tur:'p',x:h.x,y:h.y-1,r:2,em:'♥',renk:'#ff6b8a',t:simdi_(),sure:1500})}}
+ for(const h of D.c){if(h.s==='insan'||!h.sahip)continue;const s=kimlik.get(h.sahip);
+  if(!s){h.sahip=0;continue}
+  if(Math.hypot(s.x-h.x,s.y-h.y)>3&&!['kac','savas','es','uyu'].includes(h.is))git(h,'gez',s.x+R(-1.5,1.5),s.y+R(-.5,1.5),1);
+  else if(Math.random()<.02&&!mesgulIs(s))de(s,`Aferin ${h.lakap||'sana'}`,60)}
+ /* evcil hayvan avlanmaz */
+ for(const e of D.c)if(e.is==='avla'&&e.s==='insan'&&kimlik.get(e.hedef)?.sahip){e.is='bos';e.hedef=0}}
+
+/* yas: uzun sürer, mezar ziyareti, gözyaşı, aile tesellisi */
+const SURE={es:14,evlat:16,anne:10,baba:10,abla:7,abi:7,kardes:7,nine:4,dede:4,torun:8};
+const olY=ol;
+ol=function(e,neden){
+ if(e.olu)return;
+ const yakinlari=e.s==='insan'?D.c.filter(o=>o!==e&&o.s==='insan'&&AILE.includes(akraba(o,e))).map(o=>[o,akraba(e,o)]):[];
+ const sahip=e.sahip&&kimlik.get(e.sahip);olY(e,neden);
+ for(const[o]of yakinlari){const r=akraba(o,e)||'kardes';o.matem={id:e.id,ad:e.ad,x:e.x,y:e.y,bit:D.t+GUN*(SURE[r]||8)};soyle(o,`${e.ad}! Hayır… olamaz!`,6000)}
+ if(sahip&&e.lakap){sahip.matem={id:e.id,ad:e.lakap,x:e.x,y:e.y,bit:D.t+GUN*3};soyle(sahip,`${e.lakap}… canım dostum`,6000)}};
+function mezar(m){for(const k of D.koy)for(const p of k.yapi)if(p.t==='mezar'&&p.kisi?.id===m.id)return p;return(D.mezar||[]).find(p=>p.kisi?.id===m.id)||m}
+function yasTut(){
+ for(const e of D.c){const m=e.matem;if(!m)continue;
+  if(D.t>m.bit||kimlik.get(m.id)){e.matem=0;continue}
+  if(mesgulIs(e)||e.tok<35||e.suz<35||e.korku>D.t)continue;
+  if(Math.random()<.05){const g=mezar(m);git(e,'dua',g.x+R(-.8,1.6),g.y+R(.8,1.8),12)}
+  if(Math.random()<.04)de(e,sec([`${m.ad}… seni çok özlüyorum`,'Hıçk… hıçk…',`Keşke burada olsaydın ${m.ad}`,'İçim yanıyor']),30);
+  if(Math.random()<.04){const y=yakin(e,3,o=>o.s==='insan'&&!o.matem&&!mesgulIs(o)&&AILE.includes(akraba(o,e)));if(y){de(y,'Sarıl bana, birlikte atlatacağız',40);m.bit-=20}}}}
+const toplum1=toplum;
+toplum=function(){toplum1();if(!hiz)return;bagKur();yasTut();D.c=D.c.filter(e=>!e.olu)};
+const canli0=canliCiz;
+canliCiz=function(e,zaman){canli0(e,zaman);const z=kam.z;if(z<9)return;const x=EX(e.x),y=EY(e.y);
+ if(e._yan>D.t)alev(x,y-z*.3,z*.55,zaman,e.id%9);
+ if(e.matem&&!(e.is==='uyu'&&e.vardi)){const h=y-z*(e.yas<12?.95:1.4)*e.boy;ctx.fillStyle='#8fd4ff';for(const s of[-1,1]){const p=(zaman/700+(s>0?.5:0)+e.id*.13)%1;ctx.globalAlpha=1-p;ctx.beginPath();ctx.ellipse(x+s*z*.14,h+p*z*.7,Math.max(1,z*.045),Math.max(1.5,z*.08),0,0,7);ctx.fill()}ctx.globalAlpha=1}
+ if(e.lakap&&z>=18){ctx.font='700 10px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText('♥ '+e.lakap,x,y+12)}};
+
+/* ===== ÜLKELER SİSTEMİ + YILDIRIM/HORTUM ===== */
+let gor=[];
+const uyg3=uygula;
+uygula=function(sx,sy){uyg3(sx,sy);if(arac!=='simsek'&&arac!=='hortum')return;const n=ekranDunya(sx,sy);if(n&&gor.length<12)gor.push({a:arac,x:n[0],y:n[1],t:simdi_(),r:fb,w:D})};
+const efk3=efektCiz;
+efektCiz=function(t){efk3(t);gor=gor.filter(g=>g.w===D&&t-g.t<(g.a==='simsek'?900:3200));const z=kam.z;
+ for(const g of gor){const x=EX(g.x),y=EY(g.y),p=Math.max(0,(t-g.t)/(g.a==='simsek'?900:3200));
+  if(g.a==='simsek'){if(p<.12){ctx.fillStyle=`rgba(220,230,255,${.55*(1-p/.12)})`;ctx.fillRect(0,0,EN,BOY)}
+   if(p<.45){const yol_=(x0,y0,x1,y1,w,n)=>{ctx.beginPath();ctx.moveTo(x0,y0);for(let i=1;i<=n;i++){const u=i/n,j=i<n?(kar(i,(t/70)|0,n+w*9|0)-.5)*46:0;ctx.lineTo(x0+(x1-x0)*u+j,y0+(y1-y0)*u)}for(const[c,k]of[['rgba(130,160,255,.35)',5],['#cfe0ff',2],['#fff',.8]]){ctx.strokeStyle=c;ctx.lineWidth=w*k;ctx.stroke()}};
+    yol_(x+40,-20,x,y,2.4,12);yol_(x+22,y*.45,x-70,y*.8,1,6);yol_(x+12,y*.7,x+80,y*.95,.8,5)}
+   elips(x,y,z*(1+p*2),z*(.4+p),`rgba(15,10,8,${.6*(1-p)})`)}
+  else{const h=Math.max(110,z*9),hx=x+Math.sin(p*11)*z*2,a=Math.min(1,p*6,(1-p)*4);
+   for(let i=0;i<34;i++){const u=i/33,gen=z*.35+u*u*z*3,cx=hx+Math.sin(t/230+u*5)*u*z*1.4,cy=y-u*h,f=t/90+i*.8;ctx.strokeStyle=`rgba(${120+u*70},${125+u*70},${135+u*70},${a*.55})`;ctx.lineWidth=Math.max(2,h/34);ctx.beginPath();ctx.ellipse(cx,cy,gen,gen*.25,0,f,f+4.3);ctx.stroke()}
+   for(let i=0;i<40;i++){const u=(kar(i,5,2)+t/2600)%1,f=t/130+i*2.4,gen=z+u*u*z*3.6;ctx.fillStyle=['#6b5337','#8d8a80','#4e6b33'][i%3];ctx.globalAlpha=a;ctx.fillRect(hx+Math.cos(f)*gen,y-u*h+Math.sin(f)*gen*.25,3,3)}ctx.globalAlpha=1;elips(hx,y,z*2.4,z*.7,`rgba(150,125,90,${a*.45})`)}}};
+
+const RENKLER=['#e0524d','#3f86e0','#9a62d8','#e89a2c','#27a98b','#dd5c9f','#8bb23a','#c7783f','#4fc3d9','#d9c23a'];
+const YON={kabile:'Kabile',monarsi:'Monarşi',cumhuriyet:'Cumhuriyet',imparatorluk:'İmparatorluk',diktatorluk:'Diktatörlük'};
+const DUR={savas:['Savaş','#ff4d4d'],vasal:['Vasallık','#b98cff'],ittifak:['Müttefik','#3fa0ff'],savunma:['Savunma anlaşması','#45c8e8'],saldirmazlik:['Saldırmazlık','#8ee6c8'],ticaret:['Ticaret ortağı','#ffd84a'],dost:['Dostane','#7fdc6a'],notr:['Tarafsız','#c5c9d3'],dusman:['Düşman','#ff9a3d']};
+const dl=()=>Object.values(D.dev||{}),sehir=d=>D.koy.filter(k=>k.dev===d.id),ikiAnahtar=(a,b)=>a.id<b.id?a.id+':'+b.id:b.id+':'+a.id;
+const il=(a,b)=>D.ilis[ikiAnahtar(a,b)]||(D.ilis[ikiAnahtar(a,b)]={p:0,ant:'',savas:0,kin:0,tic:0,amb:0});
+function tarih(m){D.olaylar.unshift({g:gunNo(),y:yilNo(),m});if(D.olaylar.length>250)D.olaylar.pop();olay(m)}
+function devletKur(k,ad){const d={id:D.sira++,ad:ad||k.ad.replace(/ \d+$/,''),renk:RENKLER[D.sira%RENKLER.length],r2:RENKLER[(D.sira*3+4)%RENKLER.length],bas:k.id,kur:yilNo(),yon:'kabile',ist:65,blok:0,ust:0,sefer:0};D.dev[d.id]=d;k.dev=d.id;return d}
+function hazirD(){D.dev=D.dev||{};D.ilis=D.ilis||{};D.olaylar=D.olaylar||[];D.blok=D.blok||[];
+ for(const k of D.koy)if(!D.dev[k.dev])devletKur(k);
+ for(const d of dl()){const l=sehir(d);if(!l.length){delete D.dev[d.id];for(const o of dl()){delete D.ilis[ikiAnahtar(d,o)];if(o.ust===d.id)o.ust=0}tarih(`${d.ad} devleti tarihe karıştı`);continue}if(!l.some(k=>k.id===d.bas))d.bas=l[0].id}
+ D.blok=D.blok.filter(b=>{const u=dl().filter(d=>d.blok===b.id);if(u.length>1)return true;for(const d of u)d.blok=0;tarih(`${b.ad} dağıldı`);return false})}
+function olc(d){const l=sehir(d),h=l.flatMap(halk),as=h.filter(e=>e.asker),tek=Math.max(0,...l.map(k=>k.tek.demir?3:k.tek.bakir?2:k.tek.alet?1:0));
+ const kay=m=>l.reduce((a,k)=>a+(k.m[m]||0),0),bas=D.koy.find(k=>k.id===d.bas);
+ return{l,h,nufus:h.length,asker:as.length,ordu:Math.round((as.reduce((a,e)=>a+e.guc,0)*(1+tek*.4)+h.length*.2)*(.5+d.ist/200)*10),eko:Math.round(kay('yiyecek')+kay('odun')+kay('tas')+2*(kay('bakir')+kay('demir'))+l.reduce((a,k)=>a+k.yapi.length*3,0)),yemek:kay('yiyecek'),toprak:Math.round(l.reduce((a,k)=>a+3.14*yaricap(k)**2,0)),tek,lider:kimlik.get(bas?.bas)}}
+const yaricap=k=>8+Math.sqrt(halk(k).length)*3;
+const uzak=(a,b)=>{let m=1e9;for(const p of sehir(a))for(const q_ of sehir(b))m=Math.min(m,Math.hypot(p.x-q_.x,p.y-q_.y));return m};
+function durum(a,b){const r=il(a,b);return r.savas?'savas':a.ust===b.id||b.ust===a.id?'vasal':a.blok&&a.blok===b.blok?'ittifak':r.ant||(r.tic?'ticaret':r.p>25?'dost':r.p<-25?'dusman':'notr')}
+const kamp=d=>d.blok?dl().filter(o=>o.blok===d.blok):[d];
+
+/* savaş ve barış */
+function ilan(a,b,neden,zincir){const r=il(a,b);if(a===b||r.savas||(a.blok&&a.blok===b.blok))return false;
+ r.savas={t:D.t,neden,skor:{[a.id]:0,[b.id]:0},basl:a.id};r.ant='';r.tic=0;r.p=Math.min(r.p,-60);for(const d of[a,b])for(const k of sehir(d))orduKur(k);
+ tarih(`⚔️ ${a.ad}, ${b.ad} ülkesine savaş ilan etti (${neden})`);
+ if(!zincir)for(const o of dl())if(o!==a&&o!==b&&(o.blok&&o.blok===b.blok||il(o,b).ant==='savunma'||o.ust===b.id))ilan(o,a,b.ad+' müttefikini savunma',1);
+ return true}
+function bitirSavas(a,b,sart){const r=il(a,b),w=r.savas;if(!w)return;r.savas=0;r.kin=Math.min(60,r.kin+25);r.p=-35;r.ateskes=D.t+GUN*3;
+ for(const k of[...sehir(a),...sehir(b)])k.savas=null;
+ let not_='ateşkes';
+ if(sart!==0){const sa=w.skor[a.id]+olc(a).ordu*.3,sb=w.skor[b.id]+olc(b).ordu*.3,[g,y]=sa>=sb?[a,b]:[b,a],fark_=Math.abs(sa-sb)/(sa+sb+1),l=sehir(y);
+  if(fark_>.6&&l.length===1&&olc(y).nufus<6){l[0].dev=g.id;l[0].yaban=D.t+GUN*8;not_=`${y.ad} ilhak edildi`}
+  else if(fark_>.5){y.ust=g.id;y.blok=0;not_=`${y.ad}, ${g.ad} vasalı oldu`}
+  else if(fark_>.3&&l.length>1){const k=l.find(k=>k.id!==y.bas);if(k){k.dev=g.id;k.yaban=D.t+GUN*8;not_=`${k.ad} ${g.ad} ülkesine devredildi`}}
+  else if(fark_>.15){const gk=sehir(g)[0],yk=l[0];if(gk&&yk)for(const m in yk.m){const n=Math.floor(yk.m[m]*.4);yk.m[m]-=n;gk.m[m]+=n}not_=`${y.ad} tazminat ödedi`}
+  else not_='beyaz barış'}
+ tarih(`🕊️ ${a.ad} ve ${b.ad} barış imzaladı: ${not_}`)}
+const savasAc0=savasAc;
+savasAc=function(a,b){if(arac!=='harp'||!a||!b)return false;hazirD();const x=D.dev[a.dev],y=D.dev[b.dev];return x!==y&&ilan(x,y,'Tanrı’nın kışkırtması')};
+baris=function(k){hazirD();const a=D.dev[k.dev];k.savas=null;if(a&&arac==='baris')for(const b of dl())if(b!==a&&il(a,b).savas)bitirSavas(a,b,0)};
+
+/* cepheler: en yakın şehirler mevcut köy savaşını kullanır, kuşatma ve fetih */
+function cephe(){for(const k of D.koy)k.savas=null;
+ for(const a of dl())for(const b of dl()){if(a.id>=b.id)continue;const w=il(a,b).savas;if(!w)continue;
+  for(const[x,y]of[[a,b],[b,a]])for(const k of sehir(x)){const h=sehir(y).sort((p,q_)=>Math.hypot(p.x-k.x,p.y-k.y)-Math.hypot(q_.x-k.x,q_.y-k.y))[0];if(h&&!k.savas)k.savas={id:h.id,son:D.t+1e6}}
+  for(const[x,y]of[[a,b],[b,a]])for(const k of sehir(y)){const yak=D.c.filter(e=>e.s==='insan'&&e.asker&&Math.hypot(e.x-k.x,e.y-k.y)<9),h=yak.filter(e=>D.koy.find(q_=>q_.id===e.koy)?.dev===x.id).length,sav=yak.filter(e=>e.koy===k.id).length;
+   k.kus=sinir((k.kus||0)+(h>sav?6+h:-4),0,100);
+   if(k.kus>=100){k.kus=0;k.dev=x.id;k.yaban=D.t+GUN*8;w.skor[x.id]+=60;tarih(`🏰 ${k.ad} şehri ${x.ad} tarafından ele geçirildi`);break}}}}
+
+/* yapay zekâ */
+function iliskiGuncelle(a,b){const r=il(a,b),u=uzak(a,b),A=olc(a),B=olc(b);if(r.savas)return;
+ let h=0;
+ if(u<35){h-=14;const sinirda=(x,y)=>x.h.filter(e=>e.asker&&y.l.some(k=>Math.hypot(e.x-k.x,e.y-k.y)<18)).length;if(sinirda(A,B)+sinirda(B,A)>2){h-=22;r.neden='sınıra asker yığılması'}else r.neden='toprak anlaşmazlığı'}
+ if(A.yemek<A.nufus*.5||B.yemek<B.nufus*.5){if(u<60){h-=18;r.neden='kaynak rekabeti'}}
+ if(r.kin>15)r.neden='tarihî düşmanlık';
+ if(u<yaricap(A.l[0])+yaricap(B.l[0])+6){h-=14;r.neden=r.neden||'toprak anlaşmazlığı'}
+ if(Math.max(A.ordu,B.ordu)>Math.min(A.ordu,B.ordu)*1.4&&u<60){h-=12;r.neden=r.neden||'güç mücadelesi'}
+ if(u<50&&!r.ant&&!(r.olayT>D.t)&&Math.random()<.012){r.olayT=D.t+GUN*3;r.p-=28;r.kin+=10;r.neden='sınır ihlali';tarih(`⚠️ ${a.ad} ile ${b.ad} arasında sınır olayı`)}
+ const eng=engel_(a,b);if(eng>.3){h+=12}h+=a.kultur===b.kultur?10:-6;h+=Math.abs(inancD(A)-inancD(B))>35?-10:5;
+ h+=(r.tic?30:0)+(r.ant?20:0)+(a.yon===b.yon?10:-4)-r.kin-(r.amb?25:0);
+ if(dl().some(o=>o!==a&&o!==b&&il(a,o).savas&&il(b,o).savas))h+=35;
+ for(const L of[A.lider,B.lider])if(L?.kis){if(L.kis.includes('nazik')||L.kis.includes('sosyal'))h+=10;if(L.kis.includes('sinirli')||L.kis.includes('kustah'))h-=14}
+ r.p=sinir(r.p+sinir(h-r.p,-4,4)+R(-1,1),-100,100);r.kin=Math.max(0,r.kin-.3)}
+function kararD(a){const A=olc(a),o=dl().filter(d=>d!==a).sort((x,y)=>uzak(a,x)-uzak(a,y)).slice(0,6);
+ /* yönetim ve istikrar */
+ if(!a.el&&a.yon==='kabile'&&A.l.some(k=>k.tek.tasev||k.tek.tarim)){a.yon=sec(['monarsi','cumhuriyet','diktatorluk']);tarih(`🏛️ ${a.ad} yönetimi: ${YON[a.yon]}`)}
+ if(!a.el&&a.yon!=='imparatorluk'&&A.l.length>=3){a.yon='imparatorluk';tarih(`👑 ${a.ad} imparatorluk ilan etti`)}
+ const savasta=dl().filter(d=>d!==a&&il(a,d).savas),olen=A.l.reduce((t,k)=>t+(k.olen||0),0),kayip=Math.max(0,olen-(a.olen??olen));a.olen=olen;
+ const hedef=75-(A.yemek<A.nufus*.5?30:0)-savasta.length*12-kayip*6-A.l.filter(k=>k.yaban>D.t).length*12-Math.max(0,A.l.length-3)*7-(A.lider?0:10)-(a.ust?8:0);
+ a.ist=sinir(a.ist+sinir(hedef-a.ist,-5,4),0,100);
+ if(a.ist<30&&A.nufus>5&&Math.random()<.05)isyan(a);
+ if(a.el)return;
+ /* dış politika */
+ for(const b of o){const r=il(a,b),B=olc(b),u=uzak(a,b);
+  if(r.savas){const yas=D.t-r.savas.t;if(!b.el&&yas>GUN*2&&(a.ist<35||A.asker===0||A.ordu<B.ordu*.5||yas>GUN*7))bitirSavas(a,b);continue}
+  if(r.p<-25&&!r.amb&&r.tic){r.tic=0;r.amb=a.id;tarih(`🚫 ${a.ad}, ${b.ad} ülkesine ambargo koydu`)}
+  if(r.amb&&r.p>0)r.amb=0;
+  if((r.p>45||r.p>12&&dl().some(c=>c!==a&&c!==b&&(il(a,c).savas||il(a,c).p<-22)&&(il(b,c).savas||il(b,c).p<-22)))&&!b.el&&!a.ust&&!b.ust&&(!a.blok||!b.blok)&&!(a.blokT>D.t)&&!(b.blokT>D.t)&&dl().every(c=>!(c.blok&&(c.blok===a.blok||c.blok===b.blok))||[a,b].every(m=>m===c||il(m,c).p>=0&&!il(m,c).savas))){let id=a.blok||b.blok;if(!id){id=D.sira++;D.blok.push({id,ad:a.ad+' İttifakı',renk:a.renk})}a.blok=b.blok=id;a.blokT=b.blokT=D.t+GUN*6;tarih(`🔷 ${b.ad} ve ${a.ad} aynı ittifakta`)}
+  if(!b.el&&r.p>10&&!r.tic&&!r.amb&&u<90){r.tic=1;tarih(`🤝 ${a.ad} ve ${b.ad} ticaret anlaşması imzaladı`)}
+  else if(!b.el&&r.p>22&&!r.ant){r.ant='saldirmazlik';tarih(`📜 ${a.ad} ve ${b.ad} saldırmazlık anlaşması imzaladı`)}
+  else if(!b.el&&r.p>35&&r.ant==='saldirmazlik'){r.ant='savunma';tarih(`🛡️ ${a.ad} ve ${b.ad} savunma anlaşması imzaladı`)}
+    if(r.p<0&&r.ant){r.ant='';tarih(`${a.ad} ve ${b.ad} anlaşması bozuldu`)}
+  if(a.blok&&a.blok===b.blok&&r.p<-5&&!(a.blokT>D.t)){tarih(`${a.ad} ittifaktan ayrıldı`);a.blokT=D.t+GUN*8;a.blok=0}
+  if(r.tic)for(const x of[[A,B],[B,A]]){const v=x[0].l[0],al=x[1].l[0];for(const m in v.m)if(v.m[m]>al.m[m]+6){v.m[m]-=3;al.m[m]+=3}}
+  /* savaş kararı: neden, güç dengesi, lider karakteri */
+  const cesur=A.lider?.kis?.some(x=>x==='cesur'||x==='sinirli')?.8:1.25,gB=kamp(b).reduce((t,d)=>t+olc(d).ordu,0);
+  if(!savasta.length&&!a.ust&&r.p<-22&&!r.ant&&!(r.ateskes>D.t)&&u<80&&A.nufus>=6&&A.ordu>gB*cesur&&a.ist>40&&Math.random()<.2)ilan(a,b,r.neden||'güç mücadelesi')}
+ /* zayıf olan koruyucu arar */
+ const tehdit=o.find(b=>il(a,b).p<-25&&olc(b).ordu>A.ordu*1.4);
+ if(tehdit){const dost=o.find(b=>b!==tehdit&&il(b,tehdit).p<0);if(dost)il(a,dost).p=Math.min(100,il(a,dost).p+8)}
+ if(a.ust){const u=D.dev[a.ust];if(!u||A.ordu>olc(u).ordu*1.3){a.ust=0;tarih(`🏳️ ${a.ad} bağımsızlığını kazandı`)}}}
+function isyan(a){const A=olc(a),ic=A.l.filter(k=>k.id!==a.bas);
+ if(ic.length){const k=ic.find(k=>k.yaban>D.t)||sec(ic),y=devletKur(k);y.ist=60;k.yaban=0;tarih(`🔥 ${k.ad} isyan edip ${a.ad} ülkesinden bağımsızlığını ilan etti`);if(a.ist<18)ilan(a,y,'iç savaş',1)}
+ else{const bas=A.l[0],aday=A.h.filter(e=>e.yas>=18&&e.id!==bas.bas);if(!aday.length)return;const L=sec(aday);bas.bas=L.id;a.yon=sec(['diktatorluk','cumhuriyet','monarsi'].filter(y=>y!==a.yon));a.ist=50;tarih(`💥 ${a.ad}’da darbe: ${L.ad} yönetimi aldı (${YON[a.yon]})`)}}
+let dSira=0;
+const top3=toplum;
+toplum=function(){top3();if(!hiz)return;hazirD();if(D.t<(D.dsonra||0))return;D.dsonra=D.t+8;for(const k of D.koy)k._r=0;
+ const l=dl();if(!l.length)return;const a=l[dSira++%l.length];
+ for(const b of l)if(b!==a)iliskiGuncelle(a,b);
+ kararD(a);hazirD();cephe()};
+
+/* harita görünümleri */
+let gorunum='sinir',odak=0,dSek='liste';
+const ciz3=ciz;
+ciz=function(t){ciz3(t);if(!D||!D.dev||!gorunum||duzluk()<1)return;const z=kam.z,o=D.dev[odak]||dl()[0],ek=Math.max(1,...dl().map(d=>olc_(d,t)));
+ ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.textAlign='center';
+ for(const d of dl()){let c=d.renk,a=.16;
+  if(gorunum==='diplomasi')c=d===o?'#fff':DUR[durum(o,d)][1];
+  else if(gorunum==='savas'){const w=dl().some(x=>x!==d&&il(d,x).savas);c=w?'#ff3b3b':'#9aa3b5';a=w?.3:.1}
+  else if(gorunum==='ittifak')c=D.blok.find(b=>b.id===d.blok)?.renk||'#9aa3b5';
+  else if(gorunum==='eko'){c='#ffd23a';a=.06+.4*olc_(d,t)/ek}
+  for(const k of sehir(d)){const x=EX(k.x),y=EY(k.y),r=(k._r||(k._r=yaricap(k)))*z;if(x<-r||x>EN+r||y<-r||y>BOY+r)continue;
+   ctx.beginPath();ctx.ellipse(x,y,r,r*.82,0,0,7);ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fill();ctx.globalAlpha=.85;ctx.strokeStyle=c;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
+   const fy=y-Math.max(34,z*3);ctx.fillStyle=d.renk;ctx.fillRect(x-9,fy,18,6);ctx.fillStyle=d.r2;ctx.fillRect(x-9,fy+6,18,6);
+   ctx.font='800 11px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#000b';const m=(k.id===d.bas?'★ ':'')+d.ad+(k.kus>0?` · kuşatma %${k.kus|0}`:'');ctx.strokeText(m,x,fy-3);ctx.fillStyle='#fff';ctx.fillText(m,x,fy-3)}}
+ ctx.restore()};
+let ekoB={t:0,v:{}};
+function olc_(d,t){if(t-ekoB.t>1000)ekoB={t,v:{}};return ekoB.v[d.id]??(ekoB.v[d.id]=olc(d).eko)}
+
+/* panel */
+const dg3=(y,v,m,s_)=>`<button type="button" data-dv="${y}" data-v="${v}" class="${s_?'sec':''}">${m}</button>`;
+const bayrak=d=>`<i style="display:inline-block;width:18px;height:12px;vertical-align:-1px;background:linear-gradient(${d.renk} 50%,${d.r2} 50%)"></i>`;
+function panelD(){hazirD();const p=q('dyProfil'),d=D.dev[odak],y=p.scrollTop;p.hidden=false;secili=null;
+ let h=`<div class="dyBas"><b>Ülkeler ve ilişkiler</b><button type="button" data-kapat>✕</button></div><small>Harita görünümü</small><div class="dyCips">${[['','Kapalı'],['sinir','Sınırlar'],['diplomasi','Diplomasi'],['savas','Savaş'],['ittifak','İttifak'],['eko','Ekonomi']].map(([k,a])=>dg3('harita',k,a,gorunum===k)).join('')}</div><div class="dySek">${[['liste','Ülkeler'],['blok','İttifaklar'],['tarih','Tarih']].map(([k,a])=>dg3('sek',k,a,dSek===k)).join('')}</div>`;
+ if(dSek==='blok')h+=D.blok.map(b=>`<div class="dyKart"><b>${kac(b.ad)}</b><br>${dl().filter(x=>x.blok===b.id).map(x=>bayrak(x)+' '+kac(x.ad)).join('<br>')}</div>`).join('')||'<p>Henüz ittifak yok. Ülkeler yakınlaştıkça kurulur.</p>';
+ else if(dSek==='tarih')h+=D.olaylar.map(o=>`<div class="dyKart"><small>Yıl ${o.y}, ${o.g}. gün</small><br>${kac(o.m)}</div>`).join('')||'<p>Henüz kayda geçen olay yok.</p>';
+ else if(!d)h+=dl().map(x=>{const m=olc(x);return`<div class="dyKart">${bayrak(x)} <b>${kac(x.ad)}</b> · ${YON[x.yon]}<br>👥 ${m.nufus} · ⚔️ ${m.ordu} · 💰 ${m.eko}<div class="dyKis">${dg3('ac',x.id,'İncele')}</div></div>`}).join('')||'<p>Henüz ülke yok. İnsan ekleyince kurulur.</p>';
+ else{const m=olc(d),bk=D.koy.find(k=>k.id===d.bas);
+  h+=`<div class="dyKis">${dg3('ac',0,'← Tüm ülkeler')}</div><div class="dyKart">${bayrak(d)} <b>${kac(d.ad)}</b> · ${YON[d.yon]}<br>Kuruluş: yıl ${d.kur} · Başkent: ${kac(bk?.ad||'-')}<br>Şehirler: ${m.l.map(k=>kac(k.ad)).join(', ')}<br>Lider: ${m.lider?kac(m.lider.ad):'yok'}<br>Nüfus ${m.nufus} · Toprak ${m.toprak} kare<br>Askerî güç ${m.ordu} (${m.asker} asker) · Ekonomi ${m.eko}<br>Gelişmişlik: ${['İlkel','Alet çağı','Bakır çağı','Demir çağı'][m.tek]} · Halk memnuniyeti %${d.ist|0}<br>Durum: ${d.ust?'vasal ('+kac(D.dev[d.ust]?.ad||'')+')':dl().some(x=>x!==d&&il(d,x).savas)?'savaşta':d.ist<35?'kargaşa':'istikrarlı'}</div>
+  <small>Tanrısal müdahale</small><div class="dyCips">${dg3('refah',0,'Refah ver')}${dg3('guc',0,'Orduyu güçlendir')}${dg3('lider',0,'Lideri değiştir')}${dg3('isyan',0,'İsyan çıkar')}${d.ust?dg3('ozgur',0,'Bağımsız yap'):''}</div>`
+  +dl().filter(x=>x!==d).map(x=>{const r=il(d,x),n=olc(x),st=durum(d,x);return`<div class="dyKart">${bayrak(x)} <b>${kac(x.ad)}</b> <span style="color:${DUR[st][1]}">● ${DUR[st][0]}</span><br>İlişki ${r.p|0}${r.amb?' · ambargo':''}${r.savas?' · neden: '+kac(r.savas.neden):''}<br>Güç ${m.ordu} / ${n.ordu} · Ekonomi ${m.eko} / ${n.eko}<div class="dyKis">${dg3('iyi',x.id,'Yakınlaştır')}${dg3('kotu',x.id,'Düşmanlaştır')}${r.savas?dg3('bitir',x.id,'Savaşı bitir'):dg3('savas',x.id,'Savaş başlat')}</div></div>`}).join('')}
+ p.innerHTML=h;p.scrollTop=y}
+const pen3=pencere;
+pencere=function(t,ek){if(t==='devlet'){odak=0;dSek='liste';panelD()}else pen3(t,ek)};
+q('dyProfil').addEventListener('click',ev=>{const b=ev.target.closest('[data-dv]');if(!b||!D)return;ev.stopPropagation();const y=b.dataset.dv,v=b.dataset.v,d=D.dev[odak],x=D.dev[v];
+ if(y==='harita')gorunum=v;else if(y==='sek'){dSek=v;odak=0}else if(y==='ac'){odak=+v;q('dyProfil').scrollTop=0}
+ else if(d){const m=olc(d);
+  if(y==='refah'){for(const k of m.l){k.m.yiyecek+=30;k.m.odun+=20;k.m.tas+=10}d.ist=Math.min(100,d.ist+15);tarih(`✨ ${d.ad} bolluğa kavuştu`)}
+  else if(y==='guc'){for(const e of m.h)if(e.yas>=18&&e.yas<50){e.asker=1;e.guc*=1.2}tarih(`✨ ${d.ad} ordusu güçlendi`)}
+  else if(y==='lider'){const bk=D.koy.find(k=>k.id===d.bas),a=m.h.filter(e=>e.yas>=18&&e.id!==bk.bas);if(a.length){const L=sec(a);bk.bas=L.id;tarih(`👑 ${d.ad} yeni lideri: ${L.ad}`)}}
+  else if(y==='isyan'){d.ist=Math.max(0,d.ist-30);isyan(d)}
+  else if(y==='ozgur'){d.ust=0;tarih(`🏳️ ${d.ad} bağımsız oldu`)}
+  else if(x){const r=il(d,x);if(y==='iyi'){r.p=Math.min(100,r.p+30);r.kin=0}else if(y==='kotu')r.p=Math.max(-100,r.p-30);else if(y==='bitir')bitirSavas(d,x,0);else{if(d.blok&&d.blok===x.blok)d.blok=0;ilan(d,x,'Tanrı’nın kışkırtması')}}
+  hazirD();cephe()}
+ panelD()},true);
+I.devlet=['#a5d66f','M5 22V3h13l-3 4 3 4H5'];
+const ice3=icerikCiz;
+icerikCiz=function(){ice3();if(sekme!=='panel'&&sekme!=='iliski')return;const i=q('dyIcerik');if(i.querySelector('[data-ac2="devlet"]'))return;
+ i.children[0].insertAdjacentHTML('afterend',`<button type="button" data-ac2="devlet"><span class="e">${svg('devlet')}</span>Ülkeler</button>`)};
+
+/* ===== ORDULAR, KÜLTÜR, DİN, DOĞAL SINIR, VERGİ ===== */
+const KULTUR=['Anadolu','Bozkır','Kıyı','Dağlı','Nehir','Orman'],VERGI=['Düşük','Orta','Ağır'];
+const inancD=A=>A.h.length?A.h.reduce((t,e)=>t+(e.inanc??40),0)/A.h.length:40;
+function engel_(a,b){const x=D.koy.find(k=>k.id===a.bas),y=D.koy.find(k=>k.id===b.bas);if(!x||!y)return 0;let n=0;for(let i=1;i<10;i++){const t=tip((x.x+(y.x-x.x)*i/10)|0,(x.y+(y.y-x.y)*i/10)|0);if(t<2||t===6)n++}return n/9}
+const hazir4=hazirD;
+hazirD=function(){hazir4();D.ordular=D.ordular||{};for(const d of dl()){if(!d.kultur){const k=D.koy.find(k=>k.id===d.bas),t=k?tip(k.x|0,k.y|0):3;d.kultur=t===2?'Kıyı':t===5||t===6?'Dağlı':t===8?'Bozkır':t===4?'Orman':KULTUR[d.id%2?0:4];d.vergi=1}}for(const k of D.koy)if(!k.kultur)k.kultur=D.dev[k.dev].kultur};
+const karar4=kararD;
+kararD=function(a){karar4(a);if(!D.dev[a.id])return;const A=olc(a),savasta=dl().some(b=>b!==a&&il(a,b).savas);
+ /* vergi: savaşta ve kıtlıkta değişir */
+ const v=a.ist<40?0:savasta?2:1;if(!a.el&&v!==a.vergi){a.vergi=v;tarih(`💰 ${a.ad} vergiyi ${VERGI[v].toLocaleLowerCase('tr')} düzeye getirdi`)}
+ a.ist=sinir(a.ist+(1-a.vergi)*2,0,100);
+ const bk=A.l.find(k=>k.id===a.bas);if(bk&&a.vergi===2){bk.m.odun+=2;bk.m.yiyecek+=1}
+ for(const k of A.l)if(k.kultur!==a.kultur){a.ist=Math.max(0,a.ist-1.5);if(Math.random()<.03){k.kultur=a.kultur;tarih(`🎭 ${k.ad} ${a.kultur} kültürünü benimsedi`)}}};
+
+/* ordular: toplanır, yürür, ikmal ve moralle savaşır, kuşatır */
+cephe=function(){const gerek=new Set();
+ for(const k of D.koy)k.savas=null;
+ for(const a of dl()){const dus=dl().filter(b=>b!==a&&il(a,b).savas);if(!dus.length)continue;gerek.add(''+a.id);
+  const bk=D.koy.find(k=>k.id===a.bas);if(!D.ordular[a.id]&&bk)D.ordular[a.id]={dev:a.id,x:bk.x,y:bk.y,moral:40+a.ist*.6,ikmal:100,bekle:D.t+15,n:0}}
+ for(const i in D.ordular)if(!gerek.has(i))delete D.ordular[i]};
+const devi=e=>D.koy.find(k=>k.id===e.koy)?.dev;
+function orduTur(){
+ for(const o of Object.values(D.ordular)){const a=D.dev[o.dev];if(!a)continue;
+  const as=D.c.filter(e=>e.s==='insan'&&e.asker&&!e.olu&&devi(e)===o.dev),yak=as.filter(e=>Math.hypot(e.x-o.x,e.y-o.y)<7);o.n=yak.length;
+  const dus=dl().filter(b=>b!==a&&il(a,b).savas),ev=sehir(a).sort((p,r)=>Math.hypot(p.x-o.x,p.y-o.y)-Math.hypot(r.x-o.x,r.y-o.y))[0];if(!ev)continue;
+  const uz=Math.hypot(ev.x-o.x,ev.y-o.y);o.ikmal=sinir(o.ikmal+(uz<30?6:-(uz>60?2.5:1.2)),0,100);
+  o.moral=sinir(o.moral+(o.ikmal<20?-3:uz<10?2:0),0,100);
+  if(o.moral<20&&!o.kac){o.kac=1;tarih(`🏳️ ${a.ad} ordusu geri çekiliyor`)}if(o.moral>55)o.kac=0;
+  const rakip=Object.values(D.ordular).find(r=>r!==o&&dus.some(d=>d.id===r.dev)&&Math.hypot(r.x-o.x,r.y-o.y)<8);
+  const hedefler=dus.flatMap(sehir).sort((p,r)=>Math.hypot(p.x-o.x,p.y-o.y)-Math.hypot(r.x-o.x,r.y-o.y)),h=hedefler.find(k=>k.id===o.emir)||hedefler[0];
+  const don=o.kac||o.emir==='don'||!h;o.hx=don?ev.x:h.x;o.hy=don?ev.y:h.y;o.dur=!!rakip||D.t<o.bekle&&o.n<as.length*.6;
+  if(rakip&&o.n){const t=tip(rakip.x|0,rakip.y|0),sav=t===5||t===6?.6:1,hasar=Math.min(18,o.n*3)*(.4+o.moral/100)*sav,dk=D.c.filter(e=>e.asker&&devi(e)===rakip.dev&&Math.hypot(e.x-rakip.x,e.y-rakip.y)<8);
+   if(dk.length){const v=sec(dk);v.can-=hasar;soyle(v,'⚔️',600);if(v.can<=0){ol(v,'savaşta');const r=il(a,D.dev[rakip.dev]);if(r.savas)r.savas.skor[a.id]=(r.savas.skor[a.id]||0)+8;o.moral=Math.min(100,o.moral+4);rakip.moral-=8}}
+   efekt.push({tur:'p',x:(o.x+rakip.x)/2,y:(o.y+rakip.y)/2,r:2,em:'⚔',renk:'#ffd0a0',t:simdi_(),sure:600})}
+  else if(h&&!don&&o.n&&Math.hypot(h.x-o.x,h.y-o.y)<5){const t=tip(h.x|0,h.y|0);h.kus=(h.kus||0)+Math.min(12,o.n*1.5)*(.5+o.moral/200)*(t===5||t===6?.5:1)+2;
+   if(h.kus>=100){const eski=D.dev[h.dev],r=il(a,eski);h.kus=0;h.dev=a.id;h.yaban=D.t+GUN*8;if(r.savas)r.savas.skor[a.id]=(r.savas.skor[a.id]||0)+60;o.moral=Math.min(100,o.moral+20);tarih(`🏰 ${h.ad} şehri ${a.ad} tarafından ele geçirildi`)}}
+  for(const e of as)if(!['cenk','kac','uyu','ic','otla','ambardan'].includes(e.is)&&e.tok>25&&e.suz>25&&Math.hypot(e.x-o.x,e.y-o.y)>3)git(e,'gez',o.x+R(-2,2),o.y+R(-2,2),.5)}
+ for(const k of D.koy)if(k.kus>0&&!Object.values(D.ordular).some(o=>Math.hypot(o.x-k.x,o.y-k.y)<7))k.kus=Math.max(0,k.kus-4)}
+let orduSn=0,orduD=null;
+const adim4=adim;
+adim=function(dt){adim4(dt);if(!D.ordular)return;
+ for(const o of Object.values(D.ordular)){if(o.dur||o.hx===undefined)continue;const dx=o.hx-o.x,dy=o.hy-o.y,m=Math.hypot(dx,dy);if(m<1)continue;
+  const t=tip(o.x|0,o.y|0),v=Math.min(m,(t<2?.35:t===5||t===6?.45:.9)*dt);o.x+=dx/m*v;o.y+=dy/m*v}
+ if(orduD!==D){orduD=D;orduSn=0}orduSn+=dt;if(orduSn>=1){orduSn=0;orduTur();D.c=D.c.filter(e=>!e.olu)}};
+const ciz4=ciz;
+ciz=function(t){ciz4(t);if(!D?.ordular||duzluk()<1)return;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
+ for(const o of Object.values(D.ordular)){const d=D.dev[o.dev];if(!d)continue;const x=EX(o.x),y=EY(o.y)-Math.max(18,kam.z*2.4),dalga=Math.sin(t/220+d.id)*2;
+  if(o.hx!==undefined&&!o.dur){ctx.setLineDash([4,5]);ctx.strokeStyle=d.renk;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,EY(o.y));ctx.lineTo(EX(o.hx),EY(o.hy));ctx.stroke();ctx.setLineDash([])}
+  ctx.fillStyle='#3a2a18';ctx.fillRect(x-1,y,3,EY(o.y)-y);ctx.fillStyle=d.renk;ctx.beginPath();ctx.moveTo(x+2,y);ctx.lineTo(x+26,y+dalga);ctx.lineTo(x+26,y+14+dalga);ctx.lineTo(x+2,y+14);ctx.fill();ctx.fillStyle=d.r2;ctx.fillRect(x+2,y+5,22,4);
+  ctx.font='800 11px system-ui';ctx.textAlign='left';ctx.lineWidth=3;ctx.strokeStyle='#000c';const m=`${o.n}${o.kac?' ↩':''}`;ctx.strokeText(m,x+30,y+11);ctx.fillStyle='#fff';ctx.fillText(m,x+30,y+11);
+  for(const[i,val,c]of[[0,o.moral,'#7fdc6a'],[1,o.ikmal,'#ffd84a']]){ctx.fillStyle='#000a';ctx.fillRect(x-12,y-10+i*4,28,3);ctx.fillStyle=c;ctx.fillRect(x-12,y-10+i*4,28*val/100,3)}}
+ ctx.restore()};
+const panel4=panelD;
+panelD=function(){panel4();const d=D.dev[odak];if(!d||dSek!=='liste')return;const o=D.ordular[d.id],A=olc(d);
+ q('dyProfil').querySelector('.dyKart')?.insertAdjacentHTML('beforeend',`<br>Kültür: ${d.kultur} · İnanç %${inancD(A)|0} · Vergi: ${VERGI[d.vergi]}${o?`<br>Ordu: ${o.n} asker · moral %${o.moral|0} · ikmal %${o.ikmal|0}${o.kac?' · geri çekiliyor':''}`:''}`)};
+
+/* ===== TANRI KONTROLÜ + ÇİZİMLİ PANEL ===== */
+I.para=['#ffcf40','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9c-4-3-8 2-3 3s1 6-3 3M12 6v12'];
+I.kilit=['#ff9a7a','M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4'];
+const ik=k=>`<i class="ik">${svg(k)}</i>`;
+const EMO={'⚔':'harp','🕊':'baris','🏰':'koyler','🏘':'koyler','🏛':'koyler','👑':'lider','🔥':'mangal','💥':'meteor','🏳':'orgut','💰':'para','🎭':'aile','🛡':'ordu','📜':'hepsi','🤝':'dostluk','🚫':'kilit','🔷':'orgut','⚠':'deprem','✨':'isik','👁':'isik','🕯':'kayip','🙏':'gunluk','💬':'akis','🗨':'akis','❤':'ask','♥':'ask','💘':'ask','👶':'bereket','🤰':'bereket','🌾':'helva','🍂':'doga','🧑':'insan','👨':'insan','👩':'insan','🐾':'canli','✊':'orgut','📊':'istat','🕰':'zaman','⚙':'ayar','🗑':'ayar','⭐':'fav','📚':'hepsi','🌐':'dunya','💡':'ilham','🦸':'kahraman','🌙':'ruya','📣':'buyruk','🌧':'yagmur','🪦':'kayip','😨':'deprem','📖':'hepsi'};
+const EMOJI=/((?:\p{Extended_Pictographic}|\u2665)(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*)/u;
+function cizimYap(kok_){const w=document.createTreeWalker(kok_,NodeFilter.SHOW_TEXT),l=[];while(w.nextNode())if(EMOJI.test(w.currentNode.data)&&!w.currentNode.parentElement.closest('option,textarea,svg'))l.push(w.currentNode);
+ for(const n of l){const f=document.createDocumentFragment();n.data.split(EMOJI).forEach((m,i)=>{if(!(i%2))return f.append(m);const k=EMO[String.fromCodePoint(m.codePointAt(0))];if(k){const e=document.createElement('i');e.className='ik';e.innerHTML=svg(k);f.append(e)}});n.replaceWith(f)}}
+for(const id of['dyProfil','dyBilgi','dyMesaj','dySecili']){const el=q(id),g=new MutationObserver(()=>{cizimYap(el);if(id==='dyProfil')el.classList.toggle('genis',!!el.querySelector('.ulk'))});g.observe(el,{childList:true,subtree:true,characterData:true})}
+const st3=document.createElement('style');st3.textContent=`.ik{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:2px}.ik svg{width:100%;height:100%}
+#dy .dyPencere.genis{max-height:66%;padding-top:0}.ulk .dyBas{position:sticky;top:0;background:#262456;padding:10px 0 6px;margin:0;z-index:2}
+.ulk .kafa{display:flex;gap:8px;align-items:center}.ulk .fl{flex:0 0 34px;height:22px;border-radius:4px;border:1px solid #fff8}
+.ulk .olcu{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}.ulk .olcu span{background:#14133a;border-radius:8px;padding:5px;text-align:center;font-weight:800}.ulk .olcu small{display:block;font-weight:600;color:#cdc3e6;font-size:10px}
+#dy .ulk button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px}#dy .ulk .dyCips button.sec{background:#ffe09a;color:#221d45}
+.ulk h4{margin:10px 0 2px;font-size:13px;color:#ffe09a;display:flex;gap:5px;align-items:center}`;
+document.head.appendChild(st3);
+
+function sartUygula(g,y,tur){const w=il(g,y).savas;if(!w)return;bitirSavas(g,y,0);const l=sehir(y);
+ if(tur==='tazminat'){const a=sehir(g)[0],b=l[0];for(const m in b.m){const n=Math.floor(b.m[m]/2);b.m[m]-=n;a.m[m]+=n}}
+ else if(tur==='toprak'){const k=l.find(k=>k.id!==y.bas)||l[0];k.dev=g.id;k.yaban=D.t+GUN*8}
+ else if(tur==='vasal'){y.ust=g.id;y.blok=0;g.ust=g.ust===y.id?0:g.ust}
+ else if(tur==='ilhak')for(const k of l){k.dev=g.id;k.yaban=D.t+GUN*8}
+ tarih(`🕊️ Tanrı barışı: ${g.ad} - ${y.ad}, ${({beyaz:'şartsız',tazminat:'tazminat',toprak:'toprak devri',vasal:'vasallık',ilhak:'ilhak'})[tur]}`)}
+
+let uSek='genel';
+const dx=(y,v,m,sec_,k)=>`<button type="button" data-dx="${y}" data-v="${v}" class="${sec_?'sec':''}">${k?ik(k):''}${m}</button>`;
+const cips=h=>`<div class="dyCips">${h}</div>`,baslik4=(k,t)=>`<h4>${ik(k)}${t}</h4>`;
+const fl=d=>`<span class="fl" style="background:linear-gradient(${d.renk} 50%,${d.r2} 50%)"></span>`;
+const olculer=(d,m)=>`<div class="olcu">${[['insan',m.nufus,'Nüfus'],['ordu',m.ordu,'Güç'],['para',m.eko,'Ekonomi'],['koyler',m.l.length,'Şehir'],['ask','%'+(d.ist|0),'Memnuniyet'],['gunluk','%'+(inancD(m)|0),'İnanç']].map(([k,v,a])=>`<span>${ik(k)}${v}<small>${a}</small></span>`).join('')}</div>`;
+panelD=function(){
+ hazirD();const p=q('dyProfil'),d=D.dev[odak],y=p.scrollTop;p.hidden=false;secili=null;
+ let h=`<div class="dyBas"><b>${ik('devlet')} Ülkeler</b><button type="button" data-kapat>✕</button></div><div class="dySek">${[['liste','Ülkeler','devlet'],['blok','İttifak','orgut'],['tarih','Tarih','zaman'],['harita','Harita','dunya']].map(([k,a,i])=>`<button type="button" data-dv="sek" data-v="${k}" class="${dSek===k?'sec':''}">${ik(i)}${a}</button>`).join('')}</div>`;
+ if(dSek==='harita')h+=cips([['','Kapalı','gez'],['sinir','Sınırlar','toprak'],['diplomasi','Diplomasi','dostluk'],['savas','Savaş','harp'],['ittifak','İttifak','orgut'],['eko','Ekonomi','para']].map(([k,a,i])=>`<button type="button" data-dv="harita" data-v="${k}" class="${gorunum===k?'sec':''}">${ik(i)}${a}</button>`).join(''));
+ else if(dSek==='blok')h+=D.blok.map(b=>`<div class="dyKart"><b>${kac(b.ad)}</b>${dl().filter(x=>x.blok===b.id).map(x=>`<div class="kafa">${fl(x)}${kac(x.ad)}</div>`).join('')}${cips(dx('dagit',b.id,'İttifakı dağıt',0,'kilit'))}</div>`).join('')||'<p>Henüz ittifak yok. Bir ülkenin Diplomasi bölümünden kurabilirsin.</p>';
+ else if(dSek==='tarih')h+=D.olaylar.map(o=>`<div class="dyKart"><small>Yıl ${o.y}, ${o.g}. gün</small><br>${kac(o.m)}</div>`).join('')||'<p>Henüz kayda geçen olay yok.</p>';
+ else if(!d)h+=dl().map(x=>`<div class="dyKart"><div class="kafa">${fl(x)}<b style="flex:1">${kac(x.ad)}<br><small>${YON[x.yon]} · ${x.el?'sen yönetiyorsun':'halk yönetiyor'}</small></b><button type="button" data-dv="ac" data-v="${x.id}">Yönet</button></div>${olculer(x,olc(x))}</div>`).join('')||'<p>Henüz ülke yok. İnsan ekleyince kurulur.</p>';
+ else{const m=olc(d),o=D.ordular[d.id],digerleri=dl().filter(x=>x!==d);
+  h+=`<button type="button" data-dv="ac" data-v="0">← Tüm ülkeler</button><div class="dyKart"><div class="kafa">${fl(d)}<b>${kac(d.ad)}<br><small>${YON[d.yon]} · kuruluş: yıl ${d.kur} · ${m.toprak} kare</small></b></div>${olculer(d,m)}Lider: ${m.lider?kac(m.lider.ad):'yok'} · ${['İlkel','Alet çağı','Bakır çağı','Demir çağı'][m.tek]} · ${d.kultur} kültürü</div>
+  <small>Kararları kim versin?</small>${cips(dx('el',0,'Halk kendisi',!d.el,'aile')+dx('el',1,'Ben yöneteyim',d.el,'guc'))}<div class="dySek">${[['genel','Yönetim','lider'],['ordu','Ordu','ordu'],['dip','Diplomasi','dostluk']].map(([k,a,i])=>dx('alt',k,a,uSek===k,i)).join('')}</div>`;
+  if(uSek==='genel')h+=baslik4('para','Vergi')+cips(VERGI.map((a,i)=>dx('vergi',i,a,d.vergi===i)).join(''))
+   +baslik4('koyler','Yönetim biçimi')+cips(Object.entries(YON).map(([k,a])=>dx('yon',k,a,d.yon===k)).join(''))
+   +baslik4('lider','Lider seç')+cips(m.h.filter(e=>e.yas>=18).sort((a,b)=>b.zeka-a.zeka).slice(0,6).map(e=>dx('bas',e.id,kac(e.ad),m.lider===e)).join(''))
+   +baslik4('koyler','Başkent (dokunarak değiştir)')+cips(m.l.map(k=>dx('baskent',k.id,kac(k.ad),k.id===d.bas)).join(''))
+   +(m.l.length>1?baslik4('orgut','Şehre bağımsızlık ver')+cips(m.l.filter(k=>k.id!==d.bas).map(k=>dx('serbest',k.id,kac(k.ad))).join('')):'')
+   +baslik4('aile','Kültür')+cips(KULTUR.map(a=>dx('kultur',a,a,d.kultur===a)).join(''))
+   +baslik4('isik','Mucize ve gazap')+cips([['refah','Refah ver','helva'],['lider','Rastgele lider','lider'],['isyan','İsyan çıkar','mangal']].concat(d.ust?[['ozgur','Bağımsız yap','baris']]:[]).map(([k,a,i])=>`<button type="button" data-dv="${k}">${ik(i)}${a}</button>`).join(''));
+  else if(uSek==='ordu'){const dus=digerleri.filter(x=>il(d,x).savas);
+   h+=`<div class="dyKart">${m.asker} asker${o?` · cephede ${o.n} · moral %${o.moral|0} · ikmal %${o.ikmal|0}`:' · barışta, ordu seferde değil'}</div>`+cips(dx('topla',0,'Asker topla',0,'ordu')+`<button type="button" data-dv="guc">${ik('kahraman')}Güçlendir</button>`+(o?dx('ikmal',0,'Erzak ve moral ver',0,'helva'):''));
+   h+=baslik4('harp','Ordu emri')+(o?cips(dx('emir','','Kendi seçsin',!o.emir,'aile')+dx('emir','don','Geri çekil',o.emir==='don','koyler')+dus.flatMap(sehir).map(k=>dx('emir',k.id,kac(k.ad)+' üzerine yürü',o.emir===k.id,'harp')).join('')):'<p>Emir vermek için önce Diplomasi bölümünden savaş başlat.</p>')}
+  else h+=digerleri.map(x=>{const r=il(d,x),st=durum(d,x),n=olc(x),v=a=>x.id+':'+a;return`<div class="dyKart"><div class="kafa">${fl(x)}<b style="flex:1">${kac(x.ad)}</b><b style="color:${DUR[st][1]}">${DUR[st][0]}</b></div><div class="dyBar"><i style="width:${(r.p+100)/2}%;background:${r.p<0?'#ff6b5a':'#7fdc6a'}"></i></div><small>İlişki ${r.p|0} · güç ${m.ordu}/${n.ordu}${r.savas?' · '+kac(r.savas.neden):''}</small>`
+   +(r.savas?`<h4>${ik('baris')}Barış şartı (kazanan ${kac(d.ad)})</h4>`+cips([['beyaz','Şartsız'],['tazminat','Tazminat al'],['toprak','Şehir al'],['vasal','Vasal yap'],['ilhak','İlhak et']].map(([k,a])=>dx('sart',v(k),a)).join(''))
+   :cips(dx('iyi',v(''),'Yakınlaştır',0,'ask')+dx('kotu',v(''),'Kışkırt',0,'deprem')+dx('tic',v(''),'Ticaret',r.tic,'para')+dx('ant',v('saldirmazlik'),'Saldırmazlık',r.ant==='saldirmazlik','hepsi')+dx('ant',v('savunma'),'Savunma',r.ant==='savunma','ordu')+dx('blok',v(''),'İttifak',d.blok&&d.blok===x.blok,'orgut')+dx('amb',v(''),'Ambargo',r.amb,'kilit')+dx('vas',v(''),'Vasalım olsun',x.ust===d.id,'lider')+dx('ilan',v(''),'Savaş ilan et',0,'harp')))+'</div>'}).join('')||'<p>Başka ülke yok.</p>'}
+ p.innerHTML=`<div class="ulk">${h}</div>`;p.scrollTop=y};
+q('dyProfil').addEventListener('click',ev=>{const b=ev.target.closest('[data-dx]');if(!b||!D)return;ev.stopPropagation();const y=b.dataset.dx,v=b.dataset.v,d=D.dev[odak];
+ if(y==='alt')uSek=v;
+ else if(y==='dagit'){const bl=D.blok.find(x=>x.id===+v);for(const x of dl())if(x.blok===+v){x.blok=0;x.blokT=D.t+GUN*8}if(bl)tarih(`${bl.ad} Tanrı buyruğuyla dağıldı`)}
+ else if(d){const m=olc(d),o=D.ordular[d.id],[id,ek]=v.split(':'),x=D.dev[id],r=x&&il(d,x);
+  if(y==='el')d.el=+v;else if(y==='vergi')d.vergi=+v;else if(y==='yon'){d.yon=v;tarih(`🏛️ ${d.ad}: ${YON[v]}`)}
+  else if(y==='bas'){const k=D.koy.find(k=>k.id===d.bas),e=kimlik.get(+v);if(e){k.bas=e.id;tarih(`👑 ${d.ad} yeni lideri: ${e.ad}`)}}
+  else if(y==='baskent')d.bas=+v;else if(y==='kultur'){d.kultur=v;tarih(`🎭 ${d.ad} artık ${v} kültürünü izliyor`)}
+  else if(y==='serbest'){const k=D.koy.find(k=>k.id===+v);if(k){devletKur(k);k.yaban=0;tarih(`🕊️ ${k.ad} bağımsızlığını kazandı`)}}
+  else if(y==='topla'){let n=0;for(const k of m.l)n+=orduKur(k);olay(`${n} asker hazır`)}
+  else if(y==='ikmal'&&o){o.moral=o.ikmal=100;o.kac=0}else if(y==='emir'&&o){o.emir=v==='don'?'don':+v||0;if(v!=='don')o.kac=0}
+  else if(x){if(y==='sart')sartUygula(d,x,ek);
+   else if(y==='iyi'){r.p=Math.min(100,r.p+30);r.kin=0}else if(y==='kotu')r.p=Math.max(-100,r.p-30);
+   else if(y==='tic'){r.tic=r.tic?0:1;if(r.tic){r.amb=0;r.p=Math.max(r.p,15)}tarih(`🤝 ${d.ad} - ${x.ad}: ticaret ${r.tic?'başladı':'bitti'}`)}
+   else if(y==='ant'){r.ant=r.ant===ek?'':ek;if(r.ant)r.p=Math.max(r.p,ek==='savunma'?45:30);tarih(`📜 ${d.ad} - ${x.ad}: ${r.ant?DUR[ek][0]:'anlaşma bozuldu'}`)}
+   else if(y==='blok'){if(d.blok&&d.blok===x.blok){x.blok=0;tarih(`${x.ad} ittifaktan çıkarıldı`)}else{let bid=d.blok;if(!bid){bid=d.blok=D.sira++;D.blok.push({id:bid,ad:d.ad+' İttifakı',renk:d.renk})}x.blok=bid;r.p=Math.max(r.p,55);d.blokT=x.blokT=D.t+GUN*8;tarih(`🔷 ${d.ad} ve ${x.ad} aynı ittifakta`)}}
+   else if(y==='amb'){r.amb=r.amb?0:d.id;if(r.amb){r.tic=0;r.p-=15}}
+   else if(y==='vas'){x.ust=x.ust===d.id?0:d.id;if(x.ust){d.ust=0;x.blok=0}tarih(`${x.ad}: ${x.ust?d.ad+' vasalı':'bağımsız'}`)}
+   else if(y==='ilan'){if(d.blok&&d.blok===x.blok)x.blok=0;r.ateskes=0;ilan(d,x,'Tanrı buyruğu')}}}
+ hazirD();cephe();panelD()},true);
 })();
 </script>
 </body></html>
