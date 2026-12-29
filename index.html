@@ -1907,8 +1907,10 @@ const DY_HERKESE=true;
 /* Sıradan modu admin dışında yalnız 1 numaralı hesap deneyebilir */
 const dyDeneme=()=>{try{return !!oturum&&oturum.no===1}catch(e){return false}};
 try{localStorage.removeItem('dm-dy-test')}catch(e){}
+/* Oyun yalnız arkadaş modunun ekranında görünür; admin her zaman görür */
+const dyGorur=()=>!!(kayit.admin||(kayit.arkadas&&(DY_HERKESE||dyDeneme())));
 /* giriş ya da çıkış sonradan olursa buton kendini günceller */
-setInterval(()=>{const d=document.getElementById('dyBtn');if(!d)return;let g=false;try{g=!!(kayit.admin||DY_HERKESE||dyDeneme())}catch(e){return}if(d.hidden===g)d.hidden=!g},1000);
+setInterval(()=>{const d=document.getElementById('dyBtn');if(!d)return;let g=false;try{g=dyGorur()}catch(e){return}if(d.hidden===g)d.hidden=!g},1000);
 let kayit={ad:'',avatar:'golge',para:0,balik:{},enIyi:{},stok:{},odul:0,tarla:[],sahip:[],esya:{},giyim:{},hasat:{},admin:false,adminOnce:0,okunan:0,alinan:{},evler:{},falT:0,falSon:'',arkadas:false,xp:0,silinen:[],elmas:0,odulSv:1};
 const SURUM='1.4';
 try{const h=localStorage.getItem(ANAHTAR);if(h&&!localStorage.getItem('dm-yedek-'+SURUM))localStorage.setItem('dm-yedek-'+SURUM,h)}catch(e){}
@@ -5200,7 +5202,7 @@ function postaCiz(yenile){
 }
 function anaGuncelle(){
   $('adminCik').hidden=!kayit.admin;
-  $('dyBtn').hidden=!(kayit.admin||DY_HERKESE||dyDeneme());
+  $('dyBtn').hidden=!dyGorur();
   $('dyBtn').querySelector('small').textContent=kayit.admin?'Kendi dünyanı yarat · admin':'Kendi dünyanı yarat';
   $('postaNokta').hidden=!((duyurular.length&&kayit.okunanId!==duyurular[duyurular.length-1].id)||svAktif().some(d=>Number(d.d_id)>(kayit.okunanSv||0))||window.temsYeni>0);
   $('postaBtn').classList.toggle('yeni',!$('postaNokta').hidden);
@@ -15548,7 +15550,7 @@ const kilitli=n=>{if(!siradan()||n<=UCRETSIZ||alindi(dunyaKilit(n)))return false
 const dunyaEtiket=n=>{if(n<=UCRETSIZ||!(window.FY?.yetkili()&&window.etkAcik?.()))return'';const u=dunyaUcret(n);
   return`<button type="button" data-etk="${n}" style="width:100%;background:#ffd24a;color:#2b1a00;font-weight:800">🏷️ Etiket değiştir · ${u?ucretYazi(u):'Fiyat yok'}</button>`};
 function ac(){
- if(!kayit.admin&&!DY_HERKESE&&!dyDeneme())return;onizle=false;acik=true;kok.hidden=false;eskiTasma=document.body.style.overflow;document.body.style.overflow='hidden';boyutla();kayitEkrani();son=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(kare)}
+ if(!dyGorur())return;onizle=false;acik=true;kok.hidden=false;eskiTasma=document.body.style.overflow;document.body.style.overflow='hidden';boyutla();kayitEkrani();son=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(kare)}
 function kapat(){kaydet();D=null;acik=false;cancelAnimationFrame(raf);raf=0;kok.hidden=true;document.body.style.overflow=eskiTasma;parca.clear();tipler=ozet=null}
 q('dyBtn').addEventListener('click',ac);
 addEventListener('resize',()=>{if(acik)boyutla()});
