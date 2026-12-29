@@ -15283,7 +15283,7 @@ function sahne(zaman){
  const gor=D.c.filter(e=>e.x>x0-2&&e.x<x1+2&&e.y>y0-2&&e.y<y1+3);
  if(z>=14){
   gor.sort((a,b)=>a.y-b.y);let i=0;
-  for(const k of D.koy)for(const p of k.yapi)if(p.t==='tarla')yapiCiz(p,k,zaman);
+  yolCiz(zaman);for(const k of D.koy)for(const p of k.yapi)if(p.t==='tarla')yapiCiz(p,k,zaman);
   const yap=[];for(const k of D.koy)for(const p of k.yapi)if(p.t!=='tarla'&&p.x>x0-3&&p.x<x1+3&&p.y>y0-3&&p.y<y1+3)yap.push([p,k]);
   yap.sort((a,b)=>a[0].y-b[0].y);let j=0;
   const sira=Y=>{while(j<yap.length&&yap[j][0].y+1<=Y){yapiCiz(yap[j][0],yap[j][1],zaman);j++}while(i<gor.length&&gor[i].y<=Y)canliCiz(gor[i++],zaman)};
@@ -15292,7 +15292,7 @@ function sahne(zaman){
   sira(1e9);
   if(z>=18)for(const e of gor)balonCiz(e)
  }else{
-  for(const k of D.koy)for(const p of k.yapi)yapiCiz(p,k,zaman);
+  yolCiz(zaman);for(const k of D.koy)for(const p of k.yapi)yapiCiz(p,k,zaman);
   for(const e of gor){const x=EX(e.x),y=EY(e.y),r=sinir(z*.35,1.6,4);
    elips(x,y,r+1,r+1,'#000a');elips(x,y,r,r,e.fav?'#ffe09a':e.s==='insan'?'#ff7ab0':TUR[e.s].etci?'#ff4d3d':'#fff');
    if(secili===e.id){ctx.strokeStyle='#ffe09a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.stroke()}}}
@@ -19095,7 +19095,7 @@ function dertYaz(e,h,em_,ad,agir,sikayet,anlatim,sav){
  e.dert={h:h.id,sikayet,ad,agir,olay:y(anlatim),sav,asil:`Olay yaşandı. O sırada $H ${h.tok<45?'gerçekten açtı':'aç değildi'}; ${h.kis.includes('sinirli')?'sinirli huyu işi büyüttü':h.kis.includes('kustah')?'küstahlığından yaptı':'onu zorlayan kimse yoktu'}.`.replace('$H',h.ad),tanik:t?t.ad:'',zaman:`yıl ${yilNo()}, ${gunNo()}. gün`};
  (e.tn=e.tn||{})[h.id]=Math.min(e.tn[h.id]||0,-30);ani(e,`${h.ad} ${sikayet}`);ani(h,`${e.ad} ile olay: ${ad}`);
  const p=e.kis.includes('sinirli')||e.kis.includes('kustah')?.85:e.kis.includes('nazik')?.2:.55;
- if(!inkarci(e)&&e.yas>=12&&duaListe().length<40&&Math.random()<p){const l=(agir==='Ağır'?['b_yildirim','b_hasta','b_cirkin','b_ambar']:['b_hasta','b_cirkin']).filter(k=>DILEK[k][0](e));if(l.length)duaYap(e,sec(l))}}
+ if(!inkarci(e)&&e.yas>=12&&duaListe().length<40&&Math.random()<p){const l=(agir==='Ağır'?['b_yildirim','b_hasta','b_cirkin','b_ambar','b_akil','b_yalniz']:['b_hasta','b_cirkin','b_uyku','b_istah']).filter(k=>DILEK[k][0](e));if(l.length)duaYap(e,sec(l))}}
 function olayYap(){const l=D.c.filter(o=>o.s==='insan'&&!o.olu&&o.yas>=12&&!(o.hapis>D.t)&&!['uyu','cenk'].includes(o.is));
  D.olayT=D.t+GUN*R(.15,.35)*Math.max(.4,Math.min(2,30/(l.length||1)));
  for(let i=0;i<12&&l.length>1;i++){const h=sec(l);if(Math.random()>kotuluk(h)/6)continue;
@@ -19284,6 +19284,323 @@ ogr.onclick=ev=>{const b=ev.target.closest('[data-og]');if(!b)return;const a=b.d
 const yukleOg=yukle;yukle=function(v){yukleOg(v);ogr.hidden=true;if(!kayit.dyOgr)ogrAc()};
 setInterval(()=>{if(!acik)return;const oyunda=!!D&&q('dyKayit').hidden;if(!oyunda&&!ogr.hidden){ogr.hidden=true}ogrDg.hidden=!oyunda||!ogr.hidden||!q('dyProfil').hidden;ogrParla()},300);
 stOg.textContent+='#dyHaber{padding:0 48px}';
+/* ===== YENİ: meslekler, binalar, şehir, yol, at arabası, ordu, posta, sohbet, dua ===== */
+MESLEK.push(['demirci','⚒️ Demirci','bakir'],['firinci','🥖 Fırıncı','tarim'],['terzi','🧵 Terzi','barinak'],['marangoz','🪚 Marangoz','alet'],['tuccar','💰 Tüccar','tasev'],['ogretmen','🏫 Öğretmen','tasev'],['doktor','🩺 Doktor','tasev'],['hanci','🍲 Hancı','tarim'],['arabaci','🐎 Arabacı','alet'],['postaci','📮 Postacı','tasev']);
+/* tür: [ad, görev, meslek, duvar, çatı, gereken nüfus] */
+const YENI={firin:['🥖 Fırın','Ekmek pişer, erzak artar','firinci','#d8a875','#8a3b24',5],demirci:['⚒️ Demirhane','Alet ve silah; asker güçlenir','demirci','#6f6a66','#2f2b2b',6],terzi:['🧵 Terzihane','Giysi; halkın canı artar','terzi','#e3c4d0','#7a3f66',7],marangoz:['🪚 Marangozhane','Araba ve eşya yapılır','marangoz','#b98a55','#5b3b1f',8],ahir:['🐎 Ahır','At arabaları buradan çıkar','arabaci','#a5703f','#6e2f1c',9],okul:['🏫 Okul','Bilgi artar','ogretmen','#efe0b0','#2f5d8a',10],hastane:['🩺 Şifahane','Hastalar iyileşir','doktor','#f1f1ec','#2e7d6b',11],han:['🍲 Han','Yolcular dinlenir','hanci','#c9955f','#4a5a2a',12],carsi:['💰 Ticaret evi','Alışveriş ve kervan','tuccar','#e8cf8a','#a4501f',13],postane:['📮 Postane','Mektuplar buradan gider','postaci','#d9d2c3','#9c2b2b',14],kisla:['🛡️ Kışla','Ordu burada talim eder',0,'#8d8f94','#3c4555',9]};
+for(const t in YENI)BINA[t]=[YENI[t][0],YENI[t][1]];
+const sehirDuzey=k=>{const n=halk(k).length,y=k.yapi.length;return n>=40&&y>=20?3:n>=22&&y>=12?2:n>=12&&y>=7?1:0},DUZEY=['🏕️ Köy','🏘️ Kasaba','🏙️ Şehir','🏰 Büyük şehir'];
+const kutu=(x,y,w,h,r)=>{ctx.fillStyle=r;ctx.fillRect(x,y,w,h)};
+const yapiYeni0=yapiCiz;
+yapiCiz=function(p,k,zaman){
+ const b=YENI[p.t],ev=(p.t==='kulube'||p.t==='tasev')&&p.kat;
+ if((!b&&!ev)||p.i<1||kam.z<8)return yapiYeni0(p,k,zaman);
+ const z=kam.z,x=EX(p.x+.5),y=EY(p.y+1),w=z*(ev?1.7:2),h=z*(ev?.7+p.kat*.55:1.3);
+ if(x<-w*2||y<0||x>EN+w*2||y>BOY+h*2)return;
+ kutu(x-w/2,y-h,w,h,b?b[3]:'#e6d3ae');
+ ctx.fillStyle=b?b[4]:'#9a3f2b';ctx.beginPath();ctx.moveTo(x-w*.62,y-h);ctx.lineTo(x,y-h-z*.8);ctx.lineTo(x+w*.62,y-h);ctx.fill();
+ kutu(x-z*.18,y-z*.6,z*.36,z*.6,'#4a2c18');
+ for(let i=0;i<(ev?p.kat:1);i++)for(const s of[-.32,.32])kutu(x+w*s-z*.14,y-z*(.95+i*.55),z*.28,z*.28,'#ffe59a');
+ if(b){ctx.font=`${z*.6}px sans-serif`;ctx.textAlign='center';ctx.fillText(b[0].split(' ')[0],x,y-h-z*.15)}
+};
+function yolCiz(zaman){
+ const z=kam.z;if(z<4)return;
+ const cizgi=(a,b,en,araba,n)=>{const x1=EX(a.x+.5),y1=EY(a.y+1),x2=x1+fark(b.x-a.x)*z,y2=EY(b.y+1);
+  ctx.strokeStyle='rgba(150,112,70,.75)';ctx.lineWidth=z*en;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  if(!araba||z<8)return;let f=(zaman/9000+n*.37)%2;const geri=f>1;if(geri)f=2-f;
+  const x=x1+(x2-x1)*f,y=y1+(y2-y1)*f,s=(x2>x1)!==geri?1:-1;
+  kutu(x-z*.5,y-z*.55,z,z*.35,'#8a5a2a');kutu(x-z*.4,y-z*.8,z*.6,z*.25,'#e8d9a8');
+  kutu(x+s*z*.75-z*.25,y-z*.6,z*.5,z*.3,'#5a3720');kutu(x+s*z*.98-z*.1,y-z*.85,z*.2,z*.3,'#5a3720');
+  ctx.fillStyle='#222';for(const t of[-.3,.3]){ctx.beginPath();ctx.arc(x+z*t,y-z*.14,z*.16,0,7);ctx.fill()}};
+ D.koy.forEach((k,i)=>{const at=k.yapi.some(p=>p.t==='ahir'&&p.i>=1);
+  k.yapi.forEach((p,n)=>{if(!['tarla','mezar','enkaz'].includes(p.t)&&Math.hypot(fark(p.x-k.x),p.y-k.y)<22)cizgi(k,p,sehirDuzey(k)>1?.55:.3,at&&p.t==='ahir',n)});
+  for(const o of D.koy.slice(i+1))if(!k.savas&&Math.hypot(fark(o.x-k.x),o.y-k.y)<80&&(sehirDuzey(k)||sehirDuzey(o)))cizgi(k,o,.45,at,i)});
+}
+const koyBilgi0=koyBilgi;koyBilgi=k=>`<br>${DUZEY[sehirDuzey(k)]}${k.ferman?' · 📜 '+k.ferman:''}`+koyBilgi0(k);
+
+const FERMAN=[['Ambar vergisi yarıya indi','yiyecek',15],['Her ev kapısına kandil asacak','inanc',2],['Hasta olana şifa parasız','can',10],['Çocuklar okula gidecek','bil',3],['Pazar günü herkes dinlenecek','en',15],['Sofrasız komşu bırakılmayacak','tok',15],['Askere çift tayın verilecek','guc',1],['Irmağı kirleten ceza görecek','can',5],['Yeni doğana beşik hediye','inanc',2],['Hasatta herkes tarlaya inecek','yiyecek',25],['Gece nöbeti sırayla tutulacak','guc',1],['Yaşlıya yer verilecek','en',8]];
+/* mektup türleri: [ad, ilişki etkisi, kabul cevabı, ret cevabı, 10 mektup] */
+const MEKTUP=[
+['🤝 İyi ilişkiler',8,'Dostluğunuz başımızın tacıdır.','Sözünüz güzel, lakin vakit erken.',`Komşum, sofranız bol, ömrünüz uzun olsun.
+Hasadınızı duyduk, sevincinize ortağız.
+Yaz şenliğimize sizi ve halkınızı bekleriz.
+Yeni evleriniz hayırlı olsun.
+Size bir sepet taze meyve gönderiyorum.
+Atalarımız dosttu, biz de öyle kalalım.
+Hastalarınıza şifacımızı yollayabilirim.
+Sınırdaki çeşmeyi birlikte onaralım mı?
+Çocuklarımız birlikte okusun isterim.
+Kışın kapımız size açıktır.`],
+['⚔️ Savaş tehdidi',-15,'Aman, kan dökülmesin; istediğinizi konuşalım.','Kapımıza gelen, cevabını orada alır.',`Sınır taşlarımı oynatmayın, yoksa ordum yürür.
+Çalınan erzağı geri verin, son sözümdür.
+Askerlerim kılıç biliyor, haberiniz olsun.
+Üç gün içinde özür bekliyorum.
+Avlağıma bir daha girerseniz savaş sayarım.
+Vergi ödeyin ya da surlarınızı güçlendirin.
+Elçime saygısızlık ettiniz, bedeli ağır olur.
+Irmağın suyunu keserseniz yolunuzu keserim.
+Sabrım tükendi, meydanda görüşürüz.
+Tacınızı koruyabilecek misiniz, göreceğiz.`],
+['💰 Ekonomik anlaşma',6,'Anlaştık, kervan yola çıkıyor.','Bu fiyata olmaz, bir daha düşünün.',`Buğdayınıza karşılık odun vermeyi öneriyorum.
+İki köy arasında ortak pazar kuralım.
+Kervanlarımızdan geçiş vergisi almayalım.
+Demirimiz bol, erzağınızla takas edelim.
+Yol yapım masrafını yarı yarıya üstlenelim.
+Ustalarımız size değirmen kursun, payını konuşalım.
+Balığa karşılık kumaş gönderebiliriz.
+Kıtlık yılı için ortak ambar tutalım.
+At arabalarımız mallarınızı taşısın.
+Yıllık tuz alımı için söz verir misiniz?`],
+['🛡️ İttifak',10,'Kılıcımız kılıcınızdır.','Tarafsız kalmayı seçiyoruz.',`Biri saldırırsa birlikte savunalım.
+Ortak gözcü kulesi dikelim.
+Askerlerimiz birlikte talim etsin.
+Kuzeyden gelen tehlikeye karşı el ele verelim.
+Düşmanınız düşmanımdır, söz veriyorum.
+Sınır nöbetini paylaşalım.
+Yangında, selde ilk yardıma koşalım.
+Haber güvercinlerimiz hep açık olsun.
+Kuşatmada erzak yollayacağıma ant içerim.
+İki sancak tek meydanda dalgalansın.`],
+['🕊️ Barış',12,'Kılıçlar kınına, barış olsun.','Yaralar taze, henüz olmaz.',`Yeter akan kan, barışalım.
+Esirlerinizi sağ salim geri gönderiyorum.
+Eski defterleri kapatalım.
+Analar ağlamasın, ateşkes öneriyorum.
+Zararınızı buğdayla ödemeye razıyım.
+Sınırı yeniden, birlikte çizelim.
+Hata bizdendi, affınızı dilerim.
+Aynı sofrada ekmek bölelim.
+Çocuklarımıza kin miras kalmasın.
+Zeytin dalını elçimle yolluyorum.`],
+['💍 Davet ve akrabalık',9,'Şeref duyarız, geleceğiz.','Bu kez mazur görün.',`Oğlumun düğününe buyurun.
+İki hanedan akraba olsun isterim.
+Yeni tapınağımızın açılışına gelin.
+Av partisinde yanımda at sürün.
+Güreş şenliğine pehlivanlarınızı yollayın.
+Tahta çıkışımın yılını kutlayacağız.
+Ozanlarınız sarayımda çalsın.
+Torunum doğdu, adını birlikte koyalım.
+Bahar panayırında tezgâh açın.
+Sarayımda bir akşam misafirim olun.`],
+['📣 Şikâyet',-6,'Haklısınız, gereğini yapacağız.','Kanıtsız suçlama kabul etmeyiz.',`Keçileriniz bostanımızı yemiş.
+Tüccarınız eksik tartıyor.
+Oduncularınız bizim ormandan kesiyor.
+Arabacınız yolumuzu çamura çevirdi.
+Gece davul sesinizden uyuyamıyoruz.
+Kaçak bir hırsız size sığınmış.
+Irmağa çöp atıldığını gördük.
+Mektubuma iki mevsimdir cevap yok.
+Elçimin atı hâlâ sizde.
+Balıkçılarınız ağlarımızı yırtmış.`]].map(m=>(m[4]=m[4].split('\n'),m));
+function postaYaz(y){(D.posta=D.posta||[]).unshift({...y,y:yilNo()});D.posta.length=Math.min(D.posta.length,60)}
+function mektupGonder(){
+ const l=D.koy.filter(k=>kimlik.get(k.bas));if(!l.length)return;
+ const a=sec(l),b=sec(D.koy.filter(o=>o!==a)),il=a.ilis||(a.ilis={}),bid=b?b.id:0,puan=il[bid]||0;
+ const tur=a.savas?4:puan<-20&&Math.random()<.5?1:sec([0,0,1,2,2,3,5,6]),m=MEKTUP[tur],ok=Math.random()<(tur===1?.35:.65+puan/200);
+ const yeni=Math.max(-100,Math.min(100,puan+(ok||m[1]<0?m[1]:-3)));il[bid]=yeni;if(b)(b.ilis||(b.ilis={}))[a.id]=yeni;
+ postaYaz({tur,kim:`${unvan(a)} ${kimlik.get(a.bas).ad} (${a.ad})`,kime:b?b.ad:'Uzak Diyar',m:sec(m[4]),c:m[ok?2:3],puan:yeni});
+ if(tur===2&&ok){a.m.yiyecek+=20;if(b)b.m.yiyecek+=20}
+ if(b&&tur===1&&!ok&&yeni<-35)savasAc(a,b);
+ if(b&&tur===4&&ok&&a.savas?.id===b.id)baris(a);
+}
+function fermanVer(k){const f=sec(FERMAN),l=halk(k);k.ferman=f[0];
+ if(f[1]==='yiyecek')k.m.yiyecek+=f[2];else for(const e of l){const v=e[f[1]]??(f[1]==='inanc'?30+e.id%30:0),n=v+f[2];e[f[1]]=['can','en','tok'].includes(f[1])?Math.min(100,n):f[1]==='inanc'?Math.min(80,n):n}
+ postaYaz({tur:-1,kim:`${unvan(k)} ${kimlik.get(k.bas).ad} (${k.ad})`,m:f[0]});yaz('gelisim',`📜 ${k.ad} fermanı: ${f[0]}`)}
+let postaSuz=-2;
+function postaAc(){const p=q('dyProfil');secili=null;takip=false;acikPencere='posta';
+ const l=(D.posta||[]).filter(g=>postaSuz===-2||g.tur===postaSuz),c=(v,a)=>`<button type="button" data-ps="${v}" class="${postaSuz===v?'sec':''}">${a}</button>`;
+ p.innerHTML=`<div class="dzUst"><div class="dyBas"><b>📮 Kraliyet postası</b><button type="button" data-kapat>✕</button></div><div class="dzCip">${c(-2,'Hepsi')}${c(-1,'📜 Ferman')}${MEKTUP.map((m,i)=>c(i,m[0])).join('')}</div></div>`+(l.map(g=>`<div class="dyKart"><b>${g.tur<0?'📜 Ferman':MEKTUP[g.tur][0]}</b> · ${g.y}. yıl<br>${kac(g.kim)}${g.kime?' → '+kac(g.kime):''}<br>“${g.m}”${g.c?`<br>↩️ “${g.c}”<br><small>İlişki: ${g.puan}</small>`:''}</div>`).join('')||'<div class="dyKart">Henüz mektup yok. Bir köyde lider seçilince postalar gelmeye başlar.</div>');p.hidden=false}
+q('dyProfil').addEventListener('click',ev=>{const b=ev.target.closest('[data-ps]');if(!b||!D)return;ev.stopImmediatePropagation();postaSuz=+b.dataset.ps;postaAc()},true);
+const postaDg=document.createElement('button');postaDg.type='button';postaDg.hidden=true;postaDg.textContent='📮 Posta';
+postaDg.style.cssText='position:absolute;right:8px;top:calc(64px + env(safe-area-inset-top));z-index:3;padding:8px 12px;border-radius:12px';
+postaDg.onclick=postaAc;kok.appendChild(postaDg);
+let tikNo=0;
+setInterval(()=>{
+ postaDg.hidden=!acik||!D||!q('dyKayit').hidden||!q('dyProfil').hidden;
+ if(!acik||!D||!hiz)return;tikNo++;
+ if(tikNo%20===0)mektupGonder();
+ for(const k of D.koy){const l=halk(k),var_=t=>k.yapi.some(p=>p.t===t&&p.i>=1);
+  if(tikNo%45===0&&kimlik.get(k.bas))fermanVer(k);
+  if(tikNo%8===0){
+   const t=Object.keys(YENI).find(t=>l.length>=YENI[t][5]&&!k.yapi.some(p=>p.t===t)&&(t==='kisla'?k.tek.alet:k.tek[MESLEK.find(m=>m[0]===YENI[t][2])[2]]));
+   const yer=t&&yerBul(k);if(yer)insaBaslat(k,t,yer);
+   const d=sehirDuzey(k),ev=k.yapi.find(p=>(p.t==='kulube'||p.t==='tasev')&&p.i>=1&&(p.kat||0)<d);if(ev)ev.kat=(ev.kat||0)+1;
+   for(const e of l){const m=meslek(e);if(!m)continue;const g=t_=>var_(t_)?2:1;
+    if(m[0]==='firinci')k.m.yiyecek+=g('firin');
+    else if(m[0]==='tuccar')k.m.yiyecek+=g('carsi');
+    else if(m[0]==='doktor'){const h=l.find(o=>o.hasta>D.t||o.can<60);if(h){h.can=Math.min(100,h.can+8*g('hastane'));if(var_('hastane'))h.hasta=0}}
+    else if(m[0]==='ogretmen'){const c=sec(l);c.bil=(c.bil||0)+g('okul')}
+    else if(m[0]==='terzi'){const c=sec(l);c.can=Math.min(100,c.can+3*g('terzi'))}
+    else if(m[0]==='hanci'){const c=sec(l);c.en=Math.min(100,c.en+5*g('han'))}
+    else if(m[0]==='demirci'){const c=sec(l);if(c.asker&&c.guc<12)c.guc+=.05*g('demirci')}}
+  }
+  /* düzenli ordu: barışta sabah talimi, sıra sıra dizilir */
+  if(tikNo%10===0&&!k.savas&&dilim()<2){const a=l.filter(e=>e.asker&&e.is!=='uyu'&&e.is!=='kac'),m=k.yapi.find(p=>p.t==='kisla'&&p.i>=1)||k;
+   a.forEach((e,i)=>{git(e,'dinlen',m.x-2+i%5,m.y+2+(i/5|0),10);if(!i)soyle(e,'🎖️ Komutan: Hizaya geç!',3000);else if(i<3)soyle(e,'🫡 Emredersiniz!',2500)})}
+ }
+},1000);
+
+SOH.yetiskin.push(...S(`Demirci yeni orak yapmış|Benimki de körelmişti
+Fırından koku geliyor|Sıcak ekmek çıkmış
+Okula gittin mi hiç?|Harfleri yeni söktüm
+Şifahane kalabalık mı?|Doktor yetişiyor şükür
+Handa yolcular vardı|Uzaktan haber getirmişler
+At arabasına bindin mi?|Belim hâlâ sızlıyor
+Terziye ne diktiriyorsun?|Kışlık bir hırka
+Marangoz beşik yapıyor|Kime müjde var?
+Posta geldi duydun mu?|Kraldan ferman varmış
+Yeni ferman ne diyor?|Komşuya sahip çıkın diyor
+Çarşıda fiyatlar nasıl?|Tuz yine pahalı
+Yollar genişledi|Araba rahat geçiyor artık
+Köyümüz büyüyor|Yakında şehir deriz
+Askerler talimdeydi|Sıraları pek düzgündü
+Dün rüya gördüm|Hayırdır, anlat
+Hava bozacak gibi|Çamaşırı topla o zaman
+Kuyunun suyu buz gibi|İçim serinledi
+Tavuklar yumurtlamıyor|Yemini değiştir
+Damım akıyor|Akşam gelir bakarım
+Sana borcum vardı|Acelesi yok komşu
+Yorgun görünüyorsun|Gece uyuyamadım
+Saçını mı kestirdin?|Fark eden bir sen oldun
+Çorbana ne katıyorsun?|Biraz nane, biraz sevgi
+Balık vuruyor mu?|Bugün nazlılar
+Odun yeter mi kışa?|Bir yığın daha lazım
+Komşunun düğünü var|Halaya ilk ben kalkarım
+Bebek yürümeye başlamış|Evde eşya kalmaz artık
+Ayağına ne oldu?|Taşa takıldım
+Bu yıl hasat iyi|Ambar dolup taşacak
+Keçimi gördün mü?|Tapınağın orada otluyordu
+Irmak yükselmiş|Geçerken dikkat et
+Akşam ateş başına gel|Cevizleri getiririm
+Kızgın mısın bana?|Geçti gitti
+Yeni evin hayırlı olsun|Buyur, kapım açık
+Han yemeği nasıldı?|Seninkini aratmaz
+Mürekkep lekesi bu ne?|Mektup yazıyordum
+Kime yazdın?|Karşı köydeki dayıma
+Kışla duvarı yükseliyor|İçimiz rahat uyuruz
+Vergi inmiş diyorlar|Yaşasın kralımız
+Vergi konusu canımı sıktı|Bir de krala soralım
+Pazara mal götürdün mü?|Hepsi satıldı
+Dişim ağrıyor|Şifacıya uğra
+Sabah horozu duydun mu?|Duymayan kalmadı
+Gökyüzü ne berrak|Yıldız sayılır bu gece
+Arı kovanı bulmuşlar|Bal kokusu aldım
+Eski türküleri özledim|Sen başla, ben eşlik ederim
+Ellerin nasır tutmuş|Emeğin izi onlar
+Savaş çıkar mı dersin?|Dilerim barış kalır
+Elçi atla geçti|Acele bir mektup olmalı
+Nalbant nerede?|Ahırın yanında
+Bugün keyfin yerinde|İşler yolunda gitti
+Sana çiçek topladım|Ne ince düşüncelisin
+Bahçeye ne ektin?|Soğanla marul
+Köprüden geçtin mi?|Gıcırdıyor ama sağlam
+Ustan memnun mu?|Elin yatkın dedi
+Çırak arıyorum|Benim oğlan hevesli
+Yağmur duasına gelir misin?|Elbette gelirim
+Kar erken gelecek|Kürkleri çıkaralım
+Mum bitti evde|Bende iki tane var
+Testiyi kırdım|Canın sağ olsun
+Hancı yine hikâye anlattı|Ejderhalı olanı mı?
+Büyük konağı gördün mü?|Üç katlı, maşallah
+Senin evde ses vardı|Kedi tencereyi devirdi
+Meydanda ozan var|Hemen gidelim
+Gözlerin dalmış|Eski günler aklımda
+Yardım lazım mı?|Şu çuvalın ucundan tut
+Ekşi maya verir misin?|Kavanozunu getir
+Çizmen yeniymiş|Ayakkabıcıdan değil, takastan
+Nöbet sende mi?|Gün doğana kadar
+Bizim oğlan okuma öğrendi|Gözün aydın
+Kervan ne zaman gelir?|Dolunaydan önce
+Kumaş aldım çarşıdan|Rengi sana yakışır
+Belim tutuldu|Bugün ağır kaldırma
+Turşu kurdun mu?|Küpler dizildi bile
+Kuşlar göç ediyor|Güz kapıda
+Sessizsin bugün|Düşünüyorum sadece
+Beni özledin mi?|Sabahtan beri
+Yarın erken kalkalım|Ben seni uyandırırım
+Yemek yedin mi?|Bir lokma bile yemedim
+Gel paylaşalım|Allah razı olsun
+Şu buluta bak|Koyuna benziyor
+Atın adı ne?|Rüzgâr koyduk
+Araba tekeri kırılmış|Marangoz halleder
+Lambaya yağ koydun mu?|Ağzına kadar
+Haydi işbaşına|Kolay gelsin
+İyi geceler komşu|Tatlı rüyalar`));
+SOH.es.push(...S(`Bugün erken döndün|Sofrayı özledim
+Elin üşümüş|Sen ısıt
+Evimize bir kat çıkalım mı?|Çocuklara oda olur
+Sana tarak aldım|Hiç unutmuyorsun beni
+Kapıyı kilitledin mi?|İki kez baktım
+Yarın pazara beraber gidelim|Kol kola yürürüz
+Yemeğin tuzu az mı?|Tam kıvamında
+Seninle yaşlanmak güzel|Daha yolumuz uzun
+Çocuk uyudu mu?|Masalın yarısında
+Beni hâlâ seviyor musun?|Her gün biraz daha
+Odunu ben kırarım|Ben de çayı koyarım
+Bu akşam yıldızlara bakalım|Battaniyeyi alayım`));
+SOH.yasli.push(...S(`Eskiden burada yol yoktu|Patikadan yürürdük
+Şimdi araba geçiyor|Devir değişti
+Dizlerin nasıl?|Havayı benden sor
+İlk taş evi hatırlar mısın?|Harcını ben kardım
+Torunlar büyümüş|Boyumu geçtiler
+Eski kral sert adamdı|Fermanı eksik olmazdı
+Ilık süt iyi gelir|Balı da unutma
+Gençlik su gibi aktı|Güzel aktı ama
+Mahalle şehir oldu|Komşuyu tanımak zorlaştı
+Bir hikâye anlat|Şu ilk kıtlıktan başlayayım
+Gözüm artık seçmiyor|Ben sana okurum
+Gölgede oturalım|Çınarın altı serindir
+Sabır her derde ilaç|Doğru dersin`));
+
+Object.assign(DILEK,{
+hasat2:[e=>koyu(e),()=>'Tanrım, tarlalarımız don görmesin',e=>{koyu(e).m.yiyecek+=30;return'Tarlalar korundu.'},'🌾 Ekinler kurtuldu!'],
+huzur:[e=>koyu(e),()=>'Tanrım, köyümüze huzur ve barış ver',e=>{const k=koyu(e);if(k.savas)baris(k);return'Gönüller yatıştı.'},'🕊️ Huzur geldi!'],
+ilim:[0,()=>'Tanrım, aklımı aç, ilim ver',e=>{e.bil=(e.bil||0)+15;return`${e.ad} bilgilendi.`},'📚 Kafam açıldı!'],
+dinc:[0,()=>'Tanrım, yorgunluğumu al, dizime derman ver',e=>{e.en=100;e.can=Math.min(100,e.can+20);return`${e.ad} dinçleşti.`},'💪 Kuş gibiyim!'],
+b_uyku:[e=>dusmani(e),(e,h)=>`Tanrım, ${h.ad} gözüne uyku girmesin!`,(e,h)=>{h.en=5;return`${h.ad} uykusuz kaldı.`},'😼 Uyusun da göreyim!'],
+b_istah:[e=>dusmani(e),(e,h)=>`Tanrım, ${h.ad} yediği boğazında kalsın!`,(e,h)=>{h.tok=10;return`${h.ad} aç kaldı.`},'😏 Oh olsun!'],
+b_akil:[e=>dusmani(e),(e,h)=>`Tanrım, ${h.ad} aklı karışsın, bildiğini unutsun!`,(e,h)=>{h.bil=(h.bil||0)/2;return`${h.ad} bildiklerinin yarısını unuttu.`},'🌀 Şaşkına döndü!'],
+b_yalniz:[e=>dusmani(e),(e,h)=>`Tanrım, ${h.ad} kimsenin yüzüne bakamasın!`,(e,h)=>{h.inanc=Math.max(0,(h.inanc??40)-10);h.en=Math.max(5,h.en-30);return`${h.ad} içine kapandı.`},'😒 Hak etti.']});
+SOH.yetiskin.push(...S(`Köprü bitmiş|Karşıya yürüyerek geçtik
+Ustalar saray çiziyor|Taşını biz taşırız
+Yeni postacıyı gördün mü?|Atı pek hızlı
+Elmalar olmuş|Sepeti kap gel
+Gece uluma duydum|Kapıyı sıkı kapat
+Sırtımı kaşır mısın?|Dön bakalım
+Peynir tutmuş|Tadına ben bakarım
+Kral bizi selamladı|Sana öyle gelmiştir
+Elbisen ne güzel|Terzinin eli dert görmesin
+Balta sende mi kaldı?|Akşama getiririm
+Öğretmen seni sordu|Ödevi unutmuşum
+Bostana domuz girmiş|Çiti yükseltelim
+Ocak sönmüş|Kıvılcım getireyim
+Karnın gurulduyor|Duymazdan gel
+Şifalı ot topladım|Kurutup saklayalım
+Ahırda tay doğdu|Gidip sevelim
+Yol çamur olmuş|Taş döşemek lazım
+Çan sesi nereden?|Meydanda ilan okunacak
+Sancağımız yenilenmiş|Rengi uzaktan belli
+Komutan sert mi?|Sert ama adil
+Kılıcını biledin mi?|Demirci sağ olsun
+Kapıda yabancı var|Aç mı, bir soralım
+Sence deniz ne kadar?|Ucu bucağı yokmuş
+Dert etme geçer|Sen deyince inanıyorum
+Fidan diktim|Gölgesi torunlara
+Ayın halesi var|Yağmur habercisi
+Un çuvalı delinmiş|Fareler bayram eder
+Düdük yaptım sana|Çal bakayım
+Ders zor muydu?|Saymayı öğrendik
+Han dolu mu?|Tek oda kalmış
+Araba sırası bende|Dikkatli sür
+Mektubun cevabı geldi mi?|Güvercini bekliyorum
+Sobanın başı boş mu?|Otur, yer açtım
+Yine mi sen?|Özlersin diye geldim
+Koşma, düşeceksin|Geç kaldım
+Güneş yakıyor|Testiden su iç
+Halın çok güzel|Ninemden kaldı
+Barış ilan edilmiş|Nihayet rahat nefes
+Arkadaşlık ne güzel|İyi günde kötü günde
+Görüşürüz o zaman|Selametle`));
+Object.assign(TUR_AD,{hasat2:'Hasat',huzur:'Huzur',ilim:'İlim',dinc:'Dinçlik',b_uyku:'Uykusuzluk',b_istah:'Açlık',b_akil:'Akıl karışması',b_yalniz:'Yalnızlık'});
 })();
 </script>
 </body></html>
