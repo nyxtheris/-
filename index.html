@@ -19305,8 +19305,11 @@ yapiCiz=function(p,k,zaman){
 };
 function yolCiz(zaman){
  const z=kam.z;if(z<4)return;
+ /* patika: yalnız insanların sık yürüdüğü karelerde */
+ for(const i in D.iz){const n=D.iz[i];if(n<6)continue;const[X,Y]=i.split(',').map(Number),x=EX(X+.5),y=EY(Y+1);
+  if(x<-z||x>EN+z||y<-z||y>BOY+z)continue;
+  ctx.fillStyle=n>20?'rgba(160,150,130,.8)':'rgba(150,120,80,.45)';ctx.beginPath();ctx.arc(x,y,z*(n>20?.34:.25),0,7);ctx.fill()}
  const cizgi=(a,b,en,araba,n)=>{const x1=EX(a.x+.5),y1=EY(a.y+1),x2=x1+fark(b.x-a.x)*z,y2=EY(b.y+1);
-  ctx.strokeStyle='rgba(150,112,70,.75)';ctx.lineWidth=z*en;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
   if(!araba||z<8)return;let f=(zaman/9000+n*.37)%2;const geri=f>1;if(geri)f=2-f;
   const x=x1+(x2-x1)*f,y=y1+(y2-y1)*f,s=(x2>x1)!==geri?1:-1;
   kutu(x-z*.5,y-z*.55,z,z*.35,'#8a5a2a');kutu(x-z*.4,y-z*.8,z*.6,z*.25,'#e8d9a8');
@@ -19417,6 +19420,9 @@ let tikNo=0;
 setInterval(()=>{
  postaDg.hidden=!acik||!D||!q('dyKayit').hidden||!q('dyProfil').hidden;
  if(!acik||!D||!hiz)return;tikNo++;
+ const iz=D.iz||(D.iz={});
+ for(const e of D.c)if(e.s==='insan'&&!e.olu&&e.koy&&!su(e.x,e.y)){const i=(e.x|0)+','+(e.y|0),son_=e._iz;if(son_!==i){iz[i]=Math.min(40,(iz[i]||0)+1);e._iz=i}}
+ if(tikNo%60===0||Object.keys(iz).length>1500)for(const i in iz)if(--iz[i]<=0)delete iz[i];
  if(tikNo%20===0)mektupGonder();
  for(const k of D.koy){const l=halk(k),var_=t=>k.yapi.some(p=>p.t===t&&p.i>=1);
   if(tikNo%45===0&&kimlik.get(k.bas))fermanVer(k);
