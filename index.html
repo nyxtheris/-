@@ -17942,7 +17942,7 @@ tuval.addEventListener('pointermove',()=>{if(par.size!==1||!onK){return}const s=
 tuval.addEventListener('pointerup',()=>{if(onK&&performance.now()-onK[2]>90)kayX=kayY=0;onK=null});
 
 /* ---------- ses: kuş, cırcır, yağmur, rüzgâr, gök gürültüsü (cihazda üretilir) ---------- */
-let AC=null,gurG=null,sonKus=0;const sesAcik=()=>ayar().ses!==0;
+let AC=null,gurG=null,sonKus=0;const sesAcik=()=>!!D&&ayar().ses!==0;
 function sesKur(){if(AC||!sesAcik())return;try{AC=new(window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=600;gurG=AC.createGain();gurG.gain.value=0;s.connect(f);f.connect(gurG);gurG.connect(AC.destination);s.start();AC._b=b;AC._f=f}catch(e){AC=null}}
 function nota(f,f2,sure,g,tip_='sine',gec=0){const o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime+gec;o.type=tip_;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f2,s+sure);v.gain.setValueAtTime(.0001,s);v.gain.exponentialRampToValueAtTime(g,s+.015);v.gain.exponentialRampToValueAtTime(.0001,s+sure);o.connect(v);v.connect(AC.destination);o.start(s);o.stop(s+sure+.02)}
@@ -18566,6 +18566,151 @@ ciz=function(t){
  ctx.font=`${sinir(z*.75,12,22)}px system-ui`;
  for(const e of D.c){if(e.s!=='insan')continue;const m=e.suc?'🚨':e.is==='tutukla'?'🛡️':'';if(!m)continue;const x=EX(e.x),y=EY(e.y)-z*2.1;if(x<0||y<0||x>EN||y>BOY)continue;ctx.fillText(m,x,y+Math.sin(t/150)*2)}
  ctx.restore()};
+
+/* =================================================================
+   DÜNYAM · DERLİ TOPLU KONTROL: durdurma düğmesi, tek insan paneli,
+   "Halk & İnanç" ekranı, sade alt menü
+   ================================================================= */
+const em=x=>`<span class="emo">${x}</span>`;
+const stDz=document.createElement('style');stDz.textContent=`
+#dyUst{gap:4px}#dy #dyUst button{white-space:nowrap;min-height:40px}#dy #dyHiz{min-width:58px}#dy #dyDur{min-width:42px;font-size:15px}
+#dy #dyDur.sec{background:#ffe09a;color:#221d45}
+#dy #dyDock button{min-height:0;padding:4px 0}#dy #dyDock button.sec{color:#ffe09a}#dy #dySheet .uz{flex-wrap:wrap}
+#dy.kisiAcik #dyAlt,#dy.kisiAcik #dyYan{visibility:hidden}
+#dy.kisiAcik .dyPencere{bottom:calc(8px + env(safe-area-inset-bottom))!important;max-height:76%;z-index:6;padding-top:0}
+.dzUst{position:sticky;top:0;z-index:3;background:#262456;margin:0 -10px;padding:10px 10px 6px;border-bottom:1px solid #4a4290}
+.dzKim{display:flex;gap:8px;align-items:flex-start}.dzKim #dyPortre{width:54px;height:67px}
+.dzKim .o{flex:1;min-width:0;font-size:12px;line-height:1.45;color:#cdc3e6}.dzKim .o input{padding:4px 8px;margin-bottom:2px}
+.dzKim .d{display:grid;grid-template-columns:36px 36px;gap:4px}#dy .dzKim .d button{padding:0;height:32px}#dy .dzKim .d button:first-child{grid-column:2}
+.dzSek{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:8px}#dy .dzSek button{padding:4px 0;font-size:11px;line-height:1.3;min-width:0}#dy .dzSek .emo{display:block;font-size:17px}
+#dy .dzSek button.sec,#dy .dzCip button.sec{background:#ffe09a;color:#221d45}
+.dzKutu{background:#1d1a45;border-radius:12px;padding:9px 10px;margin-top:8px;font-size:13px;line-height:1.5}
+.dzKutu h5{margin:0 0 4px;font-size:12px;color:#ffe09a;text-transform:none}
+.dzInanc{border:2px solid var(--r);}.dzInanc .b{display:flex;justify-content:space-between;align-items:baseline}.dzInanc .b strong{font-size:24px;color:var(--r)}.dzInanc .dyBar{height:12px}
+.dzDort{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.dzHizli{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}#dy .dzHizli button{padding:6px 0;font-size:11px;min-width:0}#dy .dzHizli .emo{display:block;font-size:20px}
+.dzGuc{display:grid;grid-template-columns:1fr 1fr;gap:5px}#dy .dzGuc button{text-align:left;display:flex;gap:7px;align-items:center;padding:7px 8px;min-width:0}#dy .dzGuc button.sec{background:#ffe09a;color:#221d45}
+.dzGuc .emo{font-size:20px}.dzGuc small{display:block;font-weight:500;font-size:10.5px;opacity:.8;line-height:1.25}
+.dzCip{display:flex;flex-wrap:wrap;gap:4px}#dy .dzCip button{font-size:12px;padding:5px 9px}
+#dy .dzSatir{display:block;width:100%;text-align:left;margin-top:5px;padding:8px 10px;font-weight:600}
+.dzSatir .dyBar{margin:4px 0 0}.dzSatir small{display:block;color:#cdc3e6;font-weight:500}
+.dzSay{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px;text-align:center}.dzSay div{background:#1d1a45;border-radius:10px;padding:6px 2px;font-size:11px}.dzSay b{display:block;font-size:20px;color:var(--r)}`;
+document.head.appendChild(stDz);
+
+/* ---------- durdur / hız ---------- */
+const durDg=document.createElement('button');durDg.type='button';durDg.id='dyDur';q('dyUst').appendChild(durDg);
+function hizGoster(){q('dyHiz').textContent=(hiz||oncekiHiz)+'x ⏩';durDg.textContent=hiz?'⏸':'▶';durDg.classList.toggle('sec',!hiz);durDg.setAttribute('aria-label',hiz?'Oyunu durdur':'Oyunu sürdür')}
+durDg.onclick=()=>{if(hiz){oncekiHiz=hiz;hiz=0;olay('Zaman durdu. Güçlerini yine kullanabilirsin.')}else{hiz=oncekiHiz||1;olay('Zaman akıyor.')}hizGoster()};
+q('dyHiz').onclick=()=>{const l=HIZ.filter(h=>h);hiz=hiz?l[(l.indexOf(hiz)+1)%l.length]:(oncekiHiz||1);oncekiHiz=hiz;hizGoster()};
+const yukleDz=yukle;yukle=function(v){yukleDz(v);oncekiHiz=1;hizGoster()};
+
+/* ---------- inanç yardımcıları ---------- */
+const INANC=[['Mümin','#ffd21f','🙏'],['Kararsız','#cfcbe0','🤔'],['İnkârcı','#ff5d72','✊']];
+const inancYuz=e=>Math.round(e.inanc??(30+e.id%30));
+const duaBul=e=>(D.gunluk||[]).find(g=>g.tip==='dua'&&!g.ok&&g.id===e.id);
+const duaMetni=g=>g.m.replace(/^[^“"]*[“"]/,'').replace(/[”"][^”"]*$/,'');
+const dusunce=e=>{if(!e._dus||D.t-e._dus.t>25||D.t<e._dus.t)e._dus={t:D.t,h:ihtiyacBul(e)};return e._dus.h};
+
+/* ---------- tek insan paneli ---------- */
+function ozetHtml(e){
+ hazirla(e);const i=gozTur(e),[ad,renk_,s]=INANC[i],v=inancYuz(e),g=duaBul(e),h=dusunce(e),[duy,duyE]=duygu(e),asik=e.fy&&!e.es&&kimlik.get(e.fy),o=D.org?.find(o=>o.uye.includes(e.id)),T=TUR[e.s];
+ const es=kimlik.get(e.es),an=kimlik.get(e.ana),ba=kimlik.get(e.baba),cocuk=D.c.filter(x=>x.ana===e.id||x.baba===e.id);
+ const kisi=(a,x)=>x?`<button type="button" data-kim="${x.id}">${a}: ${kac(x.ad)}</button>`:'';
+ const durum=[e.olumsuz&&'♾️ Ölümsüz',e.kahraman&&'🦸 Kahraman',e.hasta>D.t&&'🤒 Hasta',e.gebe>0&&'🤰 Hamile',e.korku>D.t&&'😨 Korkuyor',e.yas_>D.t&&'🖤 Yasta',e.hapis>D.t&&'⛓️ Hapiste',e.suc&&'🚨 Aranıyor',inkarci(e)&&'✊ İnkârcı'].filter(Boolean);
+ return`<div class="dzKutu dzInanc" style="--r:${renk_}"><div class="b"><b>${em(s)} Sana inancı: ${ad}</b><strong>%${v}</strong></div><div class="dyBar"><i style="width:${v}%;background:${renk_}"></i></div>${g?`<div>${em('🙏')} Duası: “${kac(duaMetni(g))}”</div><button type="button" class="sec" data-dz="dua">${em('✨')} Duasını kabul et</button>`:`<small>Şu an bekleyen duası yok.</small>`}</div>
+ <div class="dzKutu"><div>${em(duyE)} <b>${duy}</b>${asik?' · gönlü '+kac(asik.ad)+'’de':''}</div><div>${em('💭')} ${kac(h[1])}</div>${durum.length?`<div>${durum.map(d=>{const [a,...b]=d.split(' ');return em(a)+' '+b.join(' ')}).join(' · ')}</div>`:''}</div>
+ <div class="dzKutu dzDort">${bar('Can',e.can/T.can*100,'#ff6b7d')}${bar('Tokluk',e.tok,'#e0a040')}${bar('Su',e.suz,'#5ab4ff')}${bar('Enerji',e.en,'#9ee66a')}</div>
+ <div class="dzKutu"><h5>Hayattaki amacı</h5><div>${kac(hedefAd(e))}</div><div class="dyBar"><i style="width:${sinir(e.hp||0,0,100)}%;background:#c98aff"></i></div><div>İsteği: ${kac(istek(e))}</div></div>
+ <div class="dzKutu"><h5>Yakınları</h5><div class="dzCip">${kisi('Eşi',es)}${kisi('Annesi',an)}${kisi('Babası',ba)}${cocuk.slice(0,8).map(c=>kisi('Çocuğu',c)).join('')}</div>${es||an||ba||cocuk.length?'':'<small>Yaşayan yakını yok.</small>'}</div>
+ <div class="dzKutu"><h5>Kendisi</h5><div>${e.kis.map(k=>KISILIK[k]).filter(Boolean).join(', ')}</div><div>Güç ${Math.round(e.guc*100)} · Hız ${Math.round(e.hz*100)} · Zekâ ${Math.round(e.zeka*100)}</div>${o?`<div>${ORG[o.tip].em} ${ORG[o.tip].ad}${o.lider===e.id?' önderi':''}</div>`:''}</div>`}
+const gucDg=(oz,e,a,acik,s)=>`<button type="button" ${oz} class="${s?'sec':''}">${em(e)}<span>${a}<small>${acik}</small></span></button>`;
+function gucHtml(e){
+ const y=(k,i,a,c,s)=>gucDg(`data-yetki="${k}"`,i,a,c,s),z=(k,i,a,c,s)=>gucDg(`data-dz="${k}"`,i,a,c,s),g=(ad,l)=>`<div class="dzKutu"><h5>${ad}</h5><div class="dzGuc">${l.join('')}</div></div>`,buyuk=e.yas>=YET;
+ return g('İyilik',[y('iyilestir','💖','İyileştir','Can, yemek, su, enerji dolar'),y('kutsa','🙏','Kutsa','İnancı çok artar'),z('ruya','🌙','Rüya gönder','Amacına yaklaştırır'),y('genclestir','🧒','Gençleştir','10 yaş küçülür')])
+ +g('Kaderini belirle',[y('olumsuz','♾️',e.olumsuz?'Fani yap':'Ölümsüz yap',e.olumsuz?'Ölümsüzlüğü biter':'Hiç ölmez',e.olumsuz),...(buyuk?[z('kahraman','🦸','Kahraman yap','İki kat güçlü olur',e.kahraman),z('lider','👑','Lider yap','Köyünü yönetir',koyu(e)?.bas===e.id),z('ask','💘','Âşık et','Ona bir eş bulur'),z('bebek','👶','Bebek ver','Evliyse bebek bekler')]:[]),y('yaslan','⏳','Yaşlandır','10 yaş büyür')])
+ +g('Ceza',[y('gazap','⚡','Gazap','Canı yanar, korkar'),y('hasta','🤒','Hasta et','İki gün hasta kalır'),z('sil','🗑️','Dünyadan al','Sorarak siler')])
+ +g('Kontrol',[y('tasi','🤏','Taşı','Sonra yere dokun'),y('izle','🎯','İzle','Kamera peşinden gider')])}
+function hayatHtml(e){
+ return aileHtml(e)
+ +`<div class="dzKutu"><h5>Hafızası (değiştirebilirsin)</h5>${(e.ani||[]).map((a,i)=>`<div class="dyKis"><span style="flex:1">${kac(a)}</span><button type="button" data-unut="${i}" aria-label="Bu anıyı sil">✕</button></div>`).join('')||'<div>Henüz anısı yok.</div>'}<div class="dyKis"><input data-ani maxlength="80" placeholder="Yeni bir anı yerleştir" style="flex:1;width:auto"><button type="button" data-yetki="aniekle">Ekle</button></div></div>
+ <div class="dzKutu"><h5>Yaşam günlüğü</h5>${(e.gunce||[]).map(g=>`<div>${kac(g)}</div>`).join('')||'<div>Kayıtlı olay henüz yok.</div>'}</div>${(e.sabika||[]).length?`<div class="dzKutu"><h5>Sicil</h5>${e.sabika.map(s=>`<div>${kac(s)}</div>`).join('')}</div>`:''}`}
+function duzenHtml(e){
+ const sel=(a,l,v)=>`<select data-oz="${a}">${l.map((m,i)=>`<option value="${i}"${i===v?' selected':''}>${m}</option>`).join('')}</select>`,ara=(a,ad,v)=>`<label>${ad}<input type="range" min="0.6" max="1.5" step="0.05" value="${v}" data-oz="${a}"></label>`;
+ return`<div class="dzKutu"><h5>Kişilik (en çok 3)</h5><div class="dzCip">${Object.entries(KISILIK).map(([k,a])=>`<button type="button" data-kis="${k}" class="${e.kis.includes(k)?'sec':''}">${a}</button>`).join('')}</div></div>
+ <div class="dyIzg"><label>Cinsiyet<select data-oz="cins"><option value="d"${e.cins==='d'?' selected':''}>Kadın</option><option value="e"${e.cins==='e'?' selected':''}>Erkek</option></select></label>
+ <label>Ten${sel('renk',renkleri(e.s).map((c,i)=>'Ton '+(i+1)),e.renk%renkleri(e.s).length)}</label><label>Saç rengi${sel('sac',['Siyah','Kahve','Kumral','Sarı','Kızıl','Gri'],e.sac)}</label><label>Saç modeli${sel('sm',SACM,e.sm)}</label><label>Göz rengi${sel('goz',['Kahve','Mavi','Yeşil','Gri','Ela'],e.goz)}</label><label>Vasiyeti<select data-oz="vasm"><option value="0"${e.vas!=='deniz'?' selected':''}>Toprağa gömülsün</option><option value="1"${e.vas==='deniz'?' selected':''}>Denize verilsin</option></select></label>
+ ${ara('boy','Boy',e.boy)}${ara('guc','Güç',e.guc)}${ara('hz','Hız',e.hz)}${ara('zeka','Zekâ',e.zeka)}</div>`}
+
+let halktan=false,ozetSon='';
+const profilDz=profilAc;
+profilAc=function(e,kaydirma){
+ if(e.s!=='insan')return profilDz(e,kaydirma);
+ hazirla(e);secili=e.id;acikPencere='';const p=q('dyProfil'),k=koyu(e),ms=meslek(e);
+ const sek=[['bilgi','📋','Durum'],['yetki','✨','Güçlerim'],['konus','💬','Konuş'],['aile','📖','Hayatı'],['duzen','✏️','Düzenle']],s=sek.some(x=>x[0]===profSek)?profSek:'bilgi';
+ let h=`<div class="dzUst"><div class="dzKim"><canvas id="dyPortre" width="132" height="164"></canvas><div class="o"><input data-oz="ad" maxlength="18" value="${kac(e.ad)}" aria-label="İsim"><div>${EVRE_AD[evre(e)].replace(/^\S+ /,'')}, ${Math.floor(e.yas)} yaş${k?' · '+kac(k.ad):''}${ms?' · '+ms[1].replace(/^\S+ /,''):''}</div><div id="dzIs">Şu an: ${ISAD[e.is]||'Dolaşıyor'}</div></div><div class="d"><button type="button" data-kapat aria-label="Kapat">✕</button><button type="button" data-fav aria-label="Favori" class="${e.fav?'sec':''}">${em('⭐')}</button><button type="button" data-takip aria-label="Takip et" class="${takip?'sec':''}">${em('🎯')}</button></div></div>
+ <div class="dzSek">${sek.map(([k,i,a])=>`<button type="button" data-y="psek" data-v="${k}" class="${s===k?'sec':''}">${em(i)}${a}</button>`).join('')}</div></div>`;
+ if(halktan)h+=`<button type="button" data-dz="halk" style="margin-top:8px">‹ Halk listesine dön</button>`;
+ if(s==='bilgi'){ozetSon=ozetHtml(e);h+=`<div class="dzHizli">${[['iyilestir','💖','İyileştir'],['kutsa','🙏','Kutsa'],['gazap','⚡','Gazap'],['tasi','🤏','Taşı']].map(([y,i,a])=>`<button type="button" data-yetki="${y}">${em(i)}${a}</button>`).join('')}</div><div id="dzOzet">${ozetSon}</div>`}
+ else if(s==='yetki')h+=gucHtml(e);else if(s==='konus')h+=konusHtml(e);else if(s==='aile')h+=hayatHtml(e);else h+=duzenHtml(e)+`<div class="dyKis"><button type="button" data-dz="sil">🗑️ Dünyadan kaldır</button></div>`;
+ p.innerHTML=h;p.hidden=false;if(!kaydirma)p.scrollTop=0;portre(e);const g=q('dyGecmis');if(g)g.scrollTop=1e9};
+
+let basili=false;
+q('dyProfil').addEventListener('pointerdown',()=>basili=true,true);
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>setTimeout(()=>basili=false,60),true);
+setInterval(()=>{if(!acik||!D||basili||q('dyProfil').hidden)return;const e=kimlik.get(secili),c=q('dzOzet');if(!e||!c)return;const h=ozetHtml(e);if(h!==ozetSon){ozetSon=h;c.innerHTML=h}const i=q('dzIs');if(i)i.textContent='Şu an: '+(ISAD[e.is]||'Dolaşıyor')},800);
+
+function tanriGucu(e,a){
+ const k=koyu(e);
+ if(a==='ruya'){const h=hedefAd(e);e.hp=Math.min(99,(e.hp||0)+40);inan(e,12);soyle(e,`🌙 Rüyamda gördüm: ${h.toLocaleLowerCase('tr')}…`,7000);ani(e,'anlamlı bir rüya gördüm');olay(`${e.ad} rüyanı gördü.`)}
+ else if(a==='kahraman'){if(e.kahraman)return olay(e.ad+' zaten bir kahraman.');e.kahraman=1;e.guc*=2;e.boy*=1.2;e.can=TUR.insan.can;inan(e,40);soyle(e,'🦸 Bu güç bana senden!');yaz('gelisim',`🦸 ${e.ad} kahraman oldu`,e);olay(`${e.ad} artık bir kahraman.`)}
+ else if(a==='lider'){if(!k)return olay('Bir köyü yok.');k.bas=e.id;e.asker=0;soyle(e,'👑 Onur duydum!');olay(`${e.ad} artık ${k.ad} lideri.`)}
+ else if(a==='ask'){if(kimlik.get(e.es))return olay('Zaten bir eşi var.');
+  const o=D.c.filter(o=>o.s==='insan'&&o!==e&&o.cins!==e.cins&&o.yas>=YET&&!kimlik.get(o.es)&&!akraba(e,o)&&!(e.ana&&o.ana===e.ana)&&o.ana!==e.id&&e.ana!==o.id&&e.baba!==o.id&&o.baba!==e.id).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y))[0];
+  if(!o)return olay('Ona uygun bekâr biri yok.');e.es=o.id;o.es=e.id;soyle(e,'💘 Kalbim çarpıyor!');soyle(o,'💘 Onu görünce içim ısındı');olay(`${e.ad} ile ${o.ad} birbirine âşık oldu.`)}
+ else if(a==='bebek'){const es=kimlik.get(e.es);if(!es)return olay('Önce bir eşi olmalı: Âşık et.');const an=e.cins==='d'?e:es,ba=an===e?es:e;
+  if(an.cins!=='d'||an.gebe>0||an.yas<YET||an.yas>=45)return olay(an.gebe>0?'Zaten bebek bekliyorlar.':'Şu an bebekleri olamaz.');an.gebe=3;an.bab=ba.id;soyle(an,'👶 Bir bebeğimiz olacak!');olay(`${an.ad} bebek bekliyor.`)}
+ mudahale('Tanrı bir canlıya dokundu')}
+q('dyProfil').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-dz]');if(!b||!D)return;ev.stopImmediatePropagation();const a=b.dataset.dz,v=b.dataset.v,p=q('dyProfil');
+ if(a==='halk')return pencere('halk');
+ if(a==='suz'){halkSuz=v;return pencere('halk')}
+ if(a==='goz'){inancGoz=!inancGoz;olay(inancGoz?'İnanç gözü açık: haritada herkesin inancı görünür.':'İnanç gözü kapandı.');return pencere('halk')}
+ if(a==='kisi'){const o=kimlik.get(+v);if(!o)return pencere('halk');halktan=true;profSek='bilgi';kam.x=o.x;kam.y=o.y;kam.z=Math.max(kam.z,24);takip=true;return profilAc(o)}
+ const e=kimlik.get(secili);if(!e)return;const st=p.scrollTop;
+ if(a==='dua'){const g=duaBul(e);if(!g)return;yanit(e.x,e.y,1,[g.ih]);olay(`${e.ad} duasının kabul edildiğini gördü.`)}
+ else if(a==='sil'){if(!confirm(e.ad+' dünyadan kaldırılsın mı?'))return;e.fav=0;e.olu=1;kimlik.delete(e.id);sayim[e.s]--;D.c=D.c.filter(o=>!o.olu);secili=null;p.hidden=true;icerikCiz();return}
+ else tanriGucu(e,a);
+ profilAc(e,1);p.scrollTop=st},true);
+
+/* ---------- Halk & İnanç: herkes tek listede ---------- */
+let halkSuz='hepsi';
+const pencereDz=pencere;
+pencere=function(t,ek){
+ halktan=false;if(t!=='halk')return pencereDz(t,ek);
+ const p=q('dyProfil'),once=acikPencere==='halk'&&!p.hidden?p.scrollTop:0;secili=null;takip=false;acikPencere='halk';
+ const ins=D.c.filter(e=>e.s==='insan');ins.forEach(hazirla);const say=[0,0,0];let top=0;for(const e of ins){say[gozTur(e)]++;top+=inancYuz(e)}
+ const F=[['hepsi','Hepsi',()=>true],['dua','🙏 Dua eden',e=>!!duaBul(e)],['0','Mümin',e=>gozTur(e)===0],['1','Kararsız',e=>gozTur(e)===1],['2','İnkârcı',e=>gozTur(e)===2],['fav','⭐ Favori',e=>!!e.fav]];
+ const l=ins.filter((F.find(f=>f[0]===halkSuz)||F[0])[2]).sort((a,b)=>b.fav-a.fav||a.ad.localeCompare(b.ad,'tr')).slice(0,120);
+ p.innerHTML=`<div class="dzUst"><div class="dyBas" style="margin:0 0 6px"><b>Halk ve inanç · ${ins.length} kişi</b><button type="button" data-kapat aria-label="Kapat">✕</button></div><div class="dzCip">${F.map(([k,a])=>`<button type="button" data-dz="suz" data-v="${k}" class="${halkSuz===k?'sec':''}">${a.replace(/^(\p{Extended_Pictographic}) /u,(m,x)=>em(x)+' ')}</button>`).join('')}</div></div>
+ <div class="dzSay">${INANC.map(([a,r],i)=>`<div style="--r:${r}"><b>${say[i]}</b>${a}</div>`).join('')}</div>
+ <div class="dzKutu">Ortalama inanç: <b>%${ins.length?Math.round(top/ins.length):0}</b> · ${unvanim()}<div class="dzCip" style="margin-top:5px"><button type="button" data-dz="goz" class="${inancGoz?'sec':''}">${em('👁️')} Haritada inancı göster</button></div></div>
+ ${l.map(e=>{const [a,r]=INANC[gozTur(e)],g=duaBul(e),v=inancYuz(e),k=koyu(e);return`<button type="button" class="dzSatir" data-dz="kisi" data-v="${e.id}">${e.fav?em('⭐')+' ':''}<b>${kac(e.ad)}</b> · ${Math.floor(e.yas)} yaş${k?' · '+kac(k.ad):''}<span style="float:right;color:${r}">${a} %${v}</span>${g?`<small>${em('🙏')} “${kac(duaMetni(g))}”</small>`:''}<div class="dyBar"><i style="width:${v}%;background:${r}"></i></div></button>`}).join('')||'<p>Bu listede kimse yok.</p>'}`;
+ p.hidden=false;p.scrollTop=once};
+
+/* panel açıkken alt menü yer kaplamasın */
+new MutationObserver(()=>{const p=q('dyProfil'),a=!p.hidden&&!!p.querySelector('.dzUst');kok.classList.toggle('kisiAcik',a);if(p.hidden)halktan=false}).observe(q('dyProfil'),{attributes:true,attributeFilter:['hidden'],childList:true});
+
+/* ---------- alt menü: Gez · Güçler · Yarat · Halk · Dünya ---------- */
+const gucDz=MENU.guc,dunyaDz=MENU.dunya,yaratDz=MENU.yarat,aracDz=MENU.arac;
+MENU.guc=()=>{const g=gucDz(),h=dunyaDz()[1];return h?[...g,['👥 Toplum',h[1]]]:g};
+MENU.yarat=()=>{const y=yaratDz(),a=aracDz();return[['🐾 Canlı',y.flatMap(x=>x[1])],['🗺️ Arazi',a[1][1]],['🌳 Doğa',a[2][1]],['🛠️ Düzenle',a[0][1]]]};
+MENU.dunya=()=>[
+ ['🏘️ Yönetim',[['data-koyler','🏘️','Köyler'],['data-ac2="devlet"','🏳️','Ülkeler'],['data-erzak','📦','Erzak'],['data-yasalar','📜','Yasalar'],['data-adalet','⚖️','Adalet'],['data-ac2="orgut"','✊','Örgütler']]],
+ ['📖 Kayıtlar',[['data-ac2="istat"','📊','Durum'],['data-ac2="aile"','👨‍👩‍👧','Aileler'],['data-ac2="akis"','🗨️','Sohbetler'],['data-gunluk','🙏','Dualar'],['data-ac2="kayip"','🕯️','Kayıplar'],['data-arsiv','📖','Geçmiş'],['data-liste="fav"','⭐','Favoriler'],['data-liste="hepsi"','🐾','Tüm canlılar']]],
+ ['⚙️ Ayar',[['data-ac2="zaman"','🕰️','Zaman'],['data-ac2="ayar"','⚙️','Ayarlar'],['data-sesd',D&&ayar().ses===0?'🔇':'🔊','Ses'],['data-dunya','🌐','Uzaklaş']]]];
+dockCiz=function(){dock.innerHTML=[['gez','✋','Gez'],['guc','⚡','Güçler'],['yarat','🌱','Yarat'],['halk','👥','Halk'],['dunya','🌍','Dünya']].map(([k,e,a])=>`<button type="button" ${k==='halk'?'data-halk':`data-dock="${k}"`} class="${menu===k||!menu&&k==='gez'&&arac==='gez'?'sec':''}"><b>${e}</b>${a}</button>`).join('')};
+q('dyAlt').addEventListener('click',ev=>{const b=ev.target.closest('[data-halk]');if(!b||!D)return;ev.stopImmediatePropagation();menu='';arac='gez';tasinan=null;sheetCiz();dockCiz();aktifCiz();pencere('halk')},true);
+dockCiz();hizGoster();
 })();
 </script>
 </body></html>
