@@ -14907,7 +14907,7 @@ function ihtiyac(k){ /* köyün bekleyen yapısı */
  if(k.tek.tarim&&say('tarla')<Math.min(16,Math.ceil(nufus/2)))return{t:'tarla',m:{odun:3}};
  return null}
 const yeter=(k,m)=>Object.entries(m).every(([a,n])=>k.m[a]>=n);
-function yerBul(k){for(let d=1;d<18;d++){const a=[];for(let x=-d;x<=d;x++)for(let y=-d;y<=d;y++){if(Math.max(Math.abs(x),Math.abs(y))!==d||(x+y)&1)continue;const X=k.x+x*2,Y=k.y+y*2,t=tip(X,Y);if(t>1&&t<6&&!k.yapi.some(p=>Math.abs(p.x-X)<2&&Math.abs(p.y-Y)<2))a.push([X,Y])}if(a.length)return sec(a)}return null}
+function yerBul(k){for(let d=1;d<18;d++){const a=[];for(let x=-d;x<=d;x++)for(let y=-d;y<=d;y++){if(Math.max(Math.abs(x),Math.abs(y))!==d||(x+y)&1)continue;const X=k.x+x*2,Y=k.y+y*2,t=tip(X,Y);if(t>1&&t!==6&&!k.yapi.some(p=>Math.abs(p.x-X)<2&&Math.abs(p.y-Y)<2))a.push([X,Y])}if(a.length)return sec(a)}return null}
 function calis(e,k){
  if(e.kis.includes('tembel')&&Math.random()<.35)return git(e,'dinlen',e.x,e.y,R(3,6));
  if(Math.random()<(e.kis.includes('sosyal')?.18:.05)){const o=yakin(e,12,o=>o.s==='insan'&&o.is!=='uyu');if(o)return git(e,'sohbet',o.x+.7,o.y,3,o.id)}
@@ -18111,7 +18111,7 @@ function imar(){
   if(ev<Math.ceil(n/4)&&ev<22)t=k.tek.tasev?'tasev':'kulube';
   else{const s=PLAN.find(([a,m])=>n>=m&&!var_(a));if(s)t=s[0];else if(n>=8&&!var_('iskele')){p=kiyiBul(k);if(p)t='iskele'}}
   if(!t)continue;p=p||yerBul(k);if(p)insaBaslat(k,t,p)}}
-const yeniYer=(x,y)=>x>8&&y>Y0+8&&x<W-8&&y<Y1-8&&!su(x,y)&&[2,3,4,8].includes(tip(x|0,y|0))&&!D.koy.some(k=>Math.hypot(k.x-x,k.y-y)<34);
+const yeniYer=(x,y)=>x>8&&y>Y0+8&&x<W-8&&y<Y1-8&&!su(x,y)&&[2,3,4,5,7,8].includes(tip(x|0,y|0))&&!D.koy.some(k=>Math.hypot(k.x-x,k.y-y)<34);
 function kervanTur(){
  const K=D.kervan;
  if(K){const l=K.ids.map(i=>kimlik.get(i)).filter(Boolean);if(!l.length){D.kervan=null;return}
@@ -18826,7 +18826,7 @@ Object.assign(BINA,{toplumevi:['🏤 Topluluk evi','Halk toplanır, küsler bar�
 const CAG_YAPI=CAGLAR.flatMap(c=>c.yapi||[]);IBADET.push('buyukmabet');
 const cagi=k=>k?.cag||0,bitmis=(k,t)=>k.yapi.some(p=>p.t===t&&p.i>=1);
 function genisYer(k){for(let d=3;d<30;d++){const a=[];for(let i=-d;i<=d;i++)a.push([i,-d],[i,d],[-d,i],[d,i]);a.sort(()=>Math.random()-.5);
- for(const[x,y]of a){const X=k.x+x,Y=k.y+y,t=tip(X,Y);if(t>1&&t<6&&tip(X-1,Y)>1&&tip(X+1,Y)>1&&!D.koy.some(o=>o.yapi.some(p=>Math.abs(p.x-X)<4&&Math.abs(p.y-Y)<3)))return[X,Y]}}return yerBul(k)}
+ for(const[x,y]of a){const X=k.x+x,Y=k.y+y,t=tip(X,Y);if(t>1&&t!==6&&tip(X-1,Y)>1&&tip(X+1,Y)>1&&!D.koy.some(o=>o.yapi.some(p=>Math.abs(p.x-X)<4&&Math.abs(p.y-Y)<3)))return[X,Y]}}return yerBul(k)}
 function cagAtla(k){if(cagi(k)>=CAGLAR.length-1)return false;k.cag=cagi(k)+1;k.gp=0;const c=CAGLAR[k.cag];
  k.tek.ates=k.tek.alet=k.tek.barinak=k.tek.tarim=1;if(k.cag>1)k.tek.ambar=k.tek.bakir=k.tek.tasev=1;if(k.cag>2)k.tek.demir=k.tek.anit=1;
  haber(`${c.em} ${k.ad} ${c.ad}’na geçti! Yeni silah: ${c.silah}`,k.x,k.y);yaz('gelisim',`${c.em} ${k.ad}: ${c.ad} başladı`);ses('gumbur');
@@ -19608,6 +19608,35 @@ Barış ilan edilmiş|Nihayet rahat nefes
 Arkadaşlık ne güzel|İyi günde kötü günde
 Görüşürüz o zaman|Selametle`));
 Object.assign(TUR_AD,{hasat2:'Hasat',huzur:'Huzur',ilim:'İlim',dinc:'Dinçlik',b_uyku:'Uykusuzluk',b_istah:'Açlık',b_akil:'Akıl karışması',b_yalniz:'Yalnızlık'});
+/* ===== biyoma özel evler ve simge yapılar ===== */
+const SIMGE={2:['fener','🗼 Deniz feneri','Kıyıya yol gösterir'],3:['cardak','🌸 Çiçek çardağı','Şenlik yeri'],4:['agacev','🌳 Ağaç ev','Ormanın gözcüsü'],5:['burc','🏯 Taş burç','Tepeleri korur'],7:['buzsaray','❄️ Buz sarayı','Karın incisi'],8:['piramit','🔺 Piramit','Çölün büyük anıtı']};
+for(const[t,ad,amac]of Object.values(SIMGE))BINA[t]=[ad,amac];
+const ucgen=(r,...p)=>{ctx.fillStyle=r;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.fill()};
+const kubbe=(r,x,y,a)=>{ctx.fillStyle=r;ctx.beginPath();ctx.arc(x,y,a,Math.PI,0);ctx.fill()};
+const yapiBiyom0=yapiCiz;
+yapiCiz=function(p,k,zaman){
+ const z=kam.z,ev=p.t==='kulube'||p.t==='tasev',s=Object.values(SIMGE).some(v=>v[0]===p.t),b=ev?tip(p.x,p.y):0;
+ if(z<8||p.i<1||!(s||(ev&&b!==3&&SIMGE[b])))return yapiBiyom0(p,k,zaman);
+ const x=EX(p.x+.5),y=EY(p.y+1),h=1+(p.kat||0)*.2;
+ if(x<-z*4||y<0||x>EN+z*4||y>BOY+z*5)return;
+ const d=(r,a,c,w,e)=>kutu(x+a*z,y-c*z,w*z,e*z,r),u=(r,...n)=>ucgen(r,...n.map((v,i)=>i%2?y-v*z:x+v*z));
+ if(ev){
+  if(b===7){kubbe('#eaf6ff',x,y,z*h);kubbe('#4a6a85',x,y,z*.35);ctx.strokeStyle='#a9cbe0';ctx.lineWidth=1;for(const a of[.6,.85]){ctx.beginPath();ctx.arc(x,y,z*h*a,Math.PI,0);ctx.stroke()}}
+  else if(b===8){d('#d9a760',-.9,1.1*h,1.8,1.1*h);d('#b07e40',-1,1.25*h,2,.18);d('#5a3a1c',-.2,.65,.4,.65);d('#5a3a1c',.4,.9*h,.25,.25)}
+  else if(b===4){d('#8a5a2e',-.85,h,1.7,h);for(let i=1;i<4;i++)d('#5e3a1a',-.85,h*i/4,1.7,.06);u('#2f5a2a',-1.1,h,0,h+.9,1.1,h);d('#3a2412',-.18,.6,.36,.6)}
+  else if(b===2){for(const a of[-.7,-.05,.6])d('#6b4a28',a,.45,.12,.45);d('#c9985a',-.85,.45+h*.8,1.7,h*.8);u('#d8c26a',-1.15,.4+h*.8,0,1.2+h,1.15,.4+h*.8)}
+  else{d('#9a9690',-.85,h,1.7,h);u('#55606e',-1,h,0,h+.8,1,h);d('#3a2a1a',-.18,.6,.36,.6)}
+ }else if(p.t==='piramit'){u('#e3b965',-2,0,0,2.8,2,0);u('#b98d42',0,2.8,2,0,.5,0);u('#ffd84a',-.3,2.38,0,2.8,.35,2.3);d('#4a3016',-.25,.5,.5,.5)}
+ else if(p.t==='buzsaray'){for(const[a,c]of[[-1.2,1.6],[0,2.4],[1.2,1.6]]){d('#cfeaff',a-.4,c,.8,c);u('#6fb4e8',a-.5,c,a,c+.9,a+.5,c)}d('#2f5d82',-.2,.6,.4,.6)}
+ else if(p.t==='fener'){for(let i=0;i<5;i++)d(i%2?'#c8382c':'#f4efe6',-.4,(i+1)*.5,.8,.5);d('#ffe566',-.3,2.9,.6,.4);u('#333',-.5,2.9,0,3.4,.5,2.9)}
+ else if(p.t==='agacev'){d('#6b4423',-.25,1.6,.5,1.6);kubbe('#2f7a3a',x,y-z*1.9,z*1.3);d('#b07a42',-.6,2,1.2,.8);u('#7a3f22',-.8,2,0,2.6,.8,2)}
+ else if(p.t==='burc'){d('#8b8780',-.8,2.2,1.6,2.2);for(const a of[-.8,-.2,.4])d('#8b8780',a,2.55,.4,.35);d('#2c2620',-.25,.7,.5,.7);d('#c0392b',0,3.2,.5,.3);d('#333',0,3.2,.07,.65)}
+ else{for(const a of[-.9,.75])d('#8a5a2e',a,1.4,.15,1.4);u('#d86a9a',-1.2,1.4,0,2.2,1.2,1.4);for(let i=0;i<6;i++)d(i%2?'#fff':'#ffd84a',-.9+i*.34,1.45,.16,.16)}
+};
+setInterval(()=>{if(!acik||!D||!hiz)return;
+ for(const k of D.koy){const v=SIMGE[tip(k.x,k.y)];
+  if(!v||halk(k).length<8||k.yapi.some(p=>p.t===v[0]||p.oto&&p.i<1))continue;
+  const y=genisYer(k);if(y)insaBaslat(k,v[0],y)}},6000);
 })();
 </script>
 </body></html>
