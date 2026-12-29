@@ -17454,7 +17454,7 @@ function yapiYanar(){for(const f of atesler)for(const k of D.koy){const p=k.yapi
 const GERCEK=['simsek','meteor','hortum','yangin','deprem','volkan','gokkusagi'];
 let olaylarG=[],sonVurus=0,sarsinti=0;
 const degisKare=(x,y)=>parca.delete(((y/CH)|0)*128+((x/CH)|0));
-const izEkle=(x,y,r,tur)=>{(D.iz=D.iz||[]).push({x,y,r,tur,t:D.t});if(D.iz.length>60)D.iz.shift()};
+const izEkle=(x,y,r,tur)=>{(D.iz=Array.isArray(D.iz)?D.iz:[]).push({x,y,r,tur,t:D.t});if(D.iz.length>60)D.iz.shift()};
 /* ağaç devrilir ya da kömürleşir: kütüğü kalır */
 function agacYik(x,y,tur){const o=nesne(x,y);if(o!==1&&o!==2&&o!==4&&o!==7)return 0;topla(x,y);if(o===1){(D.kutuk=D.kutuk||{})[y*W+x]={b:D.t+GUN,t:tur,a:Math.random()<.5?-1:1}}degisKare(x,y);return o}
 function alanda(x,y,r,f){const R_=Math.ceil(r);for(let a=-R_;a<=R_;a++)for(let b=-R_;b<=R_;b++)if(a*a+b*b<=r*r+1)f((x|0)+a,(y|0)+b,a,b)}
@@ -17559,7 +17559,7 @@ function gercekCiz(t){
 /* kalıcı izler: krater, yanık, çatlak, devrik ve kömür ağaçlar */
 function izCiz(){
  const z=kam.z;if(z<6||duzluk()<1)return;
- for(const i of D.iz||[]){const x=EX(i.x),y=EY(i.y),r=i.r*z,yas=(D.t-i.t)/(GUN*5);if(yas>1||x<-r*2||x>EN+r*2||y<-r*2||y>BOY+r*2)continue;const a=1-yas;
+ for(const i of Array.isArray(D.iz)?D.iz:[]){const x=EX(i.x),y=EY(i.y),r=i.r*z,yas=(D.t-i.t)/(GUN*5);if(yas>1||x<-r*2||x>EN+r*2||y<-r*2||y>BOY+r*2)continue;const a=1-yas;
   const g=ctx.createRadialGradient(x,y,0,x,y,r*1.3);if(i.tur==='krater'){g.addColorStop(0,`rgba(18,10,6,${.9*a})`);g.addColorStop(.5,`rgba(55,35,22,${.8*a})`);g.addColorStop(.68,`rgba(130,100,72,${.75*a})`);g.addColorStop(1,'rgba(60,40,25,0)')}else{g.addColorStop(0,`rgba(12,8,6,${.75*a})`);g.addColorStop(1,'rgba(12,8,6,0)')}
   ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,r*1.3,r*.85,0,0,7);ctx.fill()}
  for(const c of D.catlak||[]){const a=1-(D.t-c.t)/(GUN*4);if(a<=0)continue;for(const l of c.c){ctx.strokeStyle=`rgba(30,18,10,${a})`;ctx.lineWidth=Math.max(1.5,z*.16);ctx.beginPath();l.forEach((q_,i)=>i?ctx.lineTo(EX(q_[0]),EY(q_[1])):ctx.moveTo(EX(q_[0]),EY(q_[1])));ctx.stroke()}}
@@ -19273,6 +19273,7 @@ const OGR=[
  ['🔒 Kilitler ve kayıt','Üzerinde 🔒 olan şeyler henüz kapalı; fiyatı yazıyorsa iki kez dokunarak alabilirsin. Dünyan bu cihazda saklanır. “← Kayıtlar” ile çıkabilirsin. Beni tekrar istersen köşedeki ❓ düğmesine dokun.','#dyGeri']];
 const ogr=document.createElement('div');ogr.id='dyOgr';ogr.hidden=true;ogr.setAttribute('role','dialog');ogr.setAttribute('aria-label','Eğitmen');
 const ogrDg=document.createElement('button');ogrDg.type='button';ogrDg.id='dyOgrDg';ogrDg.hidden=true;ogrDg.textContent='❓';ogrDg.setAttribute('aria-label','Eğitmeni aç');kok.append(ogr,ogrDg);
+ogrDg.style.cssText='top:calc(114px + env(safe-area-inset-top));right:8px;bottom:auto;left:auto;width:30px;height:30px;min-width:0;min-height:0;padding:0;font-size:14px';
 let ogrI=0,ogrHiz=1;
 function ogrParla(){const s=!ogr.hidden&&OGR[ogrI][2];kok.querySelectorAll('.dyParla').forEach(e=>{if(!s||!e.matches(s))e.classList.remove('dyParla')});if(s)kok.querySelectorAll(s).forEach(e=>e.classList.add('dyParla'))}
 function ogrCiz(){const[b,m]=OGR[ogrI],son=ogrI===OGR.length-1;
@@ -19306,7 +19307,7 @@ yapiCiz=function(p,k,zaman){
 function yolCiz(zaman){
  const z=kam.z;if(z<4)return;
  /* patika: yalnız insanların sık yürüdüğü karelerde */
- for(const i in D.iz){const n=D.iz[i];if(n<6)continue;const[X,Y]=i.split(',').map(Number),x=EX(X+.5),y=EY(Y+1);
+ for(const i in D.patika){const n=D.patika[i];if(n<6)continue;const[X,Y]=i.split(',').map(Number),x=EX(X+.5),y=EY(Y+1);
   if(x<-z||x>EN+z||y<-z||y>BOY+z)continue;
   ctx.fillStyle=n>20?'rgba(160,150,130,.8)':'rgba(150,120,80,.45)';ctx.beginPath();ctx.arc(x,y,z*(n>20?.34:.25),0,7);ctx.fill()}
  const cizgi=(a,b,en,araba,n)=>{const x1=EX(a.x+.5),y1=EY(a.y+1),x2=x1+fark(b.x-a.x)*z,y2=EY(b.y+1);
@@ -19420,7 +19421,7 @@ let tikNo=0;
 setInterval(()=>{
  postaDg.hidden=!acik||!D||!q('dyKayit').hidden||!q('dyProfil').hidden;
  if(!acik||!D||!hiz)return;tikNo++;
- const iz=D.iz||(D.iz={});
+ const iz=D.patika||(D.patika={});
  for(const e of D.c)if(e.s==='insan'&&!e.olu&&e.koy&&!su(e.x,e.y)){const i=(e.x|0)+','+(e.y|0),son_=e._iz;if(son_!==i){iz[i]=Math.min(40,(iz[i]||0)+1);e._iz=i}}
  if(tikNo%60===0||Object.keys(iz).length>1500)for(const i in iz)if(--iz[i]<=0)delete iz[i];
  if(tikNo%20===0)mektupGonder();
