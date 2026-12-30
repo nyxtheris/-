@@ -13734,20 +13734,17 @@ function alimAdmin(kutu){
 #cfMenu .cfKart button{min-height:0;padding:7px 4px;font-size:.8rem}
 #cfYukle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#2c4423;color:#fff;font-weight:800;font-size:1.1rem}#cfYukle[hidden]{display:none}
 #cf3d.panelli #cfJoy{opacity:.35}
-#cfEnv{position:absolute;left:18px;bottom:132px;display:flex;gap:6px;z-index:3}#cfEnv[hidden],#cfGol[hidden],#cfGol [hidden]{display:none}
+#cfJoy{bottom:calc(18px + var(--olta,0px))}#cfZip{bottom:calc(20px + var(--olta,0px))}#cfEylem{bottom:calc(14px + var(--olta,0px))}
+#cfEnv{position:absolute;left:18px;bottom:calc(132px + var(--olta,0px));display:flex;gap:6px;z-index:3}#cfEnv[hidden],#cfGol[hidden],#cfGol [hidden]{display:none}
 #cfEnv button{width:52px;height:52px;min-height:0;padding:0;font-size:1.6rem;border-radius:12px;background:#0005;border:2px solid #fff7;touch-action:manipulation}
 #cfEnv button+button[aria-pressed=true]{background:#2f8a35bb;border-color:#ffe27a}
-#cfGol{position:absolute;left:50%;bottom:194px;transform:translateX(-50%);width:min(320px,calc(100% - 24px));display:flex;flex-direction:column;gap:6px;background:#1c2450d9;color:#fff;border-radius:16px;padding:8px;z-index:3;text-align:center}
-#cfGol p{margin:0;font-size:.85rem;font-weight:700}#cfGol p:empty{display:none}
-#cfGol button{min-height:0;padding:8px;color:#fff;font-weight:800;border-radius:12px;background:#0005;border:2px solid #fff5;touch-action:none}
-#cfGol .goYem{display:flex;gap:6px}#cfGol .goYem button{flex:1;touch-action:manipulation}#cfGol .goYem button[aria-pressed=true]{border-color:#ffe27a;background:#8a5a24}
-#cfGol .goAt{background:#2f8a35;font-size:1.05rem}
-.goCubuk{position:relative;height:30px;background:#0e1330;border-radius:99px;overflow:hidden;border:2px solid #4a4290}
-.goCubuk i{position:absolute;top:0;bottom:0;background:linear-gradient(#63e39a,#1f9e5c)}.goCubuk b{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;border-radius:4px;background:#fff;box-shadow:0 0 8px #fff}
-#cfZip{position:absolute;left:134px;bottom:20px;width:64px;height:64px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff7;background:#0006;color:#fff;font-weight:800;touch-action:none;z-index:2}
-#cifKap:not(.uc3) #cfDuz,#cifKap.izle #cfDuz,#cifKap.izle .cifUst,#cifKap.izle .cifBtn,#cifKap.izle #bahceNot{display:none!important}
-#cfIzle{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:10px;align-items:center;background:#3b2a18e8;color:#fff;border-radius:14px;padding:6px 10px;z-index:6}
-#cfIzle button{min-height:0;padding:7px 12px}
+#cfGol{position:absolute;left:50%;bottom:calc(4px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(280px,calc(100% - 12px));display:flex;flex-direction:column;gap:3px;background:#1c2450cc;color:#fff;border-radius:12px;padding:4px;z-index:3;text-align:center}
+#cfGol p{margin:0;font-size:.7rem;line-height:1.2;font-weight:700}#cfGol p:empty{display:none}
+#cfGol button{min-height:0;height:32px;padding:0 6px;font-size:.75rem;color:#fff;font-weight:800;border-radius:9px;background:#0005;border:2px solid #fff5;touch-action:manipulation}
+#cfGol .goSira,#cfGol .goYem{display:flex;gap:3px}#cfGol .goYem button[aria-pressed=true]{border-color:#ffe27a;background:#8a5a24}
+#cfGol .goAt{flex:1;background:#2f8a35;font-size:.85rem;touch-action:none}
+.goCubuk{position:relative;height:18px;background:#0e1330;border-radius:99px;overflow:hidden;border:2px solid #4a4290}
+.goCubuk i{position:absolute;top:0;bottom:0;background:linear-gradient(#63e39a,#1f9e5c)}.goCubuk b{position:absolute;top:0;bottom:0;width:5px;margin-left:-2px;border-radius:4px;background:#fff;box-shadow:0 0 8px #fff}
 </style>
 <script>
 /* ================= 3 BOYUTLU ÇİFTLİK =================
@@ -14780,7 +14777,7 @@ function kare(z){
 let envAc=false,elde_='el',go=null,envEl=null,golEl=null;
 const goletIci=(x,z)=>((x-GOLET[0])/4.4)**2+((z-GOLET[1])/3.1)**2<1;
 function envKur(){
-  envEl=el('div');envEl.id='cfEnv';golEl=el('div','<div class="goYem"></div><div class="goCubuk" hidden><i></i><b></b></div><p aria-live="polite"></p><button type="button" class="goAt"></button>');golEl.id='cfGol';
+  envEl=el('div');envEl.id='cfEnv';golEl=el('div','<p aria-live="polite"></p><div class="goCubuk" hidden><i></i><b></b></div><div class="goSira"><div class="goYem"></div><button type="button" class="goAt"></button></div>');golEl.id='cfGol';
   for(const e of[envEl,golEl])e.addEventListener('pointerdown',v=>v.stopPropagation());
   golEl.querySelector('.goAt').addEventListener('pointerdown',e=>{e.preventDefault();sesC();goBas()});
   katman.append(envEl,golEl);envCiz();goCiz();
@@ -14788,8 +14785,8 @@ function envKur(){
 function envCiz(){
   const slot=(ic,ad,f,sec)=>{const b=document.createElement('button');b.type='button';b.textContent=ic;b.setAttribute('aria-label',ad);b.setAttribute('aria-pressed',!!sec);b.onclick=f;return b};
   const ana=slot(elde_==='olta'?'🎣':'✋','Envanter',()=>{envAc=!envAc;envCiz()});ana.setAttribute('aria-expanded',envAc);
-  envEl.replaceChildren(ana,...(envAc?[slot('✋','Boş el',()=>{goBitir();elde_='el';envCiz();goCiz()},elde_==='el'),
-    slot('🎣','Olta',()=>{elde_='olta';envCiz();goCiz();if(!go)goBas()},elde_==='olta')]:[]));
+  envEl.replaceChildren(ana,...(envAc?[slot('✋','Boş el',()=>{goBitir();elde_='el';envAc=false;envCiz();goCiz()},elde_==='el'),
+    slot('🎣','Olta',()=>{elde_='olta';envAc=false;envCiz();goCiz()},elde_==='olta')]:[]));
 }
 const goYaz=t=>{golEl.querySelector('p').textContent=t};
 function goCiz(){
@@ -14842,6 +14839,7 @@ function goKare(){
   const gizle=!!(zy||duz||panelAcik());envEl.hidden=gizle;golEl.hidden=gizle||elde_!=='olta';
   if(go&&(gizle||hyp(ben.x-go.bx,ben.z-go.bz)>.3))goBitir('Oltayı topladın.');
   if(go&&go.faz==='cek'){const z=performance.now();if(go.t0===null)go.t0=z;const f=((z-go.t0)/1000*go.n.hiz)%2;go.p=(f<1?f:2-f)*100;golEl.querySelector('.goCubuk b').style.left=go.p+'%'}
+  const kay=!golEl.hidden&&kap.clientWidth<700?golEl.offsetHeight+4+'px':'0px';if(katman.style.getPropertyValue('--olta')!==kay)katman.style.setProperty('--olta',kay);
   if(gizle||elde_!=='olta')return;
   const sx=sin(ben.yon),sz=cos(ben.yon),E=ekranda(ben.x+sx*.3-sz*.25,.85,ben.z+sz*.3+sx*.25),P=ekranda(ben.x+sx*1.2,1.7,ben.z+sz*1.2);
   if(!E||!P)return;
