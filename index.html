@@ -20879,12 +20879,22 @@ st.textContent=`#biPencere,#biDavet{position:fixed;inset:0;z-index:10050;backgro
 #biSohListe p{margin:0;padding:5px 9px;border-radius:10px;background:#26346b;align-self:flex-start;max-width:90%}
 #biSohListe p.ben{background:#2f7d70;align-self:flex-end}
 #biSohForm{display:flex;gap:6px}#biSohForm input{flex:1;min-width:0;padding:8px}#biSohForm button{padding:8px 12px}
-#biBalon{font-size:.9rem;overflow-wrap:anywhere}`;
+#biBalon{font-size:.9rem;overflow-wrap:anywhere}
+#biTam{position:fixed;top:10px;right:66px;z-index:3;border-radius:50%!important;width:48px;height:48px;padding:0!important}
+#biPencere.tam{padding:0;background:#000}
+#biPencere.tam .biKutu{background:#000}
+#biPencere.tam h3,#biPencere.tam #biIpucu,#biPencere.tam #biKapat,#biPencere.tam .biSira:not(.elle){display:none}
+#biPencere.tam #biEkran{position:fixed;inset:0;z-index:1;background:#000}
+#biPencere.tam #biEkran iframe,#biPencere.tam #biEkran video{width:100%;height:100%;border-radius:0}
+#biPencere.tam .biSira.elle{position:fixed;left:8px;bottom:8px;z-index:3}
+#biPencere.tam .biSira.elle a{display:none}
+#biPencere.tam #biDurum{position:fixed;top:14px;left:10px;right:126px;z-index:2;pointer-events:none;text-shadow:0 0 4px #000,0 0 4px #000;opacity:0;transition:opacity .4s}
+#biPencere.tam #biDurum.yeni{opacity:1}`;
 document.head.appendChild(st);
 const kutu=(id,ic)=>{const d=document.createElement('div');d.id=id;d.hidden=true;d.innerHTML='<div class="biKutu" role="dialog">'+ic+'</div>';document.body.appendChild(d);return d};
 const P=kutu('biPencere',`<h3>🍿 Birlikte İzle</h3>
 <div id="biKur" style="display:flex;flex-direction:column;gap:8px"><select id="biKim" aria-label="Arkadaş"></select><input id="biLink" type="url" inputmode="url" placeholder="Linki yapıştır (https://...)"><button type="button" id="biGonder">Gönder ve aç</button></div>
-<div id="biIzle" hidden style="display:flex;flex-direction:column;gap:8px"><button type="button" id="biSohAc" aria-label="Sohbet">💬<i id="biSohSay" hidden></i></button><div id="biBalon" hidden></div><div id="biSoh" hidden><div id="biSohListe" role="log"></div><form id="biSohForm"><input id="biSohYazi" maxlength="300" placeholder="Mesaj yaz" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Gönder">➤</button></form></div><div id="biDurum" role="status"></div><div id="biEkran"></div><small id="biIpucu"></small>
+<div id="biIzle" hidden style="display:flex;flex-direction:column;gap:8px"><button type="button" id="biTam" aria-label="Tam ekran">⛶</button><button type="button" id="biSohAc" aria-label="Sohbet">💬<i id="biSohSay" hidden></i></button><div id="biBalon" hidden></div><div id="biSoh" hidden><div id="biSohListe" role="log"></div><form id="biSohForm"><input id="biSohYazi" maxlength="300" placeholder="Mesaj yaz" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Gönder">➤</button></form></div><div id="biDurum" role="status"></div><div id="biEkran"></div><small id="biIpucu"></small>
 <div class="biSira"><button type="button" id="biBas">▶ Başlattım</button><button type="button" id="biDur">⏸ Durdurdum</button><a class="biTus" id="biSekme" target="_blank" rel="noopener noreferrer">↗ Yeni sekmede aç</a></div></div>
 <button type="button" id="biKapat">✕ Kapat</button>`);
 const D=kutu('biDavet',`<h3 id="biDavetBaslik"></h3><p id="biDavetSite" style="word-break:break-all"></p><div class="biSira"><button type="button" id="biEvet">Aç</button><button type="button" id="biHayir">Hayır</button></div>`);
@@ -20929,7 +20939,17 @@ function ytKimlik(u){
   return v&&/^[\w-]{11}$/.test(v)?v:null;
 }
 
-const durumYaz=t=>{$$('biDurum').textContent=t};
+let durumT=0;
+const durumYaz=t=>{const d=$$('biDurum');d.textContent=t;d.classList.add('yeni');clearTimeout(durumT);durumT=setTimeout(()=>d.classList.remove('yeni'),4000)};
+/* tam ekran: videoyu değil bütün pencereyi büyüt, sohbet üstünde kalsın */
+function tamEkran(ac){
+  P.classList.toggle('tam',ac);$$('biTam').textContent=ac?'🗗':'⛶';
+  try{
+    if(ac&&P.requestFullscreen)P.requestFullscreen().then(()=>{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{})}).catch(()=>{});
+    if(!ac&&document.fullscreenElement===P)document.exitFullscreen().catch(()=>{});
+  }catch(e){}
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&P.classList.contains('tam'))tamEkran(false)});
 /* köşe sohbeti: kaydedilmez, pencere kapanınca silinir */
 let okunmamis=0,balonT=0;
 function sohSay(){$$('biSohSay').textContent=okunmamis;$$('biSohSay').hidden=!okunmamis}
@@ -20949,7 +20969,7 @@ function haber(s){
   if(!es)return;
   const o=oyn(),z=o?Math.round(o.yer()*10)/10:null,b=beklenenYer();
   /* aynı durum ve aynı yer: mesaj harcama (ileri/geri sarma ise gönderilir) */
-  if(son&&son.s===s&&(z===null||b===null?son.kim===ben():Math.abs(z-b)<3))return;
+  if(son&&son.s===s&&(z===null||b===null?son.kim===ben():Math.abs(z-b)<2))return;
   son={s,z,t:Date.now(),kim:ben()};
   durumYaz(s==='bas'?'▶ Başlattın':'⏸ Durdurdun');
   yolla(es,{t:s,z});
@@ -20964,12 +20984,21 @@ function otoHaber(s){
   }
   bekle=null;haberT=setTimeout(()=>haber(s),700);
 }
+/* ileri/geri sarma olay vermeyebilir: saniyedeki sıçramayı yakala (tek gönderim) */
+let iz=null;
+setInterval(()=>{
+  const o=es&&son&&oyn();if(!o){iz=null;return}
+  const y=o.yer(),t=Date.now(),e=iz;iz={o:vid||yt,y,t};
+  if(!e||e.o!==iz.o||(bekle&&t<bekle.son))return;
+  const fark=y-e.y;
+  if(fark<-2||fark>(t-e.t)/1000+2)otoHaber(o.oynuyor()?'bas':'dur');
+},500);
 /* arkadaşın komutunu kendi oynatıcında uygula */
 function uygula(){
   const o=oyn(),b=beklenenYer();if(!o||!son||son.kim===ben())return;
   clearTimeout(haberT);
   const ister=son.s==='bas';
-  if(b!==null&&Math.abs(o.yer()-b)>1.5){o.git(b)}
+  if(b!==null&&Math.abs(o.yer()-b)>1.5){o.git(b);iz=null}
   if(o.oynuyor()===ister){bekle=null;if(!ister)o.dur();return}
   bekle={s:son.s,son:Date.now()+30000};
   if(ister){o.bas();const k=son;setTimeout(()=>{const x=oyn();if(x&&son===k&&!x.oynuyor())durumYaz('👆 Telefon kendiliğinden başlatmadı, videoya bir kez dokun')},3000)}
@@ -20988,15 +21017,15 @@ function izle(u){
   $$('biSekme').href=link;durumYaz('');
   const E=$$('biEkran'),v=ytKimlik(u),dosya=/\.(mp4|webm|m4v|ogv|mp3|m4a)$/i.test(u.pathname);
   const elle=!v&&!dosya;
-  $$('biBas').hidden=$$('biDur').hidden=!elle;
+  $$('biBas').hidden=$$('biDur').hidden=!elle;$$('biBas').parentNode.classList.toggle('elle',elle);
   $$('biIpucu').textContent=elle?'Ekran boş ya da hatalıysa site burada açılmaya izin vermiyor: “Yeni sekmede aç”.':'Biriniz başlatıp durdurunca diğerinde de aynısı olur.';
   if(v){
-    const f=document.createElement('iframe');f.id='biYt';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;
-    f.src='https://www.youtube.com/embed/'+v+'?enablejsapi=1&playsinline=1'+(location.protocol.startsWith('http')?'&origin='+encodeURIComponent(location.origin):'');
+    const f=document.createElement('iframe');f.id='biYt';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media; picture-in-picture';
+    f.src='https://www.youtube.com/embed/'+v+'?enablejsapi=1&playsinline=1&fs=0'+(location.protocol.startsWith('http')?'&origin='+encodeURIComponent(location.origin):'');
     E.appendChild(f);
     ytHazir(()=>{if(!f.isConnected)return;yt=new YT.Player(f,{events:{onReady:()=>{ytOk=true;uygula()},onStateChange:e=>{if(e.data===1)otoHaber('bas');else if(e.data===2||e.data===0)otoHaber('dur')}}})});
   }else if(dosya){
-    const o=document.createElement('video');o.controls=true;o.playsInline=true;o.src=link;
+    const o=document.createElement('video');o.controls=true;o.playsInline=true;o.setAttribute('controlsList','nofullscreen');o.src=link;
     vid=o;o.onloadedmetadata=()=>uygula();o.onplaying=()=>otoHaber('bas');o.onseeked=()=>otoHaber(o.paused?'dur':'bas');o.onpause=()=>otoHaber('dur');E.appendChild(o);
   }else{
     const f=document.createElement('iframe');
@@ -21005,7 +21034,7 @@ function izle(u){
     f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=link;E.appendChild(f);
   }
 }
-function kapat(){bosalt();P.hidden=true;es=null;link='';son=null;sohbetSil()}
+function kapat(){tamEkran(false);bosalt();P.hidden=true;es=null;link='';son=null;sohbetSil()}
 
 async function ac(){
   if(!ben())return bildirim('Birlikte İzle için önce hesabına giriş yap.');
@@ -21065,6 +21094,7 @@ $$('biHayir').onclick=()=>{if(davet)yolla(davet.from,{t:'ret'});davet=null;D.hid
 $$('biBas').onclick=()=>haber('bas');
 $$('biDur').onclick=()=>haber('dur');
 $$('biKapat').onclick=kapat;
+$$('biTam').onclick=()=>tamEkran(!P.classList.contains('tam'));
 $$('biSohAc').onclick=()=>{const k=$$('biSoh');k.hidden=!k.hidden;$$('biBalon').hidden=true;if(!k.hidden){okunmamis=0;sohSay();$$('biSohListe').scrollTop=1e6}};
 $$('biSohForm').onsubmit=async e=>{e.preventDefault();const i=$$('biSohYazi'),m=i.value.trim();if(!m||!es)return;i.value='';if(await yolla(es,{t:'yaz',m}))sohbetEkle('',m,true);else i.value=m};
 
