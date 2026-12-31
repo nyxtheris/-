@@ -20905,7 +20905,7 @@ function dinle(){
   s.onmessage=e=>{try{const j=JSON.parse(e.data);if(j.topic===konu&&j.event==='broadcast')gelen(j.payload.payload)}catch(x){console.error(x)}};
 }
 setInterval(()=>yaz('phoenix','heartbeat',{}),25000);
-setInterval(()=>{dinle();const b=$$('biBtn');if(b)b.hidden=!(ben()&&(kayit.arkadas||kayit.admin))},1500);
+setInterval(dinle,1500);
 
 /* link denetimi */
 function temiz(s){
@@ -20963,6 +20963,7 @@ function izle(u){
 function kapat(){bosalt();P.hidden=true;es=null;link='';son=null}
 
 async function ac(){
+  if(!ben())return bildirim('Birlikte İzle için önce hesabına giriş yap.');
   P.hidden=false;
   if(link)return;
   $$('biKur').hidden=false;$$('biIzle').hidden=true;
@@ -21019,7 +21020,7 @@ $$('biDur').onclick=()=>haber('dur');
 $$('biKapat').onclick=kapat;
 
 const nav=document.querySelector('nav.menu.ana4');
-if(nav){const b=document.createElement('button');b.type='button';b.id='biBtn';b.className='kutu';b.hidden=true;b.style.background='var(--lila)';
+if(nav){const b=document.createElement('button');b.type='button';b.id='biBtn';b.className='kutu';b.style.cssText='background:var(--lila);order:8;grid-column:1/-1';
   b.innerHTML='<span class="resim">🍿</span><strong>Birlikte İzle</strong><small>Aynı linki birlikte açın</small>';b.onclick=ac;nav.appendChild(b)}
 })();
 </script>
