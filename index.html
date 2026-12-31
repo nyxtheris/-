@@ -20857,4 +20857,170 @@ setInterval(()=>{
 })();
 })();
 </script>
+<script>
+/* ---- Birlikte İzle: yalnız link ve başlat/durdur haberi gider; herkes kendi internetiyle açar ---- */
+(()=>{
+const $$=id=>document.getElementById(id);
+const st=document.createElement('style');
+st.textContent=`#biPencere,#biDavet{position:fixed;inset:0;z-index:10050;background:#000d;display:flex;align-items:center;justify-content:center;padding:8px}
+#biPencere[hidden],#biDavet[hidden]{display:none}
+.biKutu{width:100%;max-width:720px;max-height:96vh;overflow:auto;background:#14213d;color:#fff;border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.biKutu input,.biKutu select{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:2px solid #9fb8d6;font-size:1rem}
+.biKutu button,.biKutu a.biTus{padding:10px 14px;border-radius:12px;border:2px solid #ffd34d;background:#0d4f8c;color:#fff;font-weight:800;text-decoration:none;font-size:.95rem}
+.biSira{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#biEkran iframe,#biEkran video{width:100%;height:56vh;border:0;border-radius:12px;background:#000}
+#biDurum{font-weight:800;min-height:1.4em}
+#biPencere [hidden]{display:none}`;
+document.head.appendChild(st);
+const kutu=(id,ic)=>{const d=document.createElement('div');d.id=id;d.hidden=true;d.innerHTML='<div class="biKutu" role="dialog">'+ic+'</div>';document.body.appendChild(d);return d};
+const P=kutu('biPencere',`<h3>🍿 Birlikte İzle</h3>
+<div id="biKur" style="display:flex;flex-direction:column;gap:8px"><select id="biKim" aria-label="Arkadaş"></select><input id="biLink" type="url" inputmode="url" placeholder="Linki yapıştır (https://...)"><button type="button" id="biGonder">Gönder ve aç</button></div>
+<div id="biIzle" hidden style="display:flex;flex-direction:column;gap:8px"><div id="biDurum" role="status"></div><div id="biEkran"></div><small id="biIpucu"></small>
+<div class="biSira"><button type="button" id="biBas">▶ Başlattım</button><button type="button" id="biDur">⏸ Durdurdum</button><a class="biTus" id="biSekme" target="_blank" rel="noopener noreferrer">↗ Yeni sekmede aç</a></div></div>
+<button type="button" id="biKapat">✕ Kapat</button>`);
+const D=kutu('biDavet',`<h3 id="biDavetBaslik"></h3><p id="biDavetSite" style="word-break:break-all"></p><div class="biSira"><button type="button" id="biEvet">Aç</button><button type="button" id="biHayir">Hayır</button></div>`);
+
+const ben=()=>oturum&&oturum.id;
+const adim=()=>String((kayit.ad||(oturum&&oturum.u)||'Arkadaşın')).slice(0,16);
+const dostMu=id=>arkListe.some(a=>a.k_id===id&&a.s_durum==='kabul');
+let es=null,link='',son=null,davet=null,yt=null,haberT=0;
+
+/* gönderme: karşı tarafın kanalına tek istek (1 giden + 1 gelen mesaj) */
+function yolla(kime,m){
+  return fetch(SB+'/realtime/v1/api/broadcast',{method:'POST',keepalive:true,headers:{apikey:SBK,'Content-Type':'application/json'},
+    body:JSON.stringify({messages:[{topic:'bi-'+kime,event:'bi',payload:{...m,from:ben(),ad:adim()},private:false}]})})
+    .then(r=>{if(!r.ok)throw 0;return true}).catch(()=>{bildirim('Gönderilemedi, internetini kontrol et.');return false});
+}
+/* dinleme: yalnız kendi kanalım */
+let ws=null,wsKim=null,ref=0;
+const yaz=(topic,event,payload)=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref:String(++ref)}))};
+function dinle(){
+  const id=ben();
+  if(ws&&ws.readyState<2&&wsKim===id)return;
+  if(ws){ws.onclose=ws.onmessage=null;ws.close();ws=null}
+  if(!id||typeof WebSocket==='undefined')return;
+  wsKim=id;const konu='realtime:bi-'+id;
+  const s=ws=new WebSocket(SB.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+SBK+'&vsn=1.0.0');
+  s.onopen=()=>yaz(konu,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}});
+  s.onmessage=e=>{try{const j=JSON.parse(e.data);if(j.topic===konu&&j.event==='broadcast')gelen(j.payload.payload)}catch(x){console.error(x)}};
+}
+setInterval(()=>yaz('phoenix','heartbeat',{}),25000);
+setInterval(()=>{dinle();const b=$$('biBtn');if(b)b.hidden=!(ben()&&(kayit.arkadas||kayit.admin))},1500);
+
+/* link denetimi */
+function temiz(s){
+  try{const u=new URL(String(s).trim());
+    if(u.protocol!=='https:'||u.username||u.password||u.origin===location.origin||u.href.length>1500)return null;
+    return u}catch(e){return null}
+}
+function ytKimlik(u){
+  const h=u.hostname.replace(/^(www|m|music)\./,'');let v=null;
+  if(h==='youtu.be')v=u.pathname.slice(1);
+  else if(h==='youtube.com')v=u.searchParams.get('v')||(u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)||[])[1];
+  return v&&/^[\w-]{11}$/.test(v)?v:null;
+}
+
+const durumYaz=t=>{$$('biDurum').textContent=t};
+/* başlat/durdur haberi */
+function haber(s){
+  if(!es||(son&&son.s===s&&son.kim===ben()))return;
+  son={s,t:Date.now(),kim:ben()};
+  durumYaz(s==='bas'?'▶ Başlattın, haber verildi':'⏸ Durdurdun, haber verildi');
+  yolla(es,{t:s});
+}
+/* oynatıcı kendisi bildiriyorsa: kısa takılmalar mesaj harcamasın */
+function otoHaber(s){clearTimeout(haberT);haberT=setTimeout(()=>haber(s),900)}
+
+function ytHazir(f){
+  if(window.YT&&YT.Player)return f();
+  const eski=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(eski)eski();f()};
+  if(!$$('biYtApi')){const s=document.createElement('script');s.id='biYtApi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+}
+function bosalt(){clearTimeout(haberT);try{yt&&yt.destroy&&yt.destroy()}catch(e){}yt=null;$$('biEkran').innerHTML=''}
+function izle(u){
+  bosalt();link=u.href;son=null;
+  $$('biKur').hidden=true;$$('biIzle').hidden=false;P.hidden=false;
+  $$('biSekme').href=link;durumYaz('');
+  const E=$$('biEkran'),v=ytKimlik(u),dosya=/\.(mp4|webm|m4v|ogv|mp3|m4a)$/i.test(u.pathname);
+  const elle=!v&&!dosya;
+  $$('biBas').hidden=$$('biDur').hidden=!elle;
+  $$('biIpucu').textContent=elle?'Ekran boş ya da hatalıysa site burada açılmaya izin vermiyor: “Yeni sekmede aç”.':'Başlatınca ve durdurunca arkadaşına kendiliğinden haber gider.';
+  if(v){
+    const f=document.createElement('iframe');f.id='biYt';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;
+    f.src='https://www.youtube.com/embed/'+v+'?enablejsapi=1&playsinline=1'+(location.protocol.startsWith('http')?'&origin='+encodeURIComponent(location.origin):'');
+    E.appendChild(f);
+    ytHazir(()=>{if(!f.isConnected)return;yt=new YT.Player(f,{events:{onStateChange:e=>{if(e.data===1)otoHaber('bas');else if(e.data===2||e.data===0)otoHaber('dur')}}})});
+  }else if(dosya){
+    const o=document.createElement('video');o.controls=true;o.playsInline=true;o.src=link;
+    o.onplaying=()=>otoHaber('bas');o.onpause=()=>otoHaber('dur');E.appendChild(o);
+  }else{
+    const f=document.createElement('iframe');
+    /* açılır pencere ve oyunu başka yere yönlendirme kapalı */
+    f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');
+    f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=link;E.appendChild(f);
+  }
+}
+function kapat(){bosalt();P.hidden=true;es=null;link='';son=null}
+
+async function ac(){
+  P.hidden=false;
+  if(link)return;
+  $$('biKur').hidden=false;$$('biIzle').hidden=true;
+  if(!arkListe.length)try{await arkYukle()}catch(e){}
+  const S=$$('biKim');S.innerHTML='';
+  arkListe.filter(a=>a.s_durum==='kabul').forEach(a=>{const o=document.createElement('option');o.value=a.k_id;o.textContent=a.k_ad;S.appendChild(o)});
+  if(!S.options.length){const o=document.createElement('option');o.value='';o.textContent='Önce bir arkadaş ekle';S.appendChild(o)}
+}
+
+async function gelen(m){
+  if(!m||!m.from||!ben()||m.from===ben())return;
+  if(!arkListe.length)try{await arkYukle()}catch(e){}
+  if(!dostMu(m.from))return;
+  const ad=String(m.ad||'Arkadaşın').slice(0,16);
+  if(m.t==='davet'){
+    const u=temiz(m.url);if(!u)return;
+    davet={from:m.from,u};
+    $$('biDavetBaslik').textContent='🍿 '+ad+' birlikte izlemek istiyor';
+    $$('biDavetSite').textContent=u.hostname;D.hidden=false;
+    try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+    return;
+  }
+  if(m.from!==es)return;
+  if(m.t==='ret'){bildirim(ad+' açmak istemedi.');durumYaz(ad+' açmadı')}
+  else if(m.t==='kabul')durumYaz('✅ '+ad+' de açtı');
+  else if(m.t==='sor'){if(son&&son.kim===ben())yolla(es,{t:son.s})}
+  else if(m.t==='bas'||m.t==='dur'){
+    son={s:m.t,t:Date.now(),kim:m.from};
+    const y=ad+(m.t==='bas'?' ▶ başlattı':' ⏸ durdurdu');
+    durumYaz(y);bildirim(y);
+    try{navigator.vibrate&&navigator.vibrate(m.t==='bas'?150:[80,60,80])}catch(e){}
+  }
+}
+
+/* oyun arkadayken haber kaçmış olabilir: dönünce karşının son durumunu bir kez sor */
+let gizlendi=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){gizlendi=Date.now();return}
+  dinle();
+  if(es&&gizlendi&&Date.now()-gizlendi>5000)setTimeout(()=>{if(es)yolla(es,{t:'sor'})},1500);
+  gizlendi=0;
+});
+
+$$('biGonder').onclick=()=>{
+  const kim=$$('biKim').value,u=temiz($$('biLink').value);
+  if(!kim)return bildirim('Önce bir arkadaş ekle.');
+  if(!u)return bildirim('Link https:// ile başlamalı.');
+  es=kim;izle(u);durumYaz('Arkadaşın bekleniyor…');yolla(es,{t:'davet',url:u.href});
+};
+$$('biEvet').onclick=()=>{if(!davet)return;D.hidden=true;es=davet.from;izle(davet.u);yolla(es,{t:'kabul'});davet=null};
+$$('biHayir').onclick=()=>{if(davet)yolla(davet.from,{t:'ret'});davet=null;D.hidden=true};
+$$('biBas').onclick=()=>haber('bas');
+$$('biDur').onclick=()=>haber('dur');
+$$('biKapat').onclick=kapat;
+
+const nav=document.querySelector('nav.menu.ana4');
+if(nav){const b=document.createElement('button');b.type='button';b.id='biBtn';b.className='kutu';b.hidden=true;b.style.background='var(--lila)';
+  b.innerHTML='<span class="resim">🍿</span><strong>Birlikte İzle</strong><small>Aynı linki birlikte açın</small>';b.onclick=ac;nav.appendChild(b)}
+})();
+</script>
 </body></html>
