@@ -2605,7 +2605,7 @@ function beyGovde(kim,hal,selam,gy,sacO){
   const P=(c,f,s='#0b0c10',w=.7)=>`<path d="${c}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
   /* daha dolgun ve kısa: gövde genişler ve kısalır (ayaklar yerde kalır), baş büyüyüp boyna oturur */
   const GV='translate(60 264) scale(1.22 .91) translate(-60 -264)';
-  const M='translate(60 96.5) scale(1.38) translate(-60 -68) translate(60 58) scale(.3) translate(-200 -245) translate(200.5 171) scale(1.4286 1.6667) translate(-60 -63)';
+  const M='translate(60 101) scale(1.38) translate(-60 -68) translate(60 58) scale(.3) translate(-200 -245) translate(200.5 171) scale(1.4286 1.6667) translate(-60 -63)';
   let bas=kafa(kim,hal,sacO).replace('class="kafa"','x="0" y="0" width="120" height="120" overflow="visible"');
   const el=(x,y)=>P(`M${x-3.6} ${y}Q${x-5} ${y+8} ${x-2.6} ${y+13}Q${x} ${y+15} ${x+2.8} ${y+12}Q${x+4.6} ${y+7} ${x+3.6} ${y}Z`,ten,'#b98577',.6);
   const gy2=dzGiydir(E,ten),renk=takim?ceket:gy2.kol,uzun=takim||gy2.uzun,cizgi=uzun?'#0b0c10':'#b98577';
@@ -2628,7 +2628,7 @@ function beyGovde(kim,hal,selam,gy,sacO){
   return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="40" ry="4.5" fill="#000" opacity=".25"/>
   <g fill="#5fe0a0"><ellipse cx="60" cy="130" rx="56" ry="126" opacity=".07"/><ellipse cx="60" cy="120" rx="42" ry="112" opacity=".08"/></g>
   ${gy2.duvArka?`<g transform="${M}">${gy2.duvArka}</g>`:''}<g transform="${GV}">${gy2.arka}${kuyruk}${altKat}
-  ${P('M53 50H67L68.8 70Q60 78 51.2 70Z',ten,'#b98577',.6).replace('M53 50H67','M52.4 50H67.6')}
+  ${P('M55.6 50H64.4L65.6 70Q60 75 54.4 70Z',ten,'#b98577',.6)}
   ${govdeUst}${kol}${sagKol}${gy2.boyun}</g>
   <g transform="${M}">${bas}${sapkaYol(sapka)}${gy2.duvOn}${gozYol(goz)}</g></svg>`;
 }
@@ -2646,7 +2646,7 @@ function govde(kim,hal='normal',selam=true,giyim,sacO){
   const melis=kim==='Melis';let mArka='';
   if(melis){
     bas=bas.replace(/<g class="mArka">[\s\S]*?<\/g>(?=<path|<g transform)/,m=>{mArka=m.replace(/ transform="[^"]*"/,'');return''}).replace('height="120" viewBox="0 0 120 120"','height="160" viewBox="0 0 120 160"').replace('height="81" viewBox="0 39 120 81"','height="121" viewBox="0 39 120 121"');
-    mArka=`<g transform="translate(0 10)"><svg x="0" y="0" width="120" height="160" viewBox="0 0 120 160">${mArka}</svg></g>`;
+    mArka=`<g transform="translate(0 15)"><svg x="0" y="0" width="120" height="160" viewBox="0 0 120 160">${mArka}</svg></g>`;
   }
   const cz=`stroke="#0002" stroke-width=".8" stroke-linejoin="round"`;
   const W=x=>`<g transform="${melis?'translate(0 264) scale(1 1.12) translate(0 -264) ':''}translate(60 0) scale(${kim==='Deniz'?1.26:1.14} 1) translate(-60 0)">${x}</g>`;
@@ -2685,7 +2685,7 @@ function govde(kim,hal='normal',selam=true,giyim,sacO){
   const gozS=gozYol(goz);
   const paca=alt&&['pantolon','kargo'].includes(alt.tip);
   const altlar=elb?'':(paca?ayakS+altS:altS+ayakS)+etekS+ayakM;
-  return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="38" ry="5" fill="#000" opacity=".25"/>${mArka}${W(elbArka)}${W(elb&&elb.tip==='denizkizi'?'':bacak+altlar+(elb?ayakS:''))}<g class="${selam?'selam':''}">${W(kol(KOL.re,ten)+(elb||ust?kolS:''))}</g>${W(kol(KOL.le,ten))}${W(`<path d="M52 104H68L69 122Q60 130 51 122Z" fill="${ten}"/>`+ustS)}<g transform="${melis?'translate(0 -17) ':''}${kim==='Deniz'?'translate(60 119) scale(.84) translate(-60 -119) ':melis?'translate(60 119) scale(.69) translate(-60 -119) ':''}translate(0 10)">${duvArka}${melis&&kapali?`<clipPath id="mk${++dzNo}"><path d="M-20 200V54Q8 30 60 30T140 54V200Z"/></clipPath><g clip-path="url(#mk${dzNo})">${bas}</g>`:bas}${boyunS}${sapkaS}${duvOn}${gozS}</g>${melis&&selam?`<clipPath id="me${++dzNo}"><path d="M88 0H140V99H88Z"/></clipPath><g clip-path="url(#me${dzNo})"><g class="selam">${W(kol(KOL.re,ten)+(elb||ust||kolS?kolS:''))}</g></g>`:''}</svg>`;
+  return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="38" ry="5" fill="#000" opacity=".25"/>${mArka}${W(elbArka)}${W(elb&&elb.tip==='denizkizi'?'':bacak+altlar+(elb?ayakS:''))}<g class="${selam?'selam':''}">${W(kol(KOL.re,ten)+(elb||ust?kolS:''))}</g>${W(kol(KOL.le,ten))}${W(`<path d="${melis?'M55 104H65L66 122Q60 127 54 122Z':'M52 104H68L69 122Q60 130 51 122Z'}" fill="${ten}"/>`+ustS)}<g transform="${melis?'translate(0 -12) ':''}${kim==='Deniz'?'translate(60 119) scale(.84) translate(-60 -119) ':melis?'translate(60 119) scale(.69) translate(-60 -119) ':''}translate(0 10)">${duvArka}${melis&&kapali?`<clipPath id="mk${++dzNo}"><path d="M-20 200V54Q8 30 60 30T140 54V200Z"/></clipPath><g clip-path="url(#mk${dzNo})">${bas}</g>`:bas}${boyunS}${sapkaS}${duvOn}${gozS}</g>${melis&&selam?`<clipPath id="me${++dzNo}"><path d="M88 0H140V99H88Z"/></clipPath><g clip-path="url(#me${dzNo})"><g class="selam">${W(kol(KOL.re,ten)+(elb||ust||kolS?kolS:''))}</g></g>`:''}</svg>`;
 }
 
 /* gezinme */
@@ -21559,6 +21559,8 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 })();
 </script>
 <style>#admBtn[hidden]{display:none!important}</style>
+<style>/* yönetici butonu yoksa alttaki butonlar sola kayar */
+#admBtn[hidden]~#kapiBtn{left:0}#admBtn[hidden]~#karBtn{left:42px}#admBtn[hidden]~#kapBtn{left:82px}#admBtn[hidden]~#temsBtn{left:122px}</style>
 <script>
 /* ☢ yönetici girişi yalnız 1 numaralı hesapta görünür */
 (()=>{const b=document.getElementById('admBtn');if(!b)return;
