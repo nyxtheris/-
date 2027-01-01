@@ -543,6 +543,8 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:auto}
 .balon{background:#fff1e6;color:var(--dark);border-radius:16px;padding:8px 16px;font-weight:700}
 .selam{transform-origin:84px 128px;animation:sal 1s ease-in-out infinite alternate}
 @keyframes sal{from{transform:rotate(-16deg)}to{transform:rotate(10deg)}}
+.selamBey{transform-origin:95px 103px;animation:salBey 1s ease-in-out infinite alternate}
+@keyframes salBey{from{transform:rotate(-9deg)}to{transform:rotate(3deg)}}
 #fotolar button{position:relative}
 #fotolar .kilitli .kafa{filter:grayscale(.7) brightness(.55)}
 .kl{position:absolute;right:4px;top:2px;font-size:.95rem}
@@ -792,7 +794,7 @@ html:not(.arkadas) #barGiris .bgKart[data-git="denizBar"]{display:none}
 .stSaat{margin-left:auto;font:800 1.05rem ui-monospace,monospace;padding:2px 10px;border-radius:10px;background:#0006;color:#fff}.stSaat.az{background:#c0233a;animation:skinNabiz 1s infinite}.stSaat.sira{outline:2px solid #6ee07a}
 .profSahneSar{position:relative}
 .katla{margin:8px 0}.katla>summary{cursor:pointer;background:var(--card);border-radius:14px;padding:12px 14px;font-weight:800}.katla>.panel{margin-top:6px}
-.panel.sevKisa{padding:10px 12px}#profil .skinSahne svg{max-height:220px}#profil .skinSahne svg.bey,#skinSahne svg.bey{height:320px;max-height:320px;width:auto}
+.panel.sevKisa{padding:10px 12px}#profil .skinSahne svg{max-height:220px}
 .raporTus{display:block;min-height:32px;margin:6px 0 0;padding:4px 12px;font-size:.82rem;border-radius:10px;background:#8e2730;color:#fff}
 .raporPerde{position:fixed;inset:0;z-index:99999;background:#000b;display:grid;place-items:center;padding:16px}.raporKutu{width:100%;max-width:380px;max-height:100%;overflow:auto;background:#241d45;color:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}.raporKutu textarea{font:inherit;min-height:100px;border-radius:12px;padding:10px;resize:vertical}.raporKart{background:#ffffff14;border-radius:12px;padding:10px;overflow-wrap:anywhere}
 .panel.hesapKisa{padding:10px 12px}.hesapUst{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem}
@@ -2154,8 +2156,8 @@ const avatarlar=['Deniz','Melis','Ada','Can','Mira','Kaan','Zeynep','Bora','g1',
 let SKIN_FIYAT=500;
 let secSkin=null;
 const paraGor=()=>kayit.admin?'∞':Math.floor(Number(kayit.para)||0);
-/* ince uzun gövde sahnede yakından görünsün (diz üstü) */
-function yakin(s){return s.replace('class="govde" viewBox="0 0 120 270"','class="govde bey" viewBox="8 0 104 190"')}
+/* Deniz de diğer karakterler gibi boydan görünür */
+function yakin(s){return s}
 function profilCiz(){
   if(BAKIM){$('profilFoto').innerHTML=korkuYuz();$('profilAd').textContent='Biri izliyor';$('profilPara').textContent='🪙 ░░░';return}
   $('profilFoto').innerHTML=kafaOrta(kayit.avatar,sacG(kayit.avatar));
@@ -2528,7 +2530,7 @@ function beyGovde(kim,hal,selam,gy,sacO){
   const bas=kafa(kim,hal,sacO).replace('class="kafa"','x="0" y="0" width="120" height="120" overflow="visible"');
   const el=(x,y)=>P(`M${x-3.6} ${y}Q${x-5} ${y+8} ${x-2.6} ${y+13}Q${x} ${y+15} ${x+2.8} ${y+12}Q${x+4.6} ${y+7} ${x+3.6} ${y}Z`,ten,'#b98577',.6);
   const kol=P('M39 72Q31 75 29 88L24 122L21 147L29.5 149L34 124L41 98Z',ceket)+P('M21 143L29.8 145L29.3 150L20.6 148Z','#f6efe2')+el(24.8,149);
-  const sagKol=selam?P('M81 72Q90 75 93 88L99 106L107 82L114 84L104 120Q99 125 94 119L80 98Z',ceket)+`<g transform="rotate(180 110.5 76)">${el(110.5,68)}</g>`:`<g transform="matrix(-1 0 0 1 120 0)">${kol}</g>`;
+  const sagKol=selam?P('M81 72Q90 75 92 86L95 97L97 72L106 73L102 103Q97 113 90 106L80 98Z',ceket)+P('M96.7 74L106.2 75L106.4 71L96.9 70Z','#f6efe2')+`<g transform="rotate(180 101.6 65)">${el(101.6,58)}</g>`:`<g transform="matrix(-1 0 0 1 120 0)">${kol}</g>`;
   return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="40" ry="4.5" fill="#000" opacity=".25"/>
   <g fill="#5fe0a0"><ellipse cx="60" cy="130" rx="56" ry="126" opacity=".07"/><ellipse cx="60" cy="120" rx="42" ry="112" opacity=".08"/></g>
   <g transform="${GV}">${P('M41 140L37 214Q36 218 41 214L47 150ZM79 140L83 214Q84 218 79 214L73 150Z',ceket)}
@@ -2542,7 +2544,7 @@ function beyGovde(kim,hal,selam,gy,sacO){
   ${P('M51 65L43 78L48 84L45 87L60 126L54 90ZM69 65L77 78L72 84L75 87L60 126L66 90Z','#23262d','#5fae88',.8)}
   <path d="M54 72Q60 96 66 72" stroke="#d8b76a" stroke-width=".7" fill="none"/>${P('M60 86l2.8 4-2.8 5-2.8-5Z',boyun?boyun.renk:'#2fa56b','#e8c77a',.7)}
   <path d="M43.5 134Q60 139 76.5 134" stroke="#0005" stroke-width="4" fill="none"/><circle cx="60" cy="136.5" r="2" fill="#e8c77a"/>
-  ${kol}<g class="${selam?'selam':''}">${sagKol}</g></g>
+  ${kol}<g class="${selam?'selamBey':''}">${sagKol}</g></g>
   <g transform="${M}">${bas}${sapkaYol(sapka)}${gozYol(goz)}</g></svg>`;
 }
 function govde(kim,hal='normal',selam=true,giyim,sacO){
