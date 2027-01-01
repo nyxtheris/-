@@ -792,7 +792,7 @@ html:not(.arkadas) #barGiris .bgKart[data-git="denizBar"]{display:none}
 .stSaat{margin-left:auto;font:800 1.05rem ui-monospace,monospace;padding:2px 10px;border-radius:10px;background:#0006;color:#fff}.stSaat.az{background:#c0233a;animation:skinNabiz 1s infinite}.stSaat.sira{outline:2px solid #6ee07a}
 .profSahneSar{position:relative}
 .katla{margin:8px 0}.katla>summary{cursor:pointer;background:var(--card);border-radius:14px;padding:12px 14px;font-weight:800}.katla>.panel{margin-top:6px}
-.panel.sevKisa{padding:10px 12px}#profil .skinSahne svg{max-height:220px}
+.panel.sevKisa{padding:10px 12px}#profil .skinSahne svg{max-height:220px}#profil .skinSahne svg.bey,#skinSahne svg.bey{height:320px;max-height:320px;width:auto}
 .raporTus{display:block;min-height:32px;margin:6px 0 0;padding:4px 12px;font-size:.82rem;border-radius:10px;background:#8e2730;color:#fff}
 .raporPerde{position:fixed;inset:0;z-index:99999;background:#000b;display:grid;place-items:center;padding:16px}.raporKutu{width:100%;max-width:380px;max-height:100%;overflow:auto;background:#241d45;color:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}.raporKutu textarea{font:inherit;min-height:100px;border-radius:12px;padding:10px;resize:vertical}.raporKart{background:#ffffff14;border-radius:12px;padding:10px;overflow-wrap:anywhere}
 .panel.hesapKisa{padding:10px 12px}.hesapUst{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem}
@@ -1955,7 +1955,7 @@ function dySor(devam){
 /* giriş ya da çıkış sonradan olursa buton kendini günceller */
 setInterval(()=>{const d=document.getElementById('dyBtn');if(!d)return;let g=false;try{g=dyGorur()}catch(e){return}if(d.hidden===g)d.hidden=!g},1000);
 let kayit={ad:'',avatar:'golge',para:0,balik:{},enIyi:{},stok:{},odul:0,tarla:[],sahip:[],esya:{},giyim:{},hasat:{},admin:false,adminOnce:0,okunan:0,alinan:{},evler:{},falT:0,falSon:'',arkadas:false,xp:0,silinen:[],elmas:0,odulSv:1};
-const SURUM='1.9';
+const SURUM='2.0';
 try{const h=localStorage.getItem(ANAHTAR);if(h&&!localStorage.getItem('dm-yedek-'+SURUM))localStorage.setItem('dm-yedek-'+SURUM,h)}catch(e){}
 try{const k=JSON.parse(localStorage.getItem(ANAHTAR));if(k&&typeof k==='object')kayit={...kayit,...k}}catch(e){}
 if(!Array.isArray(kayit.tarla))kayit.tarla=[];
@@ -2154,6 +2154,8 @@ const avatarlar=['Deniz','Melis','Ada','Can','Mira','Kaan','Zeynep','Bora','g1',
 let SKIN_FIYAT=500;
 let secSkin=null;
 const paraGor=()=>kayit.admin?'∞':Math.floor(Number(kayit.para)||0);
+/* ince uzun gövde sahnede yakından görünsün (diz üstü) */
+function yakin(s){return s.replace('class="govde" viewBox="0 0 120 270"','class="govde bey" viewBox="8 0 104 190"')}
 function profilCiz(){
   if(BAKIM){$('profilFoto').innerHTML=korkuYuz();$('profilAd').textContent='Biri izliyor';$('profilPara').textContent='🪙 ░░░';return}
   $('profilFoto').innerHTML=kafaOrta(kayit.avatar,sacG(kayit.avatar));
@@ -2169,7 +2171,7 @@ function profilEkrani(){
   $('cikisBtn').textContent=oturum?'Çıkış yap':'Giriş ekranına dön';
   $('kadBtn').hidden=!oturum;$('kadForm').hidden=true;
   $('adKutu').value=kayit.ad;
-  $('profilGovde').innerHTML=kayit.avatar==='golge'?'<p class="soft">Henüz karakterin yok. Aşağıdan bir fotoğrafa dokun.</p>'+golgeSvg(true):'<div class="balon">Selam! 👋</div>'+petli(govde(kayit.avatar,'normal',true,undefined,sacG(kayit.avatar)),kayit.hayvanEv,kayit.hayvanlar);
+  $('profilGovde').innerHTML=kayit.avatar==='golge'?'<p class="soft">Henüz karakterin yok. Aşağıdan bir fotoğrafa dokun.</p>'+golgeSvg(true):'<div class="balon">Selam! 👋</div>'+petli(yakin(govde(kayit.avatar,'normal',true,undefined,sacG(kayit.avatar))),kayit.hayvanEv,kayit.hayvanlar);
   $('fotolar').replaceChildren(...avatarlar.map(a=>{
     const b=document.createElement('button'),s=kayit.sahip.includes(a);b.type='button';b.className=s?'':'kilitli';
     b.innerHTML=kafaOrta(a,sacG(a))+(s?'':'<span class="kl">🔒</span>');b.setAttribute('aria-label','Karakter '+(avatarlar.indexOf(a)+1)+(s?'':' (kilitli)'));b.setAttribute('aria-pressed',a===kayit.avatar);
@@ -2182,7 +2184,7 @@ function profilEkrani(){
 function skinCiz(){
   const a=secSkin||'Deniz',s=kayit.sahip.includes(a),kul=kayit.avatar===a;
   $('skinAd').textContent='Karakter '+(avatarlar.indexOf(a)+1);
-  $('skinSahne').innerHTML='<div class="balon">Selam! 👋</div>'+govde(a,'normal',true,undefined,sacG(a));
+  $('skinSahne').innerHTML='<div class="balon">Selam! 👋</div>'+yakin(govde(a,'normal',true,undefined,sacG(a)));
   $('skinNot').textContent=s?(kul?'Şu an bu karakteri kullanıyorsun.':'Bu karakter senin.'):acik('skin')?`Kilitli. ${SKIN_FIYAT} 🪙 karşılığında açılır.`:`Kilitli. Karakter satın almak ${sv(kilitler.skin)} açılır.`;
   $('skinBtn').textContent=s?(kul?'Kullanılıyor ✓':'Profil fotoğrafı yap'):acik('skin')?`Satın al · ${SKIN_FIYAT} 🪙`:`🔒 Seviye ${kilitler.skin} gerekli`;
   $('skinBtn').disabled=(s&&kul)||(!s&&!acik('skin'));
@@ -2520,25 +2522,27 @@ function beyGovde(kim,hal,selam,gy,sacO){
   const E=s=>esyalar.find(x=>x.id===gy[s]),ust=E('ust'),elb=E('elbise'),alt=E('alt'),ayak=E('ayak'),sapka=E('sapka'),goz=E('gozluk'),boyun=E('boyun');
   const ceket=(elb||ust||{}).renk||'#2c3038',pant=(alt||{}).renk||'#1d1f26',bot=(ayak||{}).renk||'#3a2a20',ten='#fbe0d0';
   const P=(c,f,s='#0b0c10',w=.7)=>`<path d="${c}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const M='translate(60 58) scale(.3) translate(-200 -245) translate(200.5 171) scale(1.4286 1.6667) translate(-60 -63)';
+  /* daha dolgun ve kısa: gövde genişler ve kısalır (ayaklar yerde kalır), baş büyüyüp boyna oturur */
+  const GV='translate(60 264) scale(1.22 .91) translate(-60 -264)';
+  const M='translate(60 92.5) scale(1.38) translate(-60 -68) translate(60 58) scale(.3) translate(-200 -245) translate(200.5 171) scale(1.4286 1.6667) translate(-60 -63)';
   const bas=kafa(kim,hal,sacO).replace('class="kafa"','x="0" y="0" width="120" height="120" overflow="visible"');
   const el=(x,y)=>P(`M${x-3.6} ${y}Q${x-5} ${y+8} ${x-2.6} ${y+13}Q${x} ${y+15} ${x+2.8} ${y+12}Q${x+4.6} ${y+7} ${x+3.6} ${y}Z`,ten,'#b98577',.6);
   const kol=P('M39 72Q31 75 29 88L24 122L21 147L29.5 149L34 124L41 98Z',ceket)+P('M21 143L29.8 145L29.3 150L20.6 148Z','#f6efe2')+el(24.8,149);
   const sagKol=selam?P('M81 72Q90 75 93 88L99 106L107 82L114 84L104 120Q99 125 94 119L80 98Z',ceket)+`<g transform="rotate(180 110.5 76)">${el(110.5,68)}</g>`:`<g transform="matrix(-1 0 0 1 120 0)">${kol}</g>`;
-  return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="34" ry="4.5" fill="#000" opacity=".25"/>
+  return `<svg class="govde" viewBox="0 0 120 270" role="img" aria-label="Karakter"><ellipse cx="60" cy="264" rx="40" ry="4.5" fill="#000" opacity=".25"/>
   <g fill="#5fe0a0"><ellipse cx="60" cy="130" rx="56" ry="126" opacity=".07"/><ellipse cx="60" cy="120" rx="42" ry="112" opacity=".08"/></g>
-  ${P('M41 140L37 214Q36 218 41 214L47 150ZM79 140L83 214Q84 218 79 214L73 150Z',ceket)}
+  <g transform="${GV}">${P('M41 140L37 214Q36 218 41 214L47 150ZM79 140L83 214Q84 218 79 214L73 150Z',ceket)}
   ${P('M44 138H76L74 178L71 252H62.5L60.5 168H59.5L57.5 252H49L46 178Z',pant)}
   <path d="M53 176L53 244M67 176L67 244" stroke="#fff" stroke-opacity=".08" stroke-width="1" fill="none"/>
   ${P('M49 249H57.8L58 257Q58 264 50 264Q42 264 42 260Q43 256 49 254ZM71 249H62.2L62 257Q62 264 70 264Q78 264 78 260Q77 256 71 254Z',bot)}
-  ${P('M53 50H67L68 70Q60 78 52 70Z',ten,'#b98577',.6)}
+  ${P('M52.4 50H67.6L68.8 70Q60 78 51.2 70Z',ten,'#b98577',.6)}
   ${P('M51 65Q39 68 34 75Q36 92 43 112Q45 124 43 136L37 208L52 212L57 152L60 140L63 152L68 212L83 208L77 136Q75 124 77 112Q84 92 86 75Q81 68 69 65L60 76Z',ceket)}
   ${P('M51.5 65.5L60 126L68.5 65.5Q60 73 51.5 65.5Z','#efe6d6','none',0)}
   ${P('M52.5 60Q60 66 67.5 60L69 68Q60 75 51 68Z','#f6efe2','#b9ab93',.6)}
   ${P('M51 65L43 78L48 84L45 87L60 126L54 90ZM69 65L77 78L72 84L75 87L60 126L66 90Z','#23262d','#5fae88',.8)}
   <path d="M54 72Q60 96 66 72" stroke="#d8b76a" stroke-width=".7" fill="none"/>${P('M60 86l2.8 4-2.8 5-2.8-5Z',boyun?boyun.renk:'#2fa56b','#e8c77a',.7)}
   <path d="M43.5 134Q60 139 76.5 134" stroke="#0005" stroke-width="4" fill="none"/><circle cx="60" cy="136.5" r="2" fill="#e8c77a"/>
-  ${kol}<g class="${selam?'selam':''}">${sagKol}</g>
+  ${kol}<g class="${selam?'selam':''}">${sagKol}</g></g>
   <g transform="${M}">${bas}${sapkaYol(sapka)}${gozYol(goz)}</g></svg>`;
 }
 function govde(kim,hal='normal',selam=true,giyim,sacO){
@@ -4706,11 +4710,11 @@ let baloK=null;
 function baloSvg(){
   const S=.62,FY=395,Y=FY-S*262,GD={ust:'ceket',alt:'kumas',ayak:'gbot'},GM={elbise:'gelinlik',duvak:'duvak'};
   const par=(h,x,y)=>h.replace('<svg class="govde"',`<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(120*S).toFixed(1)}" height="${(270*S).toFixed(1)}" overflow="visible"`);
-  const kel=(x,y)=>`<g transform="translate(${(x+60*S).toFixed(1)} ${(y+127*S).toFixed(1)}) scale(${S})"><path d="M-9-5L0 0-9 5ZM9-5L0 0 9 5Z" fill="#b8374a"/><circle r="2.4" fill="#8a2234"/></g>`;
+  const kel=(x,y)=>`<g transform="translate(${(x+60*S).toFixed(1)} ${(y+139*S).toFixed(1)}) scale(${S})"><path d="M-9-5L0 0-9 5ZM9-5L0 0 9 5Z" fill="#b8374a"/><circle r="2.4" fill="#8a2234"/></g>`;
   const gol=(cx,rx)=>`<ellipse cx="${cx}" cy="${FY+1}" rx="${rx}" ry="5" fill="#000" opacity=".32"/>`;
   const mel=cx=>par(govde('Melis','normal',false,GM),cx-60*S,Y);
   const denS=cx=>par(govde('Deniz','b1',false,GD),cx-60*S,Y)+kel(cx-60*S,Y);
-  const kx=112,ky=FY-17-S*205,kX=kx-60*S,ly=ky+S*205;
+  const kx=112,ky=FY-17-S*210,kX=kx-60*S,ly=ky+S*210;
   const denK=`<clipPath id="bKes"><rect x="-500" y="-500" width="1300" height="${(ly+500).toFixed(1)}"/></clipPath><g clip-path="url(#bKes)">${par(govde('Deniz','b0',false,GD),kX,ky)}${kel(kX,ky)}</g>
     <g fill="none" stroke="#2a2833" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M${kx+4} ${ly-3}L${kx+30} ${ly-10}L${kx+32} ${FY-3}"/><path d="M${kx-6} ${ly-3}L${kx-11} ${FY-3}L${kx-34} ${FY-4}"/></g>
     <ellipse cx="${kx+37}" cy="${FY-1}" rx="8" ry="3.5" fill="#17151e"/><ellipse cx="${kx-38}" cy="${FY-4}" rx="5" ry="3" fill="#17151e"/>`;
