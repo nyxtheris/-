@@ -1123,7 +1123,7 @@ html.arkadas .menu.ana4 .kutu:last-child{grid-column:1/-1}
       <p class="paraYazi big2"></p>
       <div id="bahisKutu">
         <label for="bahis">Bahis miktarı</label>
-        <input id="bahis" type="number" inputmode="numeric" min="1" step="1" value="10">
+        <input id="bahis" type="number" inputmode="numeric" min="1" max="10000" step="1" value="10">
         <div class="dort"><button type="button" data-b="10">10</button><button type="button" data-b="50">50</button><button type="button" data-b="yarim">½</button><button type="button" data-b="tum">Tümü</button></div>
         <button type="button" class="main" id="bahisOnay">Onayla</button>
       </div>
@@ -5606,6 +5606,7 @@ function anaGuncelle(){
 
 /* palyaço oyunu */
 let bahis=0,tur='bahis';
+const BAHIS_MAX=10000;
 const yaziTura=()=>{try{return crypto.getRandomValues(new Uint8Array(1))[0]&1}catch(e){return Math.random()<.5?1:0}};
 function sansDurum(d){
   tur=d;$('bahisKutu').hidden=d!=='bahis';$('kolSec').hidden=d!=='sec';$('yeniTur').hidden=d!=='sonuc';
@@ -5621,11 +5622,12 @@ function sansAc(){
   $('sansNot').textContent='Yeşil top bahsini ikiye katlar. Kırmızı top bahsini alır.';
 }
 document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{
-  const v=b.dataset.b;$('bahis').value=v==='yarim'?Math.max(1,Math.floor(kayit.para/2)):v==='tum'?kayit.para:v;
+  const v=b.dataset.b;$('bahis').value=Math.min(BAHIS_MAX,v==='yarim'?Math.max(1,Math.floor(kayit.para/2)):v==='tum'?kayit.para:Number(v));
 });
 $('bahisOnay').onclick=()=>{
   const v=Number($('bahis').value);
   if(!Number.isInteger(v)||v<1){$('sansNot').textContent='Bahis en az 1 altın, tam sayı olmalı.';return}
+  if(v>BAHIS_MAX){$('sansNot').textContent='En fazla 10.000 altın bahis yapabilirsin.';return}
   if(v>kayit.para){$('sansNot').textContent='Yeterli altının yok.';return}
   kayit.para-=v;bahis=v;sakla();paraYaz();
   $('sahne').classList.add('gizli');sansDurum('sec');
