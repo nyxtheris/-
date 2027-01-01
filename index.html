@@ -3249,7 +3249,7 @@ $('cek').onclick=()=>{
 /* market, bahçe, günlük hediye */
 const urunler=[{id:'cilek',ad:'Çilek',em:'🍓',tohum:5,sure:120,sat:10},{id:'havuc',ad:'Havuç',em:'🥕',tohum:10,sure:180,sat:20},{id:'domates',ad:'Domates',em:'🍅',tohum:15,sure:300,sat:30},{id:'misir',ad:'Mısır',em:'🌽',tohum:25,sure:480,sat:50},{id:'kestane',ad:'Kestane',em:'🌰',tohum:40,sure:900,sat:80},{id:'uzum',ad:'Üzüm',em:'🍇',tohum:60,sure:1200,sat:120},{id:'bugday',ad:'Buğday',em:'🌾',tohum:10,sure:240,sat:20},{id:'balkabagi',ad:'Balkabağı',em:'🎃',tohum:300,sure:21600,sat:600},{id:'karpuz',ad:'Karpuz',em:'🍉',tohum:500,sure:28800,sat:1000},{id:'ananas',ad:'Ananas',em:'🍍',tohum:1000,sure:43200,sat:1500}];
 const yemler=[{id:'y1',ad:'Sıradan yem',em:'🪱',fiyat:10,oran:[40,60,0,0,0]},{id:'y2',ad:'Destansı yem',em:'🦐',fiyat:30,oran:[0,20,80,0,0]},{id:'y3',ad:'Efsanevi yem',em:'✨',fiyat:100,oran:[0,0,0,79,20]}];
-let secYem='y1';
+let secYem='y1',starYem=false,starAtis=false;
 const arsaFiyat=[0,125,300,600,1250,2500,5000,10000];
 const DAY=86400000;
 let tik=null,secTohum='cilek',plotlar=[];
@@ -3624,7 +3624,8 @@ function hayDukCiz(i){if(!lvOk(PEN_LV[i])){cifPanel('');$('bahceNot').textConten
   const p=document.createElement('small');p.textContent=pn.tur?`Bu alan şu an ${HAY[pn.tur].ad.toLowerCase()} alanı, en fazla 6 hayvan. Hepsini satarsan alanın türünü değiştirebilirsin.`:'Her alanda tek tür hayvan olur, en fazla 6 tane.';d.appendChild(p)}
 let cantaSec=null;
 /* yalnız Gece Tüccarından alınan özel eşyalar */
-const GECE_OZEL=[{id:'g_gubre',em:'✨',ad:'Altın Gübre',not:'Büyüyen bir ekinin yanında kullan: ekin anında olgunlaşır. Tek kullanımlık.',hazir:1},
+const GECE_OZEL=[{id:'g_star_yem',em:'🌟',ad:'Star Yemi',not:'Balık tutarken yem olarak seç: %20 Star, %80 Efsanevi balık gelir. Tek atışlık.',hazir:1},
+ {id:'g_gubre',em:'✨',ad:'Altın Gübre',not:'Büyüyen bir ekinin yanında kullan: ekin anında olgunlaşır. Tek kullanımlık.',hazir:1},
  {id:'g_saat',em:'⌚',ad:'Altın Saat',not:'Seçtiğin bir beklemeyi (fal, tarla, inek, koyun, keçi, tavuk, tavşan) bir kez sıfırlar.',hazir:1},
  {id:'g_zeus',em:'⚡',ad:'Zeus’un Şimşeği',not:'Denizde sol üstten kullan: en az 2 gerçek dakika yağmur yağar. Tek kullanımlık.',hazir:1},
  {id:'g_pusula',em:'🧭',ad:'Pusula',not:'Denizde sol üstten kullan: harita büyür, seçtiğin yere ışınlanırsın.',hazir:1},
@@ -3632,13 +3633,15 @@ const GECE_OZEL=[{id:'g_gubre',em:'✨',ad:'Altın Gübre',not:'Büyüyen bir ek
 /* Altın Saat: seçilen türdeki beklemeleri bitirir; bekleyen yoksa saat harcanmaz */
 function saatBekleyen(k){const now=Date.now();
   if(k==='fal')return (kayit.falT||0)+DAY>now?[()=>{kayit.falT=0}]:[];
-  if(k==='tarla')return kayit.tarla.flatMap(p=>{const u=p.acik&&p.id&&urunu(p.id),d=u&&ekinDurum(p);return d&&!d.hazir?[()=>{p.t=now-u.sure*1000-1000}]:[]});
+  if(k==='tarla')return kayit.tarla.flatMap(p=>{const u=ekinBekliyor(p);return u?[()=>{p.t=now-u.sure*1000-1000}]:[]});
   const ahir=((kayit.ahir||{}).b||[]).filter(a=>a&&a.tip===k&&a.fed>0&&now<a.fed+AH[k].sure*1000).map(a=>()=>{a.fed=1});
   const kumes=(kayit.cift||[]).filter(n=>n&&n.tur===k&&HAY[k]).flatMap(n=>(n.h||[]).filter(a=>a&&a.f&&now<a.t+HAY[k].sure).map(a=>()=>{a.t=1}));
   return [...ahir,...kumes]}
 function saatKullan(k){if(!(stok('g_saat')>0))return;const L=saatBekleyen(k);if(!L.length){bildirim('⌚ Bunda şu an bekleyen bir şey yok.');return false}
   L.forEach(f=>f());kayit.stok.g_saat=stok('g_saat')-1;sakla();bildirim('⌚ Altın Saat: bekleme sıfırlandı!');return true}
-function gubreKullan(i){const p=kayit.tarla[i],u=p&&p.id&&urunu(p.id),d=u&&ekinDurum(p);if(!d||d.hazir||!(stok('g_gubre')>0))return;
+/* tarla fonksiyonları başka kapsamda olduğu için büyüme burada hesaplanır */
+const ekinBekliyor=p=>{const u=p&&p.acik&&p.id&&urunler.find(x=>x.id===p.id);return u&&Date.now()-p.t<u.sure*1000?u:null};
+function gubreKullan(i){const p=kayit.tarla[i],u=ekinBekliyor(p);if(!u||!(stok('g_gubre')>0))return;
   kayit.stok.g_gubre=stok('g_gubre')-1;p.t=Date.now()-u.sure*1000-1000;sakla();bildirim('✨ Altın Gübre: '+u.ad+' büyüdü!')}
 function cantaOgeler(){
   const L=[],ek=(kat,o)=>{if(o.n>0)L.push({kat,...o})};
@@ -7860,7 +7863,10 @@ const yemSure={y1:5000,y2:3000,y3:2000};
 const yuz=h=>(window.balikHal=h,$('balikYuz')).innerHTML=kafa(kayit.avatar==='golge'?'Deniz':kayit.avatar,h,kayit.avatar==='golge'?undefined:sacG(kayit.avatar));
 function yemCiz(){
   const y=yemler.find(x=>x.id===secYem);
-  $('yemSec').replaceChildren(...yemler.map(m=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',m.id===secYem);b.setAttribute('aria-label',m.ad);b.innerHTML=`<span class="pe">${m.em}</span><b>${m.ad}</b><small>${kayit.admin?'∞':stok('y_'+m.id)}</small>`;b.onclick=()=>{if(av||bekleme)return;secYem=m.id;yemCiz()};return b}));
+  $('yemSec').replaceChildren(...yemler.map(m=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',m.id===secYem);b.setAttribute('aria-label',m.ad);b.innerHTML=`<span class="pe">${m.em}</span><b>${m.ad}</b><small>${kayit.admin?'∞':stok('y_'+m.id)}</small>`;b.onclick=()=>{if(av||bekleme)return;secYem=m.id;starYem=false;yemCiz()};return b}));
+  const sn=stok('g_star_yem');if(!(sn>0))starYem=false;
+  else{if(starYem)[...$('yemSec').children].forEach(x=>x.setAttribute('aria-pressed',false));
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',starYem);b.setAttribute('aria-label','Star Yemi');b.innerHTML=`<span class="pe">🌟</span><b>Star Yemi</b><small>×${sn} · %20 Star</small>`;b.onclick=()=>{if(av||bekleme)return;starYem=true;yemCiz()};$('yemSec').append(b)}
   oranYaz();
   gizliCiz();
 }
@@ -7985,8 +7991,8 @@ function gizliSec(){
 }
 function vurdu(){
   if(yuzukAv){av={n:yuzukAv==='pusula'?PUSULA_N:yuzukAv==='kutu'?KUTU_N:YUZUK_N,iyi:0,kotu:0,x:-50,p:0,t0:null};bekleme=null;$('cubuk').hidden=false;cekGoster();yeniAlan();yuz('zor');dugme('Çek!');durumYaz('💍 Ağır ve parlak bir şey!');kare=requestAnimationFrame(oyna);return}
-  const od=yemler.find(y=>y.id===secYem).oran;let r=Math.random()*od.reduce((a,b)=>a+b,0);const oi=od.findIndex(o=>(r-=o)<0),n=gizliSec()||(secYem==='y3'&&Math.random()<.01?STAR:nadirlik[oi<0?0:oi]);
-  av={n,iyi:0,kotu:0,x:-50,p:0,t0:null};bekleme=null;
+  const od=yemler.find(y=>y.id===secYem).oran;let r=Math.random()*od.reduce((a,b)=>a+b,0);const oi=od.findIndex(o=>(r-=o)<0),n=starAtis?(Math.random()<.2?STAR:nadirlik[4]):gizliSec()||(secYem==='y3'&&Math.random()<.01?STAR:nadirlik[oi<0?0:oi]);
+  starAtis=false;av={n,iyi:0,kotu:0,x:-50,p:0,t0:null};bekleme=null;
   if(n!==STAR&&bufKullan('balik')){av.iyi=n.vurus;$('balikYazi').textContent='🍸 Olta Tılsımı!';return yakaladi()}
   $('cubuk').hidden=false;cekGoster();
   yeniAlan();yuz('zor');dugme('Çek!');durumYaz(n===STAR?'🌟 Sularda bir yıldız parlıyor!':'Bir şey vurdu!');
@@ -8030,7 +8036,7 @@ function bas(hedef){
   }else if(!bekleme){
     $('av').innerHTML='';
     if(!kayit.admin&&!yz){
-      if(stok('y_'+secYem)<1){$('balikYazi').textContent='Bu yemden kalmadı. Büyücü pazarından yem al.';return}
+      if(starYem?!(stok('g_star_yem')>0):stok('y_'+secYem)<1){$('balikYazi').textContent='Bu yemden kalmadı. Büyücü pazarından yem al.';return}
     }
     const at=DENIZ.at(hedef);yuz('sakin');
     if(!at.suru){ /* sürü dışı: balık gelmez, yem de harcanmaz */
@@ -8038,7 +8044,9 @@ function bas(hedef){
       $('balikYazi').textContent=at.uzak?'Sürü çok uzakta, biraz yaklaş.':'Burada balık yok. Balık simgeli sürüye at.';return;
     }
     yuzukAv=yz;
-    if(!kayit.admin&&!yz){kayit.stok['y_'+secYem]=stok('y_'+secYem)-1;sakla();yemCiz()}
+    starAtis=starYem&&!yz&&stok('g_star_yem')>0;
+    if(starAtis){kayit.stok.g_star_yem=stok('g_star_yem')-1;sakla();yemCiz()}
+    else if(!kayit.admin&&!yz){kayit.stok['y_'+secYem]=stok('y_'+secYem)-1;sakla();yemCiz()}
     dugme('Bekle...');$('balikYazi').textContent=yz?(yz==='kutu'?'Derinden ince bir ezgi geliyor. Sabır...':'Derinde altın bir parıltı var. Sabır...'):'Sürünün içindesin. Sabır...';
     bekleme=zamanla(isir,yemSure[secYem]||5000);
   }
@@ -21830,14 +21838,14 @@ marketCiz=function(){
 </style>
 <script>
 /* Zeus'un Şimşeği: denizin sol üstündeki paket */
-(()=>{const b=document.createElement('button');b.type='button';b.hidden=true;b.style.cssText='position:absolute;left:8px;top:64px;z-index:55;padding:6px 10px;border-radius:12px;border:2px solid #d4a84f;background:#1d1340;color:#fff';$('balik').append(b);
+(()=>{const b=document.createElement('button');b.type='button';b.hidden=true;b.style.cssText='position:absolute;left:6px;top:42%;z-index:55;width:38px;height:38px;padding:0;font-size:12px;line-height:1;border-radius:50%;border:2px solid #d4a84f;background:#1d1340;color:#fff';$('balik').append(b);
 for(const o of['pointerdown','pointerup','touchstart','touchend'])b.addEventListener(o,e=>e.stopPropagation());
 b.onclick=e=>{e.stopPropagation();if(!(stok('g_zeus')>0)||kayit.zeus>Date.now())return;kayit.stok.g_zeus=stok('g_zeus')-1;kayit.zeus=Date.now()+150000;sakla();bildirim('⚡ Zeus’un Şimşeği çaktı, yağmur başlıyor!')};
-setInterval(()=>{const n=kayit?stok('g_zeus'):0;b.hidden=!(n>0);b.textContent='⚡ Şimşek ×'+n},700);
-const c=b.cloneNode();c.style.top='108px';c.hidden=true;$('balik').append(c);
+setInterval(()=>{const n=kayit?stok('g_zeus'):0;b.hidden=!(n>0);b.textContent='⚡'+n;b.setAttribute('aria-label','Zeus’un Şimşeği')},700);
+const c=b.cloneNode();c.style.top='calc(42% + 44px)';c.hidden=true;$('balik').append(c);
 for(const o of['pointerdown','pointerup','touchstart','touchend'])c.addEventListener(o,e=>e.stopPropagation());
 c.onclick=e=>{e.stopPropagation();DENIZ.pusula()};
-setInterval(()=>{const n=kayit?stok('g_pusula'):0;c.hidden=!(n>0);c.textContent='🧭 Pusula ×'+n},700)})();
+setInterval(()=>{const n=kayit?stok('g_pusula'):0;c.hidden=!(n>0);c.textContent='🧭'+n;c.setAttribute('aria-label','Pusula')},700)})();
 /* Hile Zarı: palyaço masasında */
 (()=>{const d=document.createElement('div');d.style.cssText='display:flex;gap:8px;justify-content:center;margin:8px 0';$('kolSec').before(d);
 const ciz=()=>{const n=kayit?stok('g_hile_zari'):0;d.hidden=!(n>0)||!!kayit.zarRenk||tur==='sonuc'||tur==='bekle'};
